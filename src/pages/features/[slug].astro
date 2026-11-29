@@ -67,6 +67,7 @@ const description =
     <p class="back"><a href={group ? `/features#${groupId(group.title)}` : "/features"}>← All features</a></p>
     <h1>
       {entry.data.title}
+      {entry.data.alpha && <span class="beta-pill alpha-pill">Alpha</span>}
       {entry.data.beta && <span class="beta-pill">Beta</span>}
     </h1>
     <p class="summary" set:html={entry.data.summary} />
@@ -100,6 +101,7 @@ const description =
             {related.map((f) => (
               <li>
                 <a href={`/features/${f.id}`}>{f.data.title}</a>
+                {f.data.alpha && <span class="beta-pill alpha-pill">Alpha</span>}
                 {f.data.beta && <span class="beta-pill">Beta</span>}
               </li>
             ))}
