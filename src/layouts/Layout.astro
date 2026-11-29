@@ -602,6 +602,13 @@ const isActive = (href: string) => {
     padding: 0.08rem 0.4rem;
   }
 
+  /* "Alpha" pill — earlier than beta, so warmer: same shape as .beta-pill. */
+  .alpha-pill {
+    color: var(--tok-type);
+    background: color-mix(in srgb, var(--tok-type) 15%, transparent);
+    border-color: color-mix(in srgb, var(--tok-type) 45%, transparent);
+  }
+
   /* Syntax tokens for hand-highlighted code blocks (Primer Dark palette). */
   .tok-comment {
     color: var(--tok-comment);

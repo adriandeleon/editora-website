@@ -21,6 +21,9 @@ record Feature(String slug, String group, int order, boolean beta,
     }
 }
 
+// Features still in Alpha (earlier than beta): their pages get `alpha: true` and an Alpha pill.
+static final Set<String> ALPHA = Set.of("plugins");
+
 // Group labels (must match the order the cards render in).
 static final String KB = "Keyboard & commands";
 static final String ED = "Editing";
@@ -2038,6 +2041,7 @@ void main() throws IOException {
             + "group: " + yaml(f.group()) + "\n"
             + "order: " + f.order() + "\n"
             + "beta: " + f.beta() + "\n"
+            + (ALPHA.contains(f.slug()) ? "alpha: true\n" : "")
             + "summary: " + yaml(f.summary()) + "\n"
             + "description: " + yaml(f.description()) + "\n"
             + (ALT.containsKey(f.slug()) ? "alt: " + yaml(ALT.get(f.slug())) + "\n" : "")

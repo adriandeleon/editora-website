@@ -27,6 +27,7 @@ const shot = featureShot(f.id);
   }
   <h3>
     {f.data.title}
+    {f.data.alpha && <span class="beta-pill alpha-pill">Alpha</span>}
     {f.data.beta && <span class="beta-pill">Beta</span>}
   </h3>
   <p set:html={f.data.summary} />
