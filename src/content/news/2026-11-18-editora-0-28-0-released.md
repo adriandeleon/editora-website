@@ -34,6 +34,12 @@ Download it from the [0.28.0 release page](https://github.com/adriandeleon/Edito
   import, method and field breakpoints and lambda breakpoints in Java,
   JavaScript and TypeScript, and logpoints in one step.
 
+![The Debug window with two Go sessions: tabs main.go · suspended and TestCheckoutTotals · suspended above the toolbar, Stop All at the right, and the test's session shown, paused at line 8 of shelf_test.go with lines and total in Variables](/screenshots/docs/debug-sessions.png "A Go program and one of its tests, each in a session of its own.")
+
+![shelf.go during a Go debug session, shown at stop 4 of 7: line 42 marked grey with its inline values, and the Debug window below with the banner Stop 4, breakpoint: main.checkout (shelf.go:42), a Back to the live stop link, the call stack, Variables with the values that changed since stop 3 highlighted, and the console listing the recorded stops](/screenshots/docs/debug-history.png "Debug History: an earlier stop read back while the program runs on.")
+
+![The Attach to Process list over Main.java: a Java server listening on localhost:5005, a Node.js server.js on 9229 and a Python worker.py on 5678 first, then two programs not started for debugging, each with what to start it with](/screenshots/docs/debug-attach-to-process.png "Attach to Process: programs listening for a debugger come first.")
+
 [More about debugging](/docs/debugging).
 
 ## Project Map

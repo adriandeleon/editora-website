@@ -52,6 +52,12 @@ download](/docs/getting-started#checking-a-download) has the commands.
   the name in the case you typed first, a long local folder is listed whole,
   and clearing the search keeps your place.
 
+![A trail playing: the bar reads Stop 2 of 4, Pricing.discountFor, the card highlights that method's lines and the stop's note is stuck beside it](/screenshots/map/trail.png "A trail at its second stop: the card shows the stop's lines, with its note beside it.")
+
+![Show recent changes on the Editora repo: rows tinted and underlined by how often they changed, with a tooltip reading 5 commits in 90 days, last: Adrian De Leon, 2 weeks ago, and Owners: @adriandeleon from .github/CODEOWNERS](/screenshots/map/recent-changes.png "Show recent changes: files tinted by how often they changed, with the last author and owners in the tooltip.")
+
+![Show Callers as Cards on Pricing.apply: the callers in Shelf.checkout and two ShelfTest tests open as cards around Pricing.java, each joined to it by a dashed edge labelled by name](/screenshots/map/references.png "Show Callers as Cards: each caller opens as a card joined to the method.")
+
 [More about the Project Map](/docs/project-map).
 
 ## JavaScript and TypeScript
@@ -96,6 +102,8 @@ download](/docs/getting-started#checking-a-download) has the commands.
   replacing a session that is paused, running or still building.
 - **A tidier Run menu.** Stepping, watches and breakpoint items moved into
   **Run ▸ Debugger**, and Mute Breakpoints mutes exception stops too.
+
+![Shelf.java paused on line 48 in checkout, and the Debug window's Variables below: the watch items.get(0) and the local item both read [pencil] Item@11 "Item[sku=A-1, name=Pencil, quantity=12, price=0.4]"](/screenshots/docs/debug-mark-object.png "Variables and watches show what toString() returns.")
 
 [More about debugging](/docs/debugging).
 
