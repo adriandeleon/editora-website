@@ -4,6 +4,7 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
+    "postinstall": "node scripts/patch-astro.mjs",
     "dev": "astro dev",
     "build": "node scripts/check-doc-commands.mjs && node scripts/gen-thumbs.mjs && node scripts/gen-og-images.mjs && astro build && node scripts/slash-links.mjs",
     "preview": "astro preview",
