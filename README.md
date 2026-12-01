@@ -180,6 +180,16 @@ Note the archive collection pins `generateId` to the literal `<version>/<slug>`.
 The loader's default id generation slugifies, which eats the dots in a version
 number (`0.9.10/lsp` → `0910/lsp`) and silently yields zero matching pages.
 
+The build fails if any served version (the current docs and every `ARCHIVED`
+entry) has fewer collection entries than its folder holds Markdown files
+(`src/lib/docs-completeness.ts`, called from `[version]/[...slug].astro`), naming
+the missing files, so a build that lost pages is never deployed. Astro 5's
+content sync could do that on a slow runner: a race in its data store let a
+half-synced snapshot overwrite the full one, dropping the tail of
+`docsArchive`. `scripts/patch-astro.mjs` (run by `npm install` / `npm ci` as
+`postinstall`) patches that race in Astro 5; Astro 6 fixes it, so drop the
+script when upgrading.
+
 ## Per-command pages
 
 Every command has its own page at `/docs/v-<version>/commands/<command-id>` (e.g.

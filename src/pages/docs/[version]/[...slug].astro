@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import { docVersions } from "../../../lib/doc-versions";
+import { assertDocsComplete } from "../../../lib/docs-completeness";
 
 // Every docs page, for every served version: /docs/v-<version>/<slug>.
 // The current version renders the live `docs` collection; an archived version
@@ -10,6 +11,9 @@ import { docVersions } from "../../../lib/doc-versions";
 export async function getStaticPaths() {
   const live = await getCollection("docs");
   const archive = await getCollection("docsArchive");
+  // Fail the build, rather than ship it without some pages, if the content sync
+  // left any of a served version's files out of its collection.
+  assertDocsComplete(docVersions, live, archive);
 
   return docVersions.flatMap((v) => {
     const prefix = v.archive === null ? "" : `${v.archive}/`;
