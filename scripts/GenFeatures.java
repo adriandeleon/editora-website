@@ -53,8 +53,8 @@ See the [Navigation guide](/docs/navigation/#command-palette).
 """),
     new Feature("keymaps", KB, 2, false,
         "Keymaps your way",
-        "Pick <strong>Emacs</strong>, <strong>CUA</strong>, <strong>Sublime Text</strong>, <strong>VS Code</strong>, or <strong>IntelliJ IDEA</strong>. Switch live with no restart, or rebind any command yourself in the built-in keybinding editor (multi-key chords like <kbd>C-x C-s</kbd> supported).",
-        "Five complete keymaps (Emacs, CUA, Sublime Text, VS Code, IntelliJ IDEA), switched live with no restart, plus a keybinding editor for multi-key chords.",
+        "Pick <strong>Emacs</strong>, <strong>CUA</strong>, <strong>Sublime Text</strong>, <strong>VS Code</strong>, or <strong>IntelliJ IDEA</strong>, add <strong>Vim mode</strong> over any of them, and rebind any command in the keybinding editor (multi-key chords like <kbd>C-x C-s</kbd> supported).",
+        "Five complete keymaps (Emacs, CUA, Sublime Text, VS Code, IntelliJ IDEA) switched live, Vim mode over any of them, and a keybinding editor for multi-key chords.",
         """
 Bring the keys your hands know. Editora ships five complete keymaps, Emacs by default, plus CUA, Sublime Text, VS Code and IntelliJ IDEA, and every one reaches every command.
 
@@ -72,6 +72,17 @@ Bring the keys your hands know. Editora ships five complete keymaps, Emacs by de
 - **Rebind, remove or reset** any command, and find a command by name or by typing a chord in any notation.
 - **Your keys travel**: shortcuts for macros, external tools and run configurations follow you to another keymap.
 - **Only what you change**: your overrides are saved in `settings.json` on top of the active keymap.
+
+A fresh install's Welcome page asks which keys your fingers know, with a button for each keymap.
+
+## Vim mode (alpha)
+
+- **Vim's modes over your keymap**: normal, insert, replace and visual modes, operators with motions and text objects, counts, registers, `.`, macros, marks and the `:` command line. Everything Vim does not take keeps the keymap's chords.
+- **Checked against Neovim** on 345 recorded cases, with the editor's own undo, auto-indent, snippets and completion in insert mode.
+- **Your vimrc**: `~/.editora/vimrc` takes `set`, the `map` family and a leader, and a mapping can run any Editora command.
+- **Built in**: vim-surround, sneak and easymotion, several carets, `j` and `k` in tool windows, and Vim's modes in text areas such as the commit message.
+
+Turn it on in **Settings → Keymaps → Vim** or with **Keymap: Toggle Vim Mode (Alpha)**. It is new and has rough edges; the [Vim mode guide](/docs/vim/) lists what it covers.
 
 See the [Keymaps guide](/docs/keymaps/#the-five-keymaps).
 """),
@@ -484,7 +495,7 @@ Each `()`, `[]` and `{}` is tinted by how deeply it is nested, so "how far in am
 """),
     new Feature("lsp", CI, 2, false,
         "Language servers (LSP)",
-        "Go-to-definition, code actions, rename, signature help, inlay hints, hierarchy, diagnostics and completions via 29 language servers (Java, Astro, TypeScript, Python, Go, Rust, C/C++, and more), auto-detected, never bundled.",
+        "Go-to-definition, code actions, rename, inline suggestions, inlay hints, a colour picker, hierarchy, diagnostics and completions via 29 language servers (Java, Astro, TypeScript, Python, Go, Rust, C/C++, and more), auto-detected, never bundled.",
         "Definitions, references, rename, code actions, hover, inlay hints and diagnostics from 29 language servers that Editora finds on your PATH or installs.",
         """
 A language server is a language's own analysis engine, the one its community maintains. Editora works with 29 of them, so definitions, fixes, refactorings and errors come from the same tools you would run on the command line, in every language you use.
@@ -496,7 +507,7 @@ A language server is a language's own analysis engine, the one its community mai
 - **Go to implementation, type definition and declaration** appear wherever the server supports them.
 - **Call and type hierarchy** opens as a tree in the **Hierarchy** tool window, each level fetched as you expand it.
 - **Go to Symbol in Workspace** (`M-g s`) searches every symbol in the project and jumps to it.
-- **Hover docs** (`C-c h`), **signature help** as you type `(` or `,`, occurrence highlighting and inlay hints explain the code in front of you.
+- **Hover docs** (`C-c h`), **signature help** as you type `(` or `,`, occurrence highlighting and inlay hints explain the code in front of you. Hover an inlay hint for more, or double-click one the server offers as code to write it in.
 - **Library sources** open with their real source when a Maven repository has it, or decompiled, with **Download Sources** in the tab.
 
 ## Change code
@@ -508,6 +519,8 @@ A language server is a language's own analysis engine, the one its community mai
 - **Java code generation** fills in toString, equals and hashCode, constructors, getters and setters, delegates and overrides, each from a checkbox picker.
 - **Java refactorings** that need an answer ask for it: Move, Extract Interface and Change Signature.
 - **Pasted Java code imports itself**, and a `;` typed mid-expression moves to the end of the statement.
+- **Inline suggestions** from a server that offers ghost text, such as the Copilot language server: Tab accepts, Escape dismisses.
+- **Paired tags rename together** from the server's answer in HTML, XML, Astro, JSX and TSX, and a **colour picker** on CSS colour swatches writes the colour in any form the server offers.
 
 ## See problems
 
@@ -526,6 +539,7 @@ Editora supports servers for Java, Astro, TypeScript and JavaScript, Python, Go,
 - **Remote folders** run the server on the host, found on the host's PATH or set per host.
 - **Per project**: a [project](/features/projects/) can commit which server it uses and whether it runs.
 - **Safe in a folder you have not trusted**: a server that would run the project's build waits until you choose **Trust Folder**.
+- **One server for several roots**: Pyright, gopls, rust-analyzer and yaml-language-server serve a second root of the window, such as a sub-project with its own `.venv`, without starting again.
 - **Looks after itself**: a crashed server restarts, and an idle one shuts down a few minutes after its last file closes.
 
 **On by default.** Turn it off in **Settings → LSP**; each server starts once it is installed. See the [Language servers guide](/docs/lsp/#servers-are-auto-detected-never-bundled).
@@ -697,9 +711,7 @@ See the [Running programs guide](/docs/run-debug/#run-configurations).
         "Full debugging for Java, Python, JavaScript, TypeScript, Groovy, Kotlin, Clojure, Scala, Go, Rust, C, C++, C#, Ruby, PHP, Bash, PowerShell, Elixir, Dart and Lua: breakpoints, step in/over/out, watches, set-value, run-to-cursor, inline values, Debug History, and an interactive console.",
         "Debug 20 languages over the Debug Adapter Protocol: breakpoints of every kind, stepping, watches, inline values, Debug History and memory views.",
         """
----
----
-Stop a program where it goes wrong, read its values and step through it, in one Debug window that works the same way in every language and never takes the keyboard from the editor.
+Stop a program where it goes wrong, read its values and step through it, in one Debug window that works the same way in every language.
 
 ## Start a session
 
@@ -712,7 +724,7 @@ Stop a program where it goes wrong, read its values and step through it, in one 
 - **VS Code's `launch.json`** starts as it does in VS Code, compounds and `preLaunchTask` included.
 - **Several sessions** run at once, each in its own tab.
 - **Attach to Process…** lists the programs on this machine you can debug, and Stop leaves the one you pick running.
-- **Attach to Remote Program…** debugs a C, C++ or Rust program under gdbserver or lldb-server elsewhere.
+- **Attach to Remote Program…** debugs a C, C++ or Rust program under gdbserver or lldb-server elsewhere, and **Attach to Remote Delve…** a Go program under Delve.
 - **Open Core Dump…** opens what a crashed Go, C, C++ or Rust program left.
 
 ## Set breakpoints
@@ -722,6 +734,7 @@ Stop a program where it goes wrong, read its values and step through it, in one 
 - **Conditions and hit counts** decide when a breakpoint stops, and a **temporary** one removes itself once hit.
 - **Logpoints** print a message without stopping; Shift+click the gutter to add one.
 - **Triggered** breakpoints wait for another one, and **recording** ones note the stop and let the program go on.
+- **Inline breakpoints** stop at the caret's place on a line, not where the line starts.
 - **Lambda, method and field breakpoints** stop inside a lambda, on entering a Java method, or when a field changes.
 - **Exception breakpoints** stop on the exceptions you name, such as `java.io.*`, and a card under the line that threw shows what was thrown.
 - **Filters** limit a breakpoint to some threads, callers or one marked object.
@@ -742,6 +755,7 @@ Stop a program where it goes wrong, read its values and step through it, in one 
 - **Inline values** follow each line while paused, and a hover unfolds a value as a tree.
 - **The Variables tree** highlights what the last step changed and edits a value in place.
 - **Evaluate Expression** runs code in the stopped frame, in its own window or with Alt+click.
+- **The Debug console** opens an object's fields in place and folds `console.group`.
 - **Watches and pinned values** update at every stop; a pinned value sits at the end of its line.
 - **Autos** lists the values the stopped line uses, and a step out shows the return value where the debugger reports it.
 - **Show Value As** shows a number in hexadecimal, binary, octal or as a character.
@@ -758,7 +772,7 @@ Stop a program where it goes wrong, read its values and step through it, in one 
 
 ## Languages and adapters
 
-Each language's debugger is installed separately. Its card in **Settings → Debugging** says whether it is found and offers **Install…** where Editora can fetch it. Java debugging also needs the [language server](/features/lsp/), and **Debug: Edit Debug Adapters** adds any other debugger that speaks the Debug Adapter Protocol. Each page under [Languages](/docs/languages/) says what its debugger supports.
+Each language's debugger is installed separately: its card in **Settings → Debugging** says whether it is found and offers **Install…**. **Debug: Edit Debug Adapters** adds any other debugger that speaks the Debug Adapter Protocol. Each page under [Languages](/docs/languages/) says what its debugger supports.
 
 **On by default.** Turn it off in **Settings → Debugging**. See the [Debugging guide](/docs/debugging/#start-debugging).
 """),
@@ -879,6 +893,12 @@ Do your everyday Git work without leaving the editor. Editora runs your own inst
 - **Manage branches** from the status-bar menu: rename, merge, rebase onto, set upstream, compare and delete.
 - **Remotes, worktrees, tags, stashes and patches** each have their own commands.
 
+## Review code
+
+- **Review comments**: **Add Review Comment** on lines of a file, or **Suggest Change** with new text. A thread opens a card to reply, resolve, dismiss with a reason or apply the suggestion.
+- **Threads follow their lines** as you edit, and turn outdated when their lines are gone. **Review Comments** lists them all, agents' findings included.
+- **Kept privately** in your config folder, or in the repository's `.editora/reviews.json` to share them with your team.
+
 ## Explore history
 
 - **The Git Log** (`C-x v S-l` in the Emacs keymap) pages through the whole history with a commit graph. Search by message, author, content, date or path, and press Enter on a commit to review everything it changed.
@@ -895,16 +915,17 @@ Nothing appears until `git` is found. The other keymaps' chords are on the [keyb
 """),
     new Feature("github", GD, 2, false,
         "GitHub integration",
-        "Review and check out pull requests, submit reviews, open a file on GitHub at the caret line, and jump from a failed CI log straight to the offending line. Uses your own <code>gh</code> CLI, so Editora never handles a token.",
-        "Review and check out pull requests, submit reviews, follow CI checks and open failed logs at the line, all through your own signed-in gh CLI.",
+        "Review pull requests with line comments and viewed files, submit reviews, open a file on GitHub at the caret, and jump from a failed CI log to the line. Uses your own <code>gh</code> CLI, so Editora never handles a token.",
+        "Review pull requests with line comments and viewed files, submit reviews, follow CI checks and open failed logs at the line, through your own gh CLI.",
         """
 Review pull requests, follow CI and jump to a failing line without opening a browser. Editora works through the [`gh` CLI](https://cli.github.com) you have signed in, so it never handles a token, and GitHub Enterprise works with no extra setup.
 
 ## Review pull requests
 
 - **Read a pull request in the editor.** **GitHub: Review Pull Request Diff…** opens a Files changed tab with the description rendered as Markdown and per-file `+` and `−` counts. Click a file for its diff.
-- **Step through changes** with `n` and `p` inside any read-only diff.
-- **Submit a review**, to approve, request changes or comment, with **GitHub: Submit Review…**.
+- **Step through changes** with `n` and `p` inside any read-only diff, and mark each file viewed as you go, with GitHub's own marks. **Changes since your last review** shows only what is new.
+- **Line comments.** A file's diff shows the review threads on their lines: read, reply, resolve or reopen them, and draft your own comments or suggested changes.
+- **Submit a review**, to approve, request changes or comment, with **GitHub: Submit Review…**. Your drafts go with it as line comments.
 - **Check out a pull request** to work on it locally.
 
 ## Open and share
@@ -945,6 +966,9 @@ See exactly what changed, take the parts you want, and settle merge conflicts wi
 - **Side by side or unified**, with the changed words highlighted inside each line and an overview of the whole file at the right edge.
 - **Cut the noise**: ignore whitespace or case, collapse unchanged lines, wrap long lines, or swap sides.
 - **Line up related lines** with smart alignment, so a changed line sits beside its old version even when lines were inserted or removed around it.
+- **Code intelligence on both sides**: Hover, Go to Definition, Find References and Reveal in Map work in a diff, on the revision's own lines too.
+- **Review several files in order**: source first, then tests, configuration and docs, with generated files tucked away. Mark each file viewed, or ask the AI for a walkthrough.
+- **Comment as you read**: add review comments on lines of your file's side, as in the editor. See [Git](/features/git/).
 
 ## Apply what you want
 
@@ -1626,7 +1650,10 @@ AI in Editora stays out of the way until you ask for it: quick actions on the co
 - **Your choice of agent.** Claude Code is the default, and Gemini CLI, GitHub Copilot CLI, Codex, Qwen Code and OpenCode also work, over the [Agent Client Protocol](https://agentclientprotocol.com). You install the agent; Editora never bundles one.
 - **It sees what you see.** The agent's reads include your unsaved changes.
 - **You review every edit.** Its edits to open files arrive as undoable buffer edits that you save yourself, and each action asks your permission first.
-- **It stays in the project.** Its file reads and writes stay inside the project folder of its window.
+- **Review and revert a turn.** **Agent: Review Changes** shows the files a turn wrote, before against now, and **Revert Turn** puts them back. File History keeps a restore point per turn.
+- **Point it at the code.** **Add to Agent Prompt** adds a selection, a diff's change or a review thread to the prompt, and **Fix with Agent** sends it a review finding.
+- **It gets Editora's tools.** While the [MCP server](/features/mcp/) is on, the agent can also read diagnostics and review comments and propose edits through it.
+- **It stays in the project.** Its file reads and writes stay inside the project folder of its window, and it asks you to trust a folder before its first prompt there.
 
 ## Your model, your keys
 
@@ -1761,12 +1788,13 @@ See the [Window chrome guide](/docs/workspace/#window-chrome).
 """),
     new Feature("localized-ui", CE, 7, false,
         "Localized UI",
-        "The whole interface in English, Italian, Spanish, French, Portuguese or German, chosen in Settings or taken from your system.",
-        "Editora's interface in English, Italian, Spanish, French, Portuguese and German, picked in Settings or taken from your system locale.",
+        "The whole interface in English, Italian, Spanish, French, Portuguese, German, Dutch or Polish, chosen in Settings or taken from your system.",
+        "Editora's interface in English, Italian, Spanish, French, Portuguese, German, Dutch and Polish, picked in Settings or taken from your system locale.",
         """
 Work in the language you think in. Every part of the interface is translated: the menus, the command palette, toolbar tooltips, tool windows, Settings, dialogs and the status bar.
 
-- **Six languages:** English, Italian, Spanish, French, Portuguese and German. Every string exists in all six, so no screen is half translated.
+- **Eight languages:** English, Italian, Spanish, French, Portuguese, German, Dutch and Polish. Every string exists in all eight, so no screen is half translated.
+- **Counts read right:** Polish takes the plural form a number's last digits call for, as in "22 pliki" but "12 plików".
 - **Pick one** in **Settings → Appearance → Language**, or leave it on **Automatic (system)** to follow your system language.
 - **Restart to apply.** The Language row says the change is waiting until you restart Editora.
 
@@ -1774,18 +1802,30 @@ See the [Settings guide](/docs/configuration/#the-settings-window).
 """),
     new Feature("mcp", CE, 8, true,
         "MCP server",
-        "Lets an AI agent such as Claude Code read what is open in Editora and act through its commands. Loopback only, protected by a token, off by default.",
-        "A loopback-only, token-authenticated MCP server inside Editora that lets an agent such as Claude Code read editor state and run commands. Off by default.",
+        "Lets an AI agent such as Claude Code read what is open in Editora, propose edits you accept or reject, and take part in code review. Loopback only, asks before it acts, off by default.",
+        "A loopback-only MCP server inside Editora: agents such as Claude Code read editor state, propose edits, run commands you approve and leave review comments.",
         """
-The MCP server lets an AI agent such as Claude Code work with the editor you have open. The agent sees your files, problems and Git status, and acts through Editora's own commands rather than behind its back.
+The MCP server lets an AI agent such as Claude Code work with the editor you have open. The agent sees your files, problems and Git status, and acts through Editora's own commands, where you can see and undo what it does.
 
-- **Reads live state.** Open files and tabs, buffer text and the selection, diagnostics, document symbols, Git status, TODOs, find in files, and the list of commands.
-- **Edits you can undo.** The agent changes buffers with undoable edits, saves them, and opens files inside the window's project.
-- **Runs commands** from the same list the palette uses. Trusting a folder and installing or enabling plugins stay your decisions: the agent cannot run those commands.
-- **Stays on this computer.** The server listens on loopback only and requires a token. The port and token change every time Editora starts.
-- **Keeps out of private places.** Edits and saves refuse files in Editora's config folder and in version-control folders such as `.git/`.
+## Set up once
 
-While it runs, a status-bar **MCP** item copies a ready-to-paste `claude mcp add` command. **Settings → MCP Server** has the same **Copy Endpoint Command**, and **New Token** locks out every agent set up with the old token.
+- **One command for Claude Code**: `claude mcp add --scope user editora -- editora mcp`. It finds the running editor by itself and keeps working after Editora restarts. **Copy Connect Command** in **Settings → MCP Server** copies the line.
+- **Claude Desktop** installs Editora's tools from an extension, and a Claude Code plugin adds review skills and slash commands.
+
+## What an agent can do
+
+- **Read live state**: open files with unsaved text, the selection, diagnostics, symbols, definitions, references and hover, Git status, Local History, test results and the paused debugger.
+- **Watch resources**: it is told when a file opens or closes and when a watched one changes.
+- **Propose edits**: an edit opens as a diff with the agent's reason, and you accept, change or reject it.
+- **Run commands you approve**: each command it runs is asked about first, with **Always Allow** for one you trust.
+- **Take part in code review**: list review threads, leave findings on lines, reply, and resolve what it fixed.
+
+## Stays in your hands
+
+- **Asking is the default.** Edits are proposed and commands are asked about first, also on installs from before this was added. An agent cannot switch either off.
+- **Undo what it did.** **Agent: Review Changes** shows what a run of agent edits changed, and **Revert Turn** puts it back.
+- **On this computer only.** The server listens on loopback, needs a token, and refuses requests from web pages.
+- **Out of private places.** Edits refuse Editora's config folder, a project's own `.editora/` folder and version-control folders such as `.git/`, and no tool reads an encrypted file.
 
 **Off by default.** Turn it on in **Settings → MCP Server** or with **View: Toggle MCP Server**, and accept the security notice. See the [MCP server guide](/docs/mcp/#enabling-and-connecting).
 """),

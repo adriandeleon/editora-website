@@ -3,19 +3,31 @@ title: "MCP server"
 group: "Customization & extensibility"
 order: 8
 beta: true
-summary: "Lets an AI agent such as Claude Code read what is open in Editora and act through its commands. Loopback only, protected by a token, off by default."
-description: "A loopback-only, token-authenticated MCP server inside Editora that lets an agent such as Claude Code read editor state and run commands. Off by default."
+summary: "Lets an AI agent such as Claude Code read what is open in Editora, propose edits you accept or reject, and take part in code review. Loopback only, asks before it acts, off by default."
+description: "A loopback-only MCP server inside Editora: agents such as Claude Code read editor state, propose edits, run commands you approve and leave review comments."
 alt: "Settings → MCP Server with the loopback MCP server turned on"
 ---
 
-The MCP server lets an AI agent such as Claude Code work with the editor you have open. The agent sees your files, problems and Git status, and acts through Editora's own commands rather than behind its back.
+The MCP server lets an AI agent such as Claude Code work with the editor you have open. The agent sees your files, problems and Git status, and acts through Editora's own commands, where you can see and undo what it does.
 
-- **Reads live state.** Open files and tabs, buffer text and the selection, diagnostics, document symbols, Git status, TODOs, find in files, and the list of commands.
-- **Edits you can undo.** The agent changes buffers with undoable edits, saves them, and opens files inside the window's project.
-- **Runs commands** from the same list the palette uses. Trusting a folder and installing or enabling plugins stay your decisions: the agent cannot run those commands.
-- **Stays on this computer.** The server listens on loopback only and requires a token. The port and token change every time Editora starts.
-- **Keeps out of private places.** Edits and saves refuse files in Editora's config folder and in version-control folders such as `.git/`.
+## Set up once
 
-While it runs, a status-bar **MCP** item copies a ready-to-paste `claude mcp add` command. **Settings → MCP Server** has the same **Copy Endpoint Command**, and **New Token** locks out every agent set up with the old token.
+- **One command for Claude Code**: `claude mcp add --scope user editora -- editora mcp`. It finds the running editor by itself and keeps working after Editora restarts. **Copy Connect Command** in **Settings → MCP Server** copies the line.
+- **Claude Desktop** installs Editora's tools from an extension, and a Claude Code plugin adds review skills and slash commands.
+
+## What an agent can do
+
+- **Read live state**: open files with unsaved text, the selection, diagnostics, symbols, definitions, references and hover, Git status, Local History, test results and the paused debugger.
+- **Watch resources**: it is told when a file opens or closes and when a watched one changes.
+- **Propose edits**: an edit opens as a diff with the agent's reason, and you accept, change or reject it.
+- **Run commands you approve**: each command it runs is asked about first, with **Always Allow** for one you trust.
+- **Take part in code review**: list review threads, leave findings on lines, reply, and resolve what it fixed.
+
+## Stays in your hands
+
+- **Asking is the default.** Edits are proposed and commands are asked about first, also on installs from before this was added. An agent cannot switch either off.
+- **Undo what it did.** **Agent: Review Changes** shows what a run of agent edits changed, and **Revert Turn** puts it back.
+- **On this computer only.** The server listens on loopback, needs a token, and refuses requests from web pages.
+- **Out of private places.** Edits refuse Editora's config folder, a project's own `.editora/` folder and version-control folders such as `.git/`, and no tool reads an encrypted file.
 
 **Off by default.** Turn it on in **Settings → MCP Server** or with **View: Toggle MCP Server**, and accept the security notice. See the [MCP server guide](/docs/mcp/#enabling-and-connecting).

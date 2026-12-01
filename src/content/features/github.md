@@ -3,8 +3,8 @@ title: "GitHub integration"
 group: "Git & diff"
 order: 2
 beta: false
-summary: "Review and check out pull requests, submit reviews, open a file on GitHub at the caret line, and jump from a failed CI log straight to the offending line. Uses your own <code>gh</code> CLI, so Editora never handles a token."
-description: "Review and check out pull requests, submit reviews, follow CI checks and open failed logs at the line, all through your own signed-in gh CLI."
+summary: "Review pull requests with line comments and viewed files, submit reviews, open a file on GitHub at the caret, and jump from a failed CI log to the line. Uses your own <code>gh</code> CLI, so Editora never handles a token."
+description: "Review pull requests with line comments and viewed files, submit reviews, follow CI checks and open failed logs at the line, through your own gh CLI."
 alt: "The GitHub tool window listing a repository's pull requests, with Issues and Runs tabs"
 ---
 
@@ -13,8 +13,9 @@ Review pull requests, follow CI and jump to a failing line without opening a bro
 ## Review pull requests
 
 - **Read a pull request in the editor.** **GitHub: Review Pull Request Diff…** opens a Files changed tab with the description rendered as Markdown and per-file `+` and `−` counts. Click a file for its diff.
-- **Step through changes** with `n` and `p` inside any read-only diff.
-- **Submit a review**, to approve, request changes or comment, with **GitHub: Submit Review…**.
+- **Step through changes** with `n` and `p` inside any read-only diff, and mark each file viewed as you go, with GitHub's own marks. **Changes since your last review** shows only what is new.
+- **Line comments.** A file's diff shows the review threads on their lines: read, reply, resolve or reopen them, and draft your own comments or suggested changes.
+- **Submit a review**, to approve, request changes or comment, with **GitHub: Submit Review…**. Your drafts go with it as line comments.
 - **Check out a pull request** to work on it locally.
 
 ## Open and share
