@@ -40,6 +40,8 @@ Download it from the [0.29.0 release page](https://github.com/adriandeleon/Edito
 - **Run File** runs C, C++, Go and Rust programs and single-file Java
   programs (`java Hello.java`), not only scripts.
 
+![The Language picker of Settings → Debugging open, listing Java, Python, JavaScript (Node.js), Go (Delve), Rust, C and C++ (CodeLLDB), C# (netcoredbg), Ruby (rdbg), PHP (Xdebug), Bash (bashdb), Dart and Flutter, Lua (local-lua-debugger), Firefox, Elixir (ElixirLS) and PowerShell (PowerShell Editor Services), with C# picked; behind it the C# (netcoredbg) card](/screenshots/docs/debug-settings-languages.png "Settings → Debugging now lists fourteen debuggers.")
+
 ## The debugger
 
 - **Autos** shows the values used on the line where the program stopped.
@@ -48,6 +50,8 @@ Download it from the [0.29.0 release page](https://github.com/adriandeleon/Edito
   **Edit Bytes…** in the Memory view, on CodeLLDB, GDB and Delve.
 - **Attach to Remote Program** debugs a C, C++ or Rust program under
   gdbserver on another machine.
+
+![shelf.go paused on line 39 in a Go program, with the Debug window's Disassembly view open beside Variables: machine instructions such as CALL main.discountFor(SB) with their addresses, runs labelled shelf.go:37, shelf.go:38 and shelf.go:39, and the instruction the frame is at highlighted](/screenshots/docs/debug-disassembly.png "The Disassembly view, where instruction breakpoints are set.")
 
 ## The log viewer
 
@@ -58,6 +62,8 @@ Download it from the [0.29.0 release page](https://github.com/adriandeleon/Edito
   longest silences; **Log: Merge Logs…** interleaves several logs by time.
 - A second filter hides records, warnings and errors are marked on the
   scrollbar, `.gz` logs open directly, and a log opens filtered as you left it.
+
+![A stack-trace log open in View Mode: ERROR records tinted red, Java, Python and Node stack frames, and the log control bar with a level filter and a text filter](/screenshots/features/log-viewer.png "A log in the log viewer, filtered by level and text.")
 
 [More about the log viewer](/docs/log-viewer).
 

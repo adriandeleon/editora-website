@@ -34,6 +34,8 @@ review, and every finding was fixed. Download it from the
   right, numbered files sort by number, and the Modified filter is now
   **Unsaved**.
 
+![Git changed with Hide unmatched on: only the changed files and the folders that lead to them stay, with a 65 rows hidden badge, shown/total counts on each column and an N hidden line under each](/screenshots/map/filters.png "Hide unmatched: only the rows that match the filters stay on the map.")
+
 [More about the Project Map](/docs/project-map).
 
 ## Terminal
@@ -55,6 +57,8 @@ review, and every finding was fixed. Download it from the
   available, and on Linux a middle-click pastes the PRIMARY selection. A
   selection survives typing and resizing, and it highlights exactly what it
   copies.
+
+![The Terminal tool window under the editor, running git status --short and git log --oneline in the project folder](/screenshots/docs/terminal.png "The Terminal tool window, under the editor.")
 
 [More about the terminal](/docs/terminal).
 
