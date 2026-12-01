@@ -3,7 +3,7 @@ title: "Language servers (LSP)"
 group: "Code intelligence"
 order: 2
 beta: false
-summary: "Go-to-definition, code actions, rename, signature help, inlay hints, hierarchy, diagnostics and completions via 29 language servers (Java, Astro, TypeScript, Python, Go, Rust, C/C++, and more), auto-detected, never bundled."
+summary: "Go-to-definition, code actions, rename, inline suggestions, inlay hints, a colour picker, hierarchy, diagnostics and completions via 29 language servers (Java, Astro, TypeScript, Python, Go, Rust, C/C++, and more), auto-detected, never bundled."
 description: "Definitions, references, rename, code actions, hover, inlay hints and diagnostics from 29 language servers that Editora finds on your PATH or installs."
 alt: "Quick fixes for an unresolved ArrayList in a Java file, above the Problems window listing two errors"
 ---
@@ -17,7 +17,7 @@ A language server is a language's own analysis engine, the one its community mai
 - **Go to implementation, type definition and declaration** appear wherever the server supports them.
 - **Call and type hierarchy** opens as a tree in the **Hierarchy** tool window, each level fetched as you expand it.
 - **Go to Symbol in Workspace** (`M-g s`) searches every symbol in the project and jumps to it.
-- **Hover docs** (`C-c h`), **signature help** as you type `(` or `,`, occurrence highlighting and inlay hints explain the code in front of you.
+- **Hover docs** (`C-c h`), **signature help** as you type `(` or `,`, occurrence highlighting and inlay hints explain the code in front of you. Hover an inlay hint for more, or double-click one the server offers as code to write it in.
 - **Library sources** open with their real source when a Maven repository has it, or decompiled, with **Download Sources** in the tab.
 
 ## Change code
@@ -29,6 +29,8 @@ A language server is a language's own analysis engine, the one its community mai
 - **Java code generation** fills in toString, equals and hashCode, constructors, getters and setters, delegates and overrides, each from a checkbox picker.
 - **Java refactorings** that need an answer ask for it: Move, Extract Interface and Change Signature.
 - **Pasted Java code imports itself**, and a `;` typed mid-expression moves to the end of the statement.
+- **Inline suggestions** from a server that offers ghost text, such as the Copilot language server: Tab accepts, Escape dismisses.
+- **Paired tags rename together** from the server's answer in HTML, XML, Astro, JSX and TSX, and a **colour picker** on CSS colour swatches writes the colour in any form the server offers.
 
 ## See problems
 
@@ -47,6 +49,7 @@ Editora supports servers for Java, Astro, TypeScript and JavaScript, Python, Go,
 - **Remote folders** run the server on the host, found on the host's PATH or set per host.
 - **Per project**: a [project](/features/projects/) can commit which server it uses and whether it runs.
 - **Safe in a folder you have not trusted**: a server that would run the project's build waits until you choose **Trust Folder**.
+- **One server for several roots**: Pyright, gopls, rust-analyzer and yaml-language-server serve a second root of the window, such as a sub-project with its own `.venv`, without starting again.
 - **Looks after itself**: a crashed server restarts, and an idle one shuts down a few minutes after its last file closes.
 
 **On by default.** Turn it off in **Settings → LSP**; each server starts once it is installed. See the [Language servers guide](/docs/lsp/#servers-are-auto-detected-never-bundled).

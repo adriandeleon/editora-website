@@ -43,7 +43,14 @@ Edit many places at once, VS Code style.
   every match of the current query and closes the bar, so the query's case,
   regex and whole-word toggles decide what gets a cursor.
 - **Alt-drag** to make a column or box selection.
-- Type, and the edit fans out to every caret. **Esc** collapses back to one.
+- Type, and the edit fans out to every caret. Undo takes back a run of typing at
+  all the carets in one step, as it does with one caret. **Esc** collapses back
+  to one.
+  Selections that grow into each other as you extend them merge into one.
+- With more than one caret, the single-caret helpers stand aside: Enter inserts a
+  plain line break without indenting, brackets and quotes don't auto-close, and a
+  typed closing bracket isn't moved back to its block's indent. Collapse to one
+  caret (**Esc**) to have them again.
 
 On macOS the VS Code and Sublime keymaps use `Cmd` where these list `Ctrl`
 (`Cmd+D`, `Cmd+K Cmd+D`, `Cmd+U`, `Cmd+Shift+L`). The Emacs keymap leaves all of
@@ -310,6 +317,7 @@ again removes it. A multi-line selection of markup is wrapped in one
 | Delete line | `edit.deleteLine` | (palette) | CUA, Sublime Text, VS Code: Ctrl+Shift+K; IntelliJ: Ctrl+Y |
 | Select line | `edit.selectLine` | (palette) | Sublime Text, VS Code: Ctrl+L |
 | Indent / outdent lines | `edit.indentLines` / `edit.outdentLines` | (palette) | Sublime Text, VS Code: Ctrl+] / Ctrl+[ |
+| Reindent lines | `edit.reindentLines` | (palette) | Vim mode: `=` |
 | Select all | `edit.selectAll` | `C-x h` | CUA, Sublime Text, VS Code, IntelliJ: Ctrl+A |
 | Fill paragraph | `edit.fillParagraph` | `M-q` | — |
 | Set fill column | `edit.setFillColumn` | (palette) | — |
@@ -369,6 +377,12 @@ too.
   add the next line.
 - **Indent Lines** / **Outdent Lines** shift the line, or every line of a
   selection, by the file's own indent unit, and the caret stays with its text.
+- **Reindent Lines** indents the line, or every line of a selection, the way
+  typing it would have: as Enter indents after the line above, with a closing
+  `}`, `end`, `fi` or `</tag>` lined up with its opener. Blank lines are emptied.
+  It is one undo step, and it is what Vim mode's `=` runs. It doesn't work in
+  Python or plain text, where the lines above can't tell what the indentation
+  should be.
 
 | Line command | VS Code, Sublime | CUA | IntelliJ |
 | --- | --- | --- | --- |

@@ -22,7 +22,10 @@ AI in Editora stays out of the way until you ask for it: quick actions on the co
 - **Your choice of agent.** Claude Code is the default, and Gemini CLI, GitHub Copilot CLI, Codex, Qwen Code and OpenCode also work, over the [Agent Client Protocol](https://agentclientprotocol.com). You install the agent; Editora never bundles one.
 - **It sees what you see.** The agent's reads include your unsaved changes.
 - **You review every edit.** Its edits to open files arrive as undoable buffer edits that you save yourself, and each action asks your permission first.
-- **It stays in the project.** Its file reads and writes stay inside the project folder of its window.
+- **Review and revert a turn.** **Agent: Review Changes** shows the files a turn wrote, before against now, and **Revert Turn** puts them back. File History keeps a restore point per turn.
+- **Point it at the code.** **Add to Agent Prompt** adds a selection, a diff's change or a review thread to the prompt, and **Fix with Agent** sends it a review finding.
+- **It gets Editora's tools.** While the [MCP server](/features/mcp/) is on, the agent can also read diagnostics and review comments and propose edits through it.
+- **It stays in the project.** Its file reads and writes stay inside the project folder of its window, and it asks you to trust a folder before its first prompt there.
 
 ## Your model, your keys
 

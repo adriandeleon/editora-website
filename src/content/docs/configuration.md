@@ -15,7 +15,8 @@ Open it with **View: Settings** (`view.settings`: `Ctrl+,` in the CUA, Sublime
 and VS Code keymaps, `Ctrl+Alt+S` in IntelliJ, `⌘,` in all four on macOS). The
 sidebar groups the pages, each with an icon before its name (pages with an icon elsewhere in Editora, such as Git or Terminal,
 use the same one); a page whose feature is still in beta (AI, AI Agent, AI Actions, Remote, Sync, MCP
-Server) carries a **Beta** pill in the sidebar and beside its title. Every
+Server) carries a **Beta** pill in the sidebar and beside its title, and Plugins, which is earlier
+still, an **Alpha** pill. Every
 page title has a **?** link that opens that page's documentation for the
 version of Editora you are running. The window fits its 900 px minimum width in
 every language.
@@ -62,7 +63,8 @@ every language.
   are on the Advanced page.
 - The **Language** on the Appearance page sets the interface language:
   **Automatic (system)**, which follows the system's language and falls back to
-  English, or English, Spanish, French, German, Italian or Portuguese. Every
+  English, or English, Spanish, French, German, Italian, Portuguese, Dutch or
+  Polish. Every
   menu, dialog and message is translated in each of them.
 - A few settings apply only when Editora starts: the **Language** on the
   Appearance page, merging the menu bar into the title bar, and turning plugins
@@ -198,6 +200,7 @@ change the same setting or entry, the one saved last wins.
 | `projects.json` + `projects/<id>.json` | Project index and each project's session, including the [Python interpreter](/docs/python#the-python-interpreter) picked for it |
 | `bookmarks.json` | Bookmarks (per project) |
 | `notes.json` | Personal notes (per project) |
+| `reviews.json` | [Code review](/docs/code-review) threads (per repository) |
 | `breakpoints.json` | Debugger breakpoints (per project) |
 | `debug-adapters.json` | Your own [debug adapters](/docs/debugging#debug-adapters-of-your-own), opened by **Debug: Edit Debug Adapters** |
 | `connections.json` | Saved SFTP connections (no secrets), with whether each host may [run commands](/docs/remote) and its tool commands, and which containers and WSL distributions may run a project's tools |
@@ -567,7 +570,18 @@ copy back, provided the file left in its place still holds only defaults.
   breakpoints (they name files by the other computer's paths) and plugins
   (they run code) start unticked.
   - A part you import replaces yours as a whole. A blank AI API key in the zip
-    keeps the key you have.
+    keeps the key you have, and a plugin whose copy in the zip has no `data/`
+    keeps its data here.
+  - Security settings are never imported: plugin support, the plugin registry
+    URL and its signature check, MCP support, its edit and command approvals
+    and the commands you allowed, and the Claude Code IDE connection stay as
+    they are here, whatever the zip says. The dialog says so under
+    preferences.
+  - Imported plugins that were on in the zip are on here too, but none of
+    them runs until you agree again to what it does: Settings → Plugins shows
+    each as *Changed since you enabled it*, and ticking it shows what it can
+    do. Updates or removals that were waiting for a restart on the other
+    computer are never imported.
   - Window layouts, recent files, projects, trusted folders and Local History
     belong to the other computer and are never imported; the dialog says how
     many files it leaves out.

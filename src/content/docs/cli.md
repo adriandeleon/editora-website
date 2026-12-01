@@ -16,14 +16,20 @@ exists depends on how you installed:
 
 | Package | Launcher |
 | --- | --- |
-| **Linux `.deb`** | `editora` on your `PATH` (a `/usr/bin/editora` link to `/opt/editora/bin/Editora`) |
+| **Linux `.deb`** | `editora` on your `PATH` (a `/usr/bin/editora` link to `/opt/editora/bin/editora`) |
 | **Linux `.tar.gz`** | `editora` on your `PATH` after `./install.sh` (`~/.local/bin/editora`, or `/usr/local/bin/editora` with `sudo`); or run `./Editora/bin/Editora` in place |
-| **Linux `.rpm`** | `/opt/editora/bin/Editora`; no `editora` command is added, so add your own symlink if you want one |
+| **Linux `.rpm`** | `/opt/editora/bin/editora`; no `editora` command is added, so add your own symlink if you want one |
 | **Linux `.AppImage`** | The `.AppImage` file itself; nothing is added to your `PATH` |
 | **macOS `.dmg`** | The installed application's own launcher; no `editora` command is added to your `PATH` |
 | **macOS Homebrew cask** | The same as the `.dmg`: the app goes to Applications, and no `editora` command is added to your `PATH` |
 | **Windows `.msi`** | `editora` on your `PATH`: the installer adds Editora's folder to it (and removes it on uninstall). For what prints in the terminal, use `editora-cli` (see below) |
 | **Fat jar** | `java -jar Editora-<version>-<platform>.jar` (needs JDK 25) |
+
+On Linux, `bin/editora` is a small script that starts the app (`bin/Editora`) with
+`MALLOC_ARENA_MAX=2`, which keeps the C library from setting aside memory per thread
+and lowers Editora's memory use; a value you set yourself is kept. The `.deb` and
+tarball menu entries, the `editora` command and the AppImage all start through it; the
+`.rpm`'s menu entry starts `bin/Editora` directly.
 
 Where there is no `editora` command, substitute the launcher in the examples.
 
@@ -41,7 +47,7 @@ print: `editora-cli --version`, `editora-cli --help` and
 | `--help`, `-h` | Print usage and exit (no GUI) |
 | `--config-dir <path>`, `--config-dir=<path>` | Use this config folder (or set `EDITORA_CONFIG_DIR`) |
 | `--dev` | Use an isolated `~/.editora-dev/` config |
-| `--project <dir>`, `--project=<dir>` | Open this folder as a project (if projects are enabled) |
+| `--project <dir>`, `--project=<dir>` | Open this folder as a project (if projects are enabled). A folder given on its own, as in `editora .`, does the same |
 | `--new-file[=name]` | Open a new untitled buffer (optionally named) |
 | `--zen` | Start in Zen mode (session-only) |
 | `--expert` | Start in Expert mode, a lighter focus mode (session-only) |
@@ -118,6 +124,23 @@ read or an environment no env file defines. A status such as 404 alone is not a
 failure; an `# @assert` says what is expected. On Windows, run it as
 `editora-cli http …`.
 
+## Connecting an agent over MCP
+
+`editora mcp` serves Editora's [MCP tools](/docs/mcp) over standard input and
+output, for an agent that starts its MCP servers as programs. It finds the
+running editor by itself, so it is set up once:
+
+```bash
+claude mcp add --scope user editora -- editora mcp
+```
+
+**Copy Connect Command** on Settings → MCP Server copies that line with your
+install's launcher in place of `editora`. The command opens no window; Editora
+has to be running with its MCP server on for the tools to work. Pass
+`--config-dir <path>` or `--dev` to reach an Editora started with them; without
+them, `EDITORA_DEV=1` does what `--dev` does and `EDITORA_CONFIG_DIR` names the
+config folder, as for Editora. On Windows, use `editora-cli mcp`.
+
 ## Opening files
 
 Pass one or more file targets, each optionally with a line and column:
@@ -144,7 +167,7 @@ running editor does depends on what the launch asked for:
 
 | Launch | Result |
 | --- | --- |
-| Files (`editora notes.md`) | The files open in a new window |
+| Files (`editora notes.md`) | The files open in a new window, or in the window of an open project they belong to |
 | `--project <dir>` | That project's window opens, or comes forward if it is already open; files named with it open as tabs in that window |
 | `--new-file` | The new buffer opens in a new window |
 | `--diff-ui LEFT RIGHT` | The comparison opens in its own window |
@@ -158,6 +181,12 @@ alone: the files do not arrive as tabs in it, and its chrome is not restyled.
 The exception is a file that is **already open**. The window holding it is
 brought forward instead of opening it twice, because two independent buffers
 over one file lose edits: saving one leaves the other stale.
+
+Files inside the folder of a project that is **open in a window** go to that
+window, as they do with `code FILE` or `idea FILE`: running `editora
+src/App.java` from a terminal in your project opens it beside the project's
+other files, with its build, run configurations and trust, instead of in a
+window with no project.
 
 These windows are left out of your saved layout, so a file opened from the file
 manager doesn't come back as an empty window on the next launch.

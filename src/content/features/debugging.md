@@ -8,9 +8,7 @@ description: "Debug 20 languages over the Debug Adapter Protocol: breakpoints of
 alt: "A Java program paused at a breakpoint, with inline values and the Debug window's call stack and variables"
 ---
 
----
----
-Stop a program where it goes wrong, read its values and step through it, in one Debug window that works the same way in every language and never takes the keyboard from the editor.
+Stop a program where it goes wrong, read its values and step through it, in one Debug window that works the same way in every language.
 
 ## Start a session
 
@@ -23,7 +21,7 @@ Stop a program where it goes wrong, read its values and step through it, in one 
 - **VS Code's `launch.json`** starts as it does in VS Code, compounds and `preLaunchTask` included.
 - **Several sessions** run at once, each in its own tab.
 - **Attach to Process…** lists the programs on this machine you can debug, and Stop leaves the one you pick running.
-- **Attach to Remote Program…** debugs a C, C++ or Rust program under gdbserver or lldb-server elsewhere.
+- **Attach to Remote Program…** debugs a C, C++ or Rust program under gdbserver or lldb-server elsewhere, and **Attach to Remote Delve…** a Go program under Delve.
 - **Open Core Dump…** opens what a crashed Go, C, C++ or Rust program left.
 
 ## Set breakpoints
@@ -33,6 +31,7 @@ Stop a program where it goes wrong, read its values and step through it, in one 
 - **Conditions and hit counts** decide when a breakpoint stops, and a **temporary** one removes itself once hit.
 - **Logpoints** print a message without stopping; Shift+click the gutter to add one.
 - **Triggered** breakpoints wait for another one, and **recording** ones note the stop and let the program go on.
+- **Inline breakpoints** stop at the caret's place on a line, not where the line starts.
 - **Lambda, method and field breakpoints** stop inside a lambda, on entering a Java method, or when a field changes.
 - **Exception breakpoints** stop on the exceptions you name, such as `java.io.*`, and a card under the line that threw shows what was thrown.
 - **Filters** limit a breakpoint to some threads, callers or one marked object.
@@ -53,6 +52,7 @@ Stop a program where it goes wrong, read its values and step through it, in one 
 - **Inline values** follow each line while paused, and a hover unfolds a value as a tree.
 - **The Variables tree** highlights what the last step changed and edits a value in place.
 - **Evaluate Expression** runs code in the stopped frame, in its own window or with Alt+click.
+- **The Debug console** opens an object's fields in place and folds `console.group`.
 - **Watches and pinned values** update at every stop; a pinned value sits at the end of its line.
 - **Autos** lists the values the stopped line uses, and a step out shows the return value where the debugger reports it.
 - **Show Value As** shows a number in hexadecimal, binary, octal or as a character.
@@ -69,6 +69,6 @@ Stop a program where it goes wrong, read its values and step through it, in one 
 
 ## Languages and adapters
 
-Each language's debugger is installed separately. Its card in **Settings → Debugging** says whether it is found and offers **Install…** where Editora can fetch it. Java debugging also needs the [language server](/features/lsp/), and **Debug: Edit Debug Adapters** adds any other debugger that speaks the Debug Adapter Protocol. Each page under [Languages](/docs/languages/) says what its debugger supports.
+Each language's debugger is installed separately: its card in **Settings → Debugging** says whether it is found and offers **Install…**. **Debug: Edit Debug Adapters** adds any other debugger that speaks the Debug Adapter Protocol. Each page under [Languages](/docs/languages/) says what its debugger supports.
 
 **On by default.** Turn it off in **Settings → Debugging**. See the [Debugging guide](/docs/debugging/#start-debugging).

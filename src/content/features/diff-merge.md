@@ -21,6 +21,9 @@ See exactly what changed, take the parts you want, and settle merge conflicts wi
 - **Side by side or unified**, with the changed words highlighted inside each line and an overview of the whole file at the right edge.
 - **Cut the noise**: ignore whitespace or case, collapse unchanged lines, wrap long lines, or swap sides.
 - **Line up related lines** with smart alignment, so a changed line sits beside its old version even when lines were inserted or removed around it.
+- **Code intelligence on both sides**: Hover, Go to Definition, Find References and Reveal in Map work in a diff, on the revision's own lines too.
+- **Review several files in order**: source first, then tests, configuration and docs, with generated files tucked away. Mark each file viewed, or ask the AI for a walkthrough.
+- **Comment as you read**: add review comments on lines of your file's side, as in the editor. See [Git](/features/git/).
 
 ## Apply what you want
 

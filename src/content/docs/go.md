@@ -36,10 +36,10 @@ arguments; they are kept for that file and used by every later Run File.
 In a `_test.go` file, **Run Test at Caret** (`test.runAtCaret`) builds the
 package's test binary (`go test -c`) and runs the test function the caret is
 in (`-test.run ^Name$ -test.v`), or every test of the package when the caret
-is outside a test function. Its output goes to the Run window. A
-`Benchmark…` function runs nothing this way, since `-test.run` matches tests
-only: run it with **Debug Test at Caret**, which runs it as a benchmark. Run
-File on a `_test.go` file runs the package's tests.
+is outside a test function. A `Benchmark…` function runs alone as a benchmark
+(`-test.run ^$ -test.bench ^Name$`). Its output goes to the Run window.
+**Rerun Last** runs the same test again. Run File on a `_test.go` file runs
+the package's tests.
 
 **Run Tests** (`test.run`) in a Go module runs `go test -json ./...` and fills
 the [Test Results](/docs/build-tools#test-runner) window, where failed tests
@@ -86,6 +86,9 @@ program's output reaches the Debug console.
 
 [Attach to Process](/docs/debugging#attach-to-process) attaches Delve to a Go program that is
 already running, on Linux and macOS. Stop leaves that program running.
+[Attach to Remote Delve](/docs/debugging#attach-to-a-remote-go-program) debugs a Go program
+under Delve's headless server (`dlv debug --headless --listen=:2345`) on another machine or in a
+container, as does a launch.json `go` configuration with `"mode": "remote"`.
 [Open Core Dump](/docs/debugging#opening-a-core-dump) opens the core a crashed Go program
 left in Delve.
 

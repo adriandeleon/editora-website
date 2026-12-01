@@ -29,6 +29,12 @@ Do your everyday Git work without leaving the editor. Editora runs your own inst
 - **Manage branches** from the status-bar menu: rename, merge, rebase onto, set upstream, compare and delete.
 - **Remotes, worktrees, tags, stashes and patches** each have their own commands.
 
+## Review code
+
+- **Review comments**: **Add Review Comment** on lines of a file, or **Suggest Change** with new text. A thread opens a card to reply, resolve, dismiss with a reason or apply the suggestion.
+- **Threads follow their lines** as you edit, and turn outdated when their lines are gone. **Review Comments** lists them all, agents' findings included.
+- **Kept privately** in your config folder, or in the repository's `.editora/reviews.json` to share them with your team.
+
 ## Explore history
 
 - **The Git Log** (`C-x v S-l` in the Emacs keymap) pages through the whole history with a commit graph. Search by message, author, content, date or path, and press Enter on a commit to review everything it changed.

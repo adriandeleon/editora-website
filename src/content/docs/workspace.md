@@ -395,7 +395,7 @@ Reopen it from **Help → Welcome Page** (`view.welcome`). From top to bottom it
 
 ![The Welcome tab with the Editora logo, a Start list (New File, Open File, Open Folder as a Project, Clone Git Repository, Command Palette) with shortcuts, and Recent Projects and Recent Files lists](/screenshots/docs/welcome.png "The Welcome page, with the Project tool window open beside it.")
 
-- **Start**: New File, Open File, Open Folder as a Project, Clone Git
+- **Start**: New File, Open File, Open Folder (as a project), Clone Git
   Repository and the Command Palette, each with its shortcut when the keymap
   binds one.
 - **Recent Projects**, newest first. Picking one opens or focuses that
@@ -722,19 +722,27 @@ because Windows cannot watch the `\\wsl.localhost` share.
 
 ## Trusted folders
 
-Opening a folder never runs code that came with it. Several features would, so
+Opening a folder does not run code that came with it. Several features would, so
 each waits until you trust the folder. Trust is one list, shared by all of them:
 
 | Trusting a folder lets… | Until then |
 | --- | --- |
 | A [Maven or Gradle build](#builds) run (wrapper or not), including the build before Run and Debug | The first build asks; declining runs no build |
 | The project's [committed settings](#settings-a-project-can-commit) (`.editora/settings.json`) apply, including language-server commands, build commands and debugger paths | Your own settings apply |
-| Language servers [load the project's build](/docs/lsp#servers-that-load-a-projects-build) (Java, Kotlin, Scala, Rust, Ruby, C#, Clojure) | Java starts without its Maven or Gradle build; the others wait |
+| Language servers [load the project's build](/docs/lsp#servers-that-load-a-projects-build) or its own packages (Java, Kotlin, Groovy, Scala, Rust, Ruby, C#, Clojure, Dart, Elixir, Astro, Terraform, PHP) | Java starts without its Maven or Gradle build; the others wait |
 | The [Maven `pom.xml` server](/docs/xml#pomxml-and-the-maven-server) resolve parents, plugins and repositories | The pom is edited with the plain XML server |
 | The XML server download the schemas a file names (with *Download schemas* at *Only in trusted folders*) | No schemas are fetched |
 | [ESLint](/docs/javascript-typescript#eslint) load the project's configuration and plugins, and Prettier or Biome format | ESLint says once that it is not running; the *Auto* formatter uses the TypeScript server, and an explicit Prettier or Biome choice says it needs trust |
 | An `.http` file's [response handlers](/docs/http-client#response-handlers) run, and read [secrets](/docs/http-client#secrets-and-trusted-folders) from the environment or `.env` | Editora asks before the first run |
 | Git's [background auto-fetch](/docs/git) run (also after you fetch, pull or push there yourself) | No background fetch |
+| Python use the folder's own [virtual environment](/docs/python#the-python-interpreter) (`.venv`, `venv`, …) for Pyright, the status bar, Doctor and formatting: its `python` is whatever the folder ships | Your setting or `PATH`'s Python; the status item's tooltip says the folder's environment waits for trust. An interpreter you pick yourself is used either way |
+
+One thing is deliberately outside this: [Go](/docs/go) builds and `gopls` run
+without trust, because Go's own tools never execute a module's code for a
+build. Git's [filter drivers](/docs/git#what-runs-automatically) that a
+repository's own `.git/config` defines (`git clone` never copies one, but an
+unpacked archive can bring it) are emptied in Editora's background Git reads
+until you trust the folder; your own, such as Git LFS, run as usual.
 
 An MCP client can't trust a folder for you: every trust command is
 [refused to agents](/docs/mcp#plugins-and-trust).

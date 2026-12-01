@@ -114,6 +114,20 @@ Inside any read-only diff, `n` and `p` step to the next and previous change, so
 you can read a file end to end without reaching for the mouse. Each hunk is shown
 at its real line numbers, and a missing final newline is marked.
 
+### Viewed files and changes since your last review
+
+Each file row has a **Viewed** box, and the header counts how many files you
+have viewed. The marks are GitHub's own, the same as on the website: they
+follow you to other computers, and GitHub clears the mark of a file that
+changes after you viewed it.
+
+When the pull request has new commits since your last submitted review,
+**Changes since your last review** opens one review tab with only what changed
+between the commit you reviewed and the head. If the branch was rebased or
+merged since, GitHub compares the two commits as they are, so changes from the
+base branch can show too; the status bar says so. If a force-push removed the
+commit you reviewed, GitHub cannot compare it and Editora says so.
+
 ### Large pull requests
 
 GitHub refuses to produce a single diff for a pull request with more than 300
@@ -145,6 +159,39 @@ files may belong to another commit than the details: the tab says so, and until
 you refresh it a review from it is not tied to a commit. A review of a pull
 request on a GitHub Enterprise address with a port number is not tied to a
 commit either.
+
+### Line comments and threads
+
+A file's diff opened from the review tab shows the pull request's review
+threads from GitHub: a mark in the gutter of the side and line each is on.
+Click it to read the thread, reply, **Resolve** or **Reopen** it, or open it on
+GitHub. The review tab's summary line counts the open and resolved threads.
+
+To comment on lines, put the caret on them (or select a range) on either side
+and run **Add Review Comment** (`review.addComment`), or click **Comment Here**
+on a line's card. The comment is a **draft**: it is kept in the review tab, not
+sent. A `suggestion` block in it becomes a GitHub suggested change. Drafts are
+marked like threads, and their card lets you edit or delete them. **Submit
+review…** sends them all with the review, as its line comments, for the commit
+the tab showed. Closing the review tab with drafts asks first: **Keep Drafts**
+keeps it open.
+
+Drafts are also saved, so a crash does not lose them: the next time you open the
+pull request they come back. If it has a newer head commit by then, their lines
+may have moved, so they are shown in the review tab to read or delete, and are
+never sent. While drafts wait, **Refresh** does not move the tab to a newer head
+commit; submit or delete them first. A comment on a range stays within one hunk
+of the diff.
+
+A thread whose lines are no longer in the diff (GitHub calls it outdated) has no
+line to mark. The review tab lists these conversations under its summary, where
+you can read, answer and resolve them.
+
+Replies and resolving go to GitHub when you click them; drafts go only with the
+review you submit. A reply that fails stays in its card, and the status bar says
+what `gh` reported. If a reply or a review takes so long that it is stopped, it
+may still have reached GitHub: the threads are read again, so check before you
+send it again.
 
 ## Working with pull requests
 
@@ -383,9 +430,8 @@ Selected Row**, and **Refresh**.
 
 ## Limitations
 
-The integration can only do what `gh` can. Inline and threaded review
-comments, and GitHub's "suggested changes", have no `gh` subcommand, so they
-aren't supported yet. Neither are notifications, job-level drill-down into a run,
+The integration can only do what `gh` can, including its `gh api` calls. Comments on files that are not in the pull request's
+diff are not supported, and neither are notifications, job-level drill-down into a run,
 or artifact downloads. Pull request diffs are fetched whole rather than per file
 (see [Large pull requests](#large-pull-requests) for the exception), and a file
 with no text changes, such as a rename, a mode change or a binary file, has no
