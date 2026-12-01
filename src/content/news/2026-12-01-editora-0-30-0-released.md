@@ -31,6 +31,8 @@ Turn it on in Settings ▸ Keymaps ▸ Vim, with **Keymap: Toggle Vim Mode
 (Alpha)**, or with the Welcome page's **Vim** choice. Vim mode is alpha: it is
 new and has rough edges, so please report what behaves unlike Vim.
 
+![Shelf.java in Vim mode: lines 42 to 44 selected in visual line mode, and the status bar's command line reading :'<,'>s/total/sum/g with the selection's range filled in](/screenshots/news/vim-mode.png "Visual line mode, then a colon: the command line starts with the selection's range, as in Vim.")
+
 [More about Vim mode](/docs/vim).
 
 ## Code review in the editor
@@ -49,6 +51,8 @@ new and has rough edges, so please report what behaves unlike Vim.
 - **Code intelligence in diffs.** Hover, Go to Definition, Find References
   and Reveal in Map work on both sides of a diff, on the revision's own lines
   too.
+
+![Shelf.java with a review comment on line 50, shown at the end of the line, and its card open below: the file and line, the state Open, the comment Round the subtotal to cents before it goes into total., a reply box, and Reply, Resolve, Dismiss…, Apply Suggestion, Fix with Agent, Edit and Delete](/screenshots/news/review-comment.png "A review thread on line 50, opened as a card.")
 
 [More about code review](/docs/code-review).
 
@@ -73,6 +77,10 @@ new and has rough edges, so please report what behaves unlike Vim.
   workspace symbols, Local History, test results and the paused debugger;
   slash commands in Claude Code; a Claude Code plugin; a Claude Desktop
   extension; and Claude Code's `/ide` connection (experimental).
+
+![A Proposed: Shelf.java tab: Claude Code proposes this change to Shelf.java, with its reason, a Why not? field and Edit, Reject and Accept buttons, above a side-by-side diff where line 50 gains Math.round(… * 100) / 100.0](/screenshots/news/mcp-proposed-edit.png "An agent's edit waits as a diff until you accept, edit or reject it.")
+
+![The MCP agent: changes (2 files) tab: a Revert Turn button, the two changed files Pricing.java and Shelf.java with checkboxes to mark them viewed, and the diff of Pricing.java before the agent and in the working tree](/screenshots/news/agent-review-changes.png "Agent: Review Changes: what the agent changed, file by file, and Revert Turn.")
 
 [More about MCP](/docs/mcp) and [the AI Agent](/docs/ai).
 
