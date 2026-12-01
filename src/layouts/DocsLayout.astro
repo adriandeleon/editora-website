@@ -176,6 +176,7 @@ const faqJsonLd =
                     href={href(p)}
                     class={p.entry.id === entry.id ? "active" : ""}
                   >
+                    {p.entry.data.alpha && <span class="beta-pill alpha-pill">Alpha</span>}
                     {p.entry.data.beta && <span class="beta-pill">Beta</span>}
                     {p.entry.data.title}
                   </a>
@@ -237,6 +238,7 @@ const faqJsonLd =
         )
       }
       <h1>
+        {entry.data.alpha && <span class="beta-pill alpha-pill">Alpha</span>}
         {entry.data.beta && <span class="beta-pill">Beta</span>}
         {entry.data.title}
       </h1>
@@ -317,7 +319,7 @@ const faqJsonLd =
     border-left-color: var(--accent);
   }
 
-  /* Beta pill leads the title/sidebar entry, so the pills line up. */
+  /* The Alpha / Beta pill leads the title/sidebar entry, so the pills line up. */
   .docs-cat a .beta-pill,
   .docs-content h1 .beta-pill {
     margin-left: 0;
