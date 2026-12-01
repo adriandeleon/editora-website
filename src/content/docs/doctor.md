@@ -16,7 +16,9 @@ shfmt, a JavaScript project's ESLint, Prettier and Biome, every debug adapter
 Editora supports, the Run interpreters (with a JDK 25 check for Java, and the Python interpreter and Node.js that Run,
 Debug and the language servers share), the Node.js for HTTP scripts, the build
 tools, the AI provider and agent, the container engine (and WSL on Windows),
-elevated save, browsers, the in-app installer's prerequisites, and plugins that failed to load or start.
+elevated save, browsers, the in-app installer's prerequisites, whether the window
+draws on the GPU ([Graphics Rendering](/docs/troubleshooting#the-whole-window-lags-menus-scrolling-typing)),
+and plugins that failed to load or start.
 
 Start here when something that should work doesn't: it answers "is the tool
 installed, is it the version I think, and is Editora looking at the right one" in

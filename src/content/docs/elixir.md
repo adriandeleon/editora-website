@@ -1,6 +1,6 @@
 ---
 title: "Elixir"
-description: "ElixirLS for code intelligence and debugging, running Mix projects and ExUnit tests."
+description: "ElixirLS for code intelligence and debugging, running Mix projects, Phoenix apps and ExUnit tests."
 category: Languages
 order: 5
 ---
@@ -15,6 +15,10 @@ Elixir's language server is ElixirLS (see
 installed with the debugger, as described under [Installing
 ElixirLS](#installing-elixirls).
 
+Phoenix's templates, EEx (`.html.eex`, `.leex`) and HEEx (`.heex`), are
+[HTML templates](/docs/html) whose Elixir is coloured as Elixir, and so is the
+Elixir inside an Elixir file's `~H` and `~L` sigils.
+
 ## Running
 
 *Run File* (`file.run`: `C-c r` in the Emacs keymap, Ctrl+Shift+B (⌘⇧B on macOS) in VS Code) in a Mix project (the
@@ -25,7 +29,10 @@ nearest folder with a `mix.exs`) runs, in the project's folder:
   Mix's own configuration files, such as `mix.exs` and `config/*.exs`, get no
   ▶;
 - a module (`.ex`): the project, `mix run` (with `--no-halt` when its
-  application starts a supervision tree, which runs until you stop it).
+  application starts a supervision tree, which runs until you stop it);
+- a module of a **Phoenix** app (`:phoenix` among the dependencies in
+  `mix.exs`): its web server, `mix phx.server`, on the port the app's own
+  configuration sets (4000 unless it says otherwise).
 
 Mix compiles the project and its dependencies, which runs their code, so
 Editora asks you to [trust the folder](/docs/workspace#trusted-folders) first.
@@ -52,12 +59,22 @@ Mix project (a folder with a `mix.exs`):
 - on another script (`.exs`) runs it with the project loaded, `mix run
   script.exs`;
 - on a module (`.ex`) runs the project, `mix run` (with `--no-halt` when its
-  application starts a supervision tree, which runs until you stop it).
+  application starts a supervision tree, which runs until you stop it);
+- on a module of a **Phoenix** app runs its web server, `mix phx.server`: open
+  a page in the browser, and a breakpoint in a controller, a LiveView or a plug
+  stops while that request waits. The server runs until you press **Stop**.
 
 Breakpoints stop in your project's modules and tests, with their variables.
 ElixirLS runs Mix tasks only, so a script outside a Mix project isn't debugged:
 Editora says so, and *Run File* runs it with `elixir`. Debug asks the same
-trust question as Run File.
+trust question as Run File. The first debug run of a project compiles it and
+its dependencies first, which can take a minute or more; the compiler's output
+shows in the Debug console meanwhile. Pressed while Elixir's language server is
+still starting, Debug waits for it first (the status bar says so): both start
+from the one ElixirLS install, and ElixirLS's debugger fails when it starts
+beside it. On a busy machine ElixirLS's debugger sometimes stops while it
+starts, before your program runs (a race in ElixirLS itself): Editora starts it
+again once, and the Debug console says so.
 
 ## Installing ElixirLS
 

@@ -72,6 +72,17 @@ A leading sigil restricts it to a single source when you already know:
 These are VS Code's sigils, chosen because the muscle memory for them already
 exists.
 
+**Go to File** (`nav.gotoFile`: Ctrl+P in the VS Code and Sublime keymaps,
+Ctrl+Shift+N in IntelliJ's, ⌘P and ⌘⇧O on macOS) opens it with `#` already
+typed, so the name you type next finds a project file wherever it sits. In a
+window with no project it opens Find File (`file.find`) instead. Sources come
+first: build output (`.class` files, and files under folders such as `target/`
+and `build/`) is listed after every source file that matches.
+
+While a project's first index is still being built, the picker says
+**Indexing the project…** rather than **Nothing found**, and an Enter pressed
+then opens the top file as soon as the index lands.
+
 Results stay **grouped by source** rather than interleaved on raw score. The
 sources differ in size by orders of magnitude (tens of thousands of symbols,
 thousands of files, a few hundred commands), so a flat merge would fill the
@@ -213,6 +224,17 @@ projects are on (Settings → Workspace), not in the *Project: Open Folder…* p
 (whose Enter already chooses a folder), and not in the IntelliJ macOS keymap,
 where `C-d` is Start Debugging.
 
+**Save As from the keyboard** (`file.saveAs`: `C-x C-w` in the Emacs keymap,
+`Ctrl+Shift+S`, or `Cmd+Shift+S` on macOS, in the others)
+uses the same card. It starts from the file's current path with the name
+selected, so typing a new name replaces it. The folder you are typing in is
+listed, and Tab completes folder and file names. Enter on a folder goes into it
+and keeps the file's name, so a second Enter saves there. Otherwise Enter saves
+under exactly what you typed: the first row is only highlighted, so typing
+`notes` next to `notes.txt` saves `notes`. Move the highlight onto a row with
+the arrow keys to pick that file or folder. A relative name is saved next to
+the current file, and `~` is your home folder.
+
 ## The tab switcher
 
 `C-x C-b` (`switcher.show`) opens an IntelliJ-style switcher over the open
@@ -244,9 +266,11 @@ following the region as you edit; a single-line selection seeds the query
 instead.
 
 Replace understands **regex capture groups**: search `(\w+)_(\w+)` and replace
-with `$2-$1`. A replacement naming a group the pattern doesn't have reports the
-error and leaves the buffer untouched. In literal (non-regex) mode `$` is
-inserted verbatim. **Alt+Enter** puts a cursor on every match at once (see
+with `$2-$1`. In regex mode `\n` and `\t` in the replacement insert a newline and
+a tab, and `\\` and `\$` a backslash and a dollar sign. A replacement naming a
+group the pattern doesn't have reports the error and leaves the buffer
+untouched. In literal (non-regex) mode `$` and `\` are inserted verbatim.
+**Alt+Enter** puts a cursor on every match at once (see
 [Multiple cursors](/docs/editing#multiple-cursors)).
 
 Open the bar in replace mode with `Ctrl+H` in the CUA, Sublime and VS Code
@@ -297,7 +321,9 @@ the list further as you type.
 
 ## Find in files
 
-`C-S-f` opens the **Find in Files** tool window and focuses it. It searches the
+`C-S-f` opens the **Find in Files** tool window and puts the cursor in its
+query field; when the window is already open, it moves the cursor there, and
+pressing it again from inside the window closes it. It searches the
 active project (skipping dot-dirs, binary files and files over 2 MB) plus the
 in-memory text of open buffers, so unsaved edits are included. Results are
 grouped by file; Enter or double-click jumps to a match. Case, regex, and

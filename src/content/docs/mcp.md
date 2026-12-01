@@ -14,17 +14,48 @@ and guarded by a security-notice dialog; enable it in **Settings → MCP Server*
 ## What it exposes
 
 A **loopback-only** HTTP/JSON-RPC server with **bearer-token auth** exposes
-fourteen tools, in three groups:
+these tools, in four groups:
 
 | Group | Tools |
 | --- | --- |
-| **Reads** | `list_open_files`, `list_tabs`, `read_buffer`, `get_selection`, `get_diagnostics`, `document_symbols`, `git_status`, `todo_scan`, `find_in_files`, `list_commands` |
-| **Writes** | `edit_buffer` (undoable str-replace edits), `save_buffer` |
+| **Reads** | `list_open_files`, `list_tabs`, `read_buffer`, `get_selection`, `get_diagnostics`, `document_symbols`, `lsp_definition`, `lsp_references`, `lsp_hover`, `workspace_symbols`, `local_history`, `test_results`, `debug_state`, `git_status`, `todo_scan`, `find_in_files`, `list_commands` |
+| **Writes** | `edit_buffer` (undoable str-replace edits), `propose_edit` (the same edit, shown to you to accept or reject first), `save_buffer` |
 | **Actions** | `open_file`, `execute_command` |
+| **Review** | `list_review_comments`, `add_review_comment`, `reply_to_review_comment`, `resolve_review_comment` |
 
 So an agent can observe live state, make **undoable edits**, and drive the editor
 through the same command registry the palette uses. It runs on the JDK's built-in
 HTTP server, so there's no new dependency.
+
+Each tool says whether it only reads (`readOnlyHint`), and the ones that change
+something say whether the change can be lost (`destructiveHint`): `save_buffer`
+writes a file and `execute_command` can run anything, while `edit_buffer` is
+undoable and stays in the buffer. An agent can use this to decide what to ask
+you before calling a tool.
+
+### Resources
+
+Besides tools, the server offers **resources**, which an agent can list, read
+and watch:
+
+| Resource | What it reads |
+| --- | --- |
+| `file:///…` | The live text of each file open in the window, unsaved changes included |
+| `editora://diagnostics` | The language-server diagnostics of every open file, by path (JSON) |
+| `editora://reviews` | The open [review threads](/docs/code-review) of the window's repository (JSON) |
+| `editora://git/status` | The window's Git status: branch, upstream, ahead/behind, changed files (JSON) |
+
+Only open files are resources: a file that isn't open in Editora can't be read
+this way. An agent that watches resources is told when you open or close a file
+and when a watched file, the diagnostics or the Git status change. Editora looks
+once a second, and only while an agent is listening.
+
+### Protocol versions
+
+The server speaks the current MCP revision, **2026-07-28**, and the earlier
+ones from **2024-11-05** to **2025-11-25**. An agent on an older revision starts
+with `initialize` and gets the revision it asked for; one on the current
+revision asks with `server/discover`. Claude Code finds the right one by itself.
 
 ### Editing and saving
 
@@ -39,17 +70,146 @@ editor's undo history. Nothing is written to disk until `save_buffer`.
   replacement is also refused when the buffer changed since the agent last read
   it with `read_buffer`; it reads the buffer again and retries.
 
+### Proposed edits
+
+`propose_edit` takes `edit_buffer`'s arguments and an optional `reason`, and
+shows you the edit before it lands: a **Proposed** tab with a diff of the
+buffer now and after, the agent's reason, **Reject** and **Accept**. The agent
+waits for your answer, up to 4 minutes.
+
+- **Accept** applies the edit as one undoable step. Nothing is saved.
+- **Edit** shows the proposed text in an editor instead of the diff, so you can
+  change it first (**Show Diff** goes back; the diff keeps showing the agent's
+  proposal, and a note says your text is the one Accept applies). The agent is
+  told `accepted_with_changes`, with the text as you accepted it.
+- **Reject** sends the agent what you typed in the field next to it, if
+  anything, so it can try something else. Closing the tab also rejects.
+- With no answer in 4 minutes the tab closes and nothing changes; the agent is
+  told it timed out. A proposal from Claude Code's IDE connection waits up to
+  30 minutes, since Claude Code waits on its side for as long as its prompt is
+  up; Edit works there too, and Claude Code writes the text you accepted.
+- An agent whose MCP client supports **tasks** (MCP 2025-11-25, or the
+  2026-07-28 tasks extension) gets an answer at once, a task, and asks for
+  your decision later; such a proposal waits up to 30 minutes, since no
+  request is held open meanwhile. If the agent cancels the task, the tab
+  closes and nothing changes. A client without tasks waits as above, and
+  cancelling its call (`notifications/cancelled`) closes the tab the same way.
+- Once you have clicked Accept, the edit is applied and the agent is told so:
+  a cancel that arrives after that is refused.
+- Closing the window rejects its open proposals, and the agent is told the
+  window was closed.
+- If you type in the file while the proposal is open, Accept applies nothing
+  and the agent is told to read the file again: your typing is never
+  overwritten.
+
+Every agent edit is proposed this way unless you turn off **Settings → MCP
+Server → Ask before applying an agent's edits** (or run **MCP: Ask Before
+Applying Agent Edits** from the palette): `edit_buffer` waits for your answer
+too, and a rejection comes back to the agent as an error with your reason. It
+is on by default, and the update that made it so turned it on for an existing
+install too; turned off, `edit_buffer` applies at once.
+
+### Commands an agent runs
+
+Before `execute_command` runs a command, Editora asks: *Run "Git: Push" for
+Claude Code?*, with the command's id. A command can run programs, change files
+and push, so **Don't Run** is the default button.
+
+- **Run** runs it this once; the agent's next command is asked about again.
+- **Always Allow** runs it and remembers that command: an agent runs it
+  without asking from then on. **MCP: Forget Always-Allowed Agent Commands**
+  asks about all of them again.
+- **Don't Run**, closing the question, or no answer in 4 minutes runs nothing,
+  and the agent gets an error that says so.
+
+To run agent commands without asking, turn off **Settings → MCP Server → Ask
+before running an agent's commands** (or run **MCP: Ask Before Running Agent
+Commands**).
+
 `save_buffer` waits for the write. Its result is `saved` only when the file is
 on disk, and an error when the save was refused, failed, or is still pending.
 `execute_command` reports only that a command ran, so an agent that needs to
 know a save reached the disk uses `save_buffer` rather than running `file.save`.
+
+`save_buffer` is never asked about, also with **Ask before applying an agent's
+edits** on. That setting guards changes to a buffer's text; a save changes no
+text, it writes what the buffer already holds: your typing and the edits
+already applied. So an agent can save any open buffer that has a file,
+including text you have typed and not saved yet. It cannot save an untitled
+buffer (that takes Save As in the editor) or a file it may not write (see
+[Which files an agent can reach](#which-files-an-agent-can-reach)). It is the
+editor's usual save, and [Local History](/docs/workspace#local-file-history),
+when on, records it as it records yours.
+
+### Code intelligence and Local History
+
+These read tools answer as the editor would, for a file open in the window:
+
+- `lsp_definition`, `lsp_references` and `lsp_hover` take a 1-based `line` and
+  `column` in an open file (the active one when `path` is left out) and ask
+  its language server. A place in a library has a URI such as `jdt://` for its
+  path.
+- `workspace_symbols` finds the project's symbols by part of their name,
+  through the active file's language server.
+- `local_history` lists an open file's Local History revisions, newest first
+  (time, reason, label, size), or returns one revision's text with
+  `revision` (0 is the newest).
+
+A file no language server serves, a file that is not open and an encrypted
+file are refused with the reason.
+
+Two more read what a window shows, without running anything:
+
+- `test_results` gives the last test run in the Test Results window: whether
+  it still runs, its exit code and counts, and each test that did not pass,
+  with its message, stack trace (up to 4,000 characters) and file and line.
+  `include_passed` lists the passing tests too.
+- `debug_state` gives the focused debug session: its state (`SUSPENDED` while
+  paused), the call stack, the selected frame, and the variables as far as you
+  have expanded them in the Debug window. To let an agent see inside a
+  variable, expand it there.
+
+### Review comments
+
+An agent can take part in [code review](/docs/code-review) in the window's Git
+repository:
+
+- `list_review_comments` lists the threads (of one file, with `path`), each
+  with its lines where they are now, its state, and its comments.
+- `add_review_comment` starts a thread on lines of a file, with an optional
+  `suggestion`, and for a finding a `severity` (`blocker`, `important`,
+  `minor`, `nit`) and a `category`. It shows after those lines in the editor,
+  like any review comment, marked as the agent's.
+- `reply_to_review_comment` answers a thread.
+- `resolve_review_comment` resolves an open thread, with a note saying what
+  was done; the note is kept, naming the agent.
+
+A finding you dismissed on some lines is not added there again:
+`add_review_comment` refuses it and gives the agent your reason.
+
+These tools change no file: they write only the review threads. A comment goes
+only on a file the agent may open (see below), and none reaches GitHub.
+
+### Prompts
+
+The server also offers **prompts**, which Claude Code shows as slash commands
+(`/mcp__editora__<name>`). Each is written from what the window has at that
+moment:
+
+| Prompt | What it asks the agent |
+| --- | --- |
+| `review_changes` | Review the repository's uncommitted changes (the changed files are listed; the agent reads the diff with `git`) and record each finding with `add_review_comment`. Optional `focus`, e.g. `security`. |
+| `fix_open_comments` | Do what each open review comment asks and resolve it with a note, or reply when it disagrees. Optional `path`: one file's comments. |
+| `explain_selection` | Explain the code selected in the editor, or the caret's line. |
 
 ### Which files an agent can reach
 
 The tools act on the window the MCP server belongs to, whichever window has
 the focus: `find_in_files` and `todo_scan` search that window's project,
 together with the unsaved text of its open buffers, and `todo_scan` gives each
-marker's file, line and column.
+marker's file, line and column. Nothing of an [encrypted file](/docs/encrypted-files)
+reaches an agent: `read_buffer` refuses it, `find_in_files` and `todo_scan`
+leave it out, and `get_selection` gives no selected text in it.
 
 `open_file` opens a file only when it is **inside that window's project
 folder**, or selects one that is already open there. A link inside the project
@@ -60,9 +220,13 @@ yourself.
 Files you open yourself, wherever they are, can be read and edited by the
 agent like any other open buffer, with one exception: `edit_buffer` and
 `save_buffer` refuse a buffer whose file is in Editora's
-[config folder](/docs/configuration) or in version-control metadata such as
-`.git/`. Settings, keymaps, plugins and Git hooks can make the editor or Git
-run commands, so they are not written on an agent's behalf. The
+[config folder](/docs/configuration), in version-control metadata such as
+`.git/`, or in a project's own `.editora/` folder. Settings, keymaps, plugins
+and Git hooks can make the editor or Git run commands, and a project's
+`.editora/` holds its language-server commands, shared run configurations and
+reviews, which Editora runs at your next Restart or Run; so none of them is
+written on an agent's behalf, a link to them included. An agent can still read
+them, and `propose_edit` refuses them too. The
 [AI Agent](/docs/ai#ai-agent) has the same limit.
 
 ### Plugins and trust
@@ -80,6 +244,13 @@ request tells the agent to ask you to run it. Removing a plugin is done only fro
 Settings → Plugins, and `edit_buffer` and `save_buffer` refuse files in the
 plugins folder and `plugins.json`, which are in the config folder.
 
+`execute_command` also refuses the commands that decide what an agent may do
+without asking: the MCP approval switches (`mcp.toggleEditApproval`,
+`mcp.toggleCommandApproval`), turning MCP or the Claude Code connection on or
+off, giving the AI Agent Editora's tools, and the safety nets an edit relies
+on: read-only mode, Local History, crash recovery, admin save, remote
+execution and remote images. They are left out of `list_commands` too.
+
 An agent can still run the commands an enabled plugin adds.
 
 ### Argument checks
@@ -95,15 +266,100 @@ Every tool validates its arguments before doing anything:
 
 1. Turn it on in **Settings → MCP Server** (or run **View: Toggle MCP Server**,
    `view.toggleMcp`), and accept the security notice.
-2. A status-bar **MCP** indicator shows while it's running. Click it, run
-   **MCP: Copy Endpoint Command** (`mcp.copyEndpoint`), or click **Copy Endpoint
-   Command** on the Settings page, to copy a ready-to-paste `claude mcp add`
-   command with the endpoint URL and token. The page's **Server** row shows
-   **Running at** the endpoint URL, or **Off**.
-3. The endpoint is also written to `mcp-endpoint.json` in your
+2. Click **Copy Connect Command** on the Settings page, click the status-bar
+   **MCP** indicator, or run **MCP: Copy Connect Command** (`mcp.copyEndpoint`).
+   It copies a line like this one, with your install's launcher:
+
+   ```bash
+   claude mcp add --scope user editora -- editora mcp
+   ```
+
+   Paste it in a terminal once. Claude Code then starts
+   [`editora mcp`](/docs/cli#connecting-an-agent-over-mcp), which relays to the
+   running editor and finds it again after a restart or a new token, so there
+   is nothing to set up again. With `--scope user` it works in every folder you
+   run Claude Code in.
+3. The page's **Server** row shows **Running at** the endpoint URL, or **Off**.
+   The endpoint is also written to `mcp-endpoint.json` in your
    [config folder](/docs/configuration) for discovery.
 
+If Claude Code starts before Editora, or the server is off, it still sees the
+tools, and each call answers that Editora has to be started with its MCP server
+on.
+
+### The Claude Code plugin
+
+Instead of `claude mcp add`, you can install Editora's Claude Code plugin. It sets
+up `editora mcp` for you and adds two skills: one for reviewing a change and leaving
+the findings as [review comments](/docs/code-review), one for editing the files you
+have open without losing unsaved changes. From the root of an Editora checkout:
+
+```bash
+claude plugin marketplace add ./integrations/claude-code
+claude plugin install editora@editora
+```
+
+If `editora` is not on your `PATH`, add `--config editora_bin=` and the launcher
+**Copy Connect Command** shows. The skills pre-approve only Editora's read-only
+tools: Claude Code still asks before one that changes something.
+
+The plugin reaches the Editora that uses the usual config folder. To reach one
+started with `--dev`, start Claude Code with `EDITORA_DEV=1` set; for one started
+with another config folder, set `EDITORA_CONFIG_DIR` to that folder (as you may
+already do for Editora). The plugin's server and hooks both pass them on.
+
+The plugin's hooks tell Editora when Claude Code is about to change a file and
+when its turn ends, so **Agent: Review Changes** shows each turn. A turn you
+interrupt ends when you send the next prompt; a subagent finishing does not end
+the turn.
+
+### Connecting over HTTP
+
+For an agent that connects to a URL instead of starting a program, **Copy HTTP
+Command** (**MCP: Copy HTTP Command**, `mcp.copyHttpEndpoint`) copies a
+`claude mcp add --transport http` command with the endpoint URL and token. That
+command is valid only until the server stops or gets a new token: copy it again
+after a restart.
+
 ![Settings on the MCP Server page: the Enable MCP server switch on, and the Server row reading Running at an http://127.0.0.1 endpoint with Copy Endpoint Command and New Token buttons](/screenshots/docs/settings-mcp.png "Settings → MCP Server while the server runs, with the button that copies the connect command.")
+
+## Claude Desktop
+
+Claude Desktop can use the same tools through the **Editora** extension in
+[`integrations/claude-desktop`](https://github.com/adriandeleon/Editora/tree/master/integrations/claude-desktop).
+Open its `editora.mcpb` with Claude Desktop, and when it asks for the
+**Editora command**, keep `editora` or give the full path **Copy Connect
+Command** shows. Editora must be running, with the MCP server switched on. For
+an Editora started with `--dev`, turn on the extension's **Development
+instance** setting; for one started with another config folder, give that
+folder as its **Config folder**.
+
+## Claude Code's IDE connection (experimental)
+
+Claude Code can also connect to an editor the way its VS Code and JetBrains
+plugins do. **Settings → MCP Server → Let Claude Code connect as to an IDE**
+(or **Claude Code: Toggle IDE Connection**) turns this on for each window,
+together with the MCP server switch:
+
+- The window writes a lock file in `~/.claude/ide` (`$CLAUDE_CONFIG_DIR/ide`
+  when that is set). The file names the window's project folder and holds a
+  random token, and only you can read it. Closing the window or turning the
+  setting off removes the file.
+- In Claude Code, run `/ide` and pick Editora. A `claude` started in one of
+  Editora's terminals connects to that terminal's window by itself.
+- When Claude Code asks your permission for an edit, the change opens in
+  Editora as a **Proposed** diff tab. **Accept** lets Claude Code write the
+  change, and your open file shows it; **Reject** turns it down. A file Claude
+  Code is creating shows as new. If you answer in Claude Code instead, the tab
+  closes. In auto mode Claude Code does not ask, so no diff opens.
+- What you select is sent to Claude Code as you select it, so it knows what
+  "this" means. **Claude Code: Send Selection** sends the selected lines as an
+  @-mention. Claude Code can also ask for the open files, the diagnostics (with
+  their ranges) and the dirty state, and it can open and save files.
+
+Anthropic does not document this connection. Editora follows the plugins'
+behavior as others have described it, so a Claude Code update can break it.
+The MCP server and `editora mcp` remain the supported route.
 
 ## Security
 
@@ -113,7 +369,9 @@ token, stays off until you enable it, and shows a security notice first.
 config folder and version-control metadata (see
 [Which files an agent can reach](#which-files-an-agent-can-reach)). Even so,
 `execute_command` can run almost any command (not the plugin or trust ones;
-see [Plugins and trust](#plugins-and-trust)), so only connect agents you trust.
+see [Plugins and trust](#plugins-and-trust)), so each one is asked about first
+unless you turn that off (see [Commands an agent runs](#commands-an-agent-runs)),
+and agent edits are shown to you first. Only connect agents you trust.
 No MCP tool can read the text of an open
 [encrypted file](/docs/encrypted-files#what-editora-keeps-out-of-an-encrypted-file). Simple
 UI mode turns it off.
@@ -123,12 +381,23 @@ filesystem supports POSIX permissions (so not on Windows), Editora restricts the
 file to your user account. It deletes the file when the server stops and leaves
 it out of Export Configuration. The token is the only thing that stops another
 program on your computer from driving the editor, so any program that can read
-that file can connect. The port and token are new each time the server starts:
-after restarting Editora or toggling the server, copy the connection command
-again.
+that file can connect. The port and token are new each time the server starts.
+`editora mcp` reads them from the file for every message, so an agent set up
+with the connect command keeps working; one set up with the HTTP command needs
+it again. The connect command itself holds no token.
 
 **New Token** on Settings → MCP Server replaces the token while the server keeps
 running on the same port, and rewrites `mcp-endpoint.json`. Every agent set up
-with the old token is refused from then on; give it the new command.
+with the HTTP command is refused from then on, and its open notification streams
+are closed; give it the new command. Agents connected through `editora mcp` pick
+up the new token by themselves: the old token keeps working until the file holds
+the new one.
 
-Commands: `view.toggleMcp`, `mcp.copyEndpoint`.
+`editora mcp` sends the token only to a plain `http://` address on this
+computer's loopback interface; it ignores an endpoint file that names any other.
+
+A request sent by a web page (one whose `Origin` is not this computer) is
+refused, even with the token, so a site open in your browser can't reach the
+editor.
+
+Commands: `view.toggleMcp`, `mcp.copyEndpoint`, `mcp.copyHttpEndpoint`.

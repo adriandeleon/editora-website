@@ -8,6 +8,8 @@ const docsSchema = z.object({
   category: z.string().default("Guide"),
   order: z.number().default(100),
   beta: z.boolean().default(false),
+  // Earlier than beta: shows an "Alpha" pill where a beta page shows "Beta".
+  alpha: z.boolean().default(false),
 });
 
 const docs = defineCollection({
@@ -43,6 +45,7 @@ const news = defineCollection({
     date: z.coerce.date(),
     version: z.string().optional(),
     beta: z.boolean().default(false),
+    alpha: z.boolean().default(false),
   }),
 });
 
@@ -54,6 +57,7 @@ const features = defineCollection({
     group: z.string(),
     order: z.number().default(100),
     beta: z.boolean().default(false),
+    alpha: z.boolean().default(false),
     summary: z.string(), // HTML — the card body on the home page
     // Plain text, at most 160 characters: the page's meta description.
     description: z.string().max(160).optional(),

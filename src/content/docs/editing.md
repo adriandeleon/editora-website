@@ -43,7 +43,14 @@ Edit many places at once, VS Code style.
   every match of the current query and closes the bar, so the query's case,
   regex and whole-word toggles decide what gets a cursor.
 - **Alt-drag** to make a column or box selection.
-- Type, and the edit fans out to every caret. **Esc** collapses back to one.
+- Type, and the edit fans out to every caret. Undo takes back a run of typing at
+  all the carets in one step, as it does with one caret. **Esc** collapses back
+  to one.
+  Selections that grow into each other as you extend them merge into one.
+- With more than one caret, the single-caret helpers stand aside: Enter inserts a
+  plain line break without indenting, brackets and quotes don't auto-close, and a
+  typed closing bracket isn't moved back to its block's indent. Collapse to one
+  caret (**Esc**) to have them again.
 
 On macOS the VS Code and Sublime keymaps use `Cmd` where these list `Ctrl`
 (`Cmd+D`, `Cmd+K Cmd+D`, `Cmd+U`, `Cmd+Shift+L`). The Emacs keymap leaves all of
@@ -284,6 +291,9 @@ In an INI file such as `setup.cfg`, `tox.ini` or `.flake8`, the comment
 character is the one the file already uses: `#` when most of its comments start
 with `#`, otherwise `;`.
 
+A pip `requirements.txt` file comments with `#`. A file type with no comment
+syntax, such as plain text, is left as it is.
+
 In HTML pages, templates and PHP files the syntax follows where the selection
 is (markup, `<style>`, `<script>`, template code or a PHP block); see
 [HTML comments](/docs/html#comments-and-indentation).
@@ -307,6 +317,7 @@ again removes it. A multi-line selection of markup is wrapped in one
 | Delete line | `edit.deleteLine` | (palette) | CUA, Sublime Text, VS Code: Ctrl+Shift+K; IntelliJ: Ctrl+Y |
 | Select line | `edit.selectLine` | (palette) | Sublime Text, VS Code: Ctrl+L |
 | Indent / outdent lines | `edit.indentLines` / `edit.outdentLines` | (palette) | Sublime Text, VS Code: Ctrl+] / Ctrl+[ |
+| Reindent lines | `edit.reindentLines` | (palette) | Vim mode: `=` |
 | Select all | `edit.selectAll` | `C-x h` | CUA, Sublime Text, VS Code, IntelliJ: Ctrl+A |
 | Fill paragraph | `edit.fillParagraph` | `M-q` | — |
 | Set fill column | `edit.setFillColumn` | (palette) | — |
@@ -366,6 +377,12 @@ too.
   add the next line.
 - **Indent Lines** / **Outdent Lines** shift the line, or every line of a
   selection, by the file's own indent unit, and the caret stays with its text.
+- **Reindent Lines** indents the line, or every line of a selection, the way
+  typing it would have: as Enter indents after the line above, with a closing
+  `}`, `end`, `fi` or `</tag>` lined up with its opener. Blank lines are emptied.
+  It is one undo step, and it is what Vim mode's `=` runs. It doesn't work in
+  Python or plain text, where the lines above can't tell what the indentation
+  should be.
 
 | Line command | VS Code, Sublime | CUA | IntelliJ |
 | --- | --- | --- | --- |
@@ -534,6 +551,15 @@ down five lines, `C-u 3 C-k` kills three, `C-u 40 -` inserts forty dashes. A bar
 `C-u` is 4 and repeating it multiplies by four, digits after it are that number,
 and `C-g` cancels a half-typed argument. `C-u C-SPC` is special-cased to
 pop-mark. Only the Emacs keymap binds `C-u`.
+
+Some of Emacs is left out of the port:
+
+- A `C-u` count repeats the next command. It is not a true numeric argument, so
+  a negative count does not reverse a motion.
+- Registers hold text and positions only: there are no number, rectangle or
+  window-configuration registers.
+- The mark ring is per buffer; there is no global mark ring across buffers.
+- There is no dabbrev. `M-/` opens completion instead, like `C-M-i`.
 
 ## String manipulation
 

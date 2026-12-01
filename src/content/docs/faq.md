@@ -12,21 +12,39 @@ Yes, it's free and released under the MIT License. Source is on
 
 ## Does it phone home or collect telemetry?
 
-There are no accounts, no telemetry, and no analytics. Nothing about you or your
-code is collected or sent anywhere as a matter of course.
+There are no accounts, no telemetry, no analytics and no crash uploads (a
+problem report is a file you choose to attach). Nothing about you or your code
+is collected. This is everything Editora itself sends over the network:
 
-There are two exceptions:
-
-- **The update check.** Once a day at startup Editora asks GitHub whether a
-  newer release exists. It sends nothing about you or your files, and it's a
-  checkbox in **Settings → Advanced → Updates** if you'd rather it didn't. **About
-  Editora** shows the answer under the version ("You are up to date." or the
-  release available), when the last check answered, and a **Check now** link
-  that asks again.
+- **The update check.** On the first launch the Welcome page asks whether to
+  check for new versions, and nothing is sent until you answer. Said yes, a few
+  seconds after startup and at most once a day, Editora asks GitHub's API
+  whether a newer release exists. It carries nothing about you or your files; GitHub sees your IP
+  address, as with any request, and Editora's version in the User-Agent. It's a
+  checkbox in **Settings → Advanced → Updates**, or start with
+  `-Deditora.updateCheck=off`. **About Editora** shows the answer under the
+  version, when the last check answered, and a **Check now** link.
+- **GitHub, through your own `gh`.** When the [GitHub CLI](/docs/github) is
+  installed and signed in, opening a GitHub repository lists its pull requests,
+  issues and workflow runs, and the checks of the branch you're on, with your
+  `gh` credentials and to GitHub only. Turn **GitHub** off in Settings to stop
+  it.
+- **Things a folder you trusted asks for.** Once you [trust a folder](/docs/workspace#trusted-folders),
+  its Maven or Gradle build and the language servers that load it download the
+  project's dependencies, and the XML server fetches the schemas a file names
+  (Settings → LSP → XML: *Download schemas*).
+- **Things you click.** Installing a language server or debugger, Doctor's
+  **Check for Newer Versions**, Maven's **Update Versions**, remote images in a
+  Markdown preview (it asks first), the plugin registry, and anything you run.
 - **The AI features**, which are off by default. If you turn them on, the text
   you act on is sent to whichever endpoint you configure (a local model, or a
   provider you supply a key for). That is how the feature works, and it is the
   one part of Editora that transmits your code, so it stays opt-in.
+
+The tools Editora starts for you (runs, builds, the terminal, language servers)
+are your own programs. The .NET SDK and PowerShell are told to opt out of their
+telemetry (`DOTNET_CLI_TELEMETRY_OPTOUT=1`, `POWERSHELL_TELEMETRY_OPTOUT=1`)
+unless you set those variables yourself; any other tool keeps its own settings.
 
 [Settings sync](/docs/settings-sync), also off by default, sends your snippets,
 abbreviations, templates, dictionary, and the shortcuts you changed to a Git
@@ -134,9 +152,9 @@ is already here, and [Emacs heritage](/features/emacs-heritage) lists what
 carried over and what deliberately didn't.
 
 If it isn't, pick CUA, Sublime Text, VS Code or IntelliJ IDEA in
-**Settings → Keymaps** and you'll never meet a `C-x` chord. There's no Elisp
-and no modal editing, and every command is discoverable by name in the palette
-rather than something you have to know in advance.
+**Settings → Keymaps** and you'll never meet a `C-x` chord. There's no Elisp, and every command is
+discoverable by name in the palette rather than something you have to know in
+advance. For modal editing, turn on [Vim mode](/docs/vim).
 
 ## How does it compare to VS Code or IntelliJ?
 
@@ -185,9 +203,31 @@ the startup time on its own. If startup or editing ever feels slow, see
 
 ## Why JavaFX?
 
-It gives one native-feeling, cross-platform codebase with a fast text surface
-(RichTextFX), and lets Editora ship a single app per platform without a browser
-engine.
+Editora is one codebase for macOS, Windows and Linux, shipped as an app per
+platform with its own Java runtime, and with no browser engine inside. JavaFX
+is what makes that one codebase:
+
+- **It draws with the GPU and styles with CSS** on all three platforms, which
+  is how the themes, the custom title bar and the editor's own surfaces work.
+- **The JVM has most of an editor's parts already:** LSP4J talks to the
+  language servers, Apache MINA SSHD does remote development, JediTerm and
+  pty4j make the terminal, and Jackson reads every configuration file. Most
+  language servers worth having (jdtls, the Kotlin and Groovy servers, Metals,
+  lemminx) are JVM programs too.
+- **Java's tooling keeps a large codebase in check:** null checking is a build
+  error (NullAway), and architecture rules are tests that fail the build.
+
+What it costs, plainly:
+
+- **Memory.** Around 600 MB with the Welcome page open, and more on a big
+  project. A language server such as jdtls is a second JVM with its own heap.
+  An editor in native code uses less.
+- **Startup.** A JVM starts slower than native code. The packaged builds use a
+  trimmed runtime (jlink) and an AOT class cache to get the window up in about a
+  second; see [Is it slow to start?](#is-it-slow-to-start-its-a-java-app).
+- **The text surface needed work.** Editora edits with RichTextFX, and ships its
+  own forks of it (for inline hints) and of Flowless, the virtual list under it
+  (for layout speed on long files).
 
 Didn't find your answer?
 [Open an issue](https://github.com/adriandeleon/Editora/issues).

@@ -14,7 +14,7 @@ inert.
 
 - The **status bar** shows the current branch with ahead/behind counts. Click it
   for a dropdown to switch or create branches, pull, fetch, and push. Outside a
-  repo it reads "No VCS" and offers to clone one or to initialize a new one. While a merge,
+  repo it reads "No Git" and offers to clone one or to initialize a new one. While a merge,
   rebase, cherry-pick, or revert is in progress it names it (`main · MERGING`).
   A repository Git refuses to work in (for example "dubious ownership") is
   reported with Git's reason in the status bar and the Commit window.
@@ -77,6 +77,11 @@ also takes a branch (blank is the remote's default), a shallow depth (blank is
 all history), and an option to clone submodules. The destination can start with
 `~` or be relative; missing parent folders are created, and an existing empty
 folder is accepted.
+
+**Git: Initialize Repository…** (`git.init`) creates a repository in a folder you
+pick. A folder that is already inside a Git repository is refused, and the
+status bar names the repository it belongs to, so a repository is never created
+inside another one by accident.
 
 Branch switch, pull, and push reload unmodified open buffers whose files changed
 on disk. Branch switches, discard, and stash never silently replace a dirty open
@@ -570,8 +575,12 @@ A partial clone is also told not to fetch missing objects on demand; that needs
 Git 2.45 or newer (or a 2.39.4–2.44.1 maintenance release), and older versions
 ignore it.
 
-One thing is not covered: filter drivers selected through `.gitattributes`
-(Git LFS, for example) still run when Git has to re-hash a modified file.
+Filter drivers, selected through `.gitattributes`, run when Git has to re-hash
+a modified file. In a folder you have not [trusted](/docs/workspace#trusted-folders),
+the background reads empty the ones the repository's own `.git/config` defines,
+so a repository unpacked from an archive can't name a program to run that way;
+the ones in your own Git configuration (Git LFS, for example) run as usual. A
+trusted folder's filters all run.
 
 Commands you start yourself (commit, checkout, pull, push and the rest) are
 not restricted, so your hooks run as they do in a terminal. A revision name
