@@ -79,6 +79,37 @@ or **Diff: Apply Reviewed Patch to Index** (`diff.applyPatchToIndex`).
 To make a patch from staged changes, unstaged changes, or a commit, or to apply
 one to the working tree or the index, see [Git patches](/docs/git#patches).
 
+### Code intelligence in a diff
+
+When one side of a diff is your file (a working-tree change, or a file
+compared with HEAD, a branch or a revision), these commands work from that
+side, side by side:
+
+- **Show Hover** answers over the diff, at the caret.
+- **Go to Definition** and **Find References** open the file at the caret's
+  line and column and run from there.
+- **Reveal in Map** (`projectMap.revealActiveFile`) shows that file on the
+  Project Map.
+
+They use your usual shortcuts, and work wherever the caret is on a line of
+your file: on its side, on the other side's unchanged lines (they are the same
+lines), and in the unified view on unchanged and added lines.
+
+On a line your file does not have, such as a changed line of the revision or a
+removed line in the unified view, **Show Hover** and **Go to Definition** ask
+about the revision itself. Editora gives the revision's text to your file's
+language server as a temporary document, beside the file but never written to
+disk, asks the one question, and closes it again. A definition inside the
+revision moves the diff's caret there; a definition elsewhere opens as usual.
+The file's language server has to be running (open the file once if it is
+not), and a revision too large for it is not sent. Most servers answer for
+such a document. The Java server answers only in a folder you trust, where it
+loads your build; elsewhere it sees each file alone. gopls reads it as part of the file's package, so for a moment
+it reports the revision's declarations as declared twice. rust-analyzer gives
+no answer, because the document is not part of the crate. **Find References** and **Reveal in Map** say that the line
+is not in your file. In a diff of two revisions there is no file, and the
+commands work as they do anywhere else.
+
 ## Folder comparisons
 
 Right-click a folder in the Project tree to compare it recursively with HEAD, a

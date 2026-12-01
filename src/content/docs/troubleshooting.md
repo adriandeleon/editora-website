@@ -443,6 +443,21 @@ If editing or scrolling feels heavy:
   class cache for faster startup; a missing cache just falls back to a normal
   start.
 
+### The whole window lags (menus, scrolling, typing)
+
+If everything feels slow, not one file, Editora may be drawing on the CPU. It
+asks JavaFX for the GPU first; when that cannot start, JavaFX falls back to
+software rendering. Editora then says so once in the status bar, the
+**Graphics Rendering** row of [Doctor](#doctor) shows **software (CPU)**, and
+menus open without their shadow, which is costly to redraw on the CPU.
+
+On Linux the usual cause is a graphics driver updated without a reboot: the
+driver's libraries no longer match the kernel module still loaded, and OpenGL
+cannot start. `nvidia-smi` then reports `Driver/library version mismatch`.
+Restart the computer. A remote X display (`ssh -X`), a virtual machine without
+3D acceleration, or a missing driver cause it too. To see JavaFX's own reason,
+start Editora from a terminal with `-Dprism.verbose=true` in its Java options.
+
 ## Reset or isolate your config
 
 - **Reset to Defaults** in **Settings → Advanced** resets every preference,

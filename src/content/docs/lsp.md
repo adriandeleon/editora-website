@@ -103,7 +103,9 @@ references".
 
 **Go to Symbol in Workspace** opens a live search over every symbol in the
 project, methods included, with JDK and library types after the project's own,
-labelled with their module or jar. With a Java server running,
+labelled with their module or jar. Where the server sends its matches as it finds
+them (Pyright does), the list fills in while the search is still running, and the
+row you moved to stays selected. With a Java server running,
 [Search Everywhere](/docs/navigation#search-everywhere) lists those library
 classes too, in the same order. Where no server is running, Editora's own
 [project symbol index](/docs/code-navigation#go-to-symbol-in-project) answers the
@@ -170,7 +172,13 @@ popup.
 drawn in grey italics inline, at the position they describe. They are **off by
 default**; turn them on in the **Language server features** card of Settings →
 Code Completion or with `Toggle Inlay Hints`. A hint keeps the space the server
-asks for, so a lambda's type reads `String s ->`. By default a parameter-name hint
+asks for, so a lambda's type reads `String s ->`. Hovering a hint shows what the
+server says of it (rust-analyzer and the TypeScript server explain a type
+there), and Ctrl-click (Cmd-click on macOS) on a hint whose type the server
+locates goes to that type's definition. A hint the server can write into the
+code (rust-analyzer's `: i32` after a `let`, basedpyright's type annotations)
+says so when hovered: double-click it and it becomes text, as one undo step. By
+default a parameter-name hint
 appears only where the argument is a literal; **LSP: Set Inlay Hint Filter**
 (`lsp.setInlayHintMode`) switches between that and hints on all arguments. Type hints are never filtered; in Java
 they show the inferred type of a `var` and of a lambda's parameters. Arguments
@@ -298,6 +306,34 @@ that implements or extends the expected type stays too, because jdtls ranks it
 as a match. Where the code expects no particular type, the full list opens and
 the status bar says so.
 
+**Inline suggestions** (ghost text) come from a server that offers them, such as
+the Copilot language server (LSP 3.18 `textDocument/inlineCompletion`). After a
+short pause in typing, the server's suggestion appears in muted text at the
+caret; one that spans several lines shows its other lines below the caret's line,
+over the lines there, until it is accepted or dismissed. Nothing of it is in the
+file until you accept it: saving, undo and the problems are not touched.
+
+| Action | Command | Key |
+| --- | --- | --- |
+| Accept the suggestion | — | Tab |
+| Dismiss it | — | Escape |
+| Accept its next word | `edit.inlineCompletion.acceptWord` | Ctrl+Right (macOS: Option+Right) |
+| Next / previous suggestion | `edit.inlineCompletion.next` / `.previous` | Alt+] / Alt+[ |
+| Ask now | `edit.inlineCompletion` | VS Code keymaps: Alt+\ |
+| Turn them on or off | `view.toggleInlineCompletion` | (palette) |
+
+Tab accepts only while a suggestion shows; otherwise it indents, expands a
+snippet or takes the completion list's row as before. With the completion list
+open, its row is sent along and the list keeps Tab and Enter. Text you type that
+matches the suggestion keeps the rest showing; anything else drops it, and each
+keystroke cancels the request on its way. An accepted suggestion replaces the text
+the server says it rewrites (an auto-closed `)`, drawn over while the ghost
+shows), expands as a snippet when it is one, and then runs the server's
+follow-up command. In Vim mode it shows in insert mode only. Turn it off with
+**Inline suggestions (ghost text) from the language server** in Settings → Code
+Completion; while a server of the file offers them, they replace the
+[AI inline completion](/docs/ai) there.
+
 The Problems window has an **Open files / Whole project** selector
 (`lsp.toggleProjectProblems`), plus a **Build Project** command
 (`lsp.buildWorkspace`) that recompiles the Java project and fills it; it says
@@ -314,6 +350,13 @@ For Python, **Whole project** has Pyright check every Python file of the
 project, opened or not, which can take a while on a large one; **Open files**
 has it check only the open ones. **Build Project** on a Python file switches
 Problems to Whole project and says so in the status bar.
+
+A language server that reports its whole project on request (LSP's workspace
+diagnostics, offered by servers such as basedpyright, vtsls and Roslyn) fills
+**Whole project** the same way: the files are listed as the server checks them,
+a save asks again for what it changed, and **Build Project** on one of its files
+asks it afresh. An open file keeps the problems the server gives for its current
+text. At most 5,000 files with problems are listed per server.
 
 Problems of the project rather than of a file, such as a JDK version the build
 expects and the machine does not have, are reported after a Maven or Gradle
@@ -618,24 +661,35 @@ for a host in Settings → Remote instead (see
 
 Some servers run the project's own code just to load it: a Gradle build's
 scripts, Maven build extensions, Rust build scripts and proc macros, a
-`Gemfile`, MSBuild projects, Leiningen. In a folder you have not
-[trusted](/docs/workspace#trusted-folders), Editora holds that back:
+`Gemfile` and Ruby LSP add-ons, MSBuild projects, Leiningen, a project's own
+npm packages, Terraform providers, a Composer autoloader. In a folder you have
+not [trusted](/docs/workspace#trusted-folders), Editora holds that back:
 
 | Server | In an untrusted folder |
 | --- | --- |
 | Java (jdtls) | Starts without the Maven or Gradle build. Syntax checks, the JDK's types and navigation within the file still work. |
 | Kotlin | Waits when the folder has a `pom.xml`, `build.gradle(.kts)` or `settings.gradle(.kts)`. |
-| Scala (Metals) | Waits when the folder has a `build.sbt`, `build.sc`, `build.mill`, `build.mill.yaml` or `project.scala`. |
-| Rust (rust-analyzer) | Waits when the folder, or a folder one level down, has a `Cargo.toml`. |
-| Ruby (Ruby LSP) | Waits when the folder has a `Gemfile` or `gems.rb`. |
-| C# (csharp-ls) | Waits when the folder, or a folder up to two levels down, has a solution, a project file or `Directory.Build.props`/`.targets`. |
-| Clojure (clojure-lsp) | Waits when the folder has a `project.clj`, `build.boot` or `shadow-cljs.edn`. A `deps.edn` or `bb.edn` is read as data and does not hold it back. |
-| Dart (analysis server) | Waits when the folder has an `analysis_options.yaml`, which can name analyzer plugins that the server runs. |
+| Groovy | Waits when the folder, or a folder one level down, has a Gradle or Maven build (or its wrapper) or a `.bsp` folder, or a parent folder has a `settings.gradle(.kts)`: the server resolves the build's dependencies when it starts. |
+| Scala (Metals) | Waits when the folder has a `build.sbt`, `build.sc`, `build.mill`, `build.mill.yaml` or `project.scala`, or a `.bsp` or `.bloop` folder. |
+| Rust (rust-analyzer) | Waits when the folder or any folder one level down (dot folders and `build/` included) has a `Cargo.toml` or `rust-project.json`, or a parent folder has one. |
+| Ruby (Ruby LSP) | Always waits: the server loads every Ruby LSP add-on (`ruby_lsp/**/addon.rb`) anywhere in the folder, and runs Bundler on a `Gemfile` here or in a parent folder. |
+| C# (csharp-ls) | Waits when the folder, or a folder up to two levels down, has a solution, a project file or `Directory.Build.props`/`.targets`, or a parent folder has `Directory.Build.props`/`.targets`. |
+| Clojure (clojure-lsp) | Waits when the folder has a `project.clj`, `build.boot`, `shadow-cljs.edn` or `.lsp/config.edn` (which can name the classpath command). A `deps.edn` or `bb.edn` is read as data and does not hold it back. |
+| Dart (analysis server) | Waits when the folder or a parent folder has an `analysis_options.yaml`, which can name analyzer plugins that the server runs. |
 | Elixir (ElixirLS) | Waits when the folder has a `mix.exs`: the server compiles the Mix project, and `mix.exs` is Elixir code. |
+| Astro (astro-ls) | Waits when the folder or a parent folder has a `node_modules`: the server loads the project's framework packages and Prettier from it. |
+| Terraform (terraform-ls) | Waits when a module up to three levels down has a `.terraform` folder: the server starts the providers installed there for their schemas. |
+| PHP (Phpactor) | Waits when the folder has a `vendor/autoload.php`, `.phpactor.json` or `.phpactor.yml`: the server loads the Composer autoloader, and its config can turn on tools from `vendor/bin`. |
+
+A folder too big to finish searching (over 400 folders) is taken to have a
+build, so the server waits rather than start on a folder not fully looked at.
 
 A file of one of these languages says so, with **Trust Folder** and **Not
-now**. Trusting the folder (the button, or **Workspace: Trust This Folder**)
-restarts the server with the build; removing the trust in Settings → Advanced →
+now**. The button trusts the folder at once; **What does trusting allow?**
+beside the message lists everything trust lets the folder run, and asks there.
+**Workspace: Trust This Folder** asks the same question. Until then the status
+bar says the server runs without the project's build (syntax checks only).
+Trusting restarts the server with the build; removing the trust in Settings → Advanced →
 Trusted folders stops it again. A loose file with no build next to it starts its
 server as usual. Other servers, Pyright among them, are not held back.
 
@@ -662,7 +716,9 @@ channels:
   C#, Rust, PHP, and SQL, whose `sqls` installs with `go install`), which run
   only when that toolchain is already on your `PATH`.
 - **Binary** releases downloaded per OS/architecture (clangd, terraform-ls,
-  Lua, and tinymist for Typst), extracted into your config folder.
+  Lua, and tinymist for Typst), each checked against the SHA-256 its publisher
+  lists (GitHub's release digest, or HashiCorp's `SHA256SUMS`) and extracted
+  into your config folder. A download that does not match is not installed.
 - **ElixirLS**, the Elixir server and debugger in one, from its pinned 0.31.1
   release zip checked against its SHA-256 (**Install…** on the Elixir card of
   **Settings → Debugging**). Its first start compiles it with your Elixir,
@@ -673,7 +729,7 @@ channels:
   SHA-256 (see [Installing lemminx](/docs/xml#installing-lemminx)).
 - A **pinned release** for the Java server, Eclipse JDT LS (the version is
   under [The Java server and your project](/docs/java#language-server)),
-  unpacked into your config folder. A server installed earlier keeps its version until
+  checked against its pinned SHA-256 and unpacked into your config folder. A server installed earlier keeps its version until
   you install it again.
 - A **pinned distribution** for the Kotlin server, checked against its published
   checksum. It is about 370 MB to download and about 1.2 GB once installed,
@@ -743,6 +799,22 @@ a drive (`~/.bashrc`, `/tmp/x.sh`) has that whole folder as its root. Editora
 tells the Bash server not to scan such a folder for other scripts, so opening
 one loose file does not walk your whole home folder. The file itself still gets
 diagnostics, completion and navigation.
+
+**One server process can serve several roots.** A server that takes workspace
+folders as they come and go (Pyright, gopls, rust-analyzer, yaml-language-server
+and others that say so when they start) gets a second root of the same window
+as one more workspace folder instead of a second process: a Python sub-project,
+or a Go file from another repository. Each root keeps its own settings, such as
+a Python sub-project's own `.venv`, and its diagnostics and Go to Definition
+work as before. A root leaves the server's workspace three minutes after its
+last file closes, and comes back when you open one again. The Java, XML, Maven,
+HTML, Bash, TypeScript and Astro servers, which start with settings taken from
+their root, still run once per root, as does a server that does not take
+workspace folders (typescript-language-server), and every server of a project on
+a remote host, in a container or in WSL. A server that loads a project's build
+(rust-analyzer, for one) adds a root only when both are trusted folders, and
+revoking a joined root's trust restarts it. Start Editora with
+`-Deditora.lsp.multiRoot=false` to run one server per root again.
 
 Servers start **per tab, as you visit it**, rather than all at once while a
 session restores, and they **shut down when their last file closes**, after a

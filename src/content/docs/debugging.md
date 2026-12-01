@@ -191,6 +191,33 @@ says "The program ended." instead. A JavaScript program's output, including
 `process.stdout.write`, still reaches the console, but the program cannot read
 input.
 
+### Values and groups in the Debug console
+
+An object in the Debug console can be opened in place, as in the Variables
+tree. A line that starts with ▸ has fields: click it, or move the caret to it
+and press Enter, to show them indented below it. A field with fields of its own
+opens the same way, and a second click closes the value. This works for:
+
+- An expression you evaluate in the console while the program is paused, with
+  any debugger. If the debugger no longer has the value after the program
+  moves on (java-debug forgets them), opening it says so.
+- An object a JavaScript program logs (`console.log("user", user)`), when the
+  JavaScript debugger reports the call itself: in a browser, and when you
+  attach to Node.js.
+
+When the JavaScript debugger reports a `console.log`, it also shows:
+
+- **Groups.** The lines of `console.group()` are indented under its label,
+  which you can click to fold and unfold once the group has ended.
+  A `console.groupCollapsed()` group folds by itself when it ends.
+- **Source.** The file and line that printed the line, after its text
+  (`app.js:12`). Click it to open that line.
+
+A Node.js program that Editora launches shows its own output as text, so
+logged objects show as plain text there too. To open them in place, start the
+program with `--inspect` and use [Attach to Process](#attach-to-process).
+Expressions you evaluate while the program is paused open in place either way.
+
 ## Commands and menus
 
 Every debugger action is a command, so it is in the palette and can be given a
@@ -220,6 +247,7 @@ key under Settings → Keymaps:
 | Toggle method breakpoint (Java) | `debug.toggleMethodBreakpoint` | `C-c C-d S-m` | — |
 | Toggle field watchpoint (Java) | `debug.toggleFieldWatchpoint` | `C-c C-d S-w` | — |
 | Toggle [lambda breakpoint](#lambda-breakpoints) (Java, JavaScript, TypeScript) | `debug.toggleLambdaBreakpoint` | `C-c C-d S-l` | CUA, Sublime Text, VS Code: Shift+F9 |
+| Toggle [inline breakpoint](#inline-breakpoints) (JavaScript, TypeScript, Java) | `debug.toggleInlineBreakpoint` | (palette) | — |
 | Edit breakpoint | `debug.editBreakpoint` | `C-c C-d e` | — |
 | Add a [logpoint](#logpoints) | `debug.addLogpoint` | `C-c C-d g` | — |
 | Add a [triggered breakpoint](#triggered-breakpoints) that waits for another | `debug.addTriggeredBreakpoint` | (palette) | — |
@@ -227,6 +255,7 @@ key under Settings → Keymaps:
 | Turn a group's breakpoints on or off | `debug.toggleBreakpointGroup` | (palette) | — |
 | [Export or import breakpoints](#exporting-and-importing-breakpoints) | `debug.exportBreakpoints`, `debug.importBreakpoints` | (palette) | — |
 | Choose exception breakpoints | `debug.toggleExceptionBreakpoints` | (palette) | — |
+| Give an exception filter a [condition the debugger checks](#exception-filter-conditions) | `debug.exceptionFilterCondition` | (palette) | — |
 | Stop on an exception [of a type you name](#exception-breakpoints-by-type) | `debug.addExceptionBreakpoint` | (palette) | — |
 | Show the [exception card](#exception-card) again | `debug.showException` | (palette) | — |
 | Debug the current file on its own, as **Debug File** does | `debug.debugFile` | (palette) | — |
@@ -241,6 +270,7 @@ key under Settings → Keymaps:
 | Attach to a running JVM or Node.js | `debug.attach` | `C-c C-d a` | — |
 | Attach to a program on this machine ([Attach to Process](#attach-to-process)) | `debug.attachToProcess` | (palette) | — |
 | Attach to a program under gdbserver elsewhere ([Attach to Remote Program](#attach-to-a-remote-program)) | `debug.attachRemote` | (palette) | — |
+| Attach to a Go program under a headless Delve ([Attach to Remote Delve](#attach-to-a-remote-go-program)) | `debug.attachRemoteGo` | (palette) | — |
 | Attach again to the last address | `debug.reattach` | `C-c C-d S-a` | — |
 | Open a [core dump](#opening-a-core-dump) | `debug.openCoreDump` | (palette) | — |
 | [Listen for Xdebug](/docs/php#debugging) | `debug.listenXdebug` | (palette) | — |
@@ -276,7 +306,7 @@ and Restart. The rest is in four submenus:
 
 - **Launch and Attach**: Run and Debug Selected Configuration (`run.selectedConfig`, `debug.selectedConfig`), Start
   Configuration, Start Compound, Edit Compounds, Attach to Process, Attach to
-  Remote Program, Reattach, Open Core Dump, Listen for
+  Remote Program, Attach to Remote Delve, Reattach, Open Core Dump, Listen for
   Xdebug, Debug in Browser and Attach to Browser.
 - **Stepping**: Pause, stepping by line or by instruction, Smart Step Into
   ([Java](/docs/java#stepping-through-java-code)), Run to Cursor, Force Run to
@@ -359,7 +389,7 @@ listed first. With no `launch.json`, the status bar says so.
 | `lldb`, `codelldb` | CodeLLDB, for Rust, C or C++. Its `cargo` field runs Cargo first and debugs the program Cargo built |
 | `gdb` | GDB's own debug adapter mode (GDB 14 or later); attaches by `pid` |
 | `cppdbg` | GDB, or CodeLLDB when `MIMode` is `lldb`; attaches by `processId` |
-| `go` | Delve, with `exec` for a program you built yourself; `mode: remote` isn't supported |
+| `go` | Delve, with `exec` for a program you built yourself; `"mode": "remote"` with a `port` attaches to a headless Delve ([Attach to a remote Go program](#attach-to-a-remote-go-program)) |
 | `debugpy`, `python` | debugpy; an attach connects to its `connect` address |
 | `node`, `pwa-node` | vscode-js-debug; an attach connects to its `address` and `port` |
 | `java` | the Java debugger: `mainClass`, `projectName`, `args`, `vmArgs`, `cwd` and `env`; it can't attach (use [Debug: Attach](#commands-and-menus)) |
@@ -379,7 +409,13 @@ extension's `dart`, is refused with a message; Dart and Flutter start from
 [Start / Continue](/docs/dart#debugging) instead.
 
 The file is read as VS Code reads it: comments and trailing commas are allowed,
-and a configuration's `linux`, `osx` and `windows` parts apply on that system.
+and a configuration's `linux`, `osx` and `windows` parts apply on that system,
+merged into the rest (an `env` in both has the variables of both). An
+`envFile` (`.env` syntax) is read when the session starts, after the
+`preLaunchTask`, and its variables are added to `env`, which wins where both
+name one, whichever debugger runs the configuration. An `attach`
+configuration for Python or Node.js is sent as written, so its
+`pathMappings`, `localRoot`/`remoteRoot`, `justMyCode` or `skipFiles` apply.
 
 - **Variables:** `${workspaceFolder}`, `${file}` and the rest of the `${file…}`
   family, `${relativeFile}`, `${lineNumber}`, `${selectedText}`, `${env:NAME}`,
@@ -392,13 +428,16 @@ and a configuration's `linux`, `osx` and `windows` parts apply on that system.
   folder's edited files. The command is the folder's own code, so in a folder
   you have not trusted it first asks you to
   [trust the folder](/docs/workspace#trusted-folders), naming the command;
-  declining runs nothing. **Restart** runs the task again. Any other kind of
-  task, or one with `dependsOn`, isn't run: the status bar says to run it
-  yourself first.
+  declining runs nothing. **Restart** runs the task again. It runs in the
+  folder its `options.cwd` names, with its `options.env`, and an `${input:…}`
+  it uses is asked for too. Any other kind of task, or one with `dependsOn`,
+  isn't run: the status bar says to run it yourself first. Neither is a
+  background task (`isBackground`, a watcher or a server), which never ends:
+  start it yourself, then start the session.
 - **`postDebugTask`:** a task of `tasks.json`, of the same kinds, that runs
   when the session ends, in the Debug console after the program's output.
   **Restart** runs it before the `preLaunchTask` and the new launch, as VS Code
-  does.
+  does, and launches again even when the task fails.
 - **`serverReadyAction`:** Editora watches the program's output for the
   server's address, and the first time it sees it, opens the address or
   debugs it:
@@ -555,8 +594,12 @@ machine, in a container or on a board under a debug server: start it there
 with `gdbserver :2345 ./app` (or `lldb-server gdbserver :2345 ./app`). Editora
 asks for the server's address, such as `board:2345` (a port alone means this
 machine), then for the program here: the same build, with its debug symbols,
-so the debugger knows its functions and source lines. Both answers are offered
-again the next time.
+so the debugger knows its functions and source lines. Last, when the program
+was built in another folder over there, such as `/build/app` in a container,
+give that folder, and leave it blank when the paths are the same: the debugger
+then maps it to your project (or the program's folder) so your breakpoints
+bind and every stop opens the file here. The answers are offered again the
+next time.
 
 C and C++ attach with the debugger chosen for them on **Settings →
 Debugging** (CodeLLDB or GDB); Rust with CodeLLDB. The server holds the
@@ -566,7 +609,55 @@ server with it.
 
 A [launch.json](#launchjson-configurations) `cppdbg` configuration with
 `miDebuggerServerAddress`, or a `gdb` attach with a `target`, attaches the
-same way, as in VS Code.
+same way, as in VS Code. Its `sourceFileMap` maps the folders, on GDB and on
+CodeLLDB alike (an `lldb` configuration has CodeLLDB's own `sourceMap`):
+
+```json
+"sourceFileMap": { "/build/app": "${workspaceFolder}" }
+```
+
+### Attach to a remote Go program
+
+**Debug: Attach to Remote Delve…** (`debug.attachRemoteGo`, also in **Run ▸
+Launch and Attach**) debugs a Go program that runs under Delve's headless
+server on another machine, in a container or on this one. Start it there with:
+
+```sh
+dlv debug --headless --listen=:2345 --accept-multiclient ./cmd/app
+```
+
+`dlv exec --headless … ./app` runs a binary you built (with
+`-gcflags="all=-N -l"` for the best stepping), and `dlv attach --headless …
+<pid>` takes a program that is already running. Editora asks for the server's
+address, such as `box:2345` (a port alone means this machine). When the
+program was built from another folder over there, such as `/app` in a
+container, give that folder next, and leave it blank when the paths are the
+same: Delve then maps your project's files to that folder and back, so your
+breakpoints bind and every stop opens the file here. Both answers are offered
+again the next time. Editora needs no Delve of its own for this: it talks to
+the server.
+
+Delve has the program waiting until you attach; it then runs on to your
+breakpoints. **Stop** takes your breakpoints out, lets the program run on and
+detaches. With `--accept-multiclient` the server stays, so you can attach
+again later; without it, the server ends when you stop, and ends a program it
+started (`dlv debug`, `dlv exec`) with it.
+
+A [launch.json](#launchjson-configurations) `go` configuration with
+`"mode": "remote"`, a `port` and, if it is not this machine, a `host`,
+attaches the same way, as in VS Code; its `substitutePath` maps the folders:
+
+```json
+{
+  "name": "Container",
+  "type": "go",
+  "request": "attach",
+  "mode": "remote",
+  "host": "127.0.0.1",
+  "port": 2345,
+  "substitutePath": [{ "from": "${workspaceFolder}", "to": "/app" }]
+}
+```
 
 ### Opening a core dump
 
@@ -991,6 +1082,43 @@ inside its braces.
 Java, JavaScript and TypeScript have lambda breakpoints. The other JVM
 languages and the other debuggers use line breakpoints.
 
+### Inline breakpoints
+
+A line breakpoint stops where its line starts. On `load(); render(items);` it
+stops before `load()` runs. An inline breakpoint stops at a position later in
+the line instead: before `render(items)`, once `load()` has run.
+
+**Debug: Toggle Inline Breakpoint** (`debug.toggleInlineBreakpoint`) puts one
+at the caret. It is in the editor's right-click **Breakpoints** submenu in
+Java, JavaScript and TypeScript files, and in the command palette; it has no
+key of its own. Where it goes depends on the debugger:
+
+- **While debugging with the JavaScript debugger, or the Java debugger on a
+  line that already has a breakpoint,** Editora asks the debugger where the
+  line can stop. The breakpoint goes at the last of those positions at or
+  before the caret.
+- **In JavaScript and TypeScript with no debugger running,** it goes at the
+  start of the word at the caret. The debugger moves it to the nearest place
+  it can stop when the session starts.
+- **In Java, with the caret in a lambda,** it is a
+  [lambda breakpoint](#lambda-breakpoints) in that lambda.
+- **Other languages** need a running debugger that says where its lines can
+  stop. Python's and the Rust/C/C++ debuggers (CodeLLDB, GDB) don't report
+  columns, so this is for JavaScript, TypeScript and Java for now.
+
+On a line without a breakpoint, it adds one that stops only there. On a line
+with a breakpoint, it adds that position to where it stops. Again at the same
+position, it takes the position away, and removes the breakpoint when it
+stops nowhere else. The status bar says which, such as
+*Inline breakpoint on line 12, column 9.*
+
+Each position shows a small red dot in the code, grey while the breakpoint is
+off. The breakpoint's dot in the gutter carries the λ that lambda breakpoints
+have, and its hover says *Also stops at column 9* or *Stops only at column 9*.
+The positions are saved with the project's breakpoints. They follow typing on
+their line; a position after a line break you type or delete there is
+dropped.
+
 ### Method breakpoints and field watchpoints
 
 In Java, a breakpoint can be on a method or a field instead of a line.
@@ -1071,6 +1199,27 @@ on; choosing one turns it on or off, also during a session.
 Go has none to choose: Delve stops on a panic by itself. Lua's debugger stops
 on an uncaught error by itself too. Elixir and PowerShell have none, and Bash
 has no exceptions.
+
+#### Exception filter conditions
+
+Some debuggers take a condition on their own exception filters: the
+JavaScript debugger's Caught and Uncaught Exceptions, for one.
+**Debug: Exception Filter Condition…** (`debug.exceptionFilterCondition`)
+offers the filters of the running session's debugger that take one and asks
+for the condition, which the debugger checks when an exception is thrown: it
+stops only when the condition holds. What a condition may name is the
+debugger's own; the JavaScript debugger calls the exception `error`, as in
+`error.name === "TypeError"` or `error.message.includes("timeout")`. The prompt
+says what the debugger told Editora about it. Giving a condition to a filter
+that is off turns the filter on; a blank condition clears it. The Exception
+Breakpoints list shows each filter's condition after its name, and the
+conditions are kept with the project.
+
+This is not the condition of an
+[exception breakpoint by type](#exception-breakpoints-by-type), which Editora
+evaluates in the frame that threw, for every debugger. A filter condition is
+the debugger's, so only debuggers that offer one have them, and only once a
+session has started can Editora tell which of its filters take one.
 
 **Debug: Break on Caught Exceptions** stops wherever an exception is thrown,
 even one the program catches. **Debug: Break on Uncaught Exceptions** stops on
@@ -1249,7 +1398,12 @@ why.
 
 The line the program is stopped on is amber, with an arrow in the gutter, and
 it is scrolled into view below any sticky header. Inline values appear only on
-the lines up to the stopped line. Hovering a name shows its value once the
+the lines up to the stopped line. When the file's language server can say
+which values belong on which lines (LSP inline values, which Roslyn's C#
+server offers when you set it as the C# server; most servers do not yet),
+Editora shows the server's values instead of its own guess.
+Expressions it names are shown only when evaluating them cannot change your
+program. Hovering a name shows its value once the
 mouse rests; names in comments and strings are skipped. **Debug: Show Value at
 Caret** (`C-c C-d v`) does the same from the keyboard.
 
@@ -1834,6 +1988,9 @@ Right-click a thread to act on it alone:
 - **Show Frames** (`debug.showSelectedThreadFrames`), on a suspended thread, turns the switch off and shows that
   thread's call stack and variables. Enter or a double-click on the row does the
   same.
+- **Terminate Thread** (`debug.terminateSelectedThread`) ends that thread alone, after a question that names it,
+  since it can't be undone; the program goes on without it. It is there only with a debugger that can end one
+  thread, such as CodeLLDB, netcoredbg, or the JavaScript debugger for a worker. GDB can't.
 
 The list follows each stop and Continue, and threads that start or end while
 the program runs update it.
@@ -1935,6 +2092,23 @@ Memory view, press F2, or choose **Edit Bytes…** in its right-click menu, and
 type the new bytes, in hexadecimal or as "quoted text". Only the bytes you
 changed are written, and the Memory view and Variables show the new values.
 This works on CodeLLDB, GDB and Delve.
+
+When the debugger says that memory changed, for example after you set a
+variable's value, the Memory view reads its page again if the change falls on
+it.
+
+#### Data breakpoints on an address
+
+**Debug: Add Data Breakpoint at Address…** (`debug.addDataBreakpointAtAddress`),
+also in a Memory view row's right-click menu, stops the program when bytes at
+an address are written, like Visual Studio's New Data Breakpoint. It asks for
+the address (from the selected row's first byte, or typed as `0x…`) and how many
+bytes to watch, 4 at first. The Breakpoints list shows each one: Enter opens the
+Memory view at it, and Alt+D removes it. An address belongs to one run of the
+program, and moves from run to run, so these last for the debug session and are
+not saved. They need a debugger that watches memory by address (DAP's
+`supportsDataBreakpointBytes`), such as CodeLLDB; GDB's debug adapter doesn't
+offer data breakpoints, so the command says so there.
 
 #### Instruction breakpoints
 
@@ -2050,6 +2224,8 @@ that waits (debugpy installs without Node.js, for example). When Python has no
 status bar says where to turn it on.
 
 Editora does not install those runtimes for you. A downloaded server or adapter
+is checked against a pinned SHA-256 or the one its publisher lists (Open VSX
+for the java-debug plugin), and one that does not match is not installed. It
 is unpacked beside the installed version and replaces it only once it is
 complete, so a failed install leaves the working one in place.
 

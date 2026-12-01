@@ -59,7 +59,7 @@ runnable file:
 - a **PHP** script with code of its own, a web app's `index.php`, Laravel's
   `artisan` (the ▶ on the first line), or a PHPUnit test file (the ▶ on its
   class). A file of classes alone gets none. See [PHP files](/docs/php#running).
-- a **Ruby** script, an RSpec or Minitest file, or a Rails app's entry,
+- a **Ruby** script, an RSpec or Minitest file, or a Rails or Rack app's entry,
   such as `config.ru`. A file of classes, modules and methods alone gets none.
   See [Ruby files](/docs/ruby#running).
 - an **Elixir** test file (`…_test.exs`, the ▶ on its `defmodule`) or script
@@ -471,6 +471,11 @@ beside it; your choice is remembered across restarts. The dropdown ends with
 **Edit Configurations…**, which opens the separate Run Configurations window
 with the configuration you had selected already picked out. The same window is
 available as **Run: Edit Run Configurations…** (`run.editConfigs`).
+
+With no configuration selected, the dropdown names the last run instead, such
+as *HelloApp (last run)* after a ▶ in the gutter, and its **Run** button starts
+it again, as **Run: Rerun Last** (`run.rerun`) does. Save it with **Run: Save Run
+Configuration…** to keep it.
 
 Starting a file or configuration always opens and focuses the **Run** tool
 window. If that process is already active, Run brings its existing console back

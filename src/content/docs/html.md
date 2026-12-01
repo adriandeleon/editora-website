@@ -23,9 +23,12 @@ A `.txt` file stays plain text.
 
 **Templates** open as HTML too:
 
-- Jinja, Nunjucks, Twig, Liquid, Mustache, ERB and EJS files (`.html.erb`,
-  `.erb`, `.ejs`, `.njk`, `.jinja`, `.jinja2`, `.j2`, `.twig`, `.liquid`,
-  `.mustache`) are **HTML Template** in the status bar.
+- Jinja, Nunjucks, Twig, Liquid, Mustache, ERB, EJS and Elixir's EEx and
+  HEEx files (`.html.erb`, `.erb`, `.ejs`, `.njk`, `.jinja`, `.jinja2`, `.j2`,
+  `.twig`, `.liquid`, `.mustache`, `.html.eex`, `.leex`, `.heex`) are **HTML
+  Template** in the status bar. EEx and HEEx colour the Elixir in them as
+  Elixir: `<%= %>`, and in HEEx `{@assigns}` and attributes such as
+  `:if={…}`, with `<.component>` tags.
 - Handlebars files (`.hbs`, `.handlebars`) are **Handlebars**.
 
 Both get the HTML colours, tag auto-close and rename, folding, Structure,
@@ -52,7 +55,13 @@ language in the status bar (see [Languages](/docs/languages#when-the-file-name-s
   `</p>`. Tag names match in any case. No completion list pops up while you
   type over it.
 - **Auto-rename.** Editing a start tag's name renames its end tag, and the
-  other way round.
+  other way round. Where the language server knows which tags pair up (the
+  HTML server, lemminx for XML, the TypeScript server for JSX and TSX tags,
+  fragments included, and the Astro server), Editora asks it once the caret
+  rests in a tag name, and follows its answer. Typing a space or anything else
+  that cannot be part of a name ends the pairing, so `<div class` does not
+  rename the end tag. One Undo takes back a keystroke and its renamed partner
+  together.
 - **Attribute quotes.** In a start tag, typing `=` straight after an attribute
   name inserts the quotes chosen in **Quotes after a typed or completed =**
   (Settings → Editor → Editing, beside **Auto-close HTML/XML tags**), with the
@@ -482,9 +491,29 @@ change it, so an old Node.js pinned for the project cannot break the server.
 - **Colour swatches.** A colour in a `<style>`, a `style=""` attribute or a CSS
   file shows a small square in its colour before it. The squares move with the
   text as you type before them; a square whose colour you replace disappears
-  until the server answers again. There is no colour picker.
+  until the server answers again. A square opens the
+  [colour picker](#colour-picker).
 - **Structure** of every element, as [above](#folding-and-structure).
 - **Format Document** and **Format Selection**, as [above](#formatting).
+
+### Colour picker
+
+Click a colour's swatch, or run **LSP: Pick Color…** (in the **Code** menu)
+with the caret on or just after the colour, to change it:
+
+- Pick the colour with the **Hue**, **Saturation**, **Brightness** and
+  **Opacity** sliders, or type it in the hex field (`#f00`, `#ff000080` …).
+- **Write as** lists the ways the language server writes that colour. The CSS
+  server offers `rgb()`, hex, `hsl()`, `hwb()`, `lab()`, `lch()`, `oklab()` and
+  `oklch()`; the form the colour is written in now is selected.
+- **Enter** writes the selected form over the colour, as one undo step;
+  **Escape**, or a click outside, closes without writing. **Tab** moves
+  between the hex field, the sliders and the list, and **Up** and **Down** in
+  the hex field move through the list.
+
+Nothing is written if the file changed while the picker was open. A server
+that offers no form for a colour still lets you rewrite a hex colour in its
+own form (`#f00` stays three digits when the new colour fits).
 
 ### Settings → LSP → HTML
 
