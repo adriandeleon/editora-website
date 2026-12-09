@@ -10,7 +10,9 @@
 //
 // Only the current picture and its neighbours are displayed, so the browser's
 // lazy loading fetches those and not the whole set up front.
-import type { Shot } from "../lib/screenshots";
+import { localizeShots, type Shot } from "../lib/screenshots";
+import { langOf } from "../i18n/locales";
+import { ui, fmt } from "../i18n/ui";
 
 interface Props {
   shots: Shot[];
@@ -21,12 +23,22 @@ interface Props {
   galleryCount: number;
 }
 
-const { shots, group, galleryHref, galleryCount } = Astro.props;
+const { group, galleryHref, galleryCount } = Astro.props;
+const lang = langOf(Astro.url);
+const t = ui(lang).carousel;
+// The shots' words in the page's language.
+const shots = localizeShots(Astro.props.shots, lang);
 const n = shots.length;
 const near = (k: number) => k === 0 || k === 1 || k === n - 1;
 ---
 
-<div class="car" data-carousel={group} aria-roledescription="carousel" aria-label="Editora screenshots">
+<div
+  class="car"
+  data-carousel={group}
+  data-i18n={JSON.stringify({ pause: t.pause, play: t.play })}
+  aria-roledescription="carousel"
+  aria-label={t.label}
+>
   <div class="car-frame">
     {
       shots.map((s, k) => (
@@ -34,7 +46,7 @@ const near = (k: number) => k === 0 || k === 1 || k === n - 1;
           class:list={["car-slide", { "is-current": k === 0, "is-near": near(k) }]}
           role="group"
           aria-roledescription="slide"
-          aria-label={`${k + 1} of ${n}: ${s.title}`}
+          aria-label={fmt(t.slide, { n: k + 1, total: n, title: s.title })}
           data-caption={s.caption}
           inert={k !== 0}
         >
@@ -46,7 +58,7 @@ const near = (k: number) => k === 0 || k === 1 || k === n - 1;
             data-lb-alt={s.alt}
             data-lb-more={s.more?.href}
             data-lb-more-label={s.more?.label}
-            title="View full size"
+            title={t.viewFull}
           >
             <img class:list={{ "v-light": s.dark }} src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" draggable="false" />
             {s.dark && <img class="v-dark" src={s.dark} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" draggable="false" />}
@@ -54,20 +66,20 @@ const near = (k: number) => k === 0 || k === 1 || k === n - 1;
         </div>
       ))
     }
-    <button type="button" class="car-arrow car-prev" aria-label="Previous screenshot">
+    <button type="button" class="car-arrow car-prev" aria-label={t.previous}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
     </button>
-    <button type="button" class="car-arrow car-next" aria-label="Next screenshot">
+    <button type="button" class="car-arrow car-next" aria-label={t.next}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
     </button>
     <span class="car-hint" aria-hidden="true">
       <svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
-      Click to enlarge
+      {t.hint}
     </span>
   </div>
 
   <div class="car-controls">
-    <div class="car-tabs" role="group" aria-label="Pick a screenshot">
+    <div class="car-tabs" role="group" aria-label={t.tabs}>
       {
         shots.map((s, k) => (
           <button type="button" class="car-tab" aria-current={k === 0 ? "true" : undefined}>
@@ -77,7 +89,7 @@ const near = (k: number) => k === 0 || k === 1 || k === n - 1;
         ))
       }
     </div>
-    <button type="button" class="car-play" aria-label="Pause the slideshow" data-playing>
+    <button type="button" class="car-play" aria-label={t.pause} data-playing>
       <svg class="car-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg>
       <svg class="car-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" /></svg>
     </button>
@@ -85,7 +97,7 @@ const near = (k: number) => k === 0 || k === 1 || k === n - 1;
 
   <p class="car-cap" aria-live="off">{shots[0].caption}</p>
   <p class="car-all">
-    <a href={galleryHref}>Browse all {galleryCount} screenshots →</a>
+    <a href={galleryHref}>{fmt(t.browseAll, { count: galleryCount })}</a>
   </p>
 </div>
 
@@ -94,6 +106,7 @@ const near = (k: number) => k === 0 || k === 1 || k === n - 1;
 
   for (const root of document.querySelectorAll<HTMLElement>("[data-carousel]")) {
     const group = root.dataset.carousel!;
+    const t = JSON.parse(root.dataset.i18n!) as { pause: string; play: string };
     const frame = root.querySelector<HTMLElement>(".car-frame")!;
     const slides = [...root.querySelectorAll<HTMLElement>(".car-slide")];
     const tabs = [...root.querySelectorAll<HTMLButtonElement>(".car-tab")];
@@ -125,7 +138,7 @@ const near = (k: number) => k === 0 || k === 1 || k === n - 1;
     function setPlaying(p: boolean) {
       playing = p;
       play.toggleAttribute("data-playing", p);
-      play.setAttribute("aria-label", p ? "Pause the slideshow" : "Play the slideshow");
+      play.setAttribute("aria-label", p ? t.pause : t.play);
       // Announce the caption only when someone moves the slideshow; while it
       // advances on its own, a screen reader would read out every slide.
       cap.setAttribute("aria-live", p ? "off" : "polite");

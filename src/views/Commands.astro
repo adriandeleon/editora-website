@@ -1,0 +1,365 @@
+---
+// The Commands page, in the language of its URL: src/pages/commands.astro and
+// src/pages/[lang]/commands.astro both render it. The command titles and
+// descriptions come from Editora's own catalogs (src/lib/command-i18n.ts).
+import Layout from "../layouts/Layout.astro";
+import { commandGroups, commandCount } from "../lib/commands";
+import { commandsBase } from "../lib/editora";
+import { hasCommandCatalog, localizeCommand } from "../lib/command-i18n";
+import { DEFAULT_LANG, langOf } from "../i18n/locales";
+import { ui, fmt } from "../i18n/ui";
+
+const lang = langOf(Astro.url);
+const t = ui(lang).commands;
+const groupNames: Record<string, string | undefined> = t.groups;
+
+// A stable anchor per group, for the jump links ("Git & diff" → "git-diff"),
+// made from the English name so a link works in every language.
+const anchor = (title: string) =>
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const groups = commandGroups.map((g) => ({
+  anchor: anchor(g.title),
+  name: groupNames[g.title] ?? g.title,
+  commands: g.commands.map((c) => {
+    const l = localizeCommand(c, lang);
+    // A command the catalog lacks (or a language without one) shows in English.
+    const english =
+      lang !== DEFAULT_LANG &&
+      (!hasCommandCatalog(lang) || (l.title === c.title && l.desc === c.desc));
+    return { ...l, textLang: english ? "en" : undefined };
+  }),
+}));
+---
+
+<Layout
+  title={t.title}
+  description={t.description}
+  ogImage="og/commands.png"
+>
+  <main class="page">
+    <h1>{t.heading}</h1>
+    <p class="lead" set:html={fmt(t.lead, { count: commandCount })} />
+
+    <div class="tools">
+      <div
+        class="filter"
+        id="cmd-filter-box"
+        data-status={t.filter.status}
+        hidden
+      >
+        <label for="cmd-filter">{t.filter.label}</label>
+        <input
+          type="search"
+          id="cmd-filter"
+          placeholder={t.filter.placeholder}
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <p class="filter-status" id="cmd-filter-status" aria-live="polite"></p>
+      </div>
+      <nav class="jump" aria-label={t.groupsNav}>
+        <ul>
+          {
+            groups.map((g) => (
+              <li>
+                <a href={`#${g.anchor}`}>
+                  {g.name} <span class="n">{g.commands.length}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+
+    {
+      groups.map((g) => (
+        <section class="group" id={g.anchor}>
+          <h2>{g.name}</h2>
+          <table>
+            <tbody>
+              {g.commands.map((c) => (
+                <tr>
+                  <td class="cmd">
+                    <a class="cmd-title" href={`${commandsBase}/${c.id}/`} lang={c.textLang}>
+                      {c.title}
+                    </a>
+                    <code class="cmd-id">{c.id}</code>
+                  </td>
+                  <td class="cmd-desc" lang={c.textLang}>{c.desc}</td>
+                  <td class="cmd-keys">
+                    {c.keys
+                      ? c.keys.split(" ").map((tok) => <kbd>{tok}</kbd>)
+                      : null}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ))
+    }
+    <p class="no-match" id="cmd-no-match" hidden>{t.filter.noMatch}</p>
+  </main>
+</Layout>
+
+<script is:inline>
+  // Client-side filter over the static table. Without script the box stays
+  // hidden and the page is the full list with its jump links.
+  (function () {
+    var box = document.getElementById("cmd-filter-box");
+    var input = document.getElementById("cmd-filter");
+    var status = document.getElementById("cmd-filter-status");
+    var none = document.getElementById("cmd-no-match");
+    if (!box || !input || !status || !none) return;
+    // The status line's text, in the page's language ({shown} of {total}).
+    var statusText = box.getAttribute("data-status") || "";
+    var groups = Array.prototype.map.call(
+      document.querySelectorAll("main .group"),
+      function (section) {
+        return {
+          section: section,
+          rows: Array.prototype.map.call(section.querySelectorAll("tr"), function (tr) {
+            return { tr: tr, text: tr.textContent.toLowerCase() };
+          }),
+        };
+      },
+    );
+    var total = groups.reduce(function (n, g) {
+      return n + g.rows.length;
+    }, 0);
+    var timer = 0;
+    function apply() {
+      var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      var shown = 0;
+      groups.forEach(function (g) {
+        var inGroup = 0;
+        g.rows.forEach(function (r) {
+          var hit = words.every(function (w) {
+            return r.text.indexOf(w) !== -1;
+          });
+          r.tr.hidden = !hit;
+          if (hit) inGroup++;
+        });
+        g.section.hidden = inGroup === 0;
+        shown += inGroup;
+      });
+      none.hidden = shown > 0;
+      status.textContent = words.length
+        ? statusText
+            .replace("{shown}", shown)
+            .replace("{total}", total)
+        : "";
+    }
+    input.addEventListener("input", function () {
+      clearTimeout(timer);
+      timer = setTimeout(apply, 80);
+    });
+    box.hidden = false;
+    if (input.value) apply();
+  })();
+</script>
+
+<style>
+  .page {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 3rem 1.25rem 2rem;
+  }
+
+  h1 {
+    font-size: 2.4rem;
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    color: var(--muted);
+    max-width: 46rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .tools {
+    margin-bottom: 2.5rem;
+  }
+
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .filter label {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .filter input {
+    flex: 1 1 16rem;
+    max-width: 28rem;
+    min-width: 0;
+    padding: 0.45rem 0.7rem;
+    font: inherit;
+    color: var(--text);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .filter input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .filter-status {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .filter-status:empty {
+    display: none;
+  }
+
+  .jump ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+  }
+
+  .jump a {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+
+  .jump .n {
+    color: var(--faint);
+    font-size: 0.8rem;
+  }
+
+  /* The filter hides rows and groups; the phone layout below sets rows to
+     grid, so the attribute needs to win over it. */
+  tr[hidden],
+  .group[hidden],
+  .no-match[hidden],
+  .filter[hidden] {
+    display: none !important;
+  }
+
+  .no-match {
+    color: var(--muted);
+  }
+
+  .group {
+    margin-bottom: 2.5rem;
+    scroll-margin-top: 5rem;
+  }
+
+  .group h2 {
+    font-size: 1.2rem;
+    margin: 0 0 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  tr {
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  tr:last-child {
+    border-bottom: none;
+  }
+
+  td {
+    padding: 0.55rem 0.75rem 0.55rem 0;
+    vertical-align: top;
+  }
+
+  /* On a phone each command is a two-row card: title and keys, then the
+     description, so the table never widens the page. */
+  @media (max-width: 600px) {
+    table,
+    tbody {
+      display: block;
+    }
+    tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 0.75rem;
+      padding: 0.55rem 0;
+    }
+    td {
+      padding: 0;
+    }
+    td.cmd-desc {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      margin-top: 0.2rem;
+    }
+    .cmd-id {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .cmd {
+    width: 30%;
+    min-width: 12rem;
+  }
+
+  .cmd-title {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .cmd-id {
+    color: var(--faint);
+    font-size: 0.75rem;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+
+  .cmd-desc {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .cmd-keys {
+    width: 1%;
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .cmd-keys kbd + kbd {
+    margin-left: 0.25rem;
+  }
+
+  @media (max-width: 720px) {
+    .cmd-id {
+      display: none;
+    }
+    .cmd {
+      width: 40%;
+    }
+  }
+</style>

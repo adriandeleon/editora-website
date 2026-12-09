@@ -13,7 +13,8 @@
     "check:links": "node scripts/check-links.mjs",
     "optimize:shots": "node scripts/optimize-screenshots.mjs",
     "astro": "astro",
-    "check:size": "node scripts/check-size.mjs"
+    "check:size": "node scripts/check-size.mjs",
+    "check:i18n": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.18",

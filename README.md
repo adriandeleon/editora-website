@@ -54,6 +54,41 @@ lists, the sitemap, and RSS regenerate on the next build.
 Feature screenshots go in `public/screenshots/features/<slug>.png` (the slug
 matches the page URL, e.g. `/features/git` → `git.png`).
 
+## Translations
+
+The site is in English plus every language Editora's interface speaks: `it`, `es`, `fr`, `pt`, `de`, `nl`, `pl`,
+`ru`, `zh` and `hi` ([docs/i18n-design.md](docs/i18n-design.md)). English stays at the existing URLs; each other
+language is served under `/<code>/` with the same path (`/de/features/git/`). Translated: the header and footer,
+the home page, `/features` and every feature page, `/compare`, `/commands`, `/keybindings`, `/plugins`,
+`/screenshots`, the What's New page text (the release notes stay in English) and the 404 page. The guide, News and
+the per-command pages are English only, and translated pages link to them in English.
+
+- **Languages**: `src/i18n/locales.ts` (also read by `astro.config.mjs` for its `i18n` block and the sitemap).
+- **Page text**: `src/i18n/strings/en/<section>.ts` is the English source; `src/i18n/strings/<lang>/<section>.ts`
+  holds the same keys translated. A key a language lacks shows in English. The pages themselves are in
+  `src/views/`, rendered by `src/pages/<page>.astro` (English) and `src/pages/[lang]/<page>.astro`.
+- **Feature pages**: `src/content/features-i18n/<lang>/<slug>.md`, with the translated title, summary,
+  description, alt text and body; the group and order come from the English page. `source:` is the first 12 hex
+  digits of the English page's SHA-1 when it was translated. A feature with no translation shows the English page
+  under the translated chrome.
+- **Command titles** on `/commands`, `/keybindings` and in page text come from Editora's own catalogs:
+  `scripts/GenCommands.java` writes `src/lib/commands-i18n/<lang>.ts` from each `messages_<lang>.properties`, so
+  they say what the app's palette says (`src/lib/command-i18n.ts`).
+- **Links**: write plain English site paths everywhere; `src/middleware.ts` points those that have a translation
+  at the reader's language.
+
+`npm run check:i18n` reports what is out of date: strings a language lacks or English no longer has, strings
+whose `{placeholders}` or HTML differ from the English, feature pages not translated, and translations whose
+English page has changed since (`--lang de` for one language, `--strict` to fail on any). After changing an
+English string or regenerating the feature pages, retranslate what it lists and set each retranslated page's
+`source:` to `sha1sum src/content/features/<slug>.md | cut -c1-12`. Use the app's own terms for menus, settings,
+tool windows and commands: look them up in Editora's `messages_<lang>.properties`.
+
+To add a language: add it to `LANGS` in `src/i18n/locales.ts`, add `src/i18n/strings/<code>/` and
+`src/content/features-i18n/<code>/`, and re-run `GenCommands.java` against an Editora that ships its catalog.
+
+The translations were machine-made and need review by native speakers.
+
 ## Generated data
 
 The generators are JDK 25 compact source files (JEP 512), run with `java`, no

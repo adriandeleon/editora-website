@@ -6,29 +6,54 @@
 // The Pagefind runtime only exists after `pagefind --site dist` runs, so in
 // `astro dev` the import 404s and the modal shows a "build the site" hint.
 // Test search with:  npm run build && npm run preview
+//
+// Pagefind keeps one index per page language (<html lang>). A translated page
+// searches its own language's index and merges in the English one, so the
+// guide, News and the command pages (English only) are still found there; the
+// English copies of the feature pages are dropped from those results, since
+// the page's own language has them.
+import { DEFAULT_LANG, splitLocale } from "../i18n/locales";
+import { ui } from "../i18n/ui";
+
 const base = import.meta.env.BASE_URL;
 const pagefindPath = `${base}/pagefind/pagefind.js`.replace(/\/{2,}/g, "/");
+const { lang } = splitLocale(Astro.url.pathname);
+const t = ui(lang).common.search;
+// The strings the script needs, for the data-i18n attribute.
+const strings = {
+  hint: t.hint,
+  noResults: t.noResults,
+  unbuilt: t.unbuilt,
+  kinds: t.kinds,
+};
 ---
 
 <button
   id="search-open"
   class="search-trigger"
   type="button"
-  title="Search (⌘K)"
-  aria-label="Search the site"
+  title={t.title}
+  aria-label={t.open}
   aria-keyshortcuts="Meta+K Control+K"
 >
   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <circle cx="11" cy="11" r="7"></circle>
     <path d="m21 21-4.3-4.3"></path>
   </svg>
-  <span class="search-trigger-label">Search</span>
+  <span class="search-trigger-label">{t.button}</span>
   <kbd class="search-trigger-kbd" id="search-kbd">⌘K</kbd>
 </button>
 
-<div id="search-modal" class="search-modal" data-pagefind={pagefindPath} hidden>
+<div
+  id="search-modal"
+  class="search-modal"
+  data-pagefind={pagefindPath}
+  data-merge-english={lang !== DEFAULT_LANG ? "" : undefined}
+  data-i18n={JSON.stringify(strings)}
+  hidden
+>
   <div class="search-backdrop" data-search-close></div>
-  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label={t.dialog}>
     <div class="search-inputrow">
       <svg class="search-inputrow-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="7"></circle>
@@ -37,25 +62,23 @@ const pagefindPath = `${base}/pagefind/pagefind.js`.replace(/\/{2,}/g, "/");
       <input
         id="search-input"
         type="search"
-        placeholder="Search docs, commands, and features…"
+        placeholder={t.placeholder}
         autocomplete="off"
         autocorrect="off"
         autocapitalize="off"
         spellcheck="false"
-        aria-label="Search query"
+        aria-label={t.query}
         aria-controls="search-results"
       />
       <kbd class="search-esc">Esc</kbd>
     </div>
-    <div id="search-results" class="search-results" role="listbox" aria-label="Search results"></div>
-    <div id="search-status" class="search-status">
-      Type to search the docs, commands, and features.
-    </div>
+    <div id="search-results" class="search-results" role="listbox" aria-label={t.results}></div>
+    <div id="search-status" class="search-status">{t.hint}</div>
     <div class="search-foot">
-      <span><kbd>↑</kbd><kbd>↓</kbd> to navigate</span>
-      <span><kbd>↵</kbd> to open</span>
-      <span><kbd>esc</kbd> to close</span>
-      <span class="search-foot-by">Search by Pagefind</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> {t.navigate}</span>
+      <span><kbd>↵</kbd> {t.openResult}</span>
+      <span><kbd>esc</kbd> {t.close}</span>
+      <span class="search-foot-by">{t.by}</span>
     </div>
   </div>
 </div>
@@ -71,6 +94,8 @@ const pagefindPath = `${base}/pagefind/pagefind.js`.replace(/\/{2,}/g, "/");
     const resultsEl = document.getElementById("search-results");
     const statusEl = document.getElementById("search-status");
     if (!openBtn || !modal || !input || !resultsEl) return;
+    const tr = JSON.parse(modal.dataset.i18n || "{}");
+    const mergeEnglish = modal.hasAttribute("data-merge-english");
 
     // Show the right modifier hint per platform.
     const isMac = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
@@ -92,13 +117,26 @@ const pagefindPath = `${base}/pagefind/pagefind.js`.replace(/\/{2,}/g, "/");
     let active = -1;
     let lastReturn = null;
 
-    async function ensurePagefind() {
-      if (pfState === "ready" || pfState === "failed") return pf;
+    // Every keystroke calls this; they all wait on the first load, so the
+    // English index is merged once, not once per letter typed while loading.
+    let pfLoad = null;
+    function ensurePagefind() {
+      if (!pfLoad) pfLoad = loadPagefind();
+      return pfLoad;
+    }
+
+    async function loadPagefind() {
       pfState = "loading";
       try {
         pf = await import(pagefindPath);
         if (pf.options) {
           await pf.options({ excerptLength: 22 });
+        }
+        if (mergeEnglish && pf.mergeIndex) {
+          // Same bundle, its English index. Pagefind skips a merge whose path
+          // matches the primary index's ("/pagefind/"), so name it absolutely.
+          const bundle = new URL(pagefindPath.replace(/pagefind\.js$/, ""), location.href).href;
+          await pf.mergeIndex(bundle, { language: "en" });
         }
         pfState = "ready";
       } catch (e) {
@@ -114,7 +152,7 @@ const pagefindPath = `${base}/pagefind/pagefind.js`.replace(/\/{2,}/g, "/");
       document.body.style.overflow = "hidden";
       input.value = "";
       render([]);
-      setStatus("Type to search the docs, commands, and features.");
+      setStatus(tr.hint);
       // Focus immediately and again after paint: if the first attempt lands
       // before the modal is laid out the field stays unfocused, and then every
       // key (including Esc) goes to <body> instead of the search box.
@@ -122,9 +160,7 @@ const pagefindPath = `${base}/pagefind/pagefind.js`.replace(/\/{2,}/g, "/");
       requestAnimationFrame(() => input.focus());
       ensurePagefind().then(() => {
         if (pfState === "failed") {
-          setStatus(
-            "Search is generated at build time. Run “npm run build && npm run preview” to try it locally.",
-          );
+          setStatus(tr.unbuilt);
         }
       });
     }
@@ -198,24 +234,32 @@ const pagefindPath = `${base}/pagefind/pagefind.js`.replace(/\/{2,}/g, "/");
       if (pfState !== "ready") return;
       if (!q.trim()) {
         render([]);
-        setStatus("Type to search the docs, commands, and features.");
+        setStatus(tr.hint);
         return;
       }
       const search = await pf.debouncedSearch(q);
       if (search === null) return; // superseded by a newer query
       if (!search.results.length) {
         render([]);
-        setStatus(`No results for “${q}”.`);
+        setStatus(tr.noResults.replace("{q}", q));
         return;
       }
       setStatus("");
-      const top = search.results.slice(0, 8);
-      const data = await Promise.all(top.map((r) => r.data()));
+      // On a translated page the English index is merged in: skip its feature
+      // pages (this language has them), so look a little further down.
+      const top = search.results.slice(0, mergeEnglish ? 14 : 8);
+      let data = await Promise.all(top.map((r) => r.data()));
+      if (mergeEnglish) {
+        const own = location.pathname.split("/")[1];
+        data = data
+          .filter((d) => !(d.meta && d.meta.kind === "Feature" && !d.url.startsWith(`/${own}/`)))
+          .slice(0, 8);
+      }
       render(
         data.map((d) => ({
           url: d.url,
           title: (d.meta && d.meta.title) || d.url,
-          kind: d.meta && d.meta.kind,
+          kind: d.meta && d.meta.kind && ((tr.kinds && tr.kinds[d.meta.kind]) || d.meta.kind),
           excerpt: d.excerpt,
         })),
       );

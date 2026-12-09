@@ -65,6 +65,28 @@ const features = defineCollection({
   }),
 });
 
+// Translations of the feature pages: src/content/features-i18n/<lang>/<slug>.md,
+// id "<lang>/<slug>". The group and order stay the English page's
+// (docs/i18n-design.md). `source` is the SHA-1 of the English file the
+// translation was made from; `npm run check:i18n` reports translations whose
+// English page has changed since.
+const featuresI18n = defineCollection({
+  loader: glob({
+    pattern: "*/*.md",
+    base: "./src/content/features-i18n",
+    generateId: ({ entry }) => entry.replace(/\.md$/, ""),
+  }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(), // HTML, like the English summary
+    // Plain text; aim for 160 characters, as the English pages do. Some
+    // languages need a little more room, so the limit is looser here.
+    description: z.string().max(220).optional(),
+    alt: z.string().optional(),
+    source: z.string(),
+  }),
+});
+
 // Optional long-form docs for individual commands. A file named after a command
 // id (e.g. `view.toggleReadOnly.md`) is rendered as the "Details" section on
 // that command's page (/docs/commands/<id>). Commands without one still get a
@@ -82,4 +104,4 @@ const commandDocs = defineCollection({
   }),
 });
 
-export const collections = { docs, docsArchive, news, features, commandDocs };
+export const collections = { docs, docsArchive, news, features, featuresI18n, commandDocs };

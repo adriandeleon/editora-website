@@ -1,0 +1,135 @@
+---
+// The language menu in the header. Each entry is a plain link to this page in
+// that language, so it works without JavaScript and crawlers see it; a page
+// with no translations (the guide, News) offers each language's home page
+// instead. The links carry hreflang, which tells src/middleware.ts to leave
+// them alone. Nothing is remembered and nothing redirects: see
+// docs/i18n-design.md.
+import { LANGS, LOCALES, splitLocale, pageIn } from "../i18n/locales";
+import { ui } from "../i18n/ui";
+
+const { lang, path: here } = splitLocale(Astro.url.pathname);
+// The 404 page is served at every missing address, so it offers each home page.
+const path = /^\/404(\.html|\/)?$/.test(here) ? "/" : here;
+const t = ui(lang).common.language;
+const items = LOCALES.map((l) => ({
+  lang: l,
+  tag: LANGS[l].tag,
+  name: LANGS[l].name,
+  href: pageIn(path, l),
+  current: l === lang,
+}));
+---
+
+<details class="lang-picker">
+  <summary title={t.label} aria-label={`${t.label}: ${LANGS[lang].name}`}>
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path>
+    </svg>
+    <span class="lang-code">{lang.toUpperCase()}</span>
+  </summary>
+  <ul class="lang-menu" aria-label={t.label}>
+    {
+      items.map((i) => (
+        <li>
+          <a
+            href={i.href}
+            hreflang={i.tag}
+            lang={i.tag}
+            aria-current={i.current ? "page" : undefined}
+          >
+            {i.name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>
+
+<script>
+  // Close the menu on Esc or a click elsewhere, like the other header menus.
+  document.querySelectorAll<HTMLDetailsElement>(".lang-picker").forEach((d) => {
+    document.addEventListener("click", (e) => {
+      if (d.open && !d.contains(e.target as Node)) d.open = false;
+    });
+    d.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && d.open) {
+        d.open = false;
+        d.querySelector("summary")?.focus();
+      }
+    });
+  });
+</script>
+
+<style>
+  .lang-picker {
+    position: relative;
+  }
+  .lang-picker summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    list-style: none;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.3rem 0.65rem;
+    user-select: none;
+  }
+  .lang-picker summary::-webkit-details-marker {
+    display: none;
+  }
+  .lang-picker summary:hover,
+  .lang-picker[open] summary {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+  .lang-code {
+    letter-spacing: 0.04em;
+  }
+  .lang-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    z-index: 60;
+    min-width: 11rem;
+    margin: 0;
+    padding: 0.35rem;
+    list-style: none;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+  .lang-menu a {
+    display: block;
+    padding: 0.35rem 0.7rem;
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .lang-menu a:hover {
+    background: var(--accent-soft);
+    text-decoration: none;
+  }
+  .lang-menu a[aria-current="page"] {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  /* In the folded phone menu the list opens in place rather than floating. */
+  @media (max-width: 1000px) {
+    .lang-menu {
+      position: static;
+      box-shadow: none;
+      margin-top: 0.4rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

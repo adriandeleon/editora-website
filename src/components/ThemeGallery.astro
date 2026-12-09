@@ -5,6 +5,11 @@
 // localStorage mechanism as the nav picker. Palettes mirror the eight themes in
 // Layout.astro's global stylesheet, named as the app names them, led by the
 // app's own Editora pair; the app itself ships 25+.
+import { langOf } from "../i18n/locales";
+import { ui, fmt } from "../i18n/ui";
+
+const str = ui(langOf(Astro.url)).themes;
+
 const themes = [
   {
     id: "editora-dark",
@@ -78,7 +83,7 @@ const styleFor = (t: (typeof themes)[number]) =>
           type="button"
           data-theme-set={t.id}
           style={styleFor(t)}
-          aria-label={`Use the ${t.name} theme`}
+          aria-label={fmt(str.use, { name: t.name })}
         >
           <span class="sw-bar">
             <i /> <i /> <i />

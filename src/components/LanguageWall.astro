@@ -8,6 +8,10 @@
 // features by hand. There are more languages than servers because one server
 // can cover several (TypeScript also serves JavaScript, clangd serves C and C++).
 import { lspServerCount, lspServers } from "../lib/editora";
+import { langOf } from "../i18n/locales";
+import { ui, fmt } from "../i18n/ui";
+
+const t = ui(langOf(Astro.url)).languages;
 
 // How each language's chip looks, in the order the chips are shown. A language
 // a server serves that is missing here still gets a plain chip at the end.
@@ -72,26 +76,26 @@ const languages = [
 const previews = [
   "Markdown",
   "Mermaid",
-  "CSV grid",
+  t.previews.csv,
   "PDF",
   "SVG",
   "Graphviz DOT",
   "PlantUML",
   "Typst",
-  "JSON / YAML / TOML tree",
-  "XML tree",
+  t.previews.dataTree,
+  t.previews.xmlTree,
   "OpenAPI",
   "GitHub Actions",
   "Markwhen",
-  "Images",
-  "Hex",
+  t.previews.images,
+  t.previews.hex,
 ];
 ---
 
 <div class="wall">
   <div class="wall-block">
     <h3 class="wall-label">
-      Languages <span class="wall-count">{languages.length}</span>
+      {t.languages} <span class="wall-count">{languages.length}</span>
     </h3>
     <ul class="chips">
       {
@@ -109,15 +113,12 @@ const previews = [
         ))
       }
     </ul>
-    <p class="wall-note">
-      Covered by {lspServerCount} language servers, plus TextMate syntax
-      highlighting for many more.
-    </p>
+    <p class="wall-note">{fmt(t.note, { count: lspServerCount })}</p>
   </div>
 
   <div class="wall-block">
     <h3 class="wall-label">
-      Live previews <span class="wall-count">{previews.length}+</span>
+      {t.previews.heading} <span class="wall-count">{previews.length}+</span>
     </h3>
     <ul class="chips chips-plain">
       {

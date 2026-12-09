@@ -1,0 +1,9 @@
+---
+// The Compare page in each translated language: see src/views/Compare.astro.
+import Compare from "../../views/Compare.astro";
+import { langPaths } from "../../i18n/locales";
+
+export const getStaticPaths = langPaths;
+---
+
+<Compare />

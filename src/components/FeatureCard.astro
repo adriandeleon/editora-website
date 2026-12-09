@@ -4,6 +4,8 @@
 // h2, so the card title is an h3.
 import type { CollectionEntry } from "astro:content";
 import { featureShot } from "../lib/features";
+import { langOf } from "../i18n/locales";
+import { ui } from "../i18n/ui";
 
 interface Props {
   feature: CollectionEntry<"features">;
@@ -11,6 +13,7 @@ interface Props {
 
 const { feature: f } = Astro.props;
 const shot = featureShot(f.id);
+const pill = ui(langOf(Astro.url)).common.pill;
 ---
 
 <a class="card" href={`/features/${f.id}`}>
@@ -27,8 +30,8 @@ const shot = featureShot(f.id);
   }
   <h3>
     {f.data.title}
-    {f.data.alpha && <span class="beta-pill alpha-pill">Alpha</span>}
-    {f.data.beta && <span class="beta-pill">Beta</span>}
+    {f.data.alpha && <span class="beta-pill alpha-pill">{pill.alpha}</span>}
+    {f.data.beta && <span class="beta-pill">{pill.beta}</span>}
   </h3>
   <p set:html={f.data.summary} />
 </a>
