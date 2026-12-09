@@ -5,10 +5,10 @@
 export type NewsItem = { title: string; detail: string };
 
 export const whatsNew: NewsItem[] = [
-  { title: "Vim mode (alpha)", detail: "Vim's modes, operators, text objects, registers, macros and : command line over any keymap, with your vimrc, surround, sneak and several carets." },
-  { title: "Code review in the editor", detail: "Comment on lines and suggest changes in your own files, answer GitHub pull request line comments, mark files viewed, and read a change in the right order." },
-  { title: "Agents you can check", detail: "Set up Claude Code once with editora mcp. Agents propose edits as diffs and ask before running commands, and Revert Turn takes back what they changed." },
-  { title: "More from language servers", detail: "Inline suggestions, a colour picker, paired tags renamed by the server, inlay hints you can write into the code, and one server for several roots." },
-  { title: "Inline breakpoints and a better Debug console", detail: "Stop at the caret's place on a line, open objects in the console, condition exception filters, and attach to remote Delve." },
-  { title: "Dutch and Polish", detail: "The whole interface in Nederlands and Polski, and a keymap picker on first launch." },
+  { title: "The Editora Agent", detail: "A coding agent built in: it reads code through the language server, runs and debugs tests, asks before running anything, and never sends your secrets to the model." },
+  { title: "A first-class AI Agent panel", detail: "Steps as cards, agent changes in the gutter with Keep and Undo, chats in worktrees of their own, and an agent layout that gives the chat the window." },
+  { title: "Spring Boot", detail: "New projects and starters from Initializr, run and debug configurations, a Spring Boot tool window, configuration-file help, and beans on the Project Map." },
+  { title: "Live Collab (beta)", detail: "Edit one project together, each in your own Editora, with the host's language server for everyone. No account and no server of ours." },
+  { title: "Code coverage", detail: "Your tools' LCOV, Cobertura, JaCoCo or Go reports in the gutter, the status bar and the Project Map, and Run Tests with Coverage." },
+  { title: "GitLab, rebase and plugins", detail: "GitLab (alpha) through glab, interactive rebase, GitHub notifications, and plugins (now Beta) that bring languages and decorate files." },
 ];
