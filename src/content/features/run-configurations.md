@@ -32,7 +32,7 @@ Choose a **Type** in **Run: Edit Run Configurations…**:
 - a **C**, **C++**, **Go**, **Rust** or **Dart** program, built the way Debug builds it
 - a **make target**
 
-Every kind but shell and make can be debugged, and a [compound](/docs/debugging/#compounds) starts several configurations together. A Bash script is debugged from its own tab instead.
+Every kind but shell and make can be debugged, and a [compound](/docs/debugging-sessions/#compounds) starts several configurations together. A Bash script is debugged from its own tab instead.
 
 ## Run a step first
 

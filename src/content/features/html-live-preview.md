@@ -16,4 +16,4 @@ See your page in a real browser while you write it: click the globe and the page
 - **Private by default.** The server answers only this machine, each site gets its own address, and hidden files, private keys, credential stores, databases and encrypted files are never served.
 - **Nothing to install.** The server is built into Editora.
 
-**On by default.** Turn it off, or choose the browser, in **Settings → Web → HTML Preview**. See the [HTML live preview guide](/docs/html/#live-preview).
+**On by default.** Turn it off, or choose the browser, in **Settings → Web → HTML Preview**. See the [HTML live preview guide](/docs/html-live-preview/).

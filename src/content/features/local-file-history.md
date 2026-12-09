@@ -29,4 +29,4 @@ Editora keeps earlier versions of your files on this machine, so a bad edit, a l
 
 History follows a file when you rename or move it, and old revisions are pruned by limits you set.
 
-**On by default.** Turn it off in **Settings → Workspace → Local History**. See the [Local History guide](/docs/workspace/#local-file-history).
+**On by default.** Turn it off in **Settings → Workspace → Local History**. See the [Local History guide](/docs/local-history/).

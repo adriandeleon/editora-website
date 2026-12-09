@@ -139,4 +139,4 @@ new and has rough edges, so please report what behaves unlike Vim.
 - When JavaFX falls back to drawing on the CPU, the status bar and Doctor say
   so.
 
-The full list is in [What's New](/whats-new/#0300---2026-12-01).
+The full list is in [What's New](/whats-new/0.30/#0300---2026-12-01).

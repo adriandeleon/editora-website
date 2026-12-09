@@ -32,4 +32,4 @@ or on an Apple Silicon Mac with `brew install --cask adriandeleon/tap/editora`.
 
 [More about debugging](/docs/debugging).
 
-The full list is in [What's New](/whats-new/#0301---2026-12-01).
+The full list is in [What's New](/whats-new/0.30/#0301---2026-12-01).
