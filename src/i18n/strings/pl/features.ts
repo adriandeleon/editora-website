@@ -7,7 +7,7 @@ export default {
     description:
       "Wszystkie funkcje Editory, sterowanego klawiaturą edytora ({total}): polecenia i mapy klawiszy, edycja, serwery języka, uruchamianie i debugowanie, Git, podglądy i Mapa projektu.",
     heading: "Funkcje",
-    lead: 'Wszystko, co potrafi Editora: {total} funkcji w {groups} obszarach. Każda karta otwiera stronę ze szczegółami i linkami do <a href="{docs}">dokumentacji</a>; możesz też obejrzeć je wszystkie w <a href="/screenshots">galerii zrzutów ekranu</a>.',
+    lead: 'Wszystko, co potrafi Editora: {total, plural, one {# funkcja} few {# funkcje} many {# funkcji} other {# funkcji}} w {groups, plural, one {# obszarze} few {# obszarach} many {# obszarach} other {# obszaru}}. Każda karta otwiera stronę ze szczegółami i linkami do <a href="{docs}">dokumentacji</a>; możesz też obejrzeć je wszystkie w <a href="/screenshots">galerii zrzutów ekranu</a>.',
     jumpLabel: "Obszary funkcji",
     projectMap: "Mapa projektu",
   },

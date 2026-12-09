@@ -42,7 +42,7 @@ const groups = commandGroups.map((g) => ({
 >
   <main class="page">
     <h1>{t.heading}</h1>
-    <p class="lead" set:html={fmt(t.lead, { count: commandCount })} />
+    <p class="lead" set:html={fmt(t.lead, { count: commandCount }, lang)} />
 
     <div class="tools">
       <div

@@ -80,6 +80,17 @@ English, so an English string added later shows up rather than silently going
 untranslated. Strings with markup (`<kbd>`, links) are HTML and rendered with
 `set:html`; the strings are ours, not user input.
 
+`fmt()` (`src/i18n/fmt.ts`) fills `{name}` placeholders. Where a number
+changes the words around it, a string uses a plural block instead, as in
+ICU MessageFormat: `{count, plural, one {# языковой сервер} few {# языковых
+сервера} many {# языковых серверов} other {# языкового сервера}}`, with `#`
+for the number. `fmt(s, vars, lang)` picks the form with `Intl.PluralRules`
+for `lang`; an exact `=N` form wins over the category. English and most
+languages don't need these, since their counts are always large; Russian and
+Polish use them for language servers and the features lead. `check:i18n`
+reports a malformed block or one that lacks a form the language uses. Callers
+that pass a count pass the page's `lang` too.
+
 Views and components read the page's language from its URL (`langOf(Astro.url)`)
 and take their strings from `ui(lang)`. Each page's markup lives in one
 component under `src/views/` (`Home.astro`, `Compare.astro`…) rendered by both

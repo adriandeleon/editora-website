@@ -2,8 +2,9 @@
 //
 // - interface strings (src/i18n/strings/<lang>/<section>.ts) against the
 //   English ones: keys a language lacks (shown in English on its pages), keys
-//   English no longer has, and strings whose {placeholders} or HTML tags differ
-//   from the English;
+//   English no longer has, strings whose {placeholders} or HTML tags differ
+//   from the English, and plural blocks ({count, plural, one {…} other {…}},
+//   see src/i18n/fmt.ts) that are malformed or lack a form the language needs;
 // - feature pages (src/content/features-i18n/<lang>/<slug>.md): features a
 //   language lacks (shown in English), translations of features that no longer
 //   exist, and stale ones, whose `source:` is not the SHA-1 (first 12 hex
@@ -47,7 +48,44 @@ const flatten = (o, pre = "", out = new Map()) => {
     for (const [k, v] of Object.entries(o)) flatten(v, pre ? `${pre}.${k}` : k, out);
   return out;
 };
-const placeholders = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
+const { parsePlural } = await load(join(root, "src/i18n/fmt.ts"));
+
+// The plural blocks in a string, and the placeholder names it uses (a plural
+// block's name, the placeholders inside its forms, and plain {name}s).
+function scan(str, names = new Set(), blocks = []) {
+  let i = 0;
+  for (let at = str.indexOf("{"); at >= 0; at = str.indexOf("{", i)) {
+    const p = parsePlural(str, at);
+    if (p) {
+      names.add(p.name);
+      blocks.push(p);
+      for (const f of Object.values(p.forms)) scan(f, names, blocks);
+      i = p.end;
+    } else {
+      const m = /^\{(\w+)\}/.exec(str.slice(at));
+      if (m) names.add(m[1]);
+      else if (/^\{\w+,\s*plural\b/.test(str.slice(at))) blocks.push({ broken: true });
+      i = at + 1;
+    }
+  }
+  return { names, blocks };
+}
+const placeholders = (s) => [...scan(s).names].sort().join(",");
+// What is wrong with a string's plural blocks for `lang`: every form the
+// language's integers use (Intl.PluralRules) must be there, plus `other`.
+function pluralProblems(str, lang) {
+  const needed = new Intl.PluralRules(LANGS[lang].tag).resolvedOptions().pluralCategories;
+  const out = [];
+  for (const b of scan(str).blocks) {
+    if (b.broken) { out.push("a malformed plural block"); continue; }
+    const have = Object.keys(b.forms);
+    const unknown = have.filter((k) => !/^=\d+$/.test(k) && !needed.includes(k));
+    const lacking = needed.filter((k) => !have.includes(k));
+    if (unknown.length) out.push(`{${b.name}} has forms ${lang} does not use: ${unknown.join(", ")}`);
+    if (lacking.length) out.push(`{${b.name}} lacks the forms ${lacking.join(", ")}`);
+  }
+  return out;
+}
 // Placeholders a translation may write out itself instead (their comments in
 // src/i18n/strings/en/ say so): the benchmark machine's English name.
 const OPTIONAL = { "speed.asOf": ["machine"], "speed.asOfStale": ["machine"] };
@@ -83,7 +121,7 @@ const features = new Map(
 
 for (const lang of langs) {
   console.log(`${lang} (${LANGS[lang].name})`);
-  const missing = [], extra = [], mismatched = [];
+  const missing = [], extra = [], mismatched = [], plurals = [];
   let have = 0;
   for (const s of sections) {
     const file = join(stringsDir, lang, `${s}.ts`);
@@ -97,6 +135,7 @@ for (const lang of langs) {
         const drop = OPTIONAL[`${s}.${k}`] ?? [];
         if (without(placeholders(t), drop) !== without(placeholders(v), drop)) mismatched.push(`${s}.${k}: placeholders {${placeholders(t)}} vs English {${placeholders(v)}}`);
         else if (tags(t) !== tags(v)) mismatched.push(`${s}.${k}: HTML tags [${tags(t)}] vs English [${tags(v)}]`);
+        for (const pr of pluralProblems(t, lang)) plurals.push(`${s}.${k}: ${pr}`);
       }
     }
     for (const k of tr.keys()) if (!en.has(k)) extra.push(`${s}.${k}`);
@@ -105,6 +144,7 @@ for (const lang of langs) {
   report(lang, "missing strings (shown in English)", missing);
   report(lang, "strings English no longer has", extra);
   report(lang, "strings that differ from the English in placeholders or markup", mismatched);
+  report(lang, "plural blocks to fix", plurals);
 
   const dir = join(root, "src/content/features-i18n", lang);
   const done = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3)) : [];

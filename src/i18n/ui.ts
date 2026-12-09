@@ -3,7 +3,7 @@
 // src/i18n/strings/<lang>/<section>.ts with the same keys; any key it lacks
 // falls back to English, and `npm run check:i18n` lists the missing and the
 // leftover keys. Strings may hold HTML (<kbd>, <strong>, links) and {name}
-// placeholders, filled in by fmt().
+// placeholders, filled in by fmt() (src/i18n/fmt.ts), which also picks plural forms.
 import en from "./strings/en";
 import { DEFAULT_LANG, LOCALES, type Lang } from "./locales";
 
@@ -47,9 +47,4 @@ export const ui = (lang: Lang): UI => dicts.get(lang) ?? en;
 /** The raw translation sections, for scripts/check-i18n. */
 export const translationModules = modules;
 
-/**
- * Fills {name} placeholders: fmt("{n} features", { n: 67 }) → "67 features".
- * An unknown placeholder is left as is, so a typo shows on the page.
- */
-export const fmt = (s: string, vars: Record<string, string | number>) =>
-  s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+export { fmt } from "./fmt";

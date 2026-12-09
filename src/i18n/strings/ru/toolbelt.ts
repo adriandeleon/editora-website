@@ -6,7 +6,7 @@ export default {
     git: "Контроль версий, blame, сравнение",
     gh: "Pull request, задачи, запуски CI",
     ripgrep: "Более быстрый поиск в файлах",
-    languageServers: "Языковые серверы: {count}",
+    languageServers: "{count, plural, one {# языковой сервер} few {# языковых сервера} many {# языковых серверов} other {# языкового сервера}}",
     languageServersNote: "Автодополнение, диагностика",
     debugAdapters: "Адаптеры отладки",
     debugAdaptersNote: "Java, Python, JS/TS, Go, Rust, C/C++, C# и другие",

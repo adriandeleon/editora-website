@@ -53,7 +53,7 @@ const rows = [
   r.keybindings,
   r.commands,
   r.modes,
-  { ...r.languages, editora: fmt(r.languages.editora, { count: lspServerCount }) },
+  { ...r.languages, editora: fmt(r.languages.editora, { count: lspServerCount }, lang) },
   r.debugging,
   r.account,
   r.extensibility,

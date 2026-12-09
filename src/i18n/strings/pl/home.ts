@@ -34,7 +34,7 @@ export default {
       },
       ide: {
         title: "Pełne IDE bez balastu",
-        body: "{count} serwerów języka i debugowanie krokowe (każde startuje, gdy tylko zainstalujesz jego narzędzie), git i GitHub, uruchamianie i testy, wszystko w jednej aplikacji, która pozostaje responsywna nawet przy ogromnych plikach. Nie wymaga konta ani subskrypcji i nie wysyła telemetrii.",
+        body: "{count, plural, one {# serwer języka} few {# serwery języka} many {# serwerów języka} other {# serwera języka}} i debugowanie krokowe (każde startuje, gdy tylko zainstalujesz jego narzędzie), git i GitHub, uruchamianie i testy, wszystko w jednej aplikacji, która pozostaje responsywna nawet przy ogromnych plikach. Nie wymaga konta ani subskrypcji i nie wysyła telemetrii.",
       },
       previews: {
         title: "Podgląd wszystkiego",
@@ -99,7 +99,7 @@ export default {
   },
   languages: {
     heading: "Działa z twoim stosem",
-    lead: "Podświetlanie składni dla dziesiątek języków oraz uzupełnianie, przechodzenie do definicji i diagnostyka dzięki {count} serwerom języka. Podglądy na żywo obejmują formaty, które czytasz najczęściej.",
+    lead: "Podświetlanie składni dla dziesiątek języków oraz uzupełnianie, przechodzenie do definicji i diagnostyka dzięki {count, plural, one {# serwerowi języka} few {# serwerom języka} many {# serwerom języka} other {# serwera języka}}. Podglądy na żywo obejmują formaty, które czytasz najczęściej.",
   },
   keymaps: {
     heading: "Twoja mapa klawiszy, twoje skróty",

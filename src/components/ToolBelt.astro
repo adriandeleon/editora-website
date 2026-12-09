@@ -25,7 +25,7 @@ const tools = [
   { name: "git", note: t.tools.git },
   { name: "gh", note: t.tools.gh },
   { name: "ripgrep", note: t.tools.ripgrep },
-  { name: fmt(t.tools.languageServers, { count: lspServerCount }), note: t.tools.languageServersNote },
+  { name: fmt(t.tools.languageServers, { count: lspServerCount }, lang), note: t.tools.languageServersNote },
   { name: t.tools.debugAdapters, note: t.tools.debugAdaptersNote },
   { name: "mmdc", note: t.tools.mmdc },
   { name: "dot / plantuml", note: t.tools.diagrams },

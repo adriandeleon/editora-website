@@ -113,8 +113,8 @@ const rowClass = (r: Row) =>
             <section class="km-panel" id={`panel-${km.id}`}>
               <p class="km-count">
                 <strong>{km.name}</strong>:{" "}
-                <span class="pc">{fmt(t.pcCount, { count: km.pcCount })}</span>
-                <span class="mac">{fmt(t.macCount, { count: km.macCount })}</span>
+                <span class="pc">{fmt(t.pcCount, { count: km.pcCount }, lang)}</span>
+                <span class="mac">{fmt(t.macCount, { count: km.macCount }, lang)}</span>
               </p>
               <div class="columns">
                 {km.groups.map((g) => (

@@ -28,7 +28,7 @@ export default {
     how: "Układ domyślny",
     tag: "Wszystko",
     blurb:
-      "Cały interfejs: git i GitHub, narzędzia budowania i podglądy na żywo od razu, a do tego {count} serwerów języka i debugowanie krokowe, gdy tylko zainstalujesz ich narzędzia.",
+      "Cały interfejs: git i GitHub, narzędzia budowania i podglądy na żywo od razu, a do tego {count, plural, one {# serwer języka} few {# serwery języka} many {# serwerów języka} other {# serwera języka}} i debugowanie krokowe, gdy tylko zainstalujesz ich narzędzia.",
     shows: ["Okna narzędzi", "Margines + minimapa", "Wszystkie funkcje dostępne"],
   },
   detail: "{name}: zobacz szczegóły trybu",

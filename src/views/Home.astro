@@ -168,7 +168,7 @@ const scriptStrings = {
             <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2" />
           </svg>
           <h3>{t.why.pillars.ide.title}</h3>
-          <p set:html={fmt(t.why.pillars.ide.body, { count: lspServerCount })} />
+          <p set:html={fmt(t.why.pillars.ide.body, { count: lspServerCount }, lang)} />
         </div>
         <div class="pillar">
           <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -249,7 +249,7 @@ const scriptStrings = {
     <section id="features" class="section">
       <div class="features-head">
         <h2>{t.features.heading}</h2>
-        <a class="features-all" href="/features" set:html={fmt(t.features.all, { count: featureTotal })} />
+        <a class="features-all" href="/features" set:html={fmt(t.features.all, { count: featureTotal }, lang)} />
       </div>
       <p class="section-lead" set:html={t.features.lead} />
       <div class="grid">
@@ -273,7 +273,7 @@ const scriptStrings = {
 
     <section id="languages" class="section">
       <h2>{t.languages.heading}</h2>
-      <p class="section-lead">{fmt(t.languages.lead, { count: lspServerCount })}</p>
+      <p class="section-lead">{fmt(t.languages.lead, { count: lspServerCount }, lang)}</p>
       <LanguageWall />
     </section>
 

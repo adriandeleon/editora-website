@@ -16,11 +16,11 @@ const sections = await gallerySections(lang);
 const total = sections.reduce((n, s) => n + s.shots.length, 0);
 ---
 
-<Layout title={t.title} description={fmt(t.description, { total })}>
+<Layout title={t.title} description={fmt(t.description, { total }, lang)}>
   <main class="sg">
     <header class="sg-head">
       <h1>{t.heading}</h1>
-      <p class="sg-lead" set:html={fmt(t.lead, { total })} />
+      <p class="sg-lead" set:html={fmt(t.lead, { total }, lang)} />
       <nav class="sg-jump" aria-label={t.jump}>
         {
           sections.map((s) => (

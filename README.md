@@ -78,10 +78,12 @@ the per-command pages are English only, and translated pages link to them in Eng
   at the reader's language.
 
 `npm run check:i18n` reports what is out of date: strings a language lacks or English no longer has, strings
-whose `{placeholders}` or HTML differ from the English, feature pages not translated, and translations whose
+whose `{placeholders}` or HTML differ from the English, plural blocks lacking a form, feature pages not translated, and translations whose
 English page has changed since (`--lang de` for one language, `--strict` to fail on any). After changing an
 English string or regenerating the feature pages, retranslate what it lists and set each retranslated page's
-`source:` to `sha1sum src/content/features/<slug>.md | cut -c1-12`. Use the app's own terms for menus, settings,
+`source:` to `sha1sum src/content/features/<slug>.md | cut -c1-12`. Where a number changes the words around it
+(Russian, Polish), write a plural block, `{count, plural, one {…} few {…} many {…} other {…}}` with `#` for the
+number (see `src/i18n/fmt.ts`), and pass the page's `lang` to `fmt()`. Use the app's own terms for menus, settings,
 tool windows and commands: look them up in Editora's `messages_<lang>.properties`.
 
 To add a language: add it to `LANGS` in `src/i18n/locales.ts`, add `src/i18n/strings/<code>/` and

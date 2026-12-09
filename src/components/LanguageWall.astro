@@ -11,7 +11,8 @@ import { lspServerCount, lspServers } from "../lib/editora";
 import { langOf } from "../i18n/locales";
 import { ui, fmt } from "../i18n/ui";
 
-const t = ui(langOf(Astro.url)).languages;
+const lang = langOf(Astro.url);
+const t = ui(lang).languages;
 
 // How each language's chip looks, in the order the chips are shown. A language
 // a server serves that is missing here still gets a plain chip at the end.
@@ -113,7 +114,7 @@ const previews = [
         ))
       }
     </ul>
-    <p class="wall-note">{fmt(t.note, { count: lspServerCount })}</p>
+    <p class="wall-note">{fmt(t.note, { count: lspServerCount }, lang)}</p>
   </div>
 
   <div class="wall-block">

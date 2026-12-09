@@ -43,7 +43,7 @@ const modes = [
     id: "full",
     href: "/features/full-ide",
     ...t.full,
-    blurb: fmt(t.full.blurb, { count: lspServerCount }),
+    blurb: fmt(t.full.blurb, { count: lspServerCount }, lang),
   },
 ];
 ---

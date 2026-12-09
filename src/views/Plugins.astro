@@ -21,7 +21,7 @@ const plugins = await loadPlugins();
 <Layout title={t.title} description={t.description} ogImage="og/plugins.png">
   <main class="page">
     <h1>{t.heading}</h1>
-    <p class="lead" set:html={fmt(t.lead, { count: plugins.length })} />
+    <p class="lead" set:html={fmt(t.lead, { count: plugins.length }, lang)} />
 
     <div class="install">
       <h2>{t.installing}</h2>

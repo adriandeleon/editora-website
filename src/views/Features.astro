@@ -18,7 +18,7 @@ const total = groups.reduce((n, g) => n + g.items.length, 0);
 
 <Layout
   title={t.title}
-  description={fmt(t.description, { total })}
+  description={fmt(t.description, { total }, lang)}
   ogImage="og/features.png"
 >
   <main class="features-page">
@@ -26,7 +26,7 @@ const total = groups.reduce((n, g) => n + g.items.length, 0);
       <h1>{t.heading}</h1>
       <p
         class="fp-lead"
-        set:html={fmt(t.lead, { total, groups: groups.length, docs: `${docsBase}/` })}
+        set:html={fmt(t.lead, { total, groups: groups.length, docs: `${docsBase}/` }, lang)}
       />
       <nav class="fp-jump" aria-label={t.jumpLabel}>
         <a href="#project-map">{t.projectMap}</a>

@@ -86,7 +86,7 @@ export default {
       },
       languages: {
         what: "Obsługa języków",
-        editora: "{count} serwerów języka, wykrywanych w PATH lub instalowanych przez Editorę z Ustawień",
+        editora: "{count, plural, one {# serwer języka} few {# serwery języka} many {# serwerów języka} other {# serwera języka}}: wykrywanie w PATH lub instalacja przez Editorę z Ustawień",
         others:
           "Sklep z rozszerzeniami VS Code jest dużo większy. Narzędzia IntelliJ dla Javy i Kotlina sięgają głębiej niż cokolwiek tutaj",
       },
