@@ -58,9 +58,13 @@ A server or tool that Editora installs at the release it is tested with gets an
 
 ## A language server starts but does nothing
 
-The status bar shows an **LSP: \<server\>** segment and a loading bar while a
-server initializes. If it never settles, restart servers with *LSP: Restart
-Language Servers* (`lsp.restartServers`). For Java specifically, a stale `jdtls` process from a
+The status bar shows an **LSP: \<server\>** segment, with what the server is
+doing (**· starting**, **· working**, **· indexing**, **· not responding**, **· stopped**), and a
+loading bar while it initializes. **· indexing** is normal after Clean Java Workspace or on a first
+open: a large Java project can take several minutes to index, and searches and references wait for it. *LSP: Show Server Log…* (`lsp.showServerLog`)
+shows what it said, which usually names the problem. If it never settles,
+restart it with *LSP: Restart Server…* (`lsp.restartServer`), or every server
+with *LSP: Restart Language Servers* (`lsp.restartServers`). For Java specifically, a stale `jdtls` process from a
 previous run can hold its workspace lock; the loading bar clearing is the sign
 the handshake completed. A server that starts but then fails its requests is
 announced in the status bar (`lemminx-maven: internal error on hover — see the
@@ -70,8 +74,8 @@ the Maven `pom.xml` server whose folder is missing jars is reported as
 *incomplete* in Settings → LSP and Doctor, and its **Install…** repairs it.
 
 A server whose requests time out twice in a row is reported once, with its
-name: *Not responding: its requests time out. Run “Restart Language Servers” to
-start it again.* When it answers again, the status bar says *Responding again*.
+name: *Not responding: its requests time out. Run “Restart Server…” to start it
+again.* When it answers again, the status bar says *Responding again*.
 Timeouts do not count while the server is busy: while jdtls is still importing
 a project, or while a server reports work in progress. Requests sent before
 the server finished starting do not count either.
@@ -85,7 +89,7 @@ before it answered*, or *Format failed:* with the server's own error.
 
 ## Java shows errors on every import, or a server never starts
 
-In a folder you have not [trusted](/docs/workspace#trusted-folders), language
+In a folder you have not [trusted](/docs/trusted-folders), language
 servers that would run the project's build to load it are held back. Java's
 jdtls starts without the Maven or Gradle build, so the project's dependencies
 and other modules don't resolve; the Kotlin, Scala, Rust, Ruby, C# and Clojure
@@ -103,7 +107,7 @@ vscode-langservers-extracted installed with npm on its own, such as
 so does Doctor's HTML row: click **Update** on either, or **Install…** on the
 HTML card in Settings → LSP, to install Editora's own copy, and leave the HTML
 command blank so it is used. See
-[Installing it](/docs/html#installing-it).
+[Installing it](/docs/html-language-server#installing-it).
 
 ## Language servers run the wrong Node.js
 
@@ -176,7 +180,7 @@ on disk may stop reaching the server. Editora cannot pass watch options to
 Or raise the system's limit, for example with
 `sudo sysctl fs.inotify.max_user_watches=524288`, and put
 `fs.inotify.max_user_watches=524288` in a file under `/etc/sysctl.d/` to keep
-it. Then run **Restart Language Servers**.
+it. Then run **LSP: Restart Language Servers**.
 
 ## Python imports show as errors
 

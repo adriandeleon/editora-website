@@ -16,7 +16,7 @@ document checkpoints, captured roughly one per typing burst. The tool window
 lists them; the keyboard-driven **popup** (`undoHistory.jump`, `M-g v`) shows the
 same checkpoints as a filterable list with a caret-line preview and capture time.
 Either way, picking one jumps back as a single undoable restore. It's
-finer-grained than the save-based [Local History](/docs/workspace#local-file-history),
+finer-grained than the save-based [Local History](/docs/local-history),
 session-only, and disabled for very large files. See the
 [Undo History guide](/docs/undo-history).
 

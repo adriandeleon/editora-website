@@ -61,7 +61,7 @@ chmod +x Editora-<version>-linux-x64.AppImage
 ./Editora-<version>-linux-x64.AppImage
 
 # Tarball (x64 or arm64): adds an `editora` command and a menu entry
-tar xzf Editora-<version>-linux-x64.tar.gz && cd editora-x64
+tar xzf Editora-<version>-linux-x64.tar.gz && cd editora-x86_64
 ./install.sh          # per-user  -> ~/.local/editora  (+ ~/.local/bin/editora)
 sudo ./install.sh     # system    -> /opt/editora       (+ /usr/local/bin/editora)
 ./install.sh --uninstall   # remove it again
@@ -69,11 +69,11 @@ sudo ./install.sh     # system    -> /opt/editora       (+ /usr/local/bin/editor
 
 The tarball also runs in place without installing: `./Editora/bin/Editora`
 from the extracted folder. For arm64, use `linux-arm64` in the file name and
-`cd editora-arm64`.
+`cd editora-aarch64`.
 
 The `.deb` also adds a second menu entry, *Editora Expert Mode*, which opens a
 file in one window with minimal chrome (see
-[focus modes](/docs/workspace#focus-modes)), and makes it the system-wide
+[focus modes](/docs/workspace-layout#focus-modes)), and makes it the system-wide
 default for text and source files. Your own per-user choice still wins, and the
 previous defaults are put back when you uninstall the package. See the
 [command-line reference](/docs/cli) for where the launcher lives in each
@@ -82,8 +82,9 @@ package.
 ### Package managers
 
 A package manager downloads Editora, checks the download for you and installs
-new releases with your other updates. Editora's own update check only tells you
-a newer version exists, so the package manager does the updating.
+new releases with your other updates. Editora's own update check tells you a
+newer version exists, and **Update Editora** shows the package manager's
+command; the package manager does the updating.
 
 **Homebrew (Mac with Apple Silicon).** Editora is a cask in its own tap. Intel
 Macs use the `macos-x64` `.dmg` above.
@@ -120,7 +121,7 @@ Then:
 
 ```bash
 sudo apt install editora      # install
-sudo apt upgrade              # update it along with everything else
+sudo apt update && sudo apt install --only-upgrade editora   # update it
 sudo apt remove editora       # remove it
 ```
 
@@ -209,8 +210,19 @@ Use the name of the file you downloaded; the command is the same for the
 ### Updating and removing
 
 Editora checks for a newer release at most once a day, and the status bar then
-shows **Update: X.Y.Z**; click it to open the download page. Editora does not
-update itself: download the new package and install it the same way.
+shows **Update: X.Y.Z**. Click it, or **Update available** in About, or run
+**Help → Update Editora** (`help.updateEditora`), to see the release notes and how to
+update this copy of Editora. **Help → Check for Updates** asks at once, and opens
+the same panel when it finds a newer release. Editora tells how it was installed (Homebrew, the
+`.dmg`, the `.msi`, the apt repository, a `.deb`, an `.rpm`, the AppImage, a
+tarball or a jar) and shows the matching row of the table below:
+
+- **For a package manager,** the command, with **Copy Command**.
+- **For a download,** a **Download** button for the file made for your system
+  and processor.
+
+Editora doesn't install anything or run the command for you, and it never
+replaces files a package manager owns.
 
 | Package | Update | Remove |
 | --- | --- | --- |
@@ -218,7 +230,7 @@ update itself: download the new package and install it the same way.
 | Homebrew cask | `brew upgrade --cask editora` | `brew uninstall --cask editora` (`~/.editora/` stays) |
 | Windows `.msi` | Run the new `.msi`; it replaces the installed version | In Windows Settings, **Apps → Installed apps**, then Editora's **Uninstall** |
 | `.deb` | `sudo apt install ./Editora-<version>-linux-x64.deb` | `sudo apt remove editora` |
-| apt repository | `sudo apt upgrade` | `sudo apt remove editora` |
+| apt repository | `sudo apt update && sudo apt install --only-upgrade editora` | `sudo apt remove editora` |
 | `.rpm` | `sudo dnf install ./Editora-<version>-linux-x64.rpm` | `sudo dnf remove editora` |
 | `.AppImage` | Replace the file with the new one | Delete the file |
 | `.tar.gz` | Extract the new tarball and run its `./install.sh` (with `sudo` for a system install) | `./install.sh --uninstall` (with `sudo` for a system install) |
@@ -376,12 +388,12 @@ whose language server is missing shows a banner that offers to install it. Run
 *View: Doctor* to see what was found; see
 [Doctor](/docs/doctor).
 
-In a folder you have not [trusted](/docs/workspace#trusted-folders), a language
+In a folder you have not [trusted](/docs/trusted-folders), a language
 server that would have to run the project's build to load it waits: Java starts
 without its Maven or Gradle build, and the Kotlin, Scala, Rust, Ruby, C# and
 Clojure servers start once you click **Trust Folder**.
 
 Projects, the **[HTTP client](/docs/http-client)**,
-**[HTML preview](/docs/html#live-preview)**, and
+**[HTML preview](/docs/html-live-preview)**, and
 **[Personal notes](/docs/bookmarks-notes)** are on from the start and need
 nothing else.

@@ -19,4 +19,4 @@ It suits people who drive the editor from the keyboard and want the room back wi
 
 The other three ways to run the editor are [Zen mode](/features/zen-mode/), [Simple UI mode](/features/simple-ui-mode/), and the [full IDE](/features/full-ide/).
 
-See the [Focus modes guide](/docs/workspace/#focus-modes).
+See the [Focus modes guide](/docs/workspace-layout/#focus-modes).

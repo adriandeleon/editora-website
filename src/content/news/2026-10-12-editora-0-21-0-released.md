@@ -64,7 +64,7 @@ every window.
 Several ways Local History could lose revisions without saying so are fixed,
 among them a second Editora process deleting the first one's revision content
 after it exited. Export Configuration no longer includes the text of every
-file revision. See [Local History](/docs/workspace#local-file-history).
+file revision. See [Local History](/docs/local-history).
 
 ## Git
 

@@ -2,13 +2,15 @@
 title: "PowerShell"
 description: "PowerShell code intelligence and debugging with PowerShell Editor Services."
 category: Languages
-order: 15
+order: 17
 ---
 
 PowerShell gets code intelligence and debugging from PowerShell Editor Services
 (PSES), the engine of VS Code's PowerShell extension, which runs on `pwsh`
 (PowerShell 7). Editora doesn't install either; see
 [Installing PSES](#installing-pses).
+
+![shelf.ps1 in the editor, with its param block and the list of items, and the Structure panel listing the Invoke-Checkout, ConvertTo-Quantity and Invoke-Restock functions](/screenshots/docs/lang-powershell.png "A PowerShell script and its outline in the Structure panel.")
 
 ## Language server
 

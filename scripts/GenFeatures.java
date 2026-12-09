@@ -263,7 +263,7 @@ The command palette finds anything you can name, but it is hard to browse. The m
 - **On macOS** the menus sit in the system menu bar.
 - **Hide it** with **View: Toggle Menu Bar**. It hides itself in Zen and Expert mode, and [Simple mode](/features/simple-ui-mode/) keeps a reduced menu bar, because a first-time user is the person most likely to browse.
 
-**On by default.** Turn it off in **Settings → Interface → Window chrome**. See the [Workspace guide](/docs/workspace/#window-chrome).
+**On by default.** Turn it off in **Settings → Interface → Window chrome**. See the [Workspace guide](/docs/workspace-layout/#window-chrome).
 """),
     new Feature("snippets", ED, 1, false,
         "Snippets",
@@ -684,7 +684,7 @@ Choose a **Type** in **Run: Edit Run Configurations…**:
 - a **C**, **C++**, **Go**, **Rust** or **Dart** program, built the way Debug builds it
 - a **make target**
 
-Every kind but shell and make can be debugged, and a [compound](/docs/debugging/#compounds) starts several configurations together. A Bash script is debugged from its own tab instead.
+Every kind but shell and make can be debugged, and a [compound](/docs/debugging-sessions/#compounds) starts several configurations together. A Bash script is debugged from its own tab instead.
 
 ## Run a step first
 
@@ -1137,7 +1137,7 @@ See your page in a real browser while you write it: click the globe and the page
 - **Private by default.** The server answers only this machine, each site gets its own address, and hidden files, private keys, credential stores, databases and encrypted files are never served.
 - **Nothing to install.** The server is built into Editora.
 
-**On by default.** Turn it off, or choose the browser, in **Settings → Web → HTML Preview**. See the [HTML live preview guide](/docs/html/#live-preview).
+**On by default.** Turn it off, or choose the browser, in **Settings → Web → HTML Preview**. See the [HTML live preview guide](/docs/html-live-preview/).
 """),
     new Feature("project-map", WF, 0, false,
         "Project Map",
@@ -1271,7 +1271,7 @@ A folder's **New ▸** submenu offers about sixty file types, grouped by family,
 - **The type you meant**: `notes.json` under Text File gives you JSON, not `notes.json.txt`.
 - **Safe**: an existing file is never overwritten.
 
-See the [Build tools guide](/docs/build-tools/#new-maven-project).
+See the [Maven guide](/docs/maven/#new-maven-project).
 """),
     new Feature("editor-groups", WF, 3, false,
         "Editor groups",
@@ -1291,7 +1291,7 @@ Put two or more files side by side, each group with its own tabs, so a header si
 
 All five commands are in the palette and can be bound to keys. To see two parts of the *same* file, **View: Split Editor — Side by Side** (`C-x 3` in the Emacs keymap) splits one file into two views, and it combines with groups.
 
-See the [Editor groups guide](/docs/workspace/#editor-groups-two-files-at-once).
+See the [Editor groups guide](/docs/workspace-layout/#editor-groups-two-files-at-once).
 """),
     new Feature("bookmarks-notes", WF, 4, false,
         "Bookmarks & notes",
@@ -1496,7 +1496,7 @@ Editora keeps earlier versions of your files on this machine, so a bad edit, a l
 
 History follows a file when you rename or move it, and old revisions are pruned by limits you set.
 
-**On by default.** Turn it off in **Settings → Workspace → Local History**. See the [Local History guide](/docs/workspace/#local-file-history).
+**On by default.** Turn it off in **Settings → Workspace → Local History**. See the [Local History guide](/docs/local-history/).
 """),
     new Feature("todo-highlighting", WF, 10, false,
         "TODO highlighting",
@@ -1731,7 +1731,7 @@ Nothing is switched off. Language servers, Git, and every command and keybinding
 
 The other three ways to run the editor are [Expert mode](/features/expert-mode/), [Simple UI mode](/features/simple-ui-mode/), and the [full IDE](/features/full-ide/).
 
-See the [Focus modes guide](/docs/workspace/#focus-modes).
+See the [Focus modes guide](/docs/workspace-layout/#focus-modes).
 """),
     new Feature("expert-mode", CE, 4, false,
         "Expert mode",
@@ -1749,7 +1749,7 @@ It suits people who drive the editor from the keyboard and want the room back wi
 
 The other three ways to run the editor are [Zen mode](/features/zen-mode/), [Simple UI mode](/features/simple-ui-mode/), and the [full IDE](/features/full-ide/).
 
-See the [Focus modes guide](/docs/workspace/#focus-modes).
+See the [Focus modes guide](/docs/workspace-layout/#focus-modes).
 """),
     new Feature("simple-ui-mode", CE, 5, false,
         "Simple UI mode",
@@ -1768,7 +1768,7 @@ Toggle it with **View: Toggle Simple UI Mode** in the palette, the toolbar butto
 
 The other three ways to run the editor are [Zen mode](/features/zen-mode/), [Expert mode](/features/expert-mode/) and the [full IDE](/features/full-ide/).
 
-**Off by default.** Turn it on in **Settings → Interface → Modes**. See the [Focus modes guide](/docs/workspace/#focus-modes).
+**Off by default.** Turn it on in **Settings → Interface → Modes**. See the [Focus modes guide](/docs/workspace-layout/#focus-modes).
 """),
     new Feature("full-ide", CE, 6, false,
         "Full IDE",
@@ -1784,7 +1784,7 @@ Some features work as soon as you open a folder, and some wait for their tool or
 
 Every piece of the interface can be shown or hidden on its own from the **View** menu or **Settings → Interface**. For a whole-window change, use one of the other three ways to run the editor: [Zen mode](/features/zen-mode/) and [Expert mode](/features/expert-mode/) hide parts of the interface and leave every feature running, and [Simple UI mode](/features/simple-ui-mode/) hides more and also switches the heavier features off.
 
-See the [Window chrome guide](/docs/workspace/#window-chrome).
+See the [Window chrome guide](/docs/workspace-layout/#window-chrome).
 """),
     new Feature("localized-ui", CE, 7, false,
         "Localized UI",
