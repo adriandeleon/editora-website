@@ -3,11 +3,9 @@ title: "Archivos remotos (SFTP)"
 summary: "Edita archivos en un host remoto por SSH/SFTP, cada carpeta remota como un proyecto en su propia ventana, y ejecuta Git, compilaciones, pruebas, servidores de lenguaje y depuradores en el host, en un contenedor o en una distribución de WSL."
 description: "Edita una carpeta remota por SSH y SFTP como un proyecto, y ejecuta Git, compilaciones, pruebas, servidores de lenguaje y depuradores en el host, en un contenedor o en WSL."
 alt: "El formulario Conectar a SFTP con los campos de host, puerto, usuario, autenticación, archivo de clave y ruta"
-source: "9136fd8daebf"
+source: "c47647d0736e"
 ---
 
----
----
 Abre una carpeta en un servidor y trabaja en ella como si estuviera en tu máquina: Editora edita los archivos por SSH y ejecuta tus herramientas en el host, así que no hay que copiar nada de un lado a otro.
 
 ## Conéctate

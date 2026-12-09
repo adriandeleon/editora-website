@@ -3,11 +3,9 @@ title: "Gruppi di editor"
 summary: "Dividi l’editor in gruppi indipendenti, ciascuno con le sue schede, per vedere due file insieme, annida le divisioni, trascina una scheda da un gruppo all’altro e ritrova l’intera disposizione all’avvio successivo."
 description: "Dividi l’editor in gruppi con le loro schede, annida le divisioni, trascina le schede tra i gruppi e ritrova la stessa disposizione all’avvio successivo."
 alt: "Due gruppi di editor affiancati: un file CSV a sinistra e un file Markdown a destra"
-source: "7525760ce130"
+source: "c10c2ceaec59"
 ---
 
----
----
 Metti due o più file uno accanto all’altro, ogni gruppo con le sue schede, così un header sta accanto alla sua implementazione o un test accanto a ciò che verifica.
 
 - **Dividi** con **Vista: dividi il gruppo editor a destra** o **Vista: dividi il gruppo editor in basso**, che spostano il file corrente in un nuovo gruppo.

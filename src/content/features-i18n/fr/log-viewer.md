@@ -3,11 +3,9 @@ title: "Visionneuse de journaux serveur"
 summary: "Ouvrez un fichier journal, un journal <code>.gz</code> ou un flux en direct depuis Docker, Kubernetes, journald ou SSH : niveaux colorés, Suivre, filtres par niveau, motif et heure, résumé, et journaux fusionnés par ordre chronologique."
 description: "Un mode journal avec niveaux colorés, Suivre, filtres par niveau, motif et heure, résumés, journaux fusionnés et flux en direct depuis Docker, Kubernetes ou SSH."
 alt: "Un fichier .log en mode Affichage avec les niveaux colorés, une zone de filtre et la trace de pile d’une erreur mise en évidence"
-source: "7fa64aafbb58"
+source: "56fe1f16c5e4"
 ---
 
----
----
 Editora lit les journaux serveur comme des entrées, pas comme des lignes : chaque niveau a sa couleur, les nouvelles lignes arrivent au fil de leur écriture, et des filtres réduisent un long journal à la partie qui compte. Les fichiers `.log` s’ouvrent ainsi, tout comme les journaux après rotation, `catalina.out`, `syslog` et les fichiers dont le contenu ressemble à un journal.
 
 ## Le lire

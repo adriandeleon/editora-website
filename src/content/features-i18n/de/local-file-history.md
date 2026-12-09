@@ -3,11 +3,9 @@ title: "Lokaler Verlauf"
 summary: "Schnappschüsse Ihrer Dateien über die Zeit, erstellt beim Speichern, automatischen Speichern und vor einem Neuladen von außen, sodass Sie eine frühere Version vergleichen oder wiederherstellen können, ganz ohne Git."
 description: "Schnappschüsse Ihrer Dateien beim Speichern, automatischen Speichern und Neuladen von außen, zum Vergleichen und Wiederherstellen, mit Labels und Wiederherstellung gelöschter Dateien. Ohne Git."
 alt: "Das Fenster Lokaler Verlauf: die gespeicherten Versionen einer Java-Datei, eine davon mit dem aktuellen Text verglichen"
-source: "f29229a993b6"
+source: "d3869b40c77c"
 ---
 
----
----
 Editora bewahrt frühere Versionen Ihrer Dateien auf diesem Rechner auf, sodass sich eine missglückte Änderung, ein verlorener Nachmittag oder ein versehentliches Löschen rückgängig machen lässt, selbst in einem Ordner, der nicht unter Git steht.
 
 ## Was aufbewahrt wird

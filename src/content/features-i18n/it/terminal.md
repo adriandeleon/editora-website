@@ -3,11 +3,9 @@ title: "Terminale"
 summary: "Shell in un pannello Terminale, su questo computer o dove viene eseguito il progetto: un host SSH, un container o WSL. Integrazione con la shell, ricerca e percorsi cliccabili."
 description: "Shell in un pannello Terminale, su questo computer, un host SSH, un container o WSL, con integrazione con la shell, ricerca e percorsi cliccabili."
 alt: "Il pannello Terminale sotto un file Java, con una scheda di shell locale che mostra un grafo di git log nella cartella del progetto"
-source: "30d2eea6d125"
+source: "515a74149649"
 ---
 
----
----
 Il pannello **Terminale** esegue shell dentro Editora, una per scheda, sotto l’editor. Si apre con `M-0` nella mappatura Emacs, ``Ctrl+` `` nelle mappature CUA, Sublime Text e VS Code e `Alt+F12` in quella di IntelliJ IDEA (`Option+F12` su macOS), e **Apri terminale qui** su una scheda, su una cartella nell’albero Progetto o nel percorso di navigazione avvia una shell in quella cartella. Un terminale con il focus si prende la tastiera, così `Ctrl+C`, `Escape` e le scorciatoie della tua shell funzionano come in qualsiasi terminale, e `Shift+Escape` torna all’editor.
 
 - **Dove viene eseguito il progetto.** Il terminale di un [progetto remoto](/features/remote-sftp/) è una shell sul suo host SSH, e una cartella i cui strumenti vengono eseguiti in un dev container o in una distribuzione WSL ottiene una shell lì dentro. L’etichetta di ogni scheda indica dove viene eseguita la sua shell. Quando una connessione cade, l’output resta sotto un banner **Riconnetti**.

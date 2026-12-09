@@ -3,11 +3,9 @@ title: "Visualizzatore di log del server"
 summary: "Apri un file di log, un log <code>.gz</code> o un flusso in tempo reale da Docker, Kubernetes, journald o SSH per avere evidenziazione per gravità, Segui, filtri per livello, pattern e ora, un riepilogo e log uniti in ordine di tempo."
 description: "Una modalità per i log con colori per gravità, Segui, filtri per livello, pattern e ora, riepiloghi, log uniti e flussi in tempo reale da Docker, Kubernetes o SSH."
 alt: "Un file .log in modalità Visualizzazione con i livelli colorati, una casella di filtro e lo stack trace di un errore evidenziato"
-source: "7fa64aafbb58"
+source: "56fe1f16c5e4"
 ---
 
----
----
 Editora legge i log del server come record, non come righe: ogni livello nel suo colore, le nuove righe che arrivano mentre vengono scritte e filtri che riducono un log lungo alla parte che conta. I file `.log` si aprono in questo modo, così come i log ruotati, `catalina.out`, `syslog` e i file il cui contenuto sembra un log.
 
 ## Leggilo

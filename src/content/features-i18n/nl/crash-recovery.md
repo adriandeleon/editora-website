@@ -3,11 +3,9 @@ title: "Crashherstel"
 summary: "Niet-opgeslagen bewerkingen, ook in naamloze buffers, worden bewaard terwijl je werkt en bij de volgende start teruggeboden als Editora niet normaal werd afgesloten. Herstellen schrijft nooit naar je bestanden."
 description: "Editora bewaart een herstelkopie van niet-opgeslagen bewerkingen, naamloze buffers inbegrepen, en biedt ze na een crash terug aan als niet-opgeslagen tabbladen."
 alt: "Instellingen → Werkruimte met \"Een herstelkopie van niet-opgeslagen bewerkingen bewaren\" ingeschakeld"
-source: "5febfd908b4e"
+source: "6d4ad37270c6"
 ---
 
----
----
 Editora bewaart een herstelkopie van elke buffer met niet-opgeslagen bewerkingen, naamloze inbegrepen, in elk venster. De kopieën staan in de configuratiemap en worden geschreven terwijl je werkt.
 
 Als Editora niet normaal werd afgesloten (een crash, een kill, een uitlog, een stroomstoring), biedt de volgende start de bewerkingen terug aan.

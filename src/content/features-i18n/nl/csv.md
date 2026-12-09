@@ -3,11 +3,9 @@ title: "Ondersteuning voor CSV en TSV"
 summary: "Regenboogkleuren per kolom, een veldaanduiding en een bewerkbaar CSV-raster met sorteren/filteren, afdrukken en exporteren naar PDF/Excel/ODF, plus uitlijnen/samenpersen en uitwisseling met Markdown-tabellen."
 description: "Regenboogkolommen voor CSV en TSV, een veldaanduiding, een bewerkbaar raster met sorteren en filteren, kolomuitlijning, en export naar PDF, Excel en ODF."
 alt: "Een CSV-bestand als tabel in Voorbeeld, met een filterveld en een schakelaar voor de eerste rij als kop"
-source: "af4b9da14bd6"
+source: "f47d7e92e90a"
 ---
 
----
----
 Werk met CSV- en TSV-bestanden als tabel wanneer je de gegevens wilt lezen of bewerken, of als tekst met elke kolom in een eigen kleur wanneer je het ruwe bestand wilt zien.
 
 ## In de editor

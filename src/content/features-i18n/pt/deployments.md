@@ -3,11 +3,9 @@ title: "Implantações"
 summary: "Mantenha o projeto aqui e execute-o num host SSH. Antes de cada execução, o Editora copia o que mudou para uma pasta lá e depois executa ou depura o programa nessa cópia."
 description: "Edite um projeto localmente e execute-o ou depure-o num host SSH: o Editora copia só o que mudou para uma pasta lá antes de cada execução."
 alt: "A janela Implantações com uma implantação de staging: host, usuário, autenticação, pasta no host, Excluir e opções"
-source: "67107d548ac1"
+source: "109bc1aeafc0"
 ---
 
----
----
 Uma **implantação** permite editar um projeto nesta máquina e executar seus programas em outra: um servidor com o banco de dados, uma máquina com GPU ou uma máquina com o sistema operacional certo. Os fontes, os servidores de linguagem, o Git e o Histórico local ficam aqui. É o inverso de uma [pasta remota](/features/remote-sftp/), em que o próprio projeto fica no host.
 
 - **Executar em.** Na janela Configurações de execução, **Executar em** escolhe **Esta máquina** ou uma das implantações do projeto. Executar então salva os arquivos editados do projeto, copia o que mudou para a pasta da implantação e executa o programa lá, com os interpretadores e ferramentas do host, e com saída, entrada e Parar pela mesma conexão.

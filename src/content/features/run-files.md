@@ -8,8 +8,6 @@ description: "Run a Java, Python, Node.js, shell, Kotlin, Ruby, PHP, Go or Rust 
 alt: "A Python script with a gutter ▶, and its output in the Run window below"
 ---
 
----
----
 A green ▶ in the gutter runs the file you are looking at, with nothing to set up first. It picks the runtime the project asks for, such as its `.venv`, its `.nvmrc` or its JDK, and works with language services turned off.
 
 ## What the ▶ runs

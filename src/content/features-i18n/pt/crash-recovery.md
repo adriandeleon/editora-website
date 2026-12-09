@@ -3,11 +3,9 @@ title: "Recuperação após falha"
 summary: "Edições não salvas, inclusive buffers sem título, são guardadas enquanto você trabalha e oferecidas de volta na próxima inicialização se o Editora não tiver fechado normalmente. Restaurar nunca grava nos seus arquivos."
 description: "O Editora guarda uma cópia de recuperação das edições não salvas, inclusive de buffers sem título, e as oferece de volta como abas não salvas após uma falha."
 alt: "Configurações → Espaço de trabalho com \"Manter uma cópia de recuperação das alterações não salvas\" ativado"
-source: "5febfd908b4e"
+source: "6d4ad37270c6"
 ---
 
----
----
 O Editora guarda uma cópia de recuperação de cada buffer com edições não salvas, inclusive os sem título, em todas as janelas. As cópias ficam na pasta de configuração e são gravadas enquanto você trabalha.
 
 Se o Editora não tiver fechado normalmente (uma falha, um kill, um logout, uma queda de energia), a próxima inicialização oferece as edições de volta.

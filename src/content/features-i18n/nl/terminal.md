@@ -3,11 +3,9 @@ title: "Terminal"
 summary: "Shells in een toolvenster Terminal, op deze machine of waar het project draait: een SSH-host, een container of WSL. Shellintegratie, zoeken en klikbare paden."
 description: "Shells in een toolvenster Terminal, op deze machine, een SSH-host, een container of WSL, met shellintegratie, zoeken en klikbare paden."
 alt: "Het toolvenster Terminal onder een Java-bestand, met een lokaal shelltabblad dat een git log-grafiek in de projectmap toont"
-source: "30d2eea6d125"
+source: "515a74149649"
 ---
 
----
----
 Het toolvenster **Terminal** draait shells binnen Editora, één per tabblad, onder de editor. Het opent met `M-0` in het Emacs-sneltoetsenschema, ``Ctrl+` `` in de sneltoetsenschema's CUA, Sublime Text en VS Code, en `Alt+F12` in dat van IntelliJ IDEA (`Option+F12` op macOS), en **Terminal hier openen** op een tabblad, een map in de Project-boom of het kruimelpad start een shell in die map. Een terminal met focus krijgt het toetsenbord, dus `Ctrl+C`, `Escape` en de eigen sneltoetsen van je shell werken zoals in elke terminal, en `Shift+Escape` gaat terug naar de editor.
 
 - **Waar het project draait.** De terminal van een [extern project](/features/remote-sftp/) is een shell op de SSH-host ervan, en een map waarvan de tools in een dev container of een WSL-distributie draaien, krijgt een shell daarbinnen. Het label van elk tabblad noemt waar de shell draait. Als een verbinding wegvalt, blijft de uitvoer staan onder een banner **Opnieuw verbinden**.

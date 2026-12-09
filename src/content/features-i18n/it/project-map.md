@@ -3,11 +3,9 @@ title: "Mappa del progetto"
 summary: "Guarda un progetto come una <strong>mappa</strong>: cartelle come colonne su una tela, il codice che segui come schede collegate, revisione dei branch, dipendenze e punti caldi, e percorsi che guidano un team attraverso il codice."
 description: "Guarda un progetto come una mappa in una finestra a sé: colonne di cartelle su una tela, schede di codice, chiamanti e gerarchie come schede collegate, punti caldi e percorsi."
 alt: "La Mappa del progetto: colonne di cartelle unite da curve, un file Java selezionato e la sua colonna Struttura"
-source: "99e3e13bd762"
+source: "7bad7f3c1713"
 ---
 
----
----
 La Mappa del progetto dispone un [progetto](/features/projects/) come cartelle su una tela, con il codice aperto in schede accanto a esse, così puoi esplorare una codebase, seguire una catena di chiamate o rivedere un branch senza perdere il segno. Si apre in una **finestra a sé**: `C-c o m` nella mappatura Emacs, `Alt+Shift+1` nelle altre (`Cmd+Shift+1` su macOS), oppure il pulsante **Mappa** nel pannello Progetto.
 
 ## Sfoglia le cartelle

@@ -3,11 +3,9 @@ title: "Kodowanie plików"
 summary: "Otwórz plik ponownie w kodowaniu, w którym naprawdę jest zapisany, albo zapisz go w innym: Shift_JIS, GBK, windows-1251 i każde inne kodowanie znane JDK. Wybór jest zapamiętywany dla każdego pliku."
 description: "Otwórz plik ponownie w kodowaniu, w którym naprawdę jest zapisany, albo zapisz go w innym, od Shift_JIS po windows-1251. Wybór jest zapamiętywany dla każdego pliku."
 alt: "Plik tekstowy w Shift_JIS otwarty jako ISO-8859-1, z kodowaniem w kolorze ostrzeżenia na pasku stanu i listą Otwórz ponownie z kodowaniem przefiltrowaną do Shift_JIS"
-source: "a393e3a79d54"
+source: "ffb8e1f6685a"
 ---
 
----
----
 Otwórz plik w kodowaniu, w którym naprawdę został zapisany, albo zapisz go w tym, którego oczekuje inne narzędzie, bez utraty choćby bajtu po drodze. Editora czyta UTF-8, chyba że znacznik kolejności bajtów lub [`.editorconfig`](/features/editorconfig/) mówi inaczej, a plik, który nie jest poprawnym UTF-8, i tak się otwiera z zachowaniem każdego bajtu, przy czym jego kodowanie jest wyświetlane na pasku stanu w kolorze ostrzeżenia, bo to tylko przypuszczenie.
 
 Kliknij kodowanie na pasku stanu albo użyj palety:

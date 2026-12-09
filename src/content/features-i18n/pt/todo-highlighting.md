@@ -3,11 +3,9 @@ title: "Realce de TODO"
 summary: "Padrões regex configuráveis (TODO, FIXME e os seus) realçados no editor e reunidos numa janela de ferramentas TODO, com marcas na barra de rolagem e no minimapa."
 description: "TODO, FIXME e seus próprios padrões regex realçados no editor, listados numa janela TODO e marcados na barra de rolagem e no minimapa."
 alt: "Comentários TODO realçados num arquivo Java, com a janela TODO contando 1.309 ocorrências em 163 arquivos"
-source: "167ddd4b700a"
+source: "d7475ae10e5e"
 ---
 
----
----
 Cada TODO, FIXME e padrão seu se destaca onde foi escrito e é reunido numa lista, para que as notas que você deixa no código sejam retomadas.
 
 ## Veja

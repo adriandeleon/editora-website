@@ -3,11 +3,9 @@ title: "Odzyskiwanie po awarii"
 summary: "Niezapisane zmiany, także w buforach bez nazwy, są przechowywane w trakcie pracy i proponowane do przywrócenia przy następnym uruchomieniu, jeśli Editora nie zamknęła się normalnie. Przywracanie nigdy nie zapisuje Twoich plików."
 description: "Editora przechowuje kopię odzyskiwania niezapisanych zmian, także w buforach bez nazwy, i po awarii proponuje je z powrotem jako niezapisane karty."
 alt: "Ustawienia → Obszar roboczy z włączoną opcją \"Przechowuj kopię odzyskiwania niezapisanych zmian\""
-source: "5febfd908b4e"
+source: "6d4ad37270c6"
 ---
 
----
----
 Editora przechowuje kopię odzyskiwania każdego bufora z niezapisanymi zmianami, także buforów bez nazwy, w każdym oknie. Kopie leżą w folderze konfiguracji i są zapisywane w trakcie pracy.
 
 Jeśli Editora nie zamknęła się normalnie (awaria, zabicie procesu, wylogowanie, utrata zasilania), przy następnym uruchomieniu proponuje przywrócenie zmian.

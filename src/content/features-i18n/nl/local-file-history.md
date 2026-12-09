@@ -3,11 +3,9 @@ title: "Lokale geschiedenis"
 summary: "Momentopnamen van je bestanden door de tijd heen, gemaakt bij opslaan, automatisch opslaan en voor het herladen na een externe wijziging, zodat je een eerdere versie kunt vergelijken of terugzetten, zonder dat Git nodig is."
 description: "Momentopnamen bij opslaan, automatisch opslaan en extern herladen: vergelijk of herstel een eerdere versie, met labels en herstel van verwijderde bestanden. Zonder Git."
 alt: "Het venster Lokale geschiedenis: de opgeslagen versies van een Java-bestand, waarvan er één wordt vergeleken met de huidige tekst"
-source: "f29229a993b6"
+source: "d3869b40c77c"
 ---
 
----
----
 Editora bewaart eerdere versies van je bestanden op deze machine, zodat een slechte bewerking, een verloren middag of een per ongeluk verwijderd bestand ongedaan kan worden gemaakt, zelfs in een map die niet in Git staat.
 
 ## Wat het bewaart

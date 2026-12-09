@@ -3,11 +3,9 @@ title: "Terminal"
 summary: "Shells im Werkzeugfenster Terminal, auf diesem Rechner oder dort, wo das Projekt läuft: auf einem SSH-Host, in einem Container oder in WSL. Shell-Integration, Suche und anklickbare Pfade."
 description: "Shells im Werkzeugfenster Terminal, auf diesem Rechner, einem SSH-Host, in einem Container oder in WSL, mit Shell-Integration, Suche und anklickbaren Pfaden."
 alt: "Das Werkzeugfenster Terminal unter einer Java-Datei, ein lokaler Shell-Tab mit einem git-log-Graphen im Projektordner"
-source: "30d2eea6d125"
+source: "515a74149649"
 ---
 
----
----
 Das Werkzeugfenster **Terminal** führt Shells in Editora aus, eine pro Tab, unterhalb des Editors. Es öffnet sich mit `M-0` in der Emacs-Tastenbelegung, mit ``Ctrl+` `` in den Tastenbelegungen CUA, Sublime Text und VS Code und mit `Alt+F12` in der von IntelliJ IDEA (`Option+F12` unter macOS), und **Terminal hier öffnen** auf einem Tab, einem Ordner im Projektbaum oder in der Brotkrümelnavigation startet eine Shell in diesem Ordner. Einem fokussierten Terminal gehört die Tastatur, sodass `Ctrl+C`, `Escape` und die eigenen Kürzel Ihrer Shell wie in jedem Terminal funktionieren, und `Shift+Escape` führt zurück zum Editor.
 
 - **Dort, wo das Projekt läuft.** Das Terminal eines [entfernten Projekts](/features/remote-sftp/) ist eine Shell auf dessen SSH-Host, und ein Ordner, dessen Werkzeuge in einem Dev-Container oder einer WSL-Distribution laufen, bekommt eine Shell darin. Der Chip jedes Tabs nennt, wo seine Shell läuft. Bricht eine Verbindung ab, bleibt die Ausgabe unter einem Banner **Neu verbinden** stehen.

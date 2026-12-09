@@ -3,11 +3,9 @@ title: "TODO-markering"
 summary: "Instelbare regex-patronen (TODO, FIXME en je eigen) worden gemarkeerd in de editor en verzameld in een toolvenster TODO, met streepjes op de schuifbalk en de minimap."
 description: "TODO, FIXME en je eigen regex-patronen worden gemarkeerd in de editor, opgesomd in een venster TODO en aangegeven op de schuifbalk en de minimap."
 alt: "TODO-opmerkingen gemarkeerd in een Java-bestand, met het venster TODO dat 1.309 treffers in 163 bestanden telt"
-source: "167ddd4b700a"
+source: "d7475ae10e5e"
 ---
 
----
----
 Elke TODO, FIXME en elk eigen patroon valt op waar het geschreven staat en wordt in één lijst verzameld, zodat de notities die je in code achterlaat weer worden opgepakt.
 
 ## Zie ze

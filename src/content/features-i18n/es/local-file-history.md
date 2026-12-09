@@ -3,11 +3,9 @@ title: "Historial local"
 summary: "Instantáneas de tus archivos a lo largo del tiempo, tomadas al guardar, al guardar automáticamente y antes de una recarga externa, para comparar o restaurar una versión anterior sin necesidad de Git."
 description: "Instantáneas de tus archivos al guardar, al autoguardar y en recargas externas, para comparar o restaurar versiones, con etiquetas y recuperación de borrados. Sin Git."
 alt: "La ventana Historial local: las versiones guardadas de un archivo Java, con una comparada con el texto actual"
-source: "f29229a993b6"
+source: "d3869b40c77c"
 ---
 
----
----
 Editora guarda versiones anteriores de tus archivos en esta máquina, así que una mala edición, una tarde perdida o un borrado accidental se pueden deshacer incluso en una carpeta que no está en Git.
 
 ## Qué guarda

@@ -3,11 +3,9 @@ title: "Prise en charge de CSV et TSV"
 summary: "Colonnes colorées en arc-en-ciel, indication du champ courant et une grille CSV modifiable avec tri/filtre, impression et export en PDF/Excel/ODF, plus alignement/réduction des colonnes et conversion avec les tableaux Markdown."
 description: "Colonnes CSV et TSV en arc-en-ciel, indication du champ courant, une grille modifiable avec tri et filtre, alignement des colonnes et export en PDF, Excel et ODF."
 alt: "Un fichier CSV affiché sous forme de tableau dans l’aperçu, avec une zone de filtre et une option « première ligne comme en-tête »"
-source: "af4b9da14bd6"
+source: "f47d7e92e90a"
 ---
 
----
----
 Travaillez sur vos fichiers CSV et TSV sous forme de tableau lorsque vous voulez lire ou modifier les données, ou sous forme de texte avec chaque colonne dans sa propre couleur lorsque vous voulez voir le fichier brut.
 
 ## Dans l’éditeur

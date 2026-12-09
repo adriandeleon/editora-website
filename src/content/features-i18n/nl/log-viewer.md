@@ -3,11 +3,9 @@ title: "Serverlogviewer"
 summary: "Open een logbestand, een <code>.gz</code>-log of een live stream van Docker, Kubernetes, journald of SSH voor kleuren per ernstniveau, Volgen, filters op niveau, patroon en tijd, een samenvatting en logs die op tijd worden samengevoegd."
 description: "Een logmodus met kleuren per ernstniveau, Volgen, filters op niveau, patroon en tijd, samenvattingen, samengevoegde logs en live streams van Docker, Kubernetes of SSH."
 alt: "Een .log-bestand in weergavemodus met gekleurde niveaus, een filterveld en de stacktrace van een fout gemarkeerd"
-source: "7fa64aafbb58"
+source: "56fe1f16c5e4"
 ---
 
----
----
 Editora leest serverlogs als records, niet als regels: elk niveau in zijn eigen kleur, nieuwe regels die binnenstromen zodra ze worden geschreven, en filters die een lang log terugbrengen tot het deel dat ertoe doet. `.log`-bestanden openen zo, en ook geroteerde logs, `catalina.out`, `syslog` en bestanden waarvan de inhoud op een log lijkt.
 
 ## Lezen

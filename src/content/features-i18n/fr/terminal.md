@@ -3,11 +3,9 @@ title: "Terminal"
 summary: "Des shells dans une fenêtre d’outils Terminal, sur cette machine ou là où le projet s’exécute : un hôte SSH, un conteneur ou WSL. Intégration du shell, recherche et chemins cliquables."
 description: "Des shells dans une fenêtre d’outils Terminal, sur cette machine, un hôte SSH, un conteneur ou WSL, avec intégration du shell, recherche et chemins cliquables."
 alt: "La fenêtre d’outils Terminal sous un fichier Java, un onglet de shell local affichant un graphe git log dans le dossier du projet"
-source: "30d2eea6d125"
+source: "515a74149649"
 ---
 
----
----
 La fenêtre d’outils **Terminal** exécute des shells dans Editora, un par onglet, sous l’éditeur. Elle s’ouvre avec `M-0` dans le jeu de raccourcis Emacs, ``Ctrl+` `` dans les jeux de raccourcis CUA, Sublime Text et VS Code et `Alt+F12` dans celui d’IntelliJ IDEA (`Option+F12` sur macOS), et **Ouvrir un terminal ici** sur un onglet, un dossier de l’arborescence Projet ou le fil d’Ariane démarre un shell dans ce dossier. Un terminal qui a le focus prend le clavier : `Ctrl+C`, `Escape` et les raccourcis propres à votre shell fonctionnent comme dans n’importe quel terminal, et `Shift+Escape` revient à l’éditeur.
 
 - **Là où le projet s’exécute.** Le terminal d’un [projet distant](/features/remote-sftp/) est un shell sur son hôte SSH, et un dossier dont les outils s’exécutent dans un dev container ou une distribution WSL obtient un shell à l’intérieur. La pastille de chaque onglet indique où s’exécute son shell. Quand une connexion tombe, la sortie reste sous un bandeau **Se reconnecter**.

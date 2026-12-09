@@ -3,11 +3,9 @@ title: "Konfiguracje uruchomienia"
 summary: "Zapisz, jak uruchamia się klasa główna, skrypt, program, cel make lub skrypt npm, z argumentami, środowiskiem i krokiem przed uruchomieniem, a potem uruchamiaj lub debuguj go z paska narzędzi i udostępniaj w projekcie."
 description: "Zapisz, jak uruchamia się klasa główna, skrypt, cel make lub skrypt npm, z argumentami, środowiskiem i krokiem przed uruchomieniem, i udostępnij to w projekcie."
 alt: "Konfiguracja uruchomienia skryptu Pythona: skrypt, interpreter, argumenty, folder roboczy, konsola i Uruchom na"
-source: "3f163e396522"
+source: "f7401455435e"
 ---
 
----
----
 Konfiguracja uruchomienia zapisuje, jak coś się uruchamia, więc wybierasz ją na pasku narzędzi i naciskasz **Uruchom** lub **Debuguj**, zamiast ponownie wpisywać argumenty. Wybór jest zapamiętywany między uruchomieniami Editory, a konfigurację można udostępnić w projekcie.
 
 ## Co zawiera konfiguracja

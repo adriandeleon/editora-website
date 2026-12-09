@@ -3,11 +3,9 @@ title: "Server-Log-Viewer"
 summary: "Öffnen Sie eine Logdatei, ein <code>.gz</code>-Log oder einen Live-Stream aus Docker, Kubernetes, journald oder SSH und erhalten Sie Hervorhebung nach Schweregrad, Folgen, Filter nach Level, Muster und Zeit, eine Zusammenfassung und nach Zeit zusammengeführte Logs."
 description: "Ein Log-Modus mit Farben je Schweregrad, Folgen, Filtern nach Level, Muster und Zeit, Zusammenfassungen, zusammengeführten Logs und Live-Streams aus Docker, Kubernetes oder SSH."
 alt: "Eine .log-Datei im Ansichtsmodus mit farbigen Levels, einem Filterfeld und dem hervorgehobenen Stacktrace eines Fehlers"
-source: "7fa64aafbb58"
+source: "56fe1f16c5e4"
 ---
 
----
----
 Editora liest Server-Logs als Einträge, nicht als Zeilen: jedes Level in seiner eigenen Farbe, neue Zeilen, die beim Schreiben hereinlaufen, und Filter, die ein langes Log auf den relevanten Teil zusammenschneiden. `.log`-Dateien öffnen sich so, ebenso rotierte Logs, `catalina.out`, `syslog` und Dateien, deren Inhalt wie ein Log aussieht.
 
 ## Lesen

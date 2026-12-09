@@ -3,11 +3,9 @@ title: "File remoti (SFTP)"
 summary: "Modifica file su un host remoto via SSH/SFTP, ogni cartella remota un progetto nella sua finestra, ed esegui Git, build, test, language server e debugger sull’host, in un container o in una distribuzione WSL."
 description: "Modifica una cartella remota via SSH e SFTP come progetto, ed esegui Git, build, test, language server e debugger sull’host, in un container o in WSL."
 alt: "Il modulo Connetti a SFTP con i campi host, porta, utente, autenticazione, file della chiave e percorso"
-source: "9136fd8daebf"
+source: "c47647d0736e"
 ---
 
----
----
 Apri una cartella su un server e lavoraci come se fosse sul tuo computer: Editora modifica i file via SSH ed esegue i tuoi strumenti sull’host, quindi non c’è niente da copiare avanti e indietro.
 
 ## Connettiti

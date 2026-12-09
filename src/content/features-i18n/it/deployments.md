@@ -3,11 +3,9 @@ title: "Distribuzioni"
 summary: "Tieni il progetto qui ed eseguilo su un host SSH. Prima di ogni esecuzione, Editora copia ciò che è cambiato in una cartella sull’host, poi esegue il programma o ne fa il debug in quella copia."
 description: "Modifica un progetto in locale ed eseguilo o fanne il debug su un host SSH: prima di ogni esecuzione Editora copia in una cartella sull’host solo ciò che è cambiato."
 alt: "La finestra Distribuzioni con una distribuzione di staging: host, utente, autenticazione, cartella sull’host, Escludi e opzioni"
-source: "67107d548ac1"
+source: "109bc1aeafc0"
 ---
 
----
----
 Una **distribuzione** ti permette di modificare un progetto su questa macchina ed eseguirne i programmi su un’altra: un server con il database, una macchina con GPU o una con il sistema operativo giusto. I sorgenti, i language server, Git e la Cronologia locale restano qui. È l’opposto di una [cartella remota](/features/remote-sftp/), dove è il progetto stesso a trovarsi sull’host.
 
 - **Esegui su.** Nella finestra Configurazioni di esecuzione, **Esegui su** sceglie **Questo computer** o una delle distribuzioni del progetto. L’esecuzione salva quindi i file modificati del progetto, copia ciò che è cambiato nella cartella della distribuzione ed esegue lì il programma, con gli interpreti e gli strumenti dell’host, e con output, input e Interrompi sulla stessa connessione.

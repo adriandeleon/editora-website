@@ -3,11 +3,9 @@ title: "Przeglądarka dzienników serwera"
 summary: "Otwórz plik dziennika, dziennik <code>.gz</code> albo strumień na żywo z Dockera, Kubernetesa, journald lub SSH: kolory poziomów, Śledź, filtry według poziomu, wzorca i czasu, podsumowanie oraz dzienniki scalone według czasu."
 description: "Tryb dzienników z kolorami poziomów, śledzeniem na żywo, filtrami według poziomu, wzorca i czasu, podsumowaniami, scalaniem i strumieniami z Dockera, Kubernetesa lub SSH."
 alt: "Plik .log w trybie podglądu z kolorowymi poziomami, polem filtra i wyróżnionym śladem stosu błędu"
-source: "7fa64aafbb58"
+source: "56fe1f16c5e4"
 ---
 
----
----
 Editora czyta dzienniki serwera jako rekordy, a nie wiersze: każdy poziom w swoim kolorze, nowe wiersze napływają w miarę zapisywania, a filtry skracają długi dziennik do tego, co ważne. W ten sposób otwierają się pliki `.log`, a także dzienniki rotowane, `catalina.out`, `syslog` i pliki, których zawartość wygląda jak dziennik.
 
 ## Czytaj

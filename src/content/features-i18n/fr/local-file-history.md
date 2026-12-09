@@ -3,11 +3,9 @@ title: "Historique local"
 summary: "Des instantanés de vos fichiers au fil du temps, pris à l’enregistrement, à l’enregistrement automatique et avant un rechargement externe, pour comparer ou restaurer une version antérieure sans avoir besoin de Git."
 description: "Des instantanés de vos fichiers à l’enregistrement et avant les rechargements externes, pour comparer ou restaurer une version, avec libellés et fichiers supprimés. Sans Git."
 alt: "La fenêtre Historique local : les versions enregistrées d’un fichier Java, l’une d’elles comparée au texte actuel"
-source: "f29229a993b6"
+source: "d3869b40c77c"
 ---
 
----
----
 Editora conserve les versions antérieures de vos fichiers sur cette machine : une mauvaise modification, un après-midi perdu ou une suppression accidentelle peuvent être annulés, même dans un dossier qui n’est pas sous Git.
 
 ## Ce qu’il conserve

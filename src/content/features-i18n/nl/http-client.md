@@ -3,11 +3,9 @@ title: "HTTP-client"
 summary: "Voer <code>.http</code>- / <code>.rest</code>-verzoeken uit met een ▶ in de marge of een toets, met omgevingen, variabelen, gekoppelde verzoeken en een antwoordweergave die precies toont wat er verstuurd is. Gebouwd op de HTTP-client van de JDK."
 description: "Voer .http- en .rest-verzoeken uit vanuit de editor of met editora http op de opdrachtregel, met omgevingen, variabelen, koppeling en tests."
 alt: "Een .http-bestand met twee verzoeken en een testscript, naast het JSON-antwoord van een 200 OK"
-source: "a5d70c7cdf38"
+source: "0883eefdcfa5"
 ---
 
----
----
 Probeer een API uit zonder de editor te verlaten. Schrijf verzoeken in een `.http`- of `.rest`-bestand, verstuur er een met de groene ▶ ernaast, en lees het antwoord naast het verzoek dat het opleverde. Verder niets te installeren.
 
 **HTTP: Verzoek bij cursor uitvoeren** is `C-c C-c` in het Emacs-sneltoetsenschema en `Ctrl+Alt+R` in de andere sneltoetsenschema's (zie de [sneltoetsen](/keybindings/) voor macOS). **HTTP: Alle verzoeken in bestand uitvoeren** is `C-c C-r` in het Emacs-sneltoetsenschema.

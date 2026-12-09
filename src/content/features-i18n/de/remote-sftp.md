@@ -3,11 +3,9 @@ title: "Entfernte Dateien (SFTP)"
 summary: "Bearbeiten Sie Dateien auf einem entfernten Host über SSH/SFTP, jeder entfernte Ordner ein Projekt in einem eigenen Fenster, und führen Sie Git, Builds, Tests, Sprachserver und Debugger auf dem Host, in einem Container oder in einer WSL-Distribution aus."
 description: "Einen entfernten Ordner über SSH und SFTP als Projekt bearbeiten und Git, Builds, Tests, Sprachserver und Debugger auf dem Host, in einem Container oder in WSL ausführen."
 alt: "Das Formular Mit SFTP verbinden mit Feldern für Host, Port, Benutzer, Authentifizierung, Schlüsseldatei und Pfad"
-source: "9136fd8daebf"
+source: "c47647d0736e"
 ---
 
----
----
 Öffnen Sie einen Ordner auf einem Server und arbeiten Sie darin, als läge er auf Ihrem Rechner: Editora bearbeitet die Dateien über SSH und führt Ihre Werkzeuge auf dem Host aus, sodass nichts hin- und herkopiert werden muss.
 
 ## Verbinden

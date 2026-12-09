@@ -3,11 +3,9 @@ title: "Externe bestanden (SFTP)"
 summary: "Bewerk bestanden op een externe host via SSH/SFTP, elke externe map een project in een eigen venster, en voer Git, builds, tests, taalservers en debuggers uit op de host, in een container of in een WSL-distributie."
 description: "Bewerk een externe map via SSH en SFTP als project, en voer Git, builds, tests, taalservers en debuggers uit op de host, in een container of in WSL."
 alt: "Het formulier Verbinden met SFTP met velden voor host, poort, gebruiker, authenticatie, sleutelbestand en pad"
-source: "9136fd8daebf"
+source: "c47647d0736e"
 ---
 
----
----
 Open een map op een server en werk erin alsof hij op je eigen machine staat: Editora bewerkt de bestanden via SSH en voert je tools uit op de host, dus er hoeft niets heen en weer gekopieerd te worden.
 
 ## Verbinden

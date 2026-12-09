@@ -3,11 +3,9 @@ title: "Déploiements"
 summary: "Gardez le projet ici et exécutez-le sur un hôte SSH. Avant chaque exécution, Editora copie ce qui a changé dans un dossier sur l’hôte, puis exécute ou débogue le programme dans cette copie."
 description: "Modifiez un projet en local et exécutez-le ou déboguez-le sur un hôte SSH : avant chaque exécution, Editora n’y copie que ce qui a changé."
 alt: "La fenêtre Déploiements avec un déploiement de préproduction : hôte, utilisateur, authentification, dossier sur l’hôte, Exclure et options"
-source: "67107d548ac1"
+source: "109bc1aeafc0"
 ---
 
----
----
 Un **déploiement** vous permet de modifier un projet sur cette machine et d’exécuter ses programmes sur une autre : un serveur qui héberge la base de données, une machine avec GPU ou une machine dotée du bon système d’exploitation. Les sources, les serveurs de langage, Git et l’historique local restent ici. C’est l’inverse d’un [dossier distant](/features/remote-sftp/), où le projet lui-même se trouve sur l’hôte.
 
 - **Exécuter sur.** Dans la fenêtre Configurations d'exécution, **Exécuter sur** choisit **Cette machine** ou l’un des déploiements du projet. Exécuter enregistre alors les fichiers modifiés du projet, copie ce qui a changé dans le dossier du déploiement et y exécute le programme, avec les interpréteurs et les outils de l’hôte, la sortie, l’entrée et Arrêter passant par la même connexion.

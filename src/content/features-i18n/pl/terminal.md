@@ -3,11 +3,9 @@ title: "Terminal"
 summary: "Powłoki w oknie narzędzi Terminal, na tym komputerze lub tam, gdzie działa projekt: na hoście SSH, w kontenerze albo w WSL. Integracja z powłoką, wyszukiwanie i klikalne ścieżki."
 description: "Powłoki w oknie narzędzi Terminal, na tym komputerze, hoście SSH, w kontenerze lub WSL, z integracją z powłoką, wyszukiwaniem i klikalnymi ścieżkami."
 alt: "Okno narzędzi Terminal pod plikiem Javy, z kartą lokalnej powłoki pokazującą graf git log w folderze projektu"
-source: "30d2eea6d125"
+source: "515a74149649"
 ---
 
----
----
 Okno narzędzi **Terminal** uruchamia powłoki wewnątrz Editory, po jednej na kartę, pod edytorem. Otwiera się skrótem `M-0` w mapie klawiszy Emacs, ``Ctrl+` `` w mapach klawiszy CUA, Sublime Text i VS Code oraz `Alt+F12` w mapie IntelliJ IDEA (`Option+F12` na macOS), a **Otwórz terminal tutaj** na karcie, folderze w drzewie Projekt lub w ścieżce nawigacyjnej uruchamia powłokę w tym folderze. Terminal z fokusem przejmuje klawiaturę, więc `Ctrl+C`, `Escape` i skróty twojej powłoki działają jak w każdym terminalu, a `Shift+Escape` wraca do edytora.
 
 - **Tam, gdzie działa projekt.** Terminal [projektu zdalnego](/features/remote-sftp/) to powłoka na jego hoście SSH, a folder, którego narzędzia działają w dev containerze lub dystrybucji WSL, dostaje powłokę w ich wnętrzu. Plakietka każdej karty mówi, gdzie działa jej powłoka. Gdy połączenie zostanie zerwane, wyjście zostaje pod paskiem **Połącz ponownie**.

@@ -3,11 +3,9 @@ title: "Compatibilidad con CSV y TSV"
 summary: "Columnas coloreadas en arcoíris, indicador de campo y una cuadrícula CSV editable con ordenación y filtro, impresión y exportación a PDF/Excel/ODF, además de alinear/contraer columnas e interoperar con tablas Markdown."
 description: "Columnas CSV y TSV en colores de arcoíris, indicador de campo, cuadrícula editable con ordenación y filtro, alineación de columnas y exportación a PDF, Excel y ODF."
 alt: "Un archivo CSV mostrado como tabla en Vista previa, con un cuadro de filtro y un interruptor de primera fila como encabezado"
-source: "af4b9da14bd6"
+source: "f47d7e92e90a"
 ---
 
----
----
 Trabaja con archivos CSV y TSV como una tabla cuando quieras leer o editar los datos, o como texto con cada columna en su propio color cuando quieras ver el archivo en bruto.
 
 ## En el editor

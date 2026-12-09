@@ -3,11 +3,9 @@ title: "Configuraciones de ejecución"
 summary: "Guarda cómo se lanza una clase principal, un script, un programa, un objetivo de make o un script de npm, con sus argumentos, su entorno y un paso previo al lanzamiento, y luego ejecútalo o depúralo desde la barra de herramientas y compártelo con el proyecto."
 description: "Guarda cómo se ejecuta una clase principal, un script, un objetivo de make o un script de npm, con argumentos, entorno y un paso previo, y compártelo en el proyecto."
 alt: "Una configuración de ejecución de un script Python: script, intérprete, argumentos, carpeta de trabajo, consola y Ejecutar en"
-source: "3f163e396522"
+source: "f7401455435e"
 ---
 
----
----
 Una configuración de ejecución guarda cómo se lanza algo, así que la eliges en la barra de herramientas y pulsas **Ejecutar** o **Depurar** en lugar de volver a escribir los argumentos. La elección se recuerda entre reinicios, y una configuración puede compartirse con el proyecto.
 
 ## Qué contiene una configuración

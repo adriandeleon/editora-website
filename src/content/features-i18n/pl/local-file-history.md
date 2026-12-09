@@ -3,11 +3,9 @@ title: "Historia lokalna"
 summary: "Migawki Twoich plików w czasie, robione przy zapisie, autozapisie i przed przeładowaniem z zewnątrz, dzięki którym porównasz lub przywrócisz wcześniejszą wersję bez Git."
 description: "Migawki plików przy zapisie, autozapisie i przeładowaniu z zewnątrz, by porównać lub przywrócić wcześniejszą wersję, z etykietami i odzyskiwaniem usuniętych plików. Bez Git."
 alt: "Okno Historia lokalna: zapisane wersje pliku Javy, z jedną porównaną z bieżącym tekstem"
-source: "f29229a993b6"
+source: "d3869b40c77c"
 ---
 
----
----
 Editora przechowuje wcześniejsze wersje Twoich plików na tym komputerze, więc złą zmianę, stracone popołudnie czy przypadkowe usunięcie można odwrócić nawet w folderze, który nie jest w Git.
 
 ## Co przechowuje

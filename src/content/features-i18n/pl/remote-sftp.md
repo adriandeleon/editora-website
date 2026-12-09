@@ -3,11 +3,9 @@ title: "Pliki zdalne (SFTP)"
 summary: "Edytuj pliki na zdalnym hoście przez SSH/SFTP, każdy zdalny folder jako projekt we własnym oknie, i uruchamiaj Git, budowanie, testy, serwery języka i debuggery na hoście, w kontenerze lub w dystrybucji WSL."
 description: "Edytuj zdalny folder przez SSH i SFTP jako projekt i uruchamiaj Git, budowanie, testy, serwery języka i debuggery na hoście, w kontenerze lub w WSL."
 alt: "Formularz Połącz z SFTP z polami hosta, portu, użytkownika, uwierzytelniania, pliku klucza i ścieżki"
-source: "9136fd8daebf"
+source: "c47647d0736e"
 ---
 
----
----
 Otwórz folder na serwerze i pracuj w nim tak, jakby był na twoim komputerze: Editora edytuje pliki przez SSH i uruchamia twoje narzędzia na hoście, więc niczego nie trzeba kopiować tam i z powrotem.
 
 ## Połącz się

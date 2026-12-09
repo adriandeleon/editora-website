@@ -3,11 +3,9 @@ title: "Eseguire file e classi main"
 summary: "Esegui il file che stai guardando da un ▶ nel margine: uno script, un programma o la classe <code>main</code> di un progetto, nella maggior parte dei linguaggi supportati da Editora. Output, input e stack trace cliccabili sono nella console di esecuzione."
 description: "Esegui un file Java, Python, Node.js, shell, Kotlin, Ruby, PHP, Go o Rust, e molti altri, da un pulsante nel margine, con input e stack trace cliccabili."
 alt: "Uno script Python con un ▶ nel margine, e il suo output nella finestra Esecuzione sotto"
-source: "676aadc310cb"
+source: "125eb1134e97"
 ---
 
----
----
 Un ▶ verde nel margine esegue il file che stai guardando, senza niente da configurare prima. Sceglie il runtime richiesto dal progetto, come il suo `.venv`, il suo `.nvmrc` o il suo JDK, e funziona anche con i servizi di linguaggio disattivati.
 
 ## Cosa esegue il ▶

@@ -3,11 +3,9 @@ title: "Fichiers chiffrés"
 summary: "Ouvrez, modifiez et enregistrez des fichiers <code>.gpg</code>, <code>.pgp</code> et <code>.asc</code> chiffrés avec GnuPG sous la forme du texte qu’ils contiennent, avec votre propre <code>gpg</code> et votre trousseau. Le texte en clair n’atteint jamais le disque."
 description: "Modifiez des fichiers .gpg, .pgp et .asc chiffrés avec GnuPG sous forme de texte en clair, avec votre propre gpg et votre trousseau. Le texte en clair n’atteint jamais le disque."
 alt: "Chiffrement de README.md : le sélecteur de destinataires avec deux personnes choisies, un menu Format et un bouton Chiffrer pour 2 personnes"
-source: "98d217b4901c"
+source: "7bcdeb543a16"
 ---
 
----
----
 Ouvrez `notes.md.gpg` et vous modifiez un fichier Markdown, avec la coloration syntaxique et l’aperçu Markdown. L’enregistrement le chiffre de nouveau, pour les mêmes personnes et dans le même format, avant que quoi que ce soit n’atteigne le disque ; un enregistrement qui ne peut pas être chiffré n’écrit rien et explique pourquoi. Editora utilise le `gpg` que vous avez déjà, avec votre trousseau, vos paramètres de confiance, vos cartes à puce et votre cache de phrases secrètes, et ne vous demande jamais d’exporter une clé.
 
 - **Chiffrer le fichier…** écrit une version chiffrée du fichier actif à côté de l’original (`notes.md` → `notes.md.gpg`, ou `.asc` pour l’armure ASCII), et Enregistrer sous avec un nom en `.gpg` ou `.asc` fait de même. L’original en clair reste en place jusqu’à ce que vous choisissiez **Mettre l’original à la corbeille** ou **Le garder**.

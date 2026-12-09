@@ -3,11 +3,9 @@ title: "Configurações de execução"
 summary: "Salve como uma classe principal, um script, um programa, um alvo do make ou um script npm é iniciado, com argumentos, ambiente e um passo antes da execução, depois execute ou depure pela barra de ferramentas e compartilhe com o projeto."
 description: "Salve como uma classe principal, um script, um alvo do make ou um script npm é executado, com argumentos, ambiente e um passo prévio, e compartilhe no projeto."
 alt: "Uma configuração de execução de script Python: script, interpretador, argumentos, pasta de trabalho, console e Executar em"
-source: "3f163e396522"
+source: "f7401455435e"
 ---
 
----
----
 Uma configuração de execução salva como algo é iniciado, então você a escolhe na barra de ferramentas e aperta **Executar** ou **Depurar** em vez de redigitar argumentos. A escolha é lembrada entre reinícios, e uma configuração pode ser compartilhada com o projeto.
 
 ## O que uma configuração guarda

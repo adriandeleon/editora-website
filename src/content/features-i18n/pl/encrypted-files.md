@@ -3,11 +3,9 @@ title: "Zaszyfrowane pliki"
 summary: "Otwieraj, edytuj i zapisuj zaszyfrowane GnuPG pliki <code>.gpg</code>, <code>.pgp</code> i <code>.asc</code> jako tekst, który zawierają, przy użyciu własnego <code>gpg</code> i pęku kluczy. Tekst jawny nigdy nie trafia na dysk."
 description: "Edytuj zaszyfrowane GnuPG pliki .gpg, .pgp i .asc jako tekst jawny, przy użyciu własnego gpg i pęku kluczy. Tekst jawny nigdy nie trafia na dysk."
 alt: "Szyfrowanie README.md: wybór odbiorców z dwiema wybranymi osobami, menu Format i przycisk Zaszyfruj dla osób: 2"
-source: "98d217b4901c"
+source: "7bcdeb543a16"
 ---
 
----
----
 Otwierasz `notes.md.gpg` i edytujesz plik Markdown, z podświetlaniem składni i podglądem Markdown. Zapis szyfruje go ponownie, dla tych samych osób i w tym samym formacie, zanim cokolwiek trafi na dysk; zapis, którego nie da się zaszyfrować, niczego nie zapisuje i podaje przyczynę. Editora używa `gpg`, które już masz, z Twoim pękiem kluczy, ustawieniami zaufania, kartami inteligentnymi i pamięcią podręczną haseł, i nigdy nie prosi o eksport klucza.
 
 - **Zaszyfruj plik…** zapisuje zaszyfrowaną wersję aktywnego pliku obok oryginału (`notes.md` → `notes.md.gpg` albo `.asc` dla ASCII armor), a Zapisz jako z nazwą `.gpg` lub `.asc` robi to samo. Jawny oryginał zostaje, dopóki nie wybierzesz **Przenieś oryginał do kosza** lub **Zachowaj**.

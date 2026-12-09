@@ -3,11 +3,9 @@ title: "Editorgruppen"
 summary: "Teilen Sie den Editor in unabhängige Gruppen mit eigenen Tabs, um zwei Dateien gleichzeitig zu sehen, verschachteln Sie die Teilungen, ziehen Sie einen Tab zwischen ihnen hin und her und bekommen Sie die ganze Anordnung beim nächsten Start zurück."
 description: "Teilen Sie den Editor in Gruppen mit eigenen Tabs, verschachteln Sie die Teilungen, ziehen Sie Tabs zwischen ihnen und erhalten Sie beim nächsten Start dasselbe Layout."
 alt: "Zwei Editorgruppen nebeneinander: links eine CSV-Datei, rechts eine Markdown-Datei"
-source: "7525760ce130"
+source: "c10c2ceaec59"
 ---
 
----
----
 Stellen Sie zwei oder mehr Dateien nebeneinander, jede Gruppe mit eigenen Tabs, sodass ein Header neben seiner Implementierung steht oder ein Test neben dem, was er testet.
 
 - **Teilen** Sie mit **Ansicht: Editorgruppe nach rechts teilen** oder **Ansicht: Editorgruppe nach unten teilen**, die die aktuelle Datei in eine neue Gruppe verschieben.

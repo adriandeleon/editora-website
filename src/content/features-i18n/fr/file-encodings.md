@@ -3,11 +3,9 @@ title: "Encodages de fichiers"
 summary: "Rouvrez un fichier dans l’encodage qui est réellement le sien, ou enregistrez-le dans un autre : Shift_JIS, GBK, windows-1251 et tous les autres encodages que connaît le JDK. Le choix est mémorisé pour chaque fichier."
 description: "Rouvrez un fichier dans son véritable encodage, ou enregistrez-le dans un autre, de Shift_JIS à windows-1251. Le choix est mémorisé pour chaque fichier."
 alt: "Un fichier texte Shift_JIS ouvert en ISO-8859-1, son encodage affiché dans la couleur d’avertissement de la barre d’état, avec Rouvrir avec l'encodage filtré sur Shift_JIS"
-source: "a393e3a79d54"
+source: "ffb8e1f6685a"
 ---
 
----
----
 Ouvrez un fichier dans l’encodage dans lequel il a réellement été écrit, ou enregistrez-le dans celui qu’attend un autre outil, sans perdre un seul octet en route. Editora lit en UTF-8, sauf si une marque d’ordre des octets ou le [`.editorconfig`](/features/editorconfig/) indique autre chose, et un fichier qui n’est pas en UTF-8 valide s’ouvre quand même avec tous ses octets conservés, son encodage affiché dans la couleur d’avertissement de la barre d’état parce qu’il s’agit d’une supposition.
 
 Cliquez sur l’encodage dans la barre d’état, ou utilisez la palette :

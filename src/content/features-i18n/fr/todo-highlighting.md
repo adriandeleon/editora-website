@@ -3,11 +3,9 @@ title: "Coloration des TODO"
 summary: "Des motifs regex configurables (TODO, FIXME et les vôtres) sont colorés dans l’éditeur et rassemblés dans une fenêtre d’outils TODO, avec des repères sur la barre de défilement et la minicarte."
 description: "TODO, FIXME et vos propres motifs regex sont colorés dans l’éditeur, listés dans une fenêtre TODO et marqués sur la barre de défilement et la minicarte."
 alt: "Des commentaires TODO colorés dans un fichier Java, avec la fenêtre TODO qui compte 1 309 correspondances dans 163 fichiers"
-source: "167ddd4b700a"
+source: "d7475ae10e5e"
 ---
 
----
----
 Chaque TODO, FIXME et motif de votre cru ressort là où il est écrit et est rassemblé dans une seule liste : les notes que vous laissez dans le code sont reprises un jour.
 
 ## Les voir

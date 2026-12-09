@@ -3,11 +3,9 @@ title: "Configurazioni di esecuzione"
 summary: "Salva come si avvia una classe main, uno script, un programma, un target make o uno script npm, con i suoi argomenti, l’ambiente e un passo prima dell’avvio, poi eseguilo o fanne il debug dalla barra degli strumenti e condividilo con il progetto."
 description: "Salva come si esegue una classe main, uno script, un target make o uno script npm, con argomenti, ambiente e un passo prima dell’avvio, e condividilo nel progetto."
 alt: "Una configurazione di esecuzione di uno script Python: script, interprete, argomenti, cartella di lavoro, console ed Esegui su"
-source: "3f163e396522"
+source: "f7401455435e"
 ---
 
----
----
 Una configurazione di esecuzione salva come si avvia qualcosa, così la scegli nella barra degli strumenti e premi **Esegui** o **Debug** invece di riscrivere gli argomenti. La scelta viene ricordata tra un riavvio e l’altro, e una configurazione può essere condivisa con il progetto.
 
 ## Cosa contiene una configurazione

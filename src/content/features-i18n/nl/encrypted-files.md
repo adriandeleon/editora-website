@@ -3,11 +3,9 @@ title: "Versleutelde bestanden"
 summary: "Open, bewerk en sla met GnuPG versleutelde <code>.gpg</code>-, <code>.pgp</code>- en <code>.asc</code>-bestanden op als de tekst die erin staat, met je eigen <code>gpg</code> en sleutelbos. De platte tekst komt nooit op schijf."
 description: "Bewerk met GnuPG versleutelde .gpg-, .pgp- en .asc-bestanden als platte tekst, met je eigen gpg en sleutelbos. De platte tekst komt nooit op schijf."
 alt: "README.md versleutelen: de ontvangerkiezer met twee gekozen personen, een menu Formaat en een knop Versleutelen voor 2 mensen"
-source: "98d217b4901c"
+source: "7bcdeb543a16"
 ---
 
----
----
 Open `notes.md.gpg` en je bewerkt een Markdown-bestand, met Markdown-markering en -voorbeeld. Opslaan versleutelt het opnieuw, voor dezelfde mensen en in hetzelfde formaat, voordat er iets op schijf komt; een opslag die niet versleuteld kan worden, schrijft niets en vertelt waarom. Editora gebruikt de `gpg` die je al hebt, met je sleutelbos, vertrouwensinstellingen, smartcards en wachtwoordzincache, en vraagt je nooit een sleutel te exporteren.
 
 - **Bestand versleutelen…** schrijft het actieve bestand versleuteld naast het origineel (`notes.md` → `notes.md.gpg`, of `.asc` voor ASCII-armor), en Opslaan als met een naam op `.gpg` of `.asc` doet hetzelfde. Het platte origineel blijft staan tot je kiest voor **Origineel naar de prullenbak verplaatsen** of **Behouden**.

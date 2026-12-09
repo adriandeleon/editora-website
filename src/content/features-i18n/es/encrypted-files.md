@@ -3,11 +3,9 @@ title: "Archivos cifrados"
 summary: "Abre, edita y guarda archivos <code>.gpg</code>, <code>.pgp</code> y <code>.asc</code> cifrados con GnuPG como el texto que contienen, con tu propio <code>gpg</code> y tu anillo de claves. El texto en claro nunca llega al disco."
 description: "Edita archivos .gpg, .pgp y .asc cifrados con GnuPG como texto en claro, con tu propio gpg y tu anillo de claves. El texto en claro nunca llega al disco."
 alt: "Cifrando README.md: el selector de destinatarios con dos personas elegidas, un menú de formato y un botón Cifrar para 2 personas"
-source: "98d217b4901c"
+source: "7bcdeb543a16"
 ---
 
----
----
 Abre `notes.md.gpg` y editas un archivo Markdown, con resaltado y vista previa de Markdown. Guardar lo vuelve a cifrar, para las mismas personas y en el mismo formato, antes de que nada llegue al disco; un guardado que no se puede cifrar no escribe nada y explica por qué. Editora usa el `gpg` que ya tienes, con tu anillo de claves, tus ajustes de confianza, tus tarjetas inteligentes y tu caché de frases de contraseña, y nunca te pide exportar una clave.
 
 - **Cifrar archivo…** escribe el archivo activo cifrado junto al original (`notes.md` → `notes.md.gpg`, o `.asc` para ASCII armor), y Guardar como con un nombre `.gpg` o `.asc` hace lo mismo. El original en claro se queda hasta que eliges **Mover el original a la papelera** o **Conservarlo**.

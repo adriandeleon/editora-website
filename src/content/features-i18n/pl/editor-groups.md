@@ -3,11 +3,9 @@ title: "Grupy edytora"
 summary: "Podziel edytor na niezależne grupy z własnymi kartami, aby widzieć dwa pliki naraz, zagnieżdżaj podziały, przeciągaj karty między nimi i odzyskaj cały układ przy następnym uruchomieniu."
 description: "Podziel edytor na grupy z własnymi kartami, zagnieżdżaj podziały, przeciągaj karty między nimi i odzyskaj ten sam układ przy następnym uruchomieniu."
 alt: "Dwie grupy edytora obok siebie: plik CSV po lewej i plik Markdown po prawej"
-source: "7525760ce130"
+source: "c10c2ceaec59"
 ---
 
----
----
 Ustaw dwa lub więcej plików obok siebie, każdą grupę z własnymi kartami, tak aby nagłówek stał obok implementacji, a test obok testowanego kodu.
 
 - **Dziel** poleceniami **Widok: Podziel grupę edytora w prawo** lub **Widok: Podziel grupę edytora w dół**, które przenoszą bieżący plik do nowej grupy.

@@ -3,11 +3,9 @@ title: "Configurations d’exécution"
 summary: "Enregistrez la façon dont se lance une classe principale, un script, un programme, une cible make ou un script npm, avec ses arguments, son environnement et une étape avant lancement, puis exécutez-la ou déboguez-la depuis la barre d’outils et partagez-la avec le projet."
 description: "Enregistrez comment se lance une classe principale, un script, une cible make ou un script npm, avec arguments, environnement et étape préalable, et partagez-le dans le projet."
 alt: "Une configuration d’exécution de script Python : script, interpréteur, arguments, répertoire de travail, console et Exécuter sur"
-source: "3f163e396522"
+source: "f7401455435e"
 ---
 
----
----
 Une configuration d’exécution enregistre la façon dont quelque chose se lance : vous la choisissez dans la barre d’outils et appuyez sur **Exécuter** ou **Déboguer** au lieu de retaper les arguments. Le choix est mémorisé d’un redémarrage à l’autre, et une configuration peut être partagée avec le projet.
 
 ## Ce que contient une configuration

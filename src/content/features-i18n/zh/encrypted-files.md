@@ -3,11 +3,9 @@ title: "加密文件"
 summary: "使用你自己的 <code>gpg</code> 和密钥环，将 GnuPG 加密的 <code>.gpg</code>、<code>.pgp</code> 和 <code>.asc</code> 文件作为其中的文本打开、编辑和保存。明文绝不会写入磁盘。"
 description: "使用你自己的 gpg 和密钥环，以明文形式编辑 GnuPG 加密的 .gpg、.pgp 和 .asc 文件。明文绝不会写入磁盘。"
 alt: "加密 README.md：已选择两人的收件人选择器、“格式”菜单和“为 2 人加密”按钮"
-source: "98d217b4901c"
+source: "7bcdeb543a16"
 ---
 
----
----
 打开 `notes.md.gpg`，你编辑的就是一个 Markdown 文件，带有 Markdown 高亮和预览。保存时会先用相同的收件人和相同的格式重新加密，然后才写入磁盘；无法加密的保存不会写入任何内容，并会说明原因。Editora 使用你已有的 `gpg`，以及你的密钥环、信任设置、智能卡和口令缓存，绝不会要求你导出密钥。
 
 - **加密文件…** 将当前文件加密后写在原文件旁边（`notes.md` → `notes.md.gpg`，ASCII 封装则为 `.asc`），“另存为”到 `.gpg` 或 `.asc` 文件名也一样。未加密的原件会一直保留，直到你选择**将原件移到回收站**或**保留**。

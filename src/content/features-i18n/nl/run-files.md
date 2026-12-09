@@ -3,11 +3,9 @@ title: "Bestanden en hoofdklassen uitvoeren"
 summary: "Voer het bestand dat je bekijkt uit via een ▶ in de marge: een script, een programma of de <code>main</code>-klasse van een project, in de meeste talen die Editora ondersteunt. Uitvoer, invoer en klikbare stacktraces staan in de console Uitvoeren."
 description: "Voer een Java-, Python-, Node.js-, shell-, Kotlin-, Ruby-, PHP-, Go- of Rust-bestand en nog veel meer uit via een knop in de marge, met invoer en klikbare stacktraces."
 alt: "Een Python-script met een ▶ in de marge, en de uitvoer ervan in het venster Uitvoeren eronder"
-source: "676aadc310cb"
+source: "125eb1134e97"
 ---
 
----
----
 Een groene ▶ in de marge voert het bestand uit dat je bekijkt, zonder eerst iets in te stellen. Hij kiest de runtime die het project vraagt, zoals de `.venv`, de `.nvmrc` of de JDK, en werkt ook als taaldiensten uit staan.
 
 ## Wat de ▶ uitvoert

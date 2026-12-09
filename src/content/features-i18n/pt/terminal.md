@@ -3,11 +3,9 @@ title: "Terminal"
 summary: "Shells numa janela de ferramentas Terminal, nesta máquina ou onde o projeto roda: um host SSH, um contêiner ou o WSL. Integração com o shell, busca e caminhos clicáveis."
 description: "Shells numa janela de ferramentas Terminal, nesta máquina, num host SSH, num contêiner ou no WSL, com integração com o shell, busca e caminhos clicáveis."
 alt: "A janela de ferramentas Terminal abaixo de um arquivo Java, com uma aba de shell local mostrando um grafo do git log na pasta do projeto"
-source: "30d2eea6d125"
+source: "515a74149649"
 ---
 
----
----
 A janela de ferramentas **Terminal** roda shells dentro do Editora, um por aba, abaixo do editor. Ela abre com `M-0` no mapa de teclas do Emacs, ``Ctrl+` `` nos mapas de teclas CUA, Sublime Text e VS Code e `Alt+F12` no do IntelliJ IDEA (`Option+F12` no macOS), e **Abrir terminal aqui** numa aba, numa pasta da árvore do projeto ou na trilha de navegação inicia um shell nessa pasta. Um terminal com foco fica com o teclado, então `Ctrl+C`, `Escape` e os atalhos do seu shell funcionam como em qualquer terminal, e `Shift+Escape` volta ao editor.
 
 - **Onde o projeto roda.** O terminal de um [projeto remoto](/features/remote-sftp/) é um shell no host SSH dele, e uma pasta cujas ferramentas rodam num dev container ou numa distribuição WSL ganha um shell lá dentro. O selo de cada aba diz onde o shell dela roda. Quando uma conexão cai, a saída fica sob um aviso **Reconectar**.

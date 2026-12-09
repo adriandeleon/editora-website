@@ -8,8 +8,6 @@ description: "Editora keeps a recovery copy of unsaved edits, untitled buffers i
 alt: "Settings → Workspace with \"Keep a recovery copy of unsaved edits\" turned on"
 ---
 
----
----
 Editora keeps a recovery copy of every buffer with unsaved edits, untitled ones included, in every window. The copies live in the config folder and are written as you work.
 
 If Editora did not close normally (a crash, a kill, a logout, a power loss), the next launch offers the edits back.

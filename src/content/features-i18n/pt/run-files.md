@@ -3,11 +3,9 @@ title: "Executar arquivos e classes principais"
 summary: "Execute o arquivo que você está vendo por um ▶ na margem: um script, um programa ou a classe <code>main</code> de um projeto, na maioria das linguagens que o Editora suporta. Saída, entrada e stack traces clicáveis ficam no console Executar."
 description: "Execute um arquivo Java, Python, Node.js, shell, Kotlin, Ruby, PHP, Go ou Rust, e muitos outros, por um botão na margem, com entrada e stack traces clicáveis."
 alt: "Um script Python com um ▶ na margem e sua saída na janela Executar abaixo"
-source: "676aadc310cb"
+source: "125eb1134e97"
 ---
 
----
----
 Um ▶ verde na margem executa o arquivo que você está vendo, sem nada para configurar antes. Ele escolhe o runtime que o projeto pede, como o `.venv`, o `.nvmrc` ou o JDK dele, e funciona com os serviços de linguagem desativados.
 
 ## O que o ▶ executa

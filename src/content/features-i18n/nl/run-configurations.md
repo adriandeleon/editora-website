@@ -3,11 +3,9 @@ title: "Uitvoerconfiguraties"
 summary: "Sla op hoe een hoofdklasse, een script, een programma, een make-doel of een npm-script start, met argumenten, omgeving en een stap vóór het starten, voer het dan uit of debug het vanuit de werkbalk en deel het met het project."
 description: "Sla op hoe een hoofdklasse, script, make-doel of npm-script draait, met argumenten, omgeving en een stap vóór het starten, en deel het in het project."
 alt: "Een uitvoerconfiguratie voor een Python-script: script, interpreter, argumenten, werkmap, console en Uitvoeren op"
-source: "3f163e396522"
+source: "f7401455435e"
 ---
 
----
----
 Een uitvoerconfiguratie slaat op hoe iets start, zodat je het in de werkbalk kiest en op **Uitvoeren** of **Debuggen** drukt in plaats van argumenten opnieuw te typen. De keuze wordt onthouden over herstarts heen, en een configuratie kan met het project worden gedeeld.
 
 ## Wat een configuratie bevat

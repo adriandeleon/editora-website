@@ -3,11 +3,9 @@ title: "Cronologia locale"
 summary: "Istantanee dei tuoi file nel tempo, prese al salvataggio, al salvataggio automatico e prima di un ricaricamento esterno, così puoi confrontare o ripristinare una versione precedente senza bisogno di Git."
 description: "Istantanee dei file a ogni salvataggio e ricaricamento esterno, per confrontare o ripristinare versioni precedenti, con etichette e recupero dei file eliminati. Senza Git."
 alt: "La finestra Cronologia locale: le versioni salvate di un file Java, con una confrontata con il testo attuale"
-source: "f29229a993b6"
+source: "d3869b40c77c"
 ---
 
----
----
 Editora conserva le versioni precedenti dei tuoi file su questa macchina, così una modifica sbagliata, un pomeriggio perso o un’eliminazione accidentale si possono annullare anche in una cartella che non è in Git.
 
 ## Cosa conserva

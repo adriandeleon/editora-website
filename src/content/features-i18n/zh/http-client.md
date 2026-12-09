@@ -3,11 +3,9 @@ title: "HTTP 客户端"
 summary: "通过装订线中的 ▶ 或一个按键运行 <code>.http</code> / <code>.rest</code> 请求，支持环境、变量、请求链式调用，响应视图会准确显示发送了什么。基于 JDK HTTP 客户端构建。"
 description: "在编辑器中或通过命令行上的 editora http 运行 .http 和 .rest 请求，支持环境、变量、链式调用和测试。"
 alt: "一个包含两个请求和一段测试脚本的 .http 文件，旁边是 200 OK 的 JSON 响应"
-source: "a5d70c7cdf38"
+source: "0883eefdcfa5"
 ---
 
----
----
 无需离开编辑器即可试用 API。在 `.http` 或 `.rest` 文件中编写请求，用请求旁边的绿色 ▶ 发送，然后在产生该响应的请求旁阅读响应。无需额外安装任何东西。
 
 **HTTP: 运行光标处的请求**在 Emacs 键位映射中为 `C-c C-c`，在其他键位映射中为 `Ctrl+Alt+R`（macOS 请参见[键绑定](/keybindings/)）。**HTTP: 运行文件中的所有请求**在 Emacs 键位映射中为 `C-c C-r`。

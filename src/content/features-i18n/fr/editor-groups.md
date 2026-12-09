@@ -3,11 +3,9 @@ title: "Groupes d’éditeurs"
 summary: "Divisez l’éditeur en groupes indépendants, chacun avec ses onglets, pour voir deux fichiers à la fois, imbriquez les divisions, faites glisser un onglet de l’un à l’autre et retrouvez toute la disposition au lancement suivant."
 description: "Divisez l’éditeur en groupes ayant chacun leurs onglets, imbriquez les divisions, déplacez les onglets entre eux et retrouvez la même disposition au lancement suivant."
 alt: "Deux groupes d’éditeurs côte à côte : un fichier CSV à gauche et un fichier Markdown à droite"
-source: "7525760ce130"
+source: "c10c2ceaec59"
 ---
 
----
----
 Placez deux fichiers ou plus côte à côte, chaque groupe avec ses propres onglets, pour avoir un en-tête à côté de son implémentation ou un test à côté de ce qu’il teste.
 
 - **Divisez** avec **Affichage : Diviser le groupe d'éditeurs à droite** ou **Affichage : Diviser le groupe d'éditeurs en bas**, qui déplacent le fichier courant dans un nouveau groupe.

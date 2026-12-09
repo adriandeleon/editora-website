@@ -3,11 +3,9 @@ title: "Exécuter des fichiers et des classes principales"
 summary: "Exécutez le fichier sous vos yeux depuis un ▶ dans la marge : un script, un programme ou la classe <code>main</code> d’un projet, dans la plupart des langages pris en charge par Editora. Sortie, entrée et traces de pile cliquables sont dans la console Exécuter."
 description: "Exécutez un fichier Java, Python, Node.js, shell, Kotlin, Ruby, PHP, Go ou Rust, et bien d’autres, depuis un bouton de la marge, avec entrée et traces de pile cliquables."
 alt: "Un script Python avec un ▶ dans la marge, et sa sortie dans la fenêtre Exécuter en dessous"
-source: "676aadc310cb"
+source: "125eb1134e97"
 ---
 
----
----
 Un ▶ vert dans la marge exécute le fichier sous vos yeux, sans rien à configurer d’abord. Il choisit l’environnement d’exécution que demande le projet, comme son `.venv`, son `.nvmrc` ou son JDK, et fonctionne avec les services de langage désactivés.
 
 ## Ce que lance le ▶

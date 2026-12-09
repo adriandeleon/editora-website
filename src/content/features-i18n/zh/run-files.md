@@ -3,11 +3,9 @@ title: "运行文件和主类"
 summary: "从边栏的 ▶ 运行你正在查看的文件：脚本、程序或项目的 <code>main</code> 类，支持 Editora 所支持的大多数语言。输出、输入和可点击的堆栈跟踪都在运行控制台中。"
 description: "通过边栏按钮运行 Java、Python、Node.js、shell、Kotlin、Ruby、PHP、Go、Rust 等文件，支持输入和可点击的堆栈跟踪。"
 alt: "带有边栏 ▶ 的 Python 脚本，下方的运行窗口中是其输出"
-source: "676aadc310cb"
+source: "125eb1134e97"
 ---
 
----
----
 边栏中的绿色 ▶ 会运行你正在查看的文件，无需任何预先设置。它会选用项目要求的运行时，例如项目的 `.venv`、`.nvmrc` 或 JDK，并且在关闭语言服务时也能工作。
 
 ## ▶ 能运行什么

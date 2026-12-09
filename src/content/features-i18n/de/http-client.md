@@ -3,11 +3,9 @@ title: "HTTP-Client"
 summary: "Führen Sie <code>.http</code>- / <code>.rest</code>-Anfragen über ein ▶ in der Randleiste oder eine Taste aus, mit Umgebungen, Variablen, verketteten Anfragen und einer Antwortansicht, die genau zeigt, was gesendet wurde. Basiert auf dem HTTP-Client des JDK."
 description: "Führen Sie .http- und .rest-Anfragen im Editor oder mit editora http auf der Kommandozeile aus, mit Umgebungen, Variablen, Verkettung und Tests."
 alt: "Eine .http-Datei mit zwei Anfragen und einem Testskript, neben der JSON-Antwort eines 200 OK"
-source: "a5d70c7cdf38"
+source: "0883eefdcfa5"
 ---
 
----
----
 Probieren Sie eine API aus, ohne den Editor zu verlassen. Schreiben Sie Anfragen in eine `.http`- oder `.rest`-Datei, senden Sie eine mit dem grünen ▶ daneben und lesen Sie die Antwort neben der Anfrage, die sie erzeugt hat. Sonst ist nichts zu installieren.
 
 **HTTP: Anfrage an der Cursorposition ausführen** ist `C-c C-c` in der Emacs-Tastenbelegung und `Ctrl+Alt+R` in den anderen Tastenbelegungen (für macOS siehe die [Tastenkürzel](/keybindings/)). **HTTP: Alle Anfragen der Datei ausführen** ist `C-c C-r` in der Emacs-Tastenbelegung.

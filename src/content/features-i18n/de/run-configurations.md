@@ -3,11 +3,9 @@ title: "Ausführungskonfigurationen"
 summary: "Speichern Sie, wie eine Hauptklasse, ein Skript, ein Programm, ein make-Target oder ein npm-Skript startet, mit Argumenten, Umgebung und einem Schritt vor dem Start, führen Sie es dann aus der Symbolleiste aus oder debuggen Sie es, und teilen Sie es mit dem Projekt."
 description: "Speichern, wie eine Hauptklasse, ein Skript, ein make-Target oder ein npm-Skript läuft, mit Argumenten, Umgebung und Schritt vor dem Start, und im Projekt teilen."
 alt: "Eine Ausführungskonfiguration für ein Python-Skript: Skript, Interpreter, Argumente, Arbeitsordner, Konsole und Ausführen auf"
-source: "3f163e396522"
+source: "f7401455435e"
 ---
 
----
----
 Eine Ausführungskonfiguration speichert, wie etwas startet, sodass Sie sie in der Symbolleiste auswählen und **Ausführen** oder **Debuggen** drücken, statt Argumente neu einzutippen. Die Auswahl bleibt über Neustarts hinweg erhalten, und eine Konfiguration lässt sich mit dem Projekt teilen.
 
 ## Was eine Konfiguration enthält

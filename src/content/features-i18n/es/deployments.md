@@ -3,11 +3,9 @@ title: "Despliegues"
 summary: "Mantén el proyecto aquí y ejecútalo en un host SSH. Antes de cada ejecución, Editora copia lo que ha cambiado a una carpeta de ese host y luego ejecuta o depura el programa en esa copia."
 description: "Edita un proyecto en local y ejecútalo o depúralo en un host SSH: antes de cada ejecución, Editora copia allí solo lo que ha cambiado."
 alt: "La ventana Despliegues con un despliegue de staging: host, usuario, autenticación, carpeta en el host, Excluir y opciones"
-source: "67107d548ac1"
+source: "109bc1aeafc0"
 ---
 
----
----
 Un **despliegue** te permite editar un proyecto en esta máquina y ejecutar sus programas en otra: un servidor con la base de datos, una máquina con GPU o una con el sistema operativo adecuado. El código fuente, los servidores de lenguaje, Git y el Historial local se quedan aquí. Es lo contrario de una [carpeta remota](/features/remote-sftp/), donde el propio proyecto vive en el host.
 
 - **Ejecutar en.** En la ventana Configuraciones de ejecución, **Ejecutar en** elige **Esta máquina** o uno de los despliegues del proyecto. Al ejecutar, se guardan los archivos editados del proyecto, se copia lo que ha cambiado a la carpeta del despliegue y se ejecuta allí el programa, con los intérpretes y herramientas del host, y con la salida, la entrada y Detener por la misma conexión.

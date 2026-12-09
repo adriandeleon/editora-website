@@ -3,11 +3,9 @@ title: "Grupos de editor"
 summary: "Divida o editor em grupos independentes, cada um com suas próprias abas, para ver dois arquivos ao mesmo tempo, aninhe as divisões, arraste uma aba entre eles e recupere todo o arranjo na próxima inicialização."
 description: "Divida o editor em grupos com suas próprias abas, aninhe as divisões, arraste abas entre eles e recupere o mesmo layout na próxima inicialização."
 alt: "Dois grupos de editor lado a lado: um arquivo CSV à esquerda e um arquivo Markdown à direita"
-source: "7525760ce130"
+source: "c10c2ceaec59"
 ---
 
----
----
 Coloque dois ou mais arquivos lado a lado, cada grupo com suas próprias abas, para que um cabeçalho fique ao lado da sua implementação ou um teste ao lado do que ele testa.
 
 - **Divida** com **Ver: dividir o grupo do editor à direita** ou **Ver: dividir o grupo do editor abaixo**, que movem o arquivo atual para um novo grupo.

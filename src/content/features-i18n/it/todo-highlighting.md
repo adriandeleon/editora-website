@@ -3,11 +3,9 @@ title: "Evidenziazione dei TODO"
 summary: "Pattern regex configurabili (TODO, FIXME e i tuoi) vengono evidenziati nell’editor e raccolti in un pannello TODO, con segni sulla barra di scorrimento e sulla minimappa."
 description: "TODO, FIXME e i tuoi pattern regex vengono evidenziati nell’editor, elencati in una finestra TODO e segnati sulla barra di scorrimento e sulla minimappa."
 alt: "Commenti TODO evidenziati in un file Java, con la finestra TODO che conta 1.309 corrispondenze in 163 file"
-source: "167ddd4b700a"
+source: "d7475ae10e5e"
 ---
 
----
----
 Ogni TODO, FIXME e pattern tuo risalta dove è scritto e viene raccolto in un unico elenco, così le note che lasci nel codice vengono riprese.
 
 ## Vederli

@@ -3,11 +3,9 @@ title: "Visor de registros de servidor"
 summary: "Abre un archivo de registro, un registro <code>.gz</code> o un flujo en directo de Docker, Kubernetes, journald o SSH con resaltado por gravedad, Seguir, filtros por nivel, patrón y hora, un resumen y registros combinados por hora."
 description: "Un modo para registros con colores por gravedad, Seguir, filtros por nivel, patrón y hora, resúmenes, registros combinados y flujos en directo de Docker, Kubernetes o SSH."
 alt: "Un archivo .log en modo Visualización con los niveles coloreados, un cuadro de filtro y la traza de pila de un error resaltada"
-source: "7fa64aafbb58"
+source: "56fe1f16c5e4"
 ---
 
----
----
 Editora lee los registros de servidor como entradas, no como líneas: cada nivel en su propio color, las líneas nuevas llegando a medida que se escriben y filtros que reducen un registro largo a la parte que importa. Los archivos `.log` se abren así, igual que los registros rotados, `catalina.out`, `syslog` y los archivos cuyo contenido parece un registro.
 
 ## Léelo

@@ -3,11 +3,9 @@ title: "Mapa projektu"
 summary: "Zobacz projekt jako <strong>mapę</strong>: foldery jako kolumny na płótnie, śledzony kod jako połączone karty, przegląd gałęzi, zależności i punkty zapalne oraz szlaki, które prowadzą zespół przez kod."
 description: "Projekt jako mapa we własnym oknie: kolumny folderów na płótnie, karty z kodem, wywołujący i hierarchie jako połączone karty, punkty zapalne i szlaki."
 alt: "Mapa projektu: kolumny folderów połączone krzywymi, zaznaczony plik Javy i jego kolumna Struktura"
-source: "99e3e13bd762"
+source: "7bad7f3c1713"
 ---
 
----
----
 Mapa projektu rozkłada [projekt](/features/projects/) jako foldery na płótnie, z kodem otwartym w kartach obok nich, dzięki czemu możesz poznawać kod, śledzić łańcuch wywołań albo przeglądać gałąź, nie tracąc orientacji. Otwiera się we **własnym oknie**: `C-c o m` w mapie klawiszy Emacs, `Alt+Shift+1` w pozostałych (`Cmd+Shift+1` na macOS) albo przyciskiem **Mapa** w oknie narzędzi Projekt.
 
 ## Przeglądaj foldery

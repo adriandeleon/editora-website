@@ -3,11 +3,9 @@ title: "Client HTTP"
 summary: "Esegui richieste <code>.http</code> / <code>.rest</code> da un ▶ nel margine o con un tasto, con ambienti, variabili, concatenazione delle richieste e una vista della risposta che mostra esattamente cosa è stato inviato. Basato sul client HTTP del JDK."
 description: "Esegui richieste .http e .rest dall’editor o con editora http dalla riga di comando, con ambienti, variabili, concatenazione e test."
 alt: "Un file .http con due richieste e uno script di test, accanto alla risposta JSON di un 200 OK"
-source: "a5d70c7cdf38"
+source: "0883eefdcfa5"
 ---
 
----
----
 Prova un’API senza uscire dall’editor. Scrivi le richieste in un file `.http` o `.rest`, inviane una con il ▶ verde accanto, e leggi la risposta vicino alla richiesta che l’ha prodotta. Nient’altro da installare.
 
 **HTTP: Esegui la richiesta al cursore** è `C-c C-c` nella mappatura Emacs e `Ctrl+Alt+R` nelle altre mappature (consulta le [scorciatoie da tastiera](/keybindings/) per macOS). **HTTP: Esegui tutte le richieste del file** è `C-c C-r` nella mappatura Emacs.

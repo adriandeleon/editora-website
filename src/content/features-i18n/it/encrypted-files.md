@@ -3,11 +3,9 @@ title: "File cifrati"
 summary: "Apri, modifica e salva file <code>.gpg</code>, <code>.pgp</code> e <code>.asc</code> cifrati con GnuPG come il testo che contengono, con il tuo <code>gpg</code> e il tuo portachiavi. Il testo in chiaro non arriva mai sul disco."
 description: "Modifica file .gpg, .pgp e .asc cifrati con GnuPG come testo in chiaro, con il tuo gpg e il tuo portachiavi. Il testo in chiaro non arriva mai sul disco."
 alt: "Cifratura di README.md: il selettore dei destinatari con due persone scelte, un menu Formato e un pulsante Cifra per 2 persone"
-source: "98d217b4901c"
+source: "7bcdeb543a16"
 ---
 
----
----
 Apri `notes.md.gpg` e modifichi un file Markdown, con evidenziazione e anteprima Markdown. Salva lo cifra di nuovo, per le stesse persone e nello stesso formato, prima che qualcosa arrivi sul disco; un salvataggio che non si può cifrare non scrive nulla e ne spiega il motivo. Editora usa il `gpg` che hai già, con il tuo portachiavi, le impostazioni di fiducia, le smartcard e la cache delle passphrase, e non ti chiede mai di esportare una chiave.
 
 - **Cifra file…** scrive il file attivo cifrato accanto all’originale (`notes.md` → `notes.md.gpg`, o `.asc` per l’armatura ASCII), e Salva con nome verso un nome `.gpg` o `.asc` fa lo stesso. L’originale in chiaro resta finché non scegli **Sposta l’originale nel cestino** o **Tienilo**.

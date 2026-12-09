@@ -3,11 +3,9 @@ title: "Obsługa CSV i TSV"
 summary: "Tęczowe kolorowanie kolumn, informacja o polu i edytowalna siatka CSV z sortowaniem i filtrowaniem, drukiem oraz eksportem do PDF/Excela/ODF, a do tego wyrównywanie/zwijanie kolumn i wymiana z tabelami Markdown."
 description: "Tęczowe kolumny CSV i TSV, informacja o polu, edytowalna siatka z sortowaniem i filtrowaniem, wyrównywanie kolumn oraz eksport do PDF, Excela i ODF."
 alt: "Plik CSV pokazany jako tabela w podglądzie, z polem filtra i przełącznikiem pierwszego wiersza jako nagłówka"
-source: "af4b9da14bd6"
+source: "f47d7e92e90a"
 ---
 
----
----
 Pracuj z plikami CSV i TSV jako z tabelą, gdy chcesz czytać lub edytować dane, albo jako z tekstem, w którym każda kolumna ma własny kolor, gdy chcesz zobaczyć surowy plik.
 
 ## W edytorze

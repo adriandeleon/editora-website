@@ -3,11 +3,9 @@ title: "Arquivos criptografados"
 summary: "Abra, edite e salve arquivos <code>.gpg</code>, <code>.pgp</code> e <code>.asc</code> criptografados com GnuPG como o texto que eles contêm, com o seu próprio <code>gpg</code> e chaveiro. O texto simples nunca chega ao disco."
 description: "Edite arquivos .gpg, .pgp e .asc criptografados com GnuPG como texto simples, com o seu próprio gpg e chaveiro. O texto simples nunca chega ao disco."
 alt: "Criptografando README.md: o seletor de destinatários com duas pessoas escolhidas, um menu Formato e um botão Criptografar para 2 pessoas"
-source: "98d217b4901c"
+source: "7bcdeb543a16"
 ---
 
----
----
 Abra `notes.md.gpg` e você edita um arquivo Markdown, com realce e visualização de Markdown. Salvar o criptografa de novo, para as mesmas pessoas e no mesmo formato, antes que qualquer coisa chegue ao disco; um salvamento que não pode ser criptografado não grava nada e diz por quê. O Editora usa o `gpg` que você já tem, com seu chaveiro, configurações de confiança, smartcards e cache de senhas, e nunca pede que você exporte uma chave.
 
 - **Criptografar arquivo…** grava o arquivo ativo criptografado ao lado do original (`notes.md` → `notes.md.gpg`, ou `.asc` para ASCII armor), e Salvar como com um nome `.gpg` ou `.asc` faz o mesmo. O original em texto simples fica até você escolher **Mover o original para a lixeira** ou **Manter**.

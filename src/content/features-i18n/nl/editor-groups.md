@@ -3,11 +3,9 @@ title: "Editorgroepen"
 summary: "Splits de editor in onafhankelijke groepen met eigen tabbladen om twee bestanden tegelijk te zien, nest de splitsingen, sleep een tabblad ertussen, en krijg de hele indeling terug bij de volgende start."
 description: "Splits de editor in groepen met eigen tabbladen, nest de splitsingen, sleep tabbladen ertussen, en krijg dezelfde indeling terug bij de volgende start."
 alt: "Twee editorgroepen naast elkaar: links een CSV-bestand en rechts een Markdown-bestand"
-source: "7525760ce130"
+source: "c10c2ceaec59"
 ---
 
----
----
 Zet twee of meer bestanden naast elkaar, elke groep met eigen tabbladen, zodat een header naast zijn implementatie staat of een test naast wat hij test.
 
 - **Splits** met **Beeld: Editorgroep rechts splitsen** of **Beeld: Editorgroep onderaan splitsen**, die het huidige bestand naar een nieuwe groep verplaatsen.

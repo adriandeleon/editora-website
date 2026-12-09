@@ -8,8 +8,6 @@ description: "Snapshots of your files on save, auto-save and external reloads, t
 alt: "The Local History window: a Java file's saved versions, with one compared against the current text"
 ---
 
----
----
 Editora keeps earlier versions of your files on this machine, so a bad edit, a lost afternoon or an accidental delete can be undone even in a folder that is not in Git.
 
 ## What it keeps

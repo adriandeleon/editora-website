@@ -3,11 +3,9 @@ title: "Projektkarte"
 summary: "Sehen Sie ein Projekt als <strong>Karte</strong>: Ordner als Spalten auf einer Arbeitsfläche, Code, dem Sie folgen, als verbundene Karten, Branch-Review, Abhängigkeiten und Hotspots sowie Rundgänge, die ein Team durch den Code führen."
 description: "Ein Projekt als Karte in eigenem Fenster: Ordnerspalten auf einer Arbeitsfläche, Code-Karten, Aufrufer und Hierarchien als verbundene Karten, Hotspots und Rundgänge."
 alt: "Die Projektkarte: durch Kurven verbundene Ordnerspalten, eine ausgewählte Java-Datei und ihre Spalte Struktur"
-source: "99e3e13bd762"
+source: "7bad7f3c1713"
 ---
 
----
----
 Die Projektkarte legt ein [Projekt](/features/projects/) als Ordner auf einer Arbeitsfläche aus, mit dem Code in Karten daneben, sodass Sie eine Codebasis erkunden, einer Aufrufkette folgen oder einen Branch prüfen können, ohne den Überblick zu verlieren. Sie öffnet sich in einem **eigenen Fenster**: `C-c o m` in der Emacs-Tastenbelegung, `Alt+Shift+1` in den anderen (`Cmd+Shift+1` unter macOS) oder über die Schaltfläche **Karte** im Werkzeugfenster Projekt.
 
 ## Ordner durchstöbern

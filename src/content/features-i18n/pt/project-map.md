@@ -3,11 +3,9 @@ title: "Mapa do projeto"
 summary: "Veja um projeto como um <strong>mapa</strong>: pastas como colunas numa tela, o código que você segue como cartões conectados, revisão de branch, dependências e hotspots, e percursos que guiam uma equipe pelo código."
 description: "Veja um projeto como um mapa numa janela própria: colunas de pastas numa tela, cartões de código, chamadores e hierarquias como cartões conectados, hotspots e percursos."
 alt: "O Mapa do projeto: colunas de pastas ligadas por curvas, um arquivo Java selecionado e sua coluna Estrutura"
-source: "99e3e13bd762"
+source: "7bad7f3c1713"
 ---
 
----
----
 O Mapa do projeto dispõe um [projeto](/features/projects/) como pastas numa tela, com o código aberto em cartões ao lado delas, para você explorar uma base de código, seguir uma cadeia de chamadas ou revisar um branch sem perder o lugar. Ele abre numa **janela própria**: `C-c o m` no mapa de teclas do Emacs, `Alt+Shift+1` nos outros (`Cmd+Shift+1` no macOS), ou o botão **Mapa** na janela de ferramentas Projeto.
 
 ## Navegue pelas pastas

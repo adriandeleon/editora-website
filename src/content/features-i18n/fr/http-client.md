@@ -3,11 +3,9 @@ title: "Client HTTP"
 summary: "Exécutez des requêtes <code>.http</code> / <code>.rest</code> depuis un ▶ dans la marge ou une touche, avec environnements, variables, enchaînement de requêtes et une vue de la réponse qui montre exactement ce qui a été envoyé. Repose sur le client HTTP du JDK."
 description: "Exécutez des requêtes .http et .rest depuis l’éditeur ou avec editora http en ligne de commande, avec environnements, variables, enchaînement et tests."
 alt: "Un fichier .http avec deux requêtes et un script de test, à côté de la réponse JSON d’un 200 OK"
-source: "a5d70c7cdf38"
+source: "0883eefdcfa5"
 ---
 
----
----
 Essayez une API sans quitter l’éditeur. Écrivez des requêtes dans un fichier `.http` ou `.rest`, envoyez-en une avec le ▶ vert à côté, et lisez la réponse à côté de la requête qui l’a produite. Rien d’autre à installer.
 
 **HTTP : Exécuter la requête au curseur** correspond à `C-c C-c` dans le jeu de raccourcis Emacs et à `Ctrl+Alt+R` dans les autres (consultez les [raccourcis clavier](/keybindings/) pour macOS). **HTTP : Exécuter toutes les requêtes du fichier** correspond à `C-c C-r` dans le jeu de raccourcis Emacs.

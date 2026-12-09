@@ -3,11 +3,9 @@ title: "Projectkaart"
 summary: "Bekijk een project als <strong>kaart</strong>: mappen als kolommen op een canvas, code die je volgt als verbonden kaarten, branchreview, dependencies en hotspots, en routes die een team door de code leiden."
 description: "Bekijk een project als kaart in een eigen venster: mapkolommen op een canvas, codekaarten, aanroepers en hiërarchieën als verbonden kaarten, hotspots en routes."
 alt: "De Projectkaart: mapkolommen verbonden door curves, een Java-bestand geselecteerd en de kolom Structuur ervan"
-source: "99e3e13bd762"
+source: "7bad7f3c1713"
 ---
 
----
----
 De Projectkaart legt een [project](/features/projects/) uit als mappen op een canvas, met de code geopend in kaarten ernaast, zodat je een codebase kunt verkennen, een aanroepketen kunt volgen of een branch kunt reviewen zonder je plek kwijt te raken. Ze opent in een **eigen venster**: `C-c o m` in het Emacs-sneltoetsenschema, `Alt+Shift+1` in de andere (`Cmd+Shift+1` op macOS), of de knop **Kaart** in het toolvenster Project.
 
 ## Door de mappen bladeren

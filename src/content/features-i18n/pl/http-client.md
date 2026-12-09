@@ -3,11 +3,9 @@ title: "Klient HTTP"
 summary: "Uruchamiaj żądania <code>.http</code> / <code>.rest</code> przyciskiem ▶ na marginesie lub klawiszem, ze środowiskami, zmiennymi, łańcuchowaniem żądań i widokiem odpowiedzi, który pokazuje dokładnie to, co zostało wysłane. Oparty na kliencie HTTP z JDK."
 description: "Uruchamiaj żądania .http i .rest z edytora lub poleceniem editora http w wierszu poleceń, ze środowiskami, zmiennymi, łańcuchowaniem i testami."
 alt: "Plik .http z dwoma żądaniami i skryptem testowym obok odpowiedzi JSON z kodem 200 OK"
-source: "a5d70c7cdf38"
+source: "0883eefdcfa5"
 ---
 
----
----
 Wypróbuj API bez opuszczania edytora. Pisz żądania w pliku `.http` lub `.rest`, wysyłaj je zielonym ▶ obok i czytaj odpowiedź tuż przy żądaniu, które ją wywołało. Nic więcej do instalowania.
 
 **HTTP: Uruchom żądanie przy kursorze** to `C-c C-c` w mapie klawiszy Emacs i `Ctrl+Alt+R` w pozostałych mapach (skróty dla macOS znajdziesz w [skrótach klawiszowych](/keybindings/)). **HTTP: Uruchom wszystkie żądania w pliku** to `C-c C-r` w mapie klawiszy Emacs.

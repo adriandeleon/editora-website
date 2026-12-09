@@ -3,11 +3,9 @@ title: "Absturz-Wiederherstellung"
 summary: "Ungespeicherte Änderungen, auch in unbenannten Puffern, werden während der Arbeit aufbewahrt und beim nächsten Start angeboten, falls Editora nicht normal beendet wurde. Die Wiederherstellung schreibt nie in Ihre Dateien."
 description: "Editora bewahrt eine Wiederherstellungskopie ungespeicherter Änderungen auf, auch aus unbenannten Puffern, und bietet sie nach einem Absturz als ungespeicherte Tabs an."
 alt: "Einstellungen → Arbeitsbereich mit eingeschaltetem \"Wiederherstellungskopie ungespeicherter Änderungen aufbewahren\""
-source: "5febfd908b4e"
+source: "6d4ad37270c6"
 ---
 
----
----
 Editora bewahrt von jedem Puffer mit ungespeicherten Änderungen eine Wiederherstellungskopie auf, auch von unbenannten, in jedem Fenster. Die Kopien liegen im Konfigurationsordner und werden während der Arbeit geschrieben.
 
 Wurde Editora nicht normal beendet (ein Absturz, ein Kill, eine Abmeldung, ein Stromausfall), bietet der nächste Start die Änderungen wieder an.

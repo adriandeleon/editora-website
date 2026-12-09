@@ -3,11 +3,9 @@ title: "CSV 与 TSV 支持"
 summary: "彩虹式按列着色、字段读数，以及可编辑的 CSV 表格，支持排序/筛选、打印和导出为 PDF/Excel/ODF，还能对齐/收紧列，并与 Markdown 表格互转。"
 description: "彩虹色的 CSV 和 TSV 列、字段读数、支持排序和筛选的可编辑表格、列对齐，以及导出为 PDF、Excel 和 ODF。"
 alt: "在预览中以表格显示的 CSV 文件，带有筛选框和“首行为标题”开关"
-source: "af4b9da14bd6"
+source: "f47d7e92e90a"
 ---
 
----
----
 想阅读或编辑数据时，把 CSV 和 TSV 文件当作表格来用；想查看原始文件时，把它当作文本来看，每一列都有自己的颜色。
 
 ## 在编辑器中

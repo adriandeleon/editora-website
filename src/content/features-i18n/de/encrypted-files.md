@@ -3,11 +3,9 @@ title: "Verschlüsselte Dateien"
 summary: "Öffnen, bearbeiten und speichern Sie mit GnuPG verschlüsselte <code>.gpg</code>-, <code>.pgp</code>- und <code>.asc</code>-Dateien als den Text darin, mit Ihrem eigenen <code>gpg</code> und Schlüsselbund. Der Klartext landet nie auf der Festplatte."
 description: "Bearbeiten Sie mit GnuPG verschlüsselte .gpg-, .pgp- und .asc-Dateien als Klartext, mit Ihrem eigenen gpg und Schlüsselbund. Der Klartext landet nie auf der Festplatte."
 alt: "README.md verschlüsseln: die Empfängerauswahl mit zwei gewählten Personen, ein Menü Format und eine Schaltfläche Für 2 Personen verschlüsseln"
-source: "98d217b4901c"
+source: "7bcdeb543a16"
 ---
 
----
----
 Öffnen Sie `notes.md.gpg`, und Sie bearbeiten eine Markdown-Datei, mit Markdown-Hervorhebung und Vorschau. Speichern verschlüsselt sie wieder, für dieselben Personen und im selben Format, bevor irgendetwas die Festplatte erreicht; ein Speichern, das nicht verschlüsselt werden kann, schreibt nichts und nennt den Grund. Editora verwendet das `gpg`, das Sie schon haben, mit Ihrem Schlüsselbund, Ihren Vertrauenseinstellungen, Smartcards und dem Passphrase-Cache, und verlangt nie, dass Sie einen Schlüssel exportieren.
 
 - **Datei verschlüsseln…** schreibt die aktive Datei verschlüsselt neben das Original (`notes.md` → `notes.md.gpg`, oder `.asc` für ASCII-Armor), und Speichern unter mit einem `.gpg`- oder `.asc`-Namen tut dasselbe. Das unverschlüsselte Original bleibt, bis Sie **Original in den Papierkorb** oder **Behalten** wählen.

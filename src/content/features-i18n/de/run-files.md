@@ -3,11 +3,9 @@ title: "Dateien & Hauptklassen ausführen"
 summary: "Führen Sie die Datei, die Sie gerade ansehen, über ein ▶ in der Randleiste aus: ein Skript, ein Programm oder die <code>main</code>-Klasse eines Projekts, in den meisten Sprachen, die Editora unterstützt. Ausgabe, Eingabe und anklickbare Stacktraces stehen in der Ausführungskonsole."
 description: "Eine Java-, Python-, Node.js-, Shell-, Kotlin-, Ruby-, PHP-, Go- oder Rust-Datei und viele mehr per Randleisten-Schaltfläche ausführen, mit Eingabe und anklickbaren Stacktraces."
 alt: "Ein Python-Skript mit einem ▶ in der Randleiste und seiner Ausgabe im Fenster Ausführen darunter"
-source: "676aadc310cb"
+source: "125eb1134e97"
 ---
 
----
----
 Ein grünes ▶ in der Randleiste führt die Datei aus, die Sie gerade ansehen, ohne dass vorher etwas einzurichten ist. Es wählt die Laufzeit, die das Projekt verlangt, etwa sein `.venv`, seine `.nvmrc` oder sein JDK, und funktioniert auch bei ausgeschalteten Sprachdiensten.
 
 ## Was das ▶ ausführt

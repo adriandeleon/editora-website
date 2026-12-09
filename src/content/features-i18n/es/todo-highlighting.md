@@ -3,11 +3,9 @@ title: "Resaltado de TODO"
 summary: "Patrones de expresiones regulares configurables (TODO, FIXME y los tuyos) se resaltan en el editor y se reúnen en una ventana de herramientas TODO, con marcas en la barra de desplazamiento y en el minimapa."
 description: "TODO, FIXME y tus propios patrones de expresiones regulares se resaltan en el editor, se listan en una ventana TODO y se marcan en la barra de desplazamiento y el minimapa."
 alt: "Comentarios TODO resaltados en un archivo Java, con la ventana TODO contando 1.309 coincidencias en 163 archivos"
-source: "167ddd4b700a"
+source: "d7475ae10e5e"
 ---
 
----
----
 Cada TODO, FIXME y patrón propio destaca donde está escrito y se reúne en una sola lista, así que las notas que dejas en el código se retoman.
 
 ## Velos

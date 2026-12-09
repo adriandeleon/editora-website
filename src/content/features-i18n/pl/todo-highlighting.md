@@ -3,11 +3,9 @@ title: "Wyróżnianie TODO"
 summary: "Konfigurowalne wzorce regex (TODO, FIXME i własne) są wyróżniane w edytorze i zbierane w oknie narzędzi TODO, ze znacznikami na pasku przewijania i minimapie."
 description: "TODO, FIXME i własne wzorce regex są wyróżniane w edytorze, wypisywane w oknie TODO i oznaczane na pasku przewijania i minimapie."
 alt: "Komentarze TODO wyróżnione w pliku Javy, z oknem TODO liczącym 1309 dopasowań w 163 plikach"
-source: "167ddd4b700a"
+source: "d7475ae10e5e"
 ---
 
----
----
 Każde TODO, FIXME i twój własny wzorzec wyróżnia się tam, gdzie zostało zapisane, i trafia na jedną listę, więc notatki zostawione w kodzie nie giną.
 
 ## Zobacz je

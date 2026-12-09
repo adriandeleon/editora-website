@@ -3,11 +3,9 @@ title: "Recuperación tras fallos"
 summary: "Los cambios sin guardar, incluidos los búferes sin título, se conservan mientras trabajas y se te ofrecen de nuevo en el siguiente inicio si Editora no se cerró con normalidad. Restaurar nunca escribe en tus archivos."
 description: "Editora guarda una copia de recuperación de los cambios sin guardar, incluidos los búferes sin título, y te los devuelve como pestañas sin guardar tras un fallo."
 alt: "Ajustes → Espacio de trabajo con \"Conservar una copia de recuperación de los cambios sin guardar\" activado"
-source: "5febfd908b4e"
+source: "6d4ad37270c6"
 ---
 
----
----
 Editora guarda una copia de recuperación de cada búfer con cambios sin guardar, incluidos los que no tienen título, en todas las ventanas. Las copias se guardan en la carpeta de configuración y se escriben mientras trabajas.
 
 Si Editora no se cerró con normalidad (un fallo, un kill, un cierre de sesión, un corte de luz), el siguiente inicio te ofrece recuperar los cambios.

@@ -3,11 +3,9 @@ title: "Cliente HTTP"
 summary: "Execute requisições <code>.http</code> / <code>.rest</code> com um ▶ na margem ou uma tecla, com ambientes, variáveis, encadeamento de requisições e uma vista da resposta que mostra exatamente o que foi enviado. Construído sobre o cliente HTTP do JDK."
 description: "Execute requisições .http e .rest no editor ou com editora http na linha de comando, com ambientes, variáveis, encadeamento e testes."
 alt: "Um arquivo .http com duas requisições e um script de teste, ao lado da resposta JSON de um 200 OK"
-source: "a5d70c7cdf38"
+source: "0883eefdcfa5"
 ---
 
----
----
 Experimente uma API sem sair do editor. Escreva requisições num arquivo `.http` ou `.rest`, envie uma com o ▶ verde ao lado dela e leia a resposta junto da requisição que a gerou. Nada mais para instalar.
 
 **HTTP: Executar a requisição no cursor** é `C-c C-c` no mapa de teclas Emacs e `Ctrl+Alt+R` nos outros mapas de teclas (veja os [atalhos de teclado](/keybindings/) para o macOS). **HTTP: Executar todas as requisições do arquivo** é `C-c C-r` no mapa de teclas Emacs.

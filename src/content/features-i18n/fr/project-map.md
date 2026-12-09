@@ -3,11 +3,9 @@ title: "Carte du projet"
 summary: "Voyez un projet comme une <strong>carte</strong> : les dossiers en colonnes sur un canevas, le code que vous suivez en cartes reliées, la revue de branche, les dépendances et les points chauds, et des parcours qui guident une équipe dans le code."
 description: "Voyez un projet comme une carte dans sa propre fenêtre : colonnes de dossiers sur un canevas, cartes de code, appelants et hiérarchies en cartes reliées, points chauds et parcours."
 alt: "La Carte du projet : des colonnes de dossiers reliées par des courbes, un fichier Java sélectionné et sa colonne Structure"
-source: "99e3e13bd762"
+source: "7bad7f3c1713"
 ---
 
----
----
 La Carte du projet dispose un [projet](/features/projects/) en dossiers sur un canevas, avec le code ouvert dans des cartes à côté, pour explorer une base de code, suivre une chaîne d’appels ou relire une branche sans perdre le fil. Elle s’ouvre dans une **fenêtre à part** : `C-c o m` dans le jeu de raccourcis Emacs, `Alt+Shift+1` dans les autres (`Cmd+Shift+1` sur macOS), ou le bouton **Carte** de la fenêtre d’outils Projet.
 
 ## Parcourir les dossiers

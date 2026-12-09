@@ -3,11 +3,9 @@ title: "Grupos del editor"
 summary: "Divide el editor en grupos independientes con sus propias pestañas para ver dos archivos a la vez, anida las divisiones, arrastra una pestaña de uno a otro y recupera toda la disposición en el siguiente inicio."
 description: "Divide el editor en grupos con sus propias pestañas, anida las divisiones, arrastra pestañas entre ellos y recupera la misma disposición en el siguiente inicio."
 alt: "Dos grupos del editor lado a lado: un archivo CSV a la izquierda y un archivo Markdown a la derecha"
-source: "7525760ce130"
+source: "c10c2ceaec59"
 ---
 
----
----
 Pon dos o más archivos lado a lado, cada grupo con sus propias pestañas, para tener una cabecera junto a su implementación o una prueba junto a lo que prueba.
 
 - **Divide** con **Vista: dividir el grupo del editor a la derecha** o **Vista: dividir el grupo del editor abajo**, que mueven el archivo actual a un grupo nuevo.

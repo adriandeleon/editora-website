@@ -3,11 +3,9 @@ title: "Uruchamianie plików i klas głównych"
 summary: "Uruchom oglądany plik przyciskiem ▶ na marginesie: skrypt, program lub klasę <code>main</code> projektu, w większości języków obsługiwanych przez Editorę. Wyjście, wejście i klikalne ślady stosu są w konsoli Uruchamianie."
 description: "Uruchamiaj pliki Javy, Pythona, Node.js, powłoki, Kotlina, Ruby, PHP, Go, Rusta i wielu innych przyciskiem na marginesie, z wejściem i klikalnymi śladami stosu."
 alt: "Skrypt Pythona z przyciskiem ▶ na marginesie i jego wyjściem w oknie Uruchamianie poniżej"
-source: "676aadc310cb"
+source: "125eb1134e97"
 ---
 
----
----
 Zielony ▶ na marginesie uruchamia plik, który oglądasz, bez żadnej wcześniejszej konfiguracji. Wybiera środowisko uruchomieniowe, którego wymaga projekt, na przykład jego `.venv`, `.nvmrc` lub JDK, i działa także przy wyłączonych usługach językowych.
 
 ## Co uruchamia ▶

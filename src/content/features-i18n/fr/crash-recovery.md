@@ -3,11 +3,9 @@ title: "Récupération après plantage"
 summary: "Les modifications non enregistrées, y compris celles des buffers sans titre, sont conservées pendant que vous travaillez et vous sont reproposées au lancement suivant si Editora ne s’est pas fermé normalement. La restauration n’écrit jamais dans vos fichiers."
 description: "Editora conserve une copie de récupération des modifications non enregistrées, buffers sans titre compris, et vous les repropose en onglets non enregistrés après un plantage."
 alt: "Paramètres → Espace de travail avec « Conserver une copie de récupération des modifications non enregistrées » activé"
-source: "5febfd908b4e"
+source: "6d4ad37270c6"
 ---
 
----
----
 Editora conserve une copie de récupération de chaque buffer contenant des modifications non enregistrées, y compris les buffers sans titre, dans chaque fenêtre. Les copies se trouvent dans le dossier de configuration et sont écrites pendant que vous travaillez.
 
 Si Editora ne s’est pas fermé normalement (plantage, arrêt forcé, déconnexion, coupure de courant), le lancement suivant vous repropose les modifications.

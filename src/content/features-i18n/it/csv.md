@@ -3,11 +3,9 @@ title: "Supporto CSV e TSV"
 summary: "Colorazione arcobaleno per colonna, indicazione del campo e una griglia CSV modificabile con ordinamento/filtro, stampa ed esportazione in PDF/Excel/ODF, più allineamento/compattazione e interoperabilità con le tabelle Markdown."
 description: "Colonne CSV e TSV arcobaleno, indicazione del campo, una griglia modificabile con ordinamento e filtro, allineamento delle colonne ed esportazione in PDF, Excel e ODF."
 alt: "Un file CSV mostrato come tabella in Anteprima, con una casella di filtro e un interruttore per usare la prima riga come intestazione"
-source: "af4b9da14bd6"
+source: "f47d7e92e90a"
 ---
 
----
----
 Lavora con i file CSV e TSV come tabella quando vuoi leggere o modificare i dati, oppure come testo con ogni colonna di un colore diverso quando vuoi vedere il file grezzo.
 
 ## Nell’editor

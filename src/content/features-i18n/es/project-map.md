@@ -3,11 +3,9 @@ title: "Mapa del proyecto"
 summary: "Ve un proyecto como un <strong>mapa</strong>: carpetas como columnas en un lienzo, el código que sigues como tarjetas conectadas, revisión de ramas, dependencias y puntos calientes, y recorridos que guían a un equipo por el código."
 description: "Ve un proyecto como un mapa en su propia ventana: columnas de carpetas en un lienzo, tarjetas de código, llamadores y jerarquías como tarjetas conectadas, puntos calientes y recorridos."
 alt: "El Mapa del proyecto: columnas de carpetas unidas por curvas, un archivo Java seleccionado y su columna Estructura"
-source: "99e3e13bd762"
+source: "7bad7f3c1713"
 ---
 
----
----
 El Mapa del proyecto dispone un [proyecto](/features/projects/) como carpetas en un lienzo, con el código abierto en tarjetas junto a ellas, para que puedas explorar una base de código, seguir una cadena de llamadas o revisar una rama sin perder el sitio. Se abre en una **ventana propia**: `C-c o m` en el mapa de teclado de Emacs, `Alt+Shift+1` en los demás (`Cmd+Shift+1` en macOS), o el botón **Mapa** de la ventana de herramientas Proyecto.
 
 ## Explora las carpetas

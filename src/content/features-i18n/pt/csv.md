@@ -3,11 +3,9 @@ title: "Suporte a CSV e TSV"
 summary: "Cores arco-íris por coluna, indicação do campo atual e uma grade CSV editável com ordenação/filtro, impressão e exportação para PDF/Excel/ODF, além de alinhar/encolher e conversão de e para tabelas Markdown."
 description: "Colunas arco-íris em CSV e TSV, indicação do campo atual, uma grade editável com ordenação e filtro, alinhamento de colunas e exportação para PDF, Excel e ODF."
 alt: "Um arquivo CSV mostrado como tabela na Visualização, com uma caixa de filtro e uma opção de primeira linha como cabeçalho"
-source: "af4b9da14bd6"
+source: "f47d7e92e90a"
 ---
 
----
----
 Trabalhe com arquivos CSV e TSV como tabela quando quiser ler ou editar os dados, ou como texto com cada coluna em sua própria cor quando quiser ver o arquivo bruto.
 
 ## No editor

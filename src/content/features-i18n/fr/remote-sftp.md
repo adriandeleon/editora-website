@@ -3,11 +3,9 @@ title: "Fichiers distants (SFTP)"
 summary: "Modifiez des fichiers sur un hôte distant via SSH/SFTP, chaque dossier distant étant un projet dans sa propre fenêtre, et lancez Git, builds, tests, serveurs de langage et débogueurs sur l’hôte, dans un conteneur ou dans une distribution WSL."
 description: "Modifiez un dossier distant via SSH et SFTP comme un projet, et lancez Git, builds, tests, serveurs de langage et débogueurs sur l’hôte, dans un conteneur ou dans WSL."
 alt: "Le formulaire Se connecter en SFTP avec les champs hôte, port, utilisateur, authentification, fichier de clé et chemin"
-source: "9136fd8daebf"
+source: "c47647d0736e"
 ---
 
----
----
 Ouvrez un dossier sur un serveur et travaillez-y comme s’il était sur votre machine : Editora modifie les fichiers via SSH et lance vos outils sur l’hôte, sans rien avoir à copier dans un sens ou dans l’autre.
 
 ## Se connecter

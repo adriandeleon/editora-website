@@ -3,11 +3,9 @@ title: "Ejecutar archivos y clases principales"
 summary: "Ejecuta el archivo que estás viendo desde un ▶ en el margen: un script, un programa o la clase <code>main</code> de un proyecto, en la mayoría de los lenguajes que admite Editora. La salida, la entrada y las trazas de pila clicables están en la consola Ejecutar."
 description: "Ejecuta un archivo Java, Python, Node.js, shell, Kotlin, Ruby, PHP, Go o Rust, y muchos más, desde un botón en el margen, con entrada y trazas de pila clicables."
 alt: "Un script Python con un ▶ en el margen y su salida en la ventana Ejecutar de abajo"
-source: "676aadc310cb"
+source: "125eb1134e97"
 ---
 
----
----
 Un ▶ verde en el margen ejecuta el archivo que estás viendo, sin nada que configurar antes. Elige el entorno de ejecución que pide el proyecto, como su `.venv`, su `.nvmrc` o su JDK, y funciona con los servicios de lenguaje desactivados.
 
 ## Qué ejecuta el ▶

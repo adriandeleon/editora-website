@@ -3,11 +3,9 @@ title: "TODO-Hervorhebung"
 summary: "Konfigurierbare Regex-Muster (TODO, FIXME und eigene) werden im Editor hervorgehoben und in einem Werkzeugfenster TODO gesammelt, mit Markierungen auf Scrollleiste und Minimap."
 description: "TODO, FIXME und eigene Regex-Muster werden im Editor hervorgehoben, im Fenster TODO aufgelistet und auf Scrollleiste und Minimap markiert."
 alt: "Hervorgehobene TODO-Kommentare in einer Java-Datei, mit dem Fenster TODO, das 1.309 Treffer in 163 Dateien zählt"
-source: "167ddd4b700a"
+source: "d7475ae10e5e"
 ---
 
----
----
 Jedes TODO, FIXME und jedes eigene Muster fällt dort auf, wo es geschrieben steht, und wird in einer Liste gesammelt, sodass die Notizen, die Sie im Code hinterlassen, auch wieder aufgegriffen werden.
 
 ## Sie sehen

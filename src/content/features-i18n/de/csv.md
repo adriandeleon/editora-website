@@ -3,11 +3,9 @@ title: "CSV- & TSV-Unterstützung"
 summary: "Regenbogenfarben pro Spalte, eine Feldanzeige und ein bearbeitbares CSV-Raster mit Sortieren/Filtern, Drucken und Export nach PDF/Excel/ODF, dazu Ausrichten/Verkleinern und Austausch mit Markdown-Tabellen."
 description: "Regenbogenfarbene CSV- und TSV-Spalten, eine Feldanzeige, ein bearbeitbares Raster mit Sortieren und Filtern, Spaltenausrichtung und Export nach PDF, Excel und ODF."
 alt: "Eine CSV-Datei als Tabelle in der Vorschau, mit Filterfeld und einem Schalter für die erste Zeile als Kopfzeile"
-source: "af4b9da14bd6"
+source: "f47d7e92e90a"
 ---
 
----
----
 Arbeiten Sie mit CSV- und TSV-Dateien als Tabelle, wenn Sie die Daten lesen oder bearbeiten wollen, oder als Text mit jeder Spalte in eigener Farbe, wenn Sie die Rohdatei sehen wollen.
 
 ## Im Editor

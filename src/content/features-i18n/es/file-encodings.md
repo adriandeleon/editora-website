@@ -3,11 +3,9 @@ title: "Codificaciones de archivo"
 summary: "Reabre un archivo en la codificación en la que está de verdad, o guárdalo en otra: Shift_JIS, GBK, windows-1251 y cualquier otra codificación que conozca el JDK. La elección se recuerda por archivo."
 description: "Reabre un archivo en la codificación en la que está de verdad, o guárdalo en otra, de Shift_JIS a windows-1251. La elección se recuerda por archivo."
 alt: "Un archivo de texto Shift_JIS abierto como ISO-8859-1, con su codificación en el color de advertencia en la barra de estado y Reabrir con codificación filtrado por Shift_JIS"
-source: "a393e3a79d54"
+source: "ffb8e1f6685a"
 ---
 
----
----
 Abre un archivo en la codificación en la que se escribió de verdad, o guárdalo en la que espera otra herramienta, sin perder un solo byte por el camino. Editora lee UTF-8 salvo que una marca de orden de bytes o el [`.editorconfig`](/features/editorconfig/) digan otra cosa, y un archivo que no es UTF-8 válido se abre igualmente conservando todos los bytes, con su codificación en el color de advertencia en la barra de estado porque es una suposición.
 
 Haz clic en la codificación de la barra de estado, o usa la paleta:
