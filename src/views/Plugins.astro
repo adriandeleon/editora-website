@@ -1,0 +1,160 @@
+---
+// The Plugins page, in the language of its URL: src/pages/plugins.astro and
+// src/pages/[lang]/plugins.astro both render it.
+import Layout from "../layouts/Layout.astro";
+import { loadPlugins, sourceUrl, REGISTRY_REPO } from "../lib/plugins";
+import { docsBase } from "../lib/editora";
+import { commandTitle } from "../lib/command-i18n";
+import { DEFAULT_LANG, langOf } from "../i18n/locales";
+import { ui, fmt } from "../i18n/ui";
+
+const lang = langOf(Astro.url);
+const t = ui(lang).plugins;
+
+// The palette shows a command's title, not its id, so name it the same way;
+// looked up so a renamed command changes here too.
+const browseTitle = commandTitle("plugins.browse", lang) ?? "Plugins: Browse Plugins";
+
+const plugins = await loadPlugins();
+---
+
+<Layout title={t.title} description={t.description} ogImage="og/plugins.png">
+  <main class="page">
+    <h1>{t.heading}</h1>
+    <p class="lead" set:html={fmt(t.lead, { count: plugins.length })} />
+
+    <div class="install">
+      <h2>{t.installing}</h2>
+      <ol>
+        <li set:html={t.steps.enable} />
+        <li set:html={fmt(t.steps.browse, { browse: `<strong>${browseTitle}</strong>` })} />
+        <li set:html={t.steps.review} />
+        <li set:html={t.steps.restart} />
+      </ol>
+      <p
+        class="trust"
+        set:html={fmt(t.trust, { docs: `${docsBase}/plugins/` })}
+      />
+    </div>
+
+    <h2 class="catalog-h">{t.catalog}</h2>
+    <div class="plugin-grid">
+      {
+        plugins.map((p) => (
+          <a class="plugin-card" href={sourceUrl(p.id)}>
+            <div class="plugin-top">
+              <span class="plugin-name">{p.name}</span>
+              {p.version && <span class="plugin-ver">v{p.version}</span>}
+            </div>
+            <p class="plugin-desc" lang={lang !== DEFAULT_LANG ? "en" : undefined}>{p.description}</p>
+            <span class="plugin-src">{t.viewSource}</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <p
+      class="note"
+      set:html={fmt(t.registry, { link: `<a href="${REGISTRY_REPO}">${REGISTRY_REPO}</a>` })}
+    />
+  </main>
+</Layout>
+
+<style>
+  .page {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 3rem 1.25rem 2rem;
+  }
+  h1 {
+    font-size: 2.4rem;
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.02em;
+  }
+  .lead {
+    color: var(--muted);
+    max-width: 46rem;
+    margin: 0 0 2rem;
+  }
+  .install {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .install h2 {
+    font-size: 1.1rem;
+    margin: 0 0 0.75rem;
+  }
+  .install ol {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--muted);
+  }
+  .install li {
+    margin: 0.35rem 0;
+  }
+  .trust {
+    margin: 1rem 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .catalog-h {
+    font-size: 1.4rem;
+    margin: 0 0 1rem;
+  }
+  .plugin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .plugin-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    color: var(--text);
+  }
+  .plugin-card:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+  .plugin-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .plugin-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .plugin-ver {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.05rem 0.45rem;
+  }
+  .plugin-desc {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin: 0;
+    flex-grow: 1;
+  }
+  .plugin-src {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .note {
+    margin-top: 2.5rem;
+    color: var(--faint);
+    font-size: 0.9rem;
+  }
+</style>

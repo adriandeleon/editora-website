@@ -10,9 +10,13 @@
 //
 // Opening and closing fire `lightbox:open` / `lightbox:close` on document, with
 // { group, index }, so a slideshow can pause and land on the last picture seen.
+import { langOf } from "../i18n/locales";
+import { ui } from "../i18n/ui";
+
+const t = ui(langOf(Astro.url)).common.lightbox;
 ---
 
-<dialog class="lb" aria-label="Screenshot viewer" autofocus>
+<dialog class="lb" aria-label={t.label} data-more={t.more} autofocus>
   <div class="lb-stage">
     <img class="lb-img" alt="" />
   </div>
@@ -21,16 +25,16 @@
     <p class="lb-cap"></p>
     <span class="lb-links">
       <a class="lb-more" hidden></a>
-      <a class="lb-open" target="_blank" rel="noopener">Open the original ↗</a>
+      <a class="lb-open" target="_blank" rel="noopener">{t.original}</a>
     </span>
   </div>
-  <button type="button" class="lb-btn lb-prev" aria-label="Previous screenshot">
+  <button type="button" class="lb-btn lb-prev" aria-label={t.previous}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
   </button>
-  <button type="button" class="lb-btn lb-next" aria-label="Next screenshot">
+  <button type="button" class="lb-btn lb-next" aria-label={t.next}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
   </button>
-  <button type="button" class="lb-btn lb-close" aria-label="Close">
+  <button type="button" class="lb-btn lb-close" aria-label={t.close}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
   </button>
 </dialog>
@@ -67,7 +71,7 @@
     more.hidden = !a.dataset.lbMore;
     if (a.dataset.lbMore) {
       more.href = a.dataset.lbMore;
-      more.textContent = `${a.dataset.lbMoreLabel ?? "Read more"} →`;
+      more.textContent = `${a.dataset.lbMoreLabel ?? dlg.dataset.more ?? "Read more"} →`;
     }
     open.href = img.src;
     prev.hidden = next.hidden = items.length < 2;

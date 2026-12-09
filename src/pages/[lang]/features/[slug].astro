@@ -1,0 +1,18 @@
+---
+// Every feature page in each translated language (the English text where a
+// language lacks a translation): see src/views/Feature.astro.
+import { getCollection } from "astro:content";
+import Feature from "../../../views/Feature.astro";
+import { PREFIXED_LOCALES } from "../../../i18n/locales";
+
+export async function getStaticPaths() {
+  const features = await getCollection("features");
+  return PREFIXED_LOCALES.flatMap((lang) =>
+    features.map((entry) => ({ params: { lang, slug: entry.id }, props: { entry } })),
+  );
+}
+
+const { entry } = Astro.props;
+---
+
+<Feature entry={entry} />

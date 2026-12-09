@@ -9,6 +9,7 @@ import { version } from "./src/lib/version.ts";
 import { docVersions } from "./src/lib/doc-versions.ts";
 import { appDocs } from "./src/lib/app-docs.ts";
 import rehypeDocFigures from "./src/lib/rehype-doc-figures.mjs";
+import { LANGS, DEFAULT_LANG, splitLocale } from "./src/i18n/locales.ts";
 
 // Served at the custom apex domain editora-project.dev (www. redirects to it).
 // No `base` — the site lives at the domain root, so asset/link paths are "/".
@@ -110,6 +111,14 @@ function withTrailingSlash(redirects) {
 
 export default defineConfig({
   site: "https://editora-project.dev",
+  // The site's languages (src/i18n/locales.ts, docs/i18n-design.md): English at
+  // the existing URLs, every other language under /<code>/. The translated
+  // routes are src/pages/[lang]/.
+  i18n: {
+    locales: Object.keys(LANGS),
+    defaultLocale: DEFAULT_LANG,
+    routing: { prefixDefaultLocale: false },
+  },
   // pagefind() runs the Pagefind indexer inside `astro build` (so it works no
   // matter how CI invokes the build) and serves the index in `astro dev`.
   // The sitemap lists canonical URLs only. An archived version's docs and
@@ -118,8 +127,14 @@ export default defineConfig({
   // crawlers at pages they are told to skip. Redirects are never listed.
   integrations: [
     sitemap({
+      // Lists each translated page's other languages as xhtml:link alternates.
+      i18n: {
+        defaultLocale: DEFAULT_LANG,
+        locales: Object.fromEntries(Object.entries(LANGS).map(([code, l]) => [code, l.tag])),
+      },
       filter: (page) => {
-        const path = new URL(page).pathname;
+        // A translated page is judged by its English path (/de/x/ by /x/).
+        const path = splitLocale(new URL(page).pathname).path;
         // The newest What's New series page canonicalises to /whats-new/.
         if (path === `/whats-new/${version.split(".").slice(0, 2).join(".")}/`) return false;
         const m = /^\/docs\/(v-[^/]+)\/(.*)$/.exec(path);

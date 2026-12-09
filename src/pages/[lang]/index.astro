@@ -1,0 +1,9 @@
+---
+// The home page in each translated language: see src/views/Home.astro.
+import Home from "../../views/Home.astro";
+import { langPaths } from "../../i18n/locales";
+
+export const getStaticPaths = langPaths;
+---
+
+<Home />

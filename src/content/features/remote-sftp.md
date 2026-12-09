@@ -8,8 +8,6 @@ description: "Edit a remote folder over SSH and SFTP as a project, and run Git, 
 alt: "The Connect to SFTP form with host, port, user, authentication, key file and path fields"
 ---
 
----
----
 Open a folder on a server and work in it as if it were on your machine: Editora edits the files over SSH and runs your tools on the host, so nothing has to be copied back and forth.
 
 ## Connect

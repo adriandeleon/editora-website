@@ -8,8 +8,6 @@ description: "Edit a project locally and run or debug it on an SSH host: Editora
 alt: "The Deployments window with a staging deployment: host, user, authentication, folder on the host, Leave out and options"
 ---
 
----
----
 A **deployment** lets you edit a project on this machine and run its programs on another one: a server with the database, a GPU box, or a machine with the right operating system. The sources, language servers, Git and Local History stay here. It is the reverse of a [remote folder](/features/remote-sftp/), where the project itself lives on the host.
 
 - **Run on.** In the Run Configurations window, **Run on** picks **This machine** or one of the project's deployments. Run then saves the project's edited files, copies what changed to the deployment's folder, and runs the program there, with the host's interpreters and tools, and with output, input and Stop over the same connection.

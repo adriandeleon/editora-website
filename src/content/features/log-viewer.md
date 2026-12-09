@@ -8,8 +8,6 @@ description: "A log mode with severity colours, Follow, filters by level, patter
 alt: "A .log file in View mode with levels coloured, a filter box, and an error's stack trace highlighted"
 ---
 
----
----
 Editora reads server logs as records, not lines: each level in its own colour, new lines streaming in as they are written, and filters that cut a long log down to the part that matters. `.log` files open this way, and so do rotated logs, `catalina.out`, `syslog` and files whose content looks like a log.
 
 ## Read it

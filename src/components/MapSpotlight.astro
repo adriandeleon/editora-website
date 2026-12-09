@@ -6,7 +6,9 @@
 // The pictures come from src/lib/screenshots.ts, as light captures with dark
 // twins; each opens full size in the Lightbox, which the page must include.
 import { docsBase } from "../lib/editora";
-import { mapHero, mapShots } from "../lib/screenshots";
+import { localizeShots, mapHero, mapShots } from "../lib/screenshots";
+import { langOf } from "../i18n/locales";
+import { ui } from "../i18n/ui";
 
 interface Props {
   /** Show the gallery of extra Map captures under the points. */
@@ -16,42 +18,38 @@ interface Props {
 }
 
 const { gallery = false, id } = Astro.props;
+const lang = langOf(Astro.url);
+const t = ui(lang).map;
 
 const hero = {
-  ...mapHero,
-  caption: "Folders open as columns along the flow; a file's Structure opens past it.",
+  ...localizeShots([mapHero], lang)[0],
+  caption: t.heroCaption,
 };
-const shots = mapShots;
+const shots = localizeShots(mapShots, lang);
 
 const points = [
   {
-    title: "Columns on a canvas",
-    body: "Folders open Miller-style along a flow you choose. Pan, zoom from 15% to 225%, and the path you came by stays on screen.",
+    ...t.points.canvas,
     icon: "M3 5h4v14H3zM10 5h4v9h-4zM17 5h4v6h-4z",
   },
   {
-    title: "Cards beside the map",
-    body: "Preview a file or just one method in a card tied to its row. Pin it, search it, step through declarations.",
+    ...t.points.cards,
     icon: "M4 4h11v12H4zM9 9h11v11H9z",
   },
   {
-    title: "Callers as cards",
-    body: "Show Callers or References as Cards opens every call site around the declaration, joined by labelled edges.",
+    ...t.points.callers,
     icon: "M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M4 5h4v4H4zM16 5h4v4h-4zM10 18h4v4h-4zM8 8l2.3 2.3M16 8l-2.3 2.3M12 14.5V18",
   },
   {
-    title: "Search the whole project",
-    body: "Names, path fragments, # for files and @ for declarations, ranked as you type, with filters for Git, notes and more.",
+    ...t.points.search,
     icon: "M10.5 10.5m-6.5 0a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M15.5 15.5L21 21",
   },
   {
-    title: "Where the work happens",
-    body: "Recent-change heat over 90 days, owners from CODEOWNERS or OWNERS files, and a project overview card.",
+    ...t.points.work,
     icon: "M4 20V12M10 20V6M16 20v-9M22 20H2",
   },
   {
-    title: "Working sets and trails",
-    body: "Save a view to come back to, or record a guided tour of the code that the team can commit.",
+    ...t.points.trails,
     icon: "M5 19c3-1 3-6 7-7s4-6 7-7M5 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M19 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0",
   },
 ];
@@ -59,20 +57,15 @@ const points = [
 ---
 
 <div class="map-spot">
-  <span class="eyebrow">Project Map</span>
-  <h2 id={id}>Your project, as a map</h2>
-  <p class="lead">
-    A file tree shows one folder at a time. The Project Map lays the whole
-    path out on a canvas in a window of its own, keeps the code you are
-    reading beside it, and shows how it connects: who calls it, what changed
-    lately, and who owns it.
-  </p>
+  <span class="eyebrow">{t.eyebrow}</span>
+  <h2 id={id}>{t.heading}</h2>
+  <p class="lead">{t.lead}</p>
 
   <figure class="doc-figure map-hero">
     <a
       class="doc-figure-link"
       href={hero.src}
-      title="View full size"
+      title={t.viewFull}
       data-lb="map"
       data-lb-dark={hero.dark}
       data-lb-caption={hero.caption}
@@ -106,7 +99,7 @@ const points = [
             <a
               class="doc-figure-link"
               href={s.src}
-              title="View full size"
+              title={t.viewFull}
               data-lb="map"
               data-lb-dark={s.dark}
               data-lb-caption={s.caption}
@@ -123,8 +116,8 @@ const points = [
   }
 
   <p class="map-cta">
-    <a class="map-btn map-btn-primary" href="/features/project-map">Explore the Project Map</a>
-    <a class="map-btn" href={`${docsBase}/project-map/`}>Read the Map docs</a>
+    <a class="map-btn map-btn-primary" href="/features/project-map">{t.explore}</a>
+    <a class="map-btn" href={`${docsBase}/project-map/`}>{t.docs}</a>
   </p>
 </div>
 

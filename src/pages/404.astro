@@ -1,27 +1,59 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { docsBase } from "../lib/editora";
+import { PREFIXED_LOCALES, LANGS } from "../i18n/locales";
+import { ui } from "../i18n/ui";
 const base = import.meta.env.BASE_URL;
 const url = (p: string) => `${base}/${p}`.replace(/\/{2,}/g, "/");
+
+// GitHub Pages serves this one page for every missing URL, so it is written
+// in English and the script below switches it to the language of a missing
+// /<lang>/… URL, from the strings embedded here.
+const t = ui("en").notFound;
+const translations = Object.fromEntries(
+  PREFIXED_LOCALES.map((l) => [l, { tag: LANGS[l].tag, ...ui(l).notFound }]),
+);
 ---
 
-<Layout title="Page not found — Editora" description="That page doesn't exist." noindex>
-  <main class="page">
+<Layout title={t.title} description={t.description} noindex>
+  <main class="page" data-translations={JSON.stringify(translations)}>
     <p class="code">404</p>
-    <h1>Page not found</h1>
-    <p class="lead">
-      That page doesn't exist. Search the site for it, or try one of these:
-    </p>
+    <h1 data-t="heading">{t.heading}</h1>
+    <p class="lead" data-t="lead">{t.lead}</p>
     <div class="links">
-      <button class="btn btn-primary" type="button" id="search-404">Search the site</button>
-      <a class="btn btn-ghost" href={url(docsBase.slice(1))}>Docs</a>
-      <a class="btn btn-ghost" href={url("features")}>Features</a>
-      <a class="btn btn-ghost" href={url("commands")}>Commands</a>
-      <a class="btn btn-ghost" href={url("keybindings")}>Keybindings</a>
-      <a class="btn btn-ghost" href={url("")}>Home</a>
+      <button class="btn btn-primary" type="button" id="search-404" data-t="search">{t.search}</button>
+      <a class="btn btn-ghost" href={url(docsBase.slice(1))} data-t="docs">{t.docs}</a>
+      <a class="btn btn-ghost" href={url("features")} data-t="features" data-localize>{t.features}</a>
+      <a class="btn btn-ghost" href={url("commands")} data-t="commands" data-localize>{t.commands}</a>
+      <a class="btn btn-ghost" href={url("keybindings")} data-t="keybindings" data-localize>{t.keybindings}</a>
+      <a class="btn btn-ghost" href={url("")} data-t="home" data-localize>{t.home}</a>
     </div>
   </main>
 </Layout>
+
+<script is:inline>
+  // A missing /<lang>/… URL gets this page in that language: its text, its
+  // title, and links to that language's pages.
+  (function () {
+    var main = document.querySelector("main[data-translations]");
+    var all = main ? JSON.parse(main.getAttribute("data-translations") || "{}") : {};
+    var lang = location.pathname.split("/")[1];
+    var tr = Object.prototype.hasOwnProperty.call(all, lang) ? all[lang] : null;
+    if (!tr) return;
+    document.documentElement.lang = tr.tag;
+    document.title = tr.title;
+    main.querySelectorAll("[data-t]").forEach(function (el) {
+      var s = tr[el.getAttribute("data-t")];
+      if (s) el.textContent = s;
+    });
+    main.querySelectorAll("a[data-localize]").forEach(function (a) {
+      var href = a.getAttribute("href");
+      // The dev server runs the middleware on this page, so the link may be
+      // localized already.
+      if (href.indexOf("/" + lang + "/") !== 0) a.setAttribute("href", "/" + lang + href);
+    });
+  })();
+</script>
 
 <script is:inline>
   // Open the site search with the missing page's name already typed in, so a

@@ -1,0 +1,9 @@
+---
+// The Keybindings page in each translated language: see src/views/Keybindings.astro.
+import Keybindings from "../../views/Keybindings.astro";
+import { langPaths } from "../../i18n/locales";
+
+export const getStaticPaths = langPaths;
+---
+
+<Keybindings />
