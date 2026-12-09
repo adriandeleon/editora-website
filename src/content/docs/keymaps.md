@@ -58,6 +58,8 @@ The card never takes the keyboard: the next key does what it would have done
 without it. A sequence typed at speed, such as `C-x C-s`, finishes before the
 card appears, so it never shows.
 
+![Shelf.java after C-x in the Emacs keymap: a card at the bottom of the window lists, in four columns, every key that can follow it with its command, such as C-s Save, C-f Find File…, o Other (Editor / Tool Window), and v +11 commands for a key that leads further](/screenshots/docs/keymap-prefix-card.png "The card after C-x: every next key and the command it runs.")
+
 ## Menus and buttons from the keyboard
 
 **View: Focus Menu Bar** (`view.focusMenuBar`) opens the first menu, and the
@@ -107,7 +109,7 @@ into, `f` restarts the frame and `h` applies code changes. With Shift,
 `C-c C-d S-u` runs to the cursor past every breakpoint, `C-c C-d S-a`
 attaches again to the last address, and in Java `C-c C-d S-m` toggles a method
 breakpoint, `C-c C-d S-w` a field watchpoint and `C-c C-d S-l` a
-[lambda breakpoint](/docs/debugging#lambda-breakpoints). The other keymaps have
+[lambda breakpoint](/docs/debugging-breakpoints#lambda-breakpoints). The other keymaps have
 no keys for method breakpoints and field watchpoints.
 
 The CUA and Sublime Text keymaps use VS Code's function keys:
@@ -143,11 +145,11 @@ a watch prompt and a breakpoint's condition and log message, and typing `.`
 opens the same list. In the evaluate fields, Shift+Enter starts a fragment of
 several lines, which Ctrl+Enter evaluates; your keymap's own editing keys work
 there too. Alt+click on an expression in the editor evaluates it
-([Quick Evaluate](/docs/debugging#quick-evaluate)).
+([Quick Evaluate](/docs/debugging-values#quick-evaluate)).
 In the value popup of Show Value at Caret, the arrow keys move and unfold,
 Enter unfolds a row or loads the next page, Shift+Enter adds the row to
 Watches, Ctrl+C (⌘C on macOS) copies its value and Esc closes the popup. See
-[Inspecting values](/docs/debugging#inspecting-values).
+[Inspecting values](/docs/debugging-values#inspecting-values).
 
 ## Java chords
 

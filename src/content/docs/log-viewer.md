@@ -59,6 +59,13 @@ It also recognizes:
   `levelname`), since a JSON record's keys come in any order.
 - **Access logs** by status code: 5xx as an error, 4xx as a warning.
 
+Within a line, the parts get colours of their own: the timestamp, the level,
+Spring Boot's process id and `---`, a bracketed thread, the logger, the
+exception classes a message names, `Caused by:`, and a stack frame with its
+`File.java:12` location. The Run and Output consoles colour program output the
+same way, and filter it with the same bar (see
+[Running and debugging](/docs/run-debug)).
+
 Outside those positions a level word has to be upper case, so the word "error"
 inside a message doesn't recolor an INFO line. A line with no level, such as a
 stack-trace frame, belongs to the record above it and takes that record's color.
@@ -177,6 +184,8 @@ in a new tab, of the whole log even while a filter is on:
 
 The report is an ordinary Markdown file: preview it, edit it, or save it to
 keep it.
+
+![app.log.1 summary.md in Preview mode beside the log's own tab: a table with 20 lines, 9 records, the first and last time and a span of 1 min 58 s, then a Levels table counting FATAL, ERROR, WARN and INFO records](/screenshots/docs/log-summary.png "Log: Summarize on a short application log.")
 
 ## Merging logs
 

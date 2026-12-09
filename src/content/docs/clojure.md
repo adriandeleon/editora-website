@@ -7,6 +7,8 @@ order: 3
 
 Clojure gets code intelligence from `clojure-lsp`, runs files with the Clojure CLI, Leiningen or Babashka, and debugs on the Java debugger.
 
+![src/shelf/core.clj in the editor with a run marker on the ns form, and the Structure panel listing the shelf.core namespace, items, checkout and parse-quantity with their argument vectors](/screenshots/docs/lang-clojure.png "A Clojure namespace and its outline in the Structure panel.")
+
 ## Language server
 
 The Clojure server is clojure-lsp. Editora uses the `clojure-lsp` on your `PATH`,
@@ -53,7 +55,7 @@ A run in a project folder loads the project's own file, which can run code of
 its own: Leiningen evaluates `project.clj` and its plugins, a `deps.edn` alias
 can add JVM options such as a `-javaagent`, and Babashka reads `bb.edn`. So
 Run and Debug on a file of such a project first ask you to
-[trust the folder](/docs/workspace#trusted-folders), as the tool's
+[trust the folder](/docs/trusted-folders), as the tool's
 [tasks window](/docs/build-tools#clojure) does; declining runs nothing, and
 Rerun asks again if you revoked the trust since. A file in no project is run
 without asking.
@@ -69,12 +71,22 @@ needs is missing, Run says so instead of starting anything. On Windows the
 Clojure CLI is best used under WSL; see
 [Running in a container or WSL](/docs/run-debug#running-in-a-container-or-wsl).
 
+The `clojure` command of Debian's and Ubuntu's `clojure` package (and
+Fedora's) is not the Clojure CLI: it only starts `clojure.main`, with no `-M`,
+no `deps.edn` libraries and no aliases. Where that is the `clojure` on your
+`PATH`, Run and Debug start the file on `java` with that package's Clojure jar
+and `clojure.main` instead (`java -cp <jar>:src clojure.main -m my-app.core`),
+and the status bar says so. A `deps.edn` project that lists libraries cannot
+run that way, and Run says what to install. Doctor flags such a `clojure` under
+Build Tools. To get the real CLI, follow
+[Install Clojure](https://clojure.org/guides/install_clojure).
+
 ## Tests
 
 Clojure tests run from the [Clojure CLI, Leiningen or Babashka
 window](/docs/build-tools#clojure), such as the `-M:test` alias or `lein test`.
 Their output stays in the Output console, since the
-[Test Results](/docs/build-tools#test-runner) window does not read Clojure test
+[Test Results](/docs/test-runner) window does not read Clojure test
 runners' output, and a Clojure test file has no ▶ per test.
 
 ## Debugging

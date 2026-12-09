@@ -2,7 +2,8 @@
 // Newest series uses /whats-new/; older series use /whats-new/x.y/.
 
 export const releaseSeries = [
-  { version: "0.30", label: "0.30.x", href: "/whats-new/" },
+  { version: "0.31", label: "0.31.x", href: "/whats-new/" },
+  { version: "0.30", label: "0.30.x", href: "/whats-new/0.30/" },
   { version: "0.29", label: "0.29.x", href: "/whats-new/0.29/" },
   { version: "0.28", label: "0.28.x", href: "/whats-new/0.28/" },
   { version: "0.27", label: "0.27.x", href: "/whats-new/0.27/" },

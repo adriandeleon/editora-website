@@ -8,6 +8,8 @@ order: 5
 Elixir gets code intelligence and debugging from ElixirLS, the server and
 debugger in one, and runs with Mix.
 
+![lib/shelf.ex in the editor, a defmodule with its moduledoc, and the Structure panel listing the Shelf module's functions: main, checkout, parse_quantity and the private parse_or and format](/screenshots/docs/lang-elixir.png "An Elixir module and its outline in the Structure panel.")
+
 ## Language server
 
 Elixir's language server is ElixirLS (see
@@ -35,14 +37,14 @@ nearest folder with a `mix.exs`) runs, in the project's folder:
   configuration sets (4000 unless it says otherwise).
 
 Mix compiles the project and its dependencies, which runs their code, so
-Editora asks you to [trust the folder](/docs/workspace#trusted-folders) first.
+Editora asks you to [trust the folder](/docs/trusted-folders) first.
 A file outside a Mix project runs with `elixir file`.
 
 ## Tests
 
 **Run Test at Caret** (`test.runAtCaret`) in a test file runs only the test or
 `describe` at the caret (`mix test file:line`), and its results fill
-[Test Results](/docs/build-tools#test-runner) test by test. Debugging a test is
+[Test Results](/docs/test-runner) test by test. Debugging a test is
 described under [Debugging](#debugging).
 
 ## Debugging
