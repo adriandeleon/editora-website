@@ -2,7 +2,7 @@
 title: "Java"
 description: "The Java language server and its refactorings, Java projects, and debugging Java: hot code replace, threads, and debugging through Maven or Gradle."
 category: Languages
-order: 10
+order: 12
 ---
 
 Java gets code intelligence from Eclipse JDT LS (`jdtls`), runs a compact source file, a single-file program or any main class from the gutter, and debugs with the Java debug adapter. What every language shares is on the [language servers](/docs/lsp), [running](/docs/run-debug) and [debugging](/docs/debugging) pages; this page is what is particular to Java.
@@ -33,7 +33,8 @@ Java gets code intelligence from Eclipse JDT LS (`jdtls`), runs a compact source
   build tool runs on, so jdtls builds a loose file or a plain folder for the
   Java that runs it, and a JDK class opened while debugging shows that JDK's
   source. A changed Default JDK reaches a running jdtls at once; only the Java
-  jdtls itself runs on waits for **Restart Language Servers**. The Gradle daemons
+  jdtls itself runs on waits for **LSP: Restart Server…** (or a restart of every
+  server). The Gradle daemons
   jdtls starts for its imports stop after 10 idle minutes.
 - **Library sources.** A Maven library class you open (with Go to Definition,
   say) gets its sources when a repository has them: the tab shows the real code,
@@ -110,6 +111,8 @@ Java gets code intelligence from Eclipse JDT LS (`jdtls`), runs a compact source
   classpath it worked out, then imports the project again: the cure for a stale
   or corrupt index.
 
+![Shelf.java with the caret on a line whose type is wrong and the code actions list open at the caret: two Fix rows, Change type of label to double and Change type of total to String, then an Assist row, Add final modifier for label, each labelled in words](/screenshots/docs/lsp-code-actions.png "Code actions open at the caret: fixes first, then assists and refactorings.")
+
 ### Java refactorings that ask a question
 
 Three refactorings in the Code Actions menu need more than the caret position,
@@ -149,7 +152,7 @@ public String greet(Helper helper, int n, boolean loud = false)
 
 A line that cannot be read as a method signature is rejected and nothing
 changes. When Change Signature or Move changes other files, they are listed
-first, ticked, the way a [rename](/docs/lsp#rename-preview) is, and a file you untick is
+first, ticked, the way a [rename](/docs/lsp-editing#rename-preview) is, and a file you untick is
 left alone.
 
 ### Java-only assists
@@ -231,7 +234,11 @@ JDK 24 and later print no "restricted method" warning on every run. See
 JUnit tests in a Maven or Gradle project get a ▶ in the gutter on each test
 and test class. **Run Test at Caret** (`test.runAtCaret`) runs the test the
 caret is in through the build tool, and the results fill Test Results; see the
-[test runner](/docs/build-tools#test-runner).
+[test runner](/docs/test-runner). Tests that start containers with Testcontainers
+run the same way, given Docker or Podman; see
+[Testcontainers](/docs/test-runner#testcontainers).
+
+![The Test Results tool window after a Maven run: 9 of 9 tests passed with a full green bar and 2.0 s, a filter field, the tree of ShelfTest's methods each ticked with its time, and the run summary on the right: 9 passed, 0 failed, 0 skipped](/screenshots/docs/test-results.png "Test Results after a Maven test run: counts in the header, each test in the tree.")
 
 ## Debugging
 
@@ -240,14 +247,14 @@ be debugged with breakpoints, stepping, and local variables. Editora maps
 breakpoints and stack frames to the original file and removes its temporary
 compiled files after the session. Java debugging needs the Java language server
 and debug adapter described below. In a folder you have not
-[trusted](/docs/workspace#trusted-folders), the Java language server runs
+[trusted](/docs/trusted-folders), the Java language server runs
 without the project's Maven or Gradle build, so trust the folder before
 debugging a project's code.
 
 JUnit tests are debugged from their gutter icon, with *Debug Test at Caret*, or
 with Debug in the test file (see [Starting a Java session](#starting-a-java-session)),
 including tests inside `@Nested` classes; see the
-[test runner](/docs/build-tools#test-runner).
+[test runner](/docs/test-runner).
 
 ### Starting a Java session
 
@@ -330,7 +337,7 @@ to a JVM listening for a debugger. The first time in a project, it asks for the
 project attached to, at most eight and the most recent first, then **Another
 address…**, which asks for one, offering the most recent, and last
 **A program on this machine…**, which opens
-[Attach to Process](/docs/debugging#attach-to-process). The list is kept
+[Attach to Process](/docs/debugging-sessions#attach-to-process). The list is kept
 with the project, so it is there after a restart. When nothing listens at the
 address, the Debug console shows the `-agentlib:jdwp` option that starts a JVM
 listening on it.
@@ -352,7 +359,7 @@ and a few more) and synthetic methods, and a frame's variables include its
 class's static fields. You can turn either off on the Java card of
 **Settings → Debugging**: **Step Into skips JDK classes and synthetic methods**
 and **Show static fields in Variables**. To have Step Into go over your own or
-a library's classes too, add them to [Don't step into](/docs/debugging#dont-step-into).
+a library's classes too, add them to [Don't step into](/docs/debugging-values#dont-step-into).
 
 When you step into JDK or library code anyway, or click such a frame in the
 call stack, its source opens in a read-only tab. A stop at a breakpoint, a
@@ -371,6 +378,8 @@ and pauses there. It is greyed out on the bottom frame.
 If the connection to the debugger is lost, Editora ends the program at once and
 says so in the Debug console and the status bar.
 
+![Shelf.java paused on line 52 in checkout, with total, subtotal and item.name() pinned to line 54, the loop's closing brace, which shows ◆ total = 4.560000 · subtotal = 8.250000 · item.name() = "Notebook", and the Debug window below with the call stack and Variables](/screenshots/docs/debug-pinned-values.png "Three values pinned to one line, evaluated at the stop.")
+
 ### Threads in a Java program
 
 **Pause** stops the whole Java program: every thread is suspended, not only the
@@ -385,7 +394,7 @@ Debugging** (off by default). Continue then resumes every thread. The setting
 takes effect at the next debug session.
 
 To pause or resume one thread and leave the others as they are, use the
-[Threads view](/docs/debugging#threads-view).
+[Threads view](/docs/debugging-threads#threads-view).
 
 ### Editing during a session
 
@@ -461,7 +470,7 @@ build still running after 45 seconds with no banner says the app may have
 started without the agent and points at *Debug Main Class* or the plugin's
 configuration.
 
-For [Debug Test](/docs/build-tools#test-runner) and Debug via Build Tool, in
+For [Debug Test](/docs/test-runner) and Debug via Build Tool, in
 Maven and in Gradle, every JVM the build starts listens on a free port, so a
 busy port 5005 does not get in the way. Gradle and `spring-boot:run` print the
 JDWP banner, which Editora reads for the port. A Maven test JVM is different:

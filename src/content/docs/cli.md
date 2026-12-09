@@ -52,6 +52,9 @@ print: `editora-cli --version`, `editora-cli --help` and
 | `--zen` | Start in Zen mode (session-only) |
 | `--expert` | Start in Expert mode, a lighter focus mode (session-only) |
 | `--simple` | Start in Simple UI mode (session-only) |
+| `--agent` | Open the AI Agent in the [agent layout](/docs/ai#agent-layout): the chat has the window, and files it shows open beside it. With a folder, as in `editora --agent .`, it is that project's window |
+| `--prompt <text>`, `--prompt=<text>` | Send `<text>` to the AI Agent once the window is open, as in `editora --agent . --prompt "Fix the failing tests"` (implies `--agent`) |
+| `--resume` | Reopen the project's last AI Agent chat (implies `--agent`); with `--prompt`, the prompt goes to that chat |
 | `--disable-plugins` | Start with no plugin loaded (session-only) |
 | `--single-window[=project]` | Open just one window, not the whole saved set (session-only) |
 | `--no-session` | Open only the files given here; don't restore the saved session |
@@ -98,7 +101,7 @@ editora http api.http
 Each file runs as **Run All** runs it in the editor: its requests in order, one
 cookie jar, later requests reading earlier responses, and each request's
 `# @assert` checks and JavaScript handlers after its response (see the
-[HTTP client](/docs/http-client#tests-and-response-handlers)). It prints each
+[HTTP client](/docs/http-client-scripts)). It prints each
 response and each test result. Environment files are found as the editor finds
 them.
 

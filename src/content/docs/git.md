@@ -43,7 +43,7 @@ opens the editable comparison instead: the full diff viewer, including line,
 hunk, whole-file, Result, Undo, and Save controls. See
 [Git history of one file](#git-history-of-one-file). Revisions Editora records
 itself on every save are a separate feature,
-[Local History](/docs/workspace#local-file-history).
+[Local History](/docs/local-history).
 
 | Action | Command | Emacs key | Other keymaps |
 | --- | --- | --- | --- |
@@ -87,7 +87,7 @@ Branch switch, pull, and push reload unmodified open buffers whose files changed
 on disk. Branch switches, discard, and stash never silently replace a dirty open
 copy; deleted and edited buffers remain available for recovery. Rolling back or
 discarding a file's changes keeps its current text in
-[Local History](/docs/workspace#local-file-history) first, and is refused if that
+[Local History](/docs/local-history) first, and is refused if that
 copy cannot be made. Git paths are
 passed literally, including names that look like options or contain unusual
 characters, and conflicted entries remain visible while a merge is unresolved.
@@ -136,7 +136,7 @@ branch with no upstream keeps the header's `↑ publish` alone.
   the whole group. Group menus offer **Stage All in Group**, **Unstage All**
   (`git.unstageAll`), and **Discard All Changes…** (`git.discardAll`), which
   returns tracked files to the last commit and deletes untracked files after a
-  confirmation. Both keep a [Local History](/docs/workspace#local-file-history)
+  confirmation. Both keep a [Local History](/docs/local-history)
   copy of each file first, and nothing is discarded if a copy cannot be made.
 - **Amend** (`git.commitAmend`) makes the next commit replace the last one.
   Nothing needs to be staged to change only its message. If the commit is
@@ -290,6 +290,7 @@ section, folded or not.
 | Rename a local branch | `git.renameBranch` |
 | Merge a branch into the current one | `git.mergeBranch` |
 | Rebase the current branch onto another | `git.rebaseOnto` |
+| Rewrite the branch's recent commits ([interactive rebase](#interactive-rebase)) | `git.interactiveRebase` |
 | Review the files that differ from the current branch | `git.compareBranch` |
 | Set or unset the upstream | `git.setUpstream` / `git.unsetUpstream` |
 | Delete a local branch | `git.deleteBranch` |
@@ -311,6 +312,44 @@ branch or tag holds — by switching branch, checking out a revision, a tag, or 
 remote branch, making a new branch and switching to it, or turning a stash into
 a branch — asks first, since
 afterwards only the reflog leads to them.
+
+### Interactive rebase
+
+**Git: Interactive Rebase…** (`git.interactiveRebase`) asks for the oldest
+commit to rewrite, from the branch's last hundred back to its newest merge
+(a merge, and the commits behind it, can't be rewritten here); in the Git Log,
+**Interactively Rebase from Here** on a commit's menu
+(`git.log.interactiveRebase`) starts from that commit. The form lists it and
+every commit after it, oldest first. Each row is one of:
+
+| Action | Key | What it does |
+| --- | --- | --- |
+| Pick | `p` | Keeps the commit as it is |
+| Reword | `r` | Keeps it with the message you write in the box below |
+| Squash | `s` | Folds it into the commit above, keeping both messages |
+| Fix up | `f` | Folds it into the commit above, dropping its message |
+| Drop | `d`, `Delete` | Leaves it out |
+
+`Alt+Up` and `Alt+Down`, or the arrow buttons, move the selected commit.
+**Start Rebasing** (`Ctrl+Enter`) runs the plan; it stays greyed while the
+plan cannot run, such as a squash with no commit kept above it, and says why.
+When some of the commits are already on the branch's upstream, the form says
+how many above the list: rewriting them changes history others may already
+have, and the branch will need a force-push. A plan too long for one command
+line (many commits with long messages; Windows allows far less than Linux or
+macOS) is refused before git starts.
+Uncommitted changes are carried across, as a pull carries them; if applying
+them back conflicts, they stay in the stash, the Commit window opens on the
+conflicts, and the status bar says so.
+
+No editor opens on the way: the messages you wrote are the ones the commits
+get, whatever `GIT_EDITOR` or `GIT_SEQUENCE_EDITOR` names. A conflict stops the
+rebase as any rebase stops, and the Commit window takes you through it
+([operations in progress](#operations-in-progress-and-conflicts)). If you skip
+a reworded or squashed commit that stopped on a conflict, its new message goes
+with it: no other commit is amended. A range
+with a merge commit in it is refused: interactive rebase here does not rewrite
+merges.
 
 ## Remotes and worktrees
 
@@ -576,7 +615,7 @@ Git 2.45 or newer (or a 2.39.4–2.44.1 maintenance release), and older versions
 ignore it.
 
 Filter drivers, selected through `.gitattributes`, run when Git has to re-hash
-a modified file. In a folder you have not [trusted](/docs/workspace#trusted-folders),
+a modified file. In a folder you have not [trusted](/docs/trusted-folders),
 the background reads empty the ones the repository's own `.git/config` defines,
 so a repository unpacked from an archive can't name a program to run that way;
 the ones in your own Git configuration (Git LFS, for example) run as usual. A

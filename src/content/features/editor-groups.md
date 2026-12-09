@@ -21,4 +21,4 @@ Put two or more files side by side, each group with its own tabs, so a header si
 
 All five commands are in the palette and can be bound to keys. To see two parts of the *same* file, **View: Split Editor — Side by Side** (`C-x 3` in the Emacs keymap) splits one file into two views, and it combines with groups.
 
-See the [Editor groups guide](/docs/workspace/#editor-groups-two-files-at-once).
+See the [Editor groups guide](/docs/workspace-layout/#editor-groups-two-files-at-once).

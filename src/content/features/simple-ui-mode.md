@@ -20,4 +20,4 @@ Toggle it with **View: Toggle Simple UI Mode** in the palette, the toolbar butto
 
 The other three ways to run the editor are [Zen mode](/features/zen-mode/), [Expert mode](/features/expert-mode/) and the [full IDE](/features/full-ide/).
 
-**Off by default.** Turn it on in **Settings → Interface → Modes**. See the [Focus modes guide](/docs/workspace/#focus-modes).
+**Off by default.** Turn it on in **Settings → Interface → Modes**. See the [Focus modes guide](/docs/workspace-layout/#focus-modes).

@@ -15,7 +15,7 @@ Open it with **View: Settings** (`view.settings`: `Ctrl+,` in the CUA, Sublime
 and VS Code keymaps, `Ctrl+Alt+S` in IntelliJ, `⌘,` in all four on macOS). The
 sidebar groups the pages, each with an icon before its name (pages with an icon elsewhere in Editora, such as Git or Terminal,
 use the same one); a page whose feature is still in beta (AI, AI Agent, AI Actions, Remote, Sync, MCP
-Server) carries a **Beta** pill in the sidebar and beside its title, and Plugins, which is earlier
+Server, Plugins) carries a **Beta** pill in the sidebar and beside its title, and GitLab, which is earlier
 still, an **Alpha** pill. Every
 page title has a **?** link that opens that page's documentation for the
 version of Editora you are running. The window fits its 900 px minimum width in
@@ -124,6 +124,8 @@ In a project window, the **Edit settings for All projects | This project: name**
 switch at the top of the window chooses whose settings the pages edit; see
 [Inside a project](#inside-a-project).
 
+![The Settings window with Modified on: the Editor page shows only its four changed settings, Show minimap and Sticky scroll off, Wrap long lines in code on and Tab size 2, each with Reset to default, and the categories without changes greyed out in the sidebar](/screenshots/docs/settings-changed.png "Settings filtered to the values you changed.")
+
 ### Search
 
 The search box at the top of the sidebar finds a setting by its title, its
@@ -202,16 +204,18 @@ change the same setting or entry, the one saved last wins.
 | `notes.json` | Personal notes (per project) |
 | `reviews.json` | [Code review](/docs/code-review) threads (per repository) |
 | `breakpoints.json` | Debugger breakpoints (per project) |
-| `debug-adapters.json` | Your own [debug adapters](/docs/debugging#debug-adapters-of-your-own), opened by **Debug: Edit Debug Adapters** |
+| `debug-adapters.json` | Your own [debug adapters](/docs/debugging-adapters#debug-adapters-of-your-own), opened by **Debug: Edit Debug Adapters** |
+| `languages.json`, `grammars/*.json` | Your own [languages](/docs/languages#languages-of-your-own) and their TextMate grammars, opened by **Languages: Edit Your Languages** |
+| `language-servers.json` | Your own [language servers](/docs/lsp#language-servers-of-your-own), opened by **LSP: Edit Language Servers** |
 | `connections.json` | Saved SFTP connections (no secrets), with whether each host may [run commands](/docs/remote) and its tool commands, and which containers and WSL distributions may run a project's tools |
 | `plugins.json` + `plugins/<id>/` | Enabled plugins and their folders |
 | `dictionary.txt` | Your added spell-check words |
 | `macros.json` | Saved keyboard macros (format version 2; an older file is converted when it is read, and its key bindings are kept) |
 | `abbreviations.json` | Your abbreviations |
-| `trusted-folders.json` | Folders you have trusted: their builds, project settings, JavaScript tools and HTTP scripts may run, and language servers may load their builds ([what trust allows](/docs/workspace#trusted-folders)) |
+| `trusted-folders.json` | Folders you have trusted: their builds, project settings, JavaScript tools and HTTP scripts may run, and language servers may load their builds ([what trust allows](/docs/trusted-folders)) |
 | `snippets/<lang>.json`, `templates/*.json` | Your snippets and file templates |
 | `themes/*.css`, `editor-themes/*.css` | Your [own themes](/docs/themes-fonts) |
-| `history/` | [Local History](/docs/workspace#local-file-history) |
+| `history/` | [Local History](/docs/local-history) |
 | `http-history/` | The [HTTP client](/docs/http-client)'s last responses and chosen environment for each `.http` file |
 | `keys/secrets.enc` + `keys/secrets.key` | AI API keys, encrypted with AES-256-GCM, only where no system keychain answers (see [where API keys are kept](/docs/ai#where-api-keys-are-kept)). Settings export leaves the folder out |
 | `cache/` | Data Editora downloads or builds and can rebuild: XML schemas, the Maven archetype catalog, compiled Kotlin scripts, the HTTP client's script runner. Settings export leaves it out |
@@ -251,7 +255,7 @@ they can be committed and shared:
 | --- | --- |
 | `.editora/settings.json` | This project's own values for how its files are edited, its build commands, debugger programs and language servers (the list follows) |
 | `.editora/run-configurations.json` | [Run configurations](/docs/run-debug) exported for the team |
-| `.editora/debug-adapters.json` | The project's own [debug adapters](/docs/debugging#debug-adapters-of-your-own), used once the folder is trusted |
+| `.editora/debug-adapters.json` | The project's own [debug adapters](/docs/debugging-adapters#debug-adapters-of-your-own), used once the folder is trusted |
 
 A project's `.editora/settings.json` can set only these:
 
@@ -266,7 +270,7 @@ A project's `.editora/settings.json` can set only these:
 | The program of the Java, Python, JavaScript, Go, Rust, C#, Ruby and PHP debuggers, and GDB | `debugTools`, by debugger |
 | Which language server to run for a language, and whether to run it | `lspCommands`, `lspEnabled`, by server |
 | The [Bash server's options](/docs/shell#bash-server-options) | `bashIde` |
-| The [HTML server's options](/docs/html#settings--lsp--html) (VS Code's `html.*` names) | `html`, or VS Code's dotted `html.…` keys at the top level |
+| The [HTML server's options](/docs/html-language-server#settings--lsp--html) (VS Code's `html.*` names) | `html`, or VS Code's dotted `html.…` keys at the top level |
 
 ```json
 {
@@ -427,7 +431,7 @@ Debugging**:
 **Show toString() values** shows what each object's `toString()` returns,
 which runs your program's code at each stop; off, objects read `Type@id`. It
 takes effect at the next debug session. See
-[Inspecting values](/docs/debugging#inspecting-values).
+[Inspecting values](/docs/debugging-values#inspecting-values).
 
 **Suspend all threads when one stops** makes a breakpoint, an exception or a
 step stop every thread of the program, and Continue resume them all; off, only
@@ -473,7 +477,7 @@ See [Goroutines](/docs/go#goroutines).
 
 GDB and Python's debugger stop an expression's call after this long, and the
 program stays paused where it was. See
-[Time limit](/docs/debugging#time-limit).
+[Time limit](/docs/debugging-values#time-limit).
 
 ### Rulers and indent guides
 
