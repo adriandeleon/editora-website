@@ -39,6 +39,10 @@ version with no tag yet (a draft of the next release on `website-next`) fails
 it unless `--allow-unreleased` is given, which `check.yml` passes for pull
 requests into any branch but `master`.
 
+When the site moves to the release after v0.31.0, work through
+`docs/i18n-next-release.md` too. Editora's catalogs changed their wording in that
+release, and the translated pages' hand-written copies of app UI names have to follow.
+
 ## Content
 
 Most content is Markdown under `src/content/`:
