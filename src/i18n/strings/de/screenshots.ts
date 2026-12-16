@@ -1,0 +1,500 @@
+// German strings for screenshots; English source: src/i18n/strings/en/screenshots.ts.
+import type { Translation } from "../../ui";
+
+export default {
+  title: "Screenshots — Editora",
+  description:
+    "{total} Screenshots von Editora, dem tastaturgesteuerten Editor: der Editor, die Projektkarte, Git, der HTTP-Client, Vorschauen, Ausführen und Debuggen, Einstellungen und mehr.",
+  heading: "Screenshots",
+  lead: "{total} Bilder von Editora, alle aus der echten App. Klicken Sie auf eines, um es in voller Größe zu sehen, und blättern Sie dann mit <kbd>←</kbd> und <kbd>→</kbd> durch die übrigen.",
+  jump: "Screenshot-Bereiche",
+  sections: {
+    highlights: {
+      title: "Höhepunkte",
+      lead: "Die Bilder, die die Startseite zeigt.",
+    },
+    projectMap: {
+      title: "Projektkarte",
+      lead: "Ihr Projekt als Karte, in einem eigenen Fenster.",
+    },
+    aroundTheEditor: {
+      title: "Rund um den Editor",
+      lead: "Mehr von der App: Werkzeugfenster, Git, Code ausführen, entfernte Dateien und Einstellungen.",
+    },
+    fromTheDocs: {
+      title: "Aus der Doku",
+      lead: "Bearbeitung, Vorschauen, Sprachserver, Verschlüsselung und die Einstellungsseiten, wie die Benutzerdoku sie zeigt.",
+    },
+  },
+  featureMore: "Mehr über {title}",
+  shots: {
+    editor: {
+      title: "Editor",
+      caption: "Eine Java-Datei mit Faltmarken, der Minimap, dem Werkzeugfenster Projekt und einer Statusleiste, die nicht im Weg ist.",
+      alt: "Der Editora-Editor: eine Java-Datei mit Syntaxhervorhebung, eine Zeilennummern-Randleiste mit Faltmarken, eine Minimap, das Werkzeugfenster Projekt und eine Statusleiste",
+    },
+    projectMap: {
+      title: "Projektkarte",
+      caption: "Die Projektkarte legt den Pfad zu einer Datei als Spalten auf einer Arbeitsfläche aus, mit der Struktur der Datei dahinter.",
+      alt: "Das Fenster Projektkarte: Ordnerspalten vom Projektstamm bis zu einem Java-Paket, die ausgewählte Shelf.java, ihre Spalte Struktur und eine Spalte mit den Membern der Klasse Shelf, verbunden durch Linien",
+    },
+    httpResponse: {
+      title: "HTTP-Client",
+      caption: "Führen Sie eine Anfrage aus einer .http-Datei aus, und die Antwort öffnet sich daneben, mit einem Test-Handler, der das Ergebnis prüft.",
+      alt: "Eine .http-Datei mit einer GET-Anfrage und ihrem Antwort-Handler, daneben der Antwortbereich: eine Schaltfläche Ausführen, ein Status-Badge 200 OK, die Antwortauswahl, die Tabs Body, Header, Anfrage und Hinweise und der formatierte JSON-Body",
+    },
+    markdownPreview: {
+      title: "Markdown",
+      caption: "Markdown in der geteilten Ansicht: links der Quelltext, rechts die Live-Vorschau.",
+      alt: "Eine Markdown-Datei in der geteilten Ansicht: links der Quelltext, rechts die gerenderte Vorschau mit einer Überschrift, einer Aufgabenliste, einer Tabelle und einem Codeblock",
+    },
+    gitLog: {
+      title: "Git-Verlauf",
+      caption: "Der Git-Verlauf mit seinem Commit-Graphen, darunter Details und Dateien des ausgewählten Commits.",
+      alt: "Der maximierte Git-Verlauf: ein Commit-Graph neben dem Hash jeder Zeile, Branch- und Tag-Beschriftungen, Betreff, Autor und Datum, darunter Details und geänderte Dateien des ausgewählten Merge-Commits",
+    },
+    terminal: {
+      title: "Terminal",
+      caption: "Das integrierte Terminal, im Projektordner gestartet, unter der Datei, die Sie bearbeiten.",
+      alt: "Das Werkzeugfenster Terminal unter dem Editor, mit git status --short und git log --oneline im Projektordner",
+    },
+    maven: {
+      title: "Maven",
+      caption: "Das Werkzeugfenster Maven neben einer pom.xml: die Lifecycle-Phasen und die Profile, die die POM deklariert.",
+      alt: "Das Werkzeugfenster Maven neben einer geöffneten pom.xml: eine Symbolleiste, die als Vertraut markierte Build-Wurzel, ein Suchfeld, die Lifecycle-Phasen von clean bis deploy und die Profile des Projekts",
+    },
+    references: {
+      title: "Aufrufer als Karten",
+      caption: "Aufrufer als Karten zeigen: Jede Aufrufstelle öffnet sich rund um die Deklaration, mit je einer Kante.",
+      alt: "Aufrufer als Karten zeigen für Pricing.apply: die Aufrufer in Shelf.checkout und zwei ShelfTest-Tests als Karten rund um Pricing.java, jede mit einer nach dem Namen beschrifteten Kante verbunden",
+    },
+    recentChanges: {
+      title: "Letzte Änderungen",
+      caption: "Letzte Änderungen zeigen färbt die Zeilen, in denen gearbeitet wird; Tooltips nennen die Verantwortlichen.",
+      alt: "Letzte Änderungen zeigen im Editora-Repository: Zeilen getönt und unterstrichen nach Häufigkeit der Änderungen, mit einem Tooltip: 5 Commits in 90 Tagen, zuletzt: Adrian De Leon, vor 2 Wochen, und Verantwortliche: @adriandeleon aus .github/CODEOWNERS",
+    },
+    trail: {
+      title: "Rundgänge",
+      caption: "Ein Rundgang führt das Team durch den Code, mit einer Notiz an jeder Station.",
+      alt: "Ein laufender Rundgang: Die Leiste zeigt Station 2 von 4, Pricing.discountFor, die Karte hebt die Zeilen dieser Methode hervor und die Notiz der Station klebt daneben",
+    },
+    filters: {
+      title: "Filter",
+      caption: "Filter grenzen die Karte ein und zählen, was sie ausblenden.",
+      alt: "Git-Änderungen mit eingeschaltetem Rest ausblenden: Nur die geänderten Dateien und die Ordner auf dem Weg dorthin bleiben, mit einem Badge 65 Zeilen ausgeblendet und Zählern sichtbar/gesamt an jeder Spalte",
+    },
+    projectMapCard: {
+      title: "Vorschaukarten",
+      caption: "Eine Vorschaukarte öffnet sich in Flussrichtung der Karte, hinter der Spalte der Datei.",
+      alt: "Eine schreibgeschützte Vorschaukarte für Shelf.java auf der Projektkarte, hinter der Spalte der Datei geöffnet und durch eine Linie mit ihrer Zeile verbunden, mit Java-Code samt Syntaxhervorhebung",
+    },
+    welcome: {
+      title: "Willkommen",
+      caption: "Die Willkommensseite, mit dem Werkzeugfenster Projekt daneben.",
+      alt: "Der Tab Willkommen mit dem Editora-Logo, einer Liste Start (Neue Datei, Datei öffnen, Ordner als Projekt öffnen, Git-Repository klonen, Befehlspalette) mit Tastenkürzeln sowie Listen der zuletzt verwendeten Projekte und Dateien",
+    },
+    commandPalette: {
+      title: "Befehlspalette",
+      caption: "Die Palette nach Eingabe von „fold“: jeder passende Befehl, sein Tastenkürzel und was der markierte tut.",
+      alt: "Die Befehlspalette über einer Java-Datei mit der Eingabe fold: Ansicht: Einklappen, Alles einklappen, Faltung umschalten und Ebene 1 bis 5 einklappen, jeweils mit Tastenkürzel, darunter die Beschreibung der markierten Zeile und eine Hinweiszeile mit den Tasten",
+    },
+    bookmarks: {
+      title: "Lesezeichen",
+      caption: "Das Werkzeugfenster Lesezeichen gruppiert Lesezeichen nach Projekt und Datei.",
+      alt: "Das Werkzeugfenster Lesezeichen neben Shelf.java: Lesezeichen gruppiert unter dem aktuellen Projekt und dann nach Datei, jeweils mit Zeilentext und Zeilennummer; die Randleiste des Editors markiert die Zeile mit dem Lesezeichen",
+    },
+    fileInformation: {
+      title: "Dateiinformationen",
+      caption: "Dateiinformationen: Datumsangaben, Größe, Kodierung, Zeilenenden, Zählungen und das Zeichen unter dem Cursor.",
+      alt: "Das Werkzeugfenster Dateiinformationen neben einer Java-Datei, mit den Abschnitten Datei, Texteinstellungen, Anzahl und Zeichen",
+    },
+    doctor: {
+      title: "Doctor",
+      caption: "Doctor zeigt zuerst, was Aufmerksamkeit braucht, und klappt die Abschnitte zu, in denen alles in Ordnung ist.",
+      alt: "Der Tab Doctor: eine Zusammenfassung mit 1 Warnung, 23 OK, 9 nicht installiert und 3 aus, ein Abschnitt Braucht Aufmerksamkeit mit der nicht angemeldeten GitHub CLI, dann Versionsverwaltung, Suche und Verschlüsselung zu je einer Zeile zugeklappt und die Zeilen von Vorschau & Diagramme",
+    },
+    gitCommit: {
+      title: "Commit",
+      caption: "Das Fenster Commit listet Änderungen und nicht verfolgte Dateien mit ihren Zeilenzahlen; die Randleiste des Editors zeigt dieselben Änderungen.",
+      alt: "Das Werkzeugfenster Commit neben dem Editor: Shelf.java unter Änderungen mit +3 −2 Zeilen, zwei nicht verfolgte Einträge, die Kontrollkästchen Amend und Sign-off und eine Commit-Nachricht in Arbeit; die Randleiste des Editors markiert die geänderten Zeilen",
+    },
+    gitBlame: {
+      title: "Blame",
+      caption: "Blame-Anmerkungen in der Randleiste; noch nicht committete Zeilen sagen das auch.",
+      alt: "Eine Java-Datei mit eingeschalteter Blame-Randleiste: Jede Zeile zeigt Autor und Datum, und die drei geänderten Zeilen zeigen Sie · Nicht committete Änderungen",
+    },
+    runFile: {
+      title: "Eine Datei ausführen",
+      caption: "Ein Python-Skript nach einem Lauf: das ▶ in der Randleiste, der Laufzeit-Chip und die Befehlszeile über der Ausgabe.",
+      alt: "hello.py mit einem grünen Ausführen-Pfeil in der Randleiste an seiner __main__-Abfrage, darunter das Werkzeugfenster Ausführen mit dem Laufzeit-Chip Python 3.13, Prozess mit Exit-Code 0 beendet, der abgeblendeten Befehlszeile und der Ausgabe des Skripts",
+    },
+    runConfigurations: {
+      title: "Ausführungskonfigurationen",
+      caption: "Hinzufügen beginnt mit der geöffneten Datei: hier eine Konfiguration für ein Python-Skript, vorausgefüllt aus hello.py.",
+      alt: "Das Fenster Ausführungskonfigurationen mit einem Eintrag hello.py in der Liste und seinem Formular: Name, Typ (Python-Skript), Skript, Interpreter, Interpreter-Optionen, Programmargumente, Arbeitsverzeichnis, Umgebung, Vor dem Start, Konsole und Ausführen auf",
+    },
+    remoteConnect: {
+      title: "SFTP",
+      caption: "Verbindung zu einem Host über SFTP.",
+      alt: "Der Dialog Mit SFTP verbinden über dem Editor, mit den Feldern Host, Port, Benutzer, Authentifizierung, Schlüsseldatei, Geheimnis und Pfad",
+    },
+    settings: {
+      title: "Einstellungen",
+      caption: "Das Fenster Einstellungen: Seiten in der Seitenleiste, jede mit ihrem Symbol, und eine Live-Vorschau.",
+      alt: "Das Fenster Einstellungen auf der Seite Erscheinungsbild: Schaltflächen für den Geltungsbereich Benutzer und Projekt, ein Suchfeld, eine Seitenleiste mit Seiten und Symbolen und die Einstellungen der Seite für Sprache, Schrift, Design und Editor-Design über einer Live-Vorschau",
+    },
+    settingsSync: {
+      title: "Einstellungssynchronisierung",
+      caption: "Einstellungen → Synchronisierung vor dem Verbinden: Ein Git-Repository trägt Ihre Einstellungen zwischen Rechnern hin und her.",
+      alt: "Die Seite Synchronisierung im Fenster Einstellungen: ein Feld Repository-URL, ein Feld Branch mit den Schaltflächen Verbinden und Auf GitHub erstellen, eine Zeile Status, Schalter für Snippets, Abkürzungen, Vorlagen und das persönliche Wörterbuch sowie das Intervall der automatischen Synchronisierung",
+    },
+    multipleCursors: {
+      title: "Mehrere Cursor",
+      caption: "Alle Vorkommen auswählen macht jedes Item in der Datei zu einem Cursor.",
+      alt: "Shelf.java mit allen Vorkommen von Item gleichzeitig ausgewählt: jedes Vorkommen hervorgehoben mit eigenem Cursor, die Beispielliste hinunter und in den Methoden darunter",
+    },
+    hexViewer: {
+      title: "Hex-Viewer",
+      caption: "Eine Binärdatei öffnet sich als Dump mit Offset, Hex und ASCII.",
+      alt: "sample.bin schreibgeschützt im Hex-Viewer geöffnet: eine Offset-Spalte, sechzehn Bytes pro Zeile in Hex und rechts die druckbaren Zeichen",
+    },
+    themePicker: {
+      title: "Designs",
+      caption: "App-Design festlegen listet jedes Design auf; tippen Sie, um zu filtern.",
+      alt: "Die Auswahl App-Design festlegen über dem Editor: ein Filterfeld über einer Liste, die mit Editora Light, Editora Dark, Primer, Nord, Cupertino, Dracula und den Designs Army und Autumn beginnt",
+    },
+    snippetPicker: {
+      title: "Snippets",
+      caption: "Snippet: Einfügen… listet die Snippets für die Sprache der Datei, jedes mit seinem Auslöser und einer Vorschau.",
+      alt: "Die Auswahl Snippet einfügen über einer Java-Datei: jeder Auslöser (main, psvm, cmain, class, interface, record, enum, sealed, package, import, ctor, method) mit seiner Beschreibung und einer Vorschau seines Inhalts",
+    },
+    templatePicker: {
+      title: "Dateivorlagen",
+      caption: "Neue Datei aus Vorlage zeigt, woher jede Vorlage kommt und was sie erzeugt.",
+      alt: "Die Auswahl Neue Datei aus Vorlage: Java Class, Java Compact Source, HTML Page, Markdown Document, Python Script, Node.js Script, Shell Script, Zsh Script, JUnit 5 Test und mehr, jeweils als Mitgeliefert markiert und mit Beschreibung",
+    },
+    notes: {
+      title: "Persönliche Notizen",
+      caption: "Eine persönliche Notiz an einer Zeile: im Editor eingefärbt, im Werkzeugfenster Persönliche Notizen aufgelistet.",
+      alt: "Das Werkzeugfenster Persönliche Notizen neben Shelf.java mit einer Notiz in Zeile 48, Check the discount rounding before the release; die Zeile mit der Notiz ist im Editor eingefärbt und in der Randleiste markiert",
+    },
+    htmlStructure: {
+      title: "HTML-Struktur",
+      caption: "Struktur ohne Sprachserver: Elemente beschriftet mit Tag, dann #id, dann .class.",
+      alt: "widget.html mit geöffnetem Werkzeugfenster Struktur und ohne Sprachserver: html, head, body, main.widget, h1, p#count.count und div.buttons, jeweils mit Zeilennummer",
+    },
+    spellCheck: {
+      title: "Rechtschreibprüfung",
+      caption: "Im Code prüft die Rechtschreibprüfung Kommentare und Strings, keine Bezeichner.",
+      alt: "Eine Java-Datei, deren Kommentare und String falsch geschriebene Wörter enthalten, rot unterstrichen, während Bezeichner und Schlüsselwörter unberührt bleiben",
+    },
+    openapiPreview: {
+      title: "API-Doku-Vorschau",
+      caption: "Eine OpenAPI-Spezifikation erscheint als API-Doku neben ihrem Quelltext.",
+      alt: "petstore.yaml in der geteilten Ansicht: links das YAML, rechts eine API-Doku mit dem Titel Pet Store 1.0.0, ihrem Server und Karten für die GET- und POST-Endpunkte mit Parametern und Antworten",
+    },
+    crontabPreview: {
+      title: "Crontab-Vorschau",
+      caption: "Eine entschlüsselte Crontab: jeder Zeitplan in Klartext mit seinen nächsten Läufen und eine fehlerhafte Zeile markiert.",
+      alt: "deploy.crontab in der geteilten Ansicht: rechts jeder Zeitplan entschlüsselt, etwa Every 15 minutes und At 02:30, Monday through Friday, mit den nächsten Ausführungszeiten, und eine fehlerhafte Zeile markiert, weil Minute 99 außerhalb des Bereichs liegt",
+    },
+    encryptRecipients: {
+      title: "Verschlüsselung",
+      caption: "Die Empfängerauswahl mit zwei ausgewählten Personen; ein Schlüssel, der nur signieren kann, steht ganz unten.",
+      alt: "Die Auswahl zum Verschlüsseln von README.md im Modus Öffentliche Schlüssel: Ada Lovelace und Sam Rivera angehakt und als Chips gezeigt, Release Team nicht angehakt, ein Schlüssel nur zum Signieren unten ausgegraut, ein Menü Format und eine Schaltfläche Für 2 Personen verschlüsseln",
+    },
+    settingsKeymaps: {
+      title: "Tastenbelegungen",
+      caption: "Einstellungen → Tastenkürzel: Wählen Sie eine Tastenbelegung und belegen Sie dann jeden Befehl in der Liste darunter neu.",
+      alt: "Die Einstellungen auf der Seite Tastenkürzel: das Menü der Tastenbelegung auf Emacs gestellt, darunter eine filterbare Liste aller Befehle mit Tastenkürzel oder Nicht zugewiesen",
+    },
+    settingsAi: {
+      title: "KI-Einstellungen",
+      caption: "Einstellungen → KI: der Hauptschalter für alle KI-Funktionen.",
+      alt: "Die Einstellungen auf der Seite KI: der Hauptschalter KI aktivieren eingeschaltet, mit seiner Beschreibung, und die Seiten KI-Agent und KI-Aktionen unter KI in der Seitenleiste",
+    },
+    settingsMcp: {
+      title: "MCP-Server",
+      caption: "Einstellungen → MCP-Server bei laufendem Server, mit der Schaltfläche, die den Verbindungsbefehl kopiert.",
+      alt: "Die Einstellungen auf der Seite MCP-Server: der Schalter MCP-Server aktivieren eingeschaltet und die Zeile Server mit Läuft unter einem http://127.0.0.1-Endpunkt sowie den Schaltflächen Verbindungsbefehl kopieren und Neues Token",
+    },
+    settingsExternalTools: {
+      title: "Externe Werkzeuge",
+      caption: "Ein Werkzeug, das Prettier auf die aktuelle Datei anwendet.",
+      alt: "Die Einstellungen auf der Seite Externe Werkzeuge mit einem Werkzeug, Prettier: Befehl npx, Argumente prettier --write $FilePath$, ein leeres Arbeitsverzeichnis, Standardeingabe Keine, Ausgabe In Konsole anzeigen und Aktiviert eingeschaltet, darunter die Liste der Makros",
+    },
+    settingsPlugins: {
+      title: "Plug-ins",
+      caption: "Einstellungen → Plug-ins mit eingeschalteten Plug-ins und noch keinem installierten.",
+      alt: "Die Einstellungen auf der Seite Plug-ins: Plug-ins aktivieren eingeschaltet, der Abschnitt Installierte Plug-ins mit Plug-ins neu laden und dem Plug-in-Ordner, die Schaltflächen Plug-ins durchsuchen und Aus Datei installieren und die Registry-URL",
+    },
+    lspReferences: {
+      title: "Referenzen suchen",
+      caption: "Referenzen suchen in einem Java-Projekt, nach Datei gruppiert.",
+      alt: "Shelf.java mit dem Cursor auf discountFor und darunter das Werkzeugfenster Verweise: 2 Verweise auf discountFor in 2 Dateien, einer in Shelf.java bei 48:41 mit seiner Zeile und einer in ShelfTest.java",
+    },
+    lspHover: {
+      title: "Hover-Dokumentation",
+      caption: "Hover-Dokumentation: Signatur und Javadoc am Cursor.",
+      alt: "Ein Hover-Popup über discountFor in Shelf.java mit der Signatur Discount com.example.shelf.Pricing.discountFor(Item item), ihrem Javadoc und ihrem Parameter",
+    },
+    deployments: {
+      title: "Bereitstellungen",
+      caption: "Eine ausgefüllte Bereitstellung auf einen Staging-Host.",
+      alt: "Das Fenster Bereitstellungen mit einer Bereitstellung, staging: Host staging.example.com, Port 22, Benutzer ada, automatische Authentifizierung, Ordner auf dem Host /srv/apps/shelf, eine leere Liste Auslassen und die Kontrollkästchen unter Optionen, mit den Schaltflächen Jetzt bereitstellen und Schließen",
+    },
+    findInFiles: {
+      title: "In Dateien suchen",
+      caption: "In Dateien suchen: Treffer nach Datei gruppiert, mit einem ripgrep-Badge, wenn ripgrep gesucht hat.",
+      alt: "Das Werkzeugfenster In Dateien suchen neben einer Java-Datei: der Suchbegriff discountFor, Schalter für Groß-/Kleinschreibung, reguläre Ausdrücke und ganze Wörter, Felder zum Ersetzen, Einschließen und Ausschließen, dann 4 Treffer in 4 Dateien, gruppiert unter Pricing.java, Shelf.java, ShelfTest.java und README.md",
+    },
+    gitBranches: {
+      title: "Branches",
+      caption: "Das Branch-Popup: zuerst Aktionen, dann lokale und entfernte Branches, jeder Abschnitt einklappbar.",
+      alt: "Das Popup Branches über einer Java-Datei: ein Suchfeld, ein Abschnitt Aktionen mit Neuer Branch, Projekt aktualisieren (Pull), Fetch, Push, Änderungen stashen, Unstash und Commit samt Tastenkürzeln, dann Lokal mit angehaktem master und seinem Upstream origin/master, und Remote mit origin/master",
+    },
+    gitPeekChange: {
+      title: "Änderung ansehen",
+      caption: "Änderung am Cursor ansehen zeigt einen Block im Vergleich zu HEAD, mit Schaltflächen zum Zurücksetzen oder Vormerken.",
+      alt: "Shelf.java mit zwei geänderten Zeilen, in der Randleiste markiert, und der Karte für die Änderung am Cursor: Hinzugefügt, Änderung 2 von 2, die Zeile aus dem Arbeitsverzeichnis in Grün und die Schaltflächen Zurück, Weiter, Block zurücksetzen, Block vormerken, Alten Text kopieren und Diff öffnen",
+    },
+    macroRecording: {
+      title: "Makros",
+      caption: "Während der Aufzeichnung zeigt die Statusleiste REC; ein Klick darauf beendet sie.",
+      alt: "Shelf.java während einer Makroaufzeichnung: ein gerade getippter Kommentar am Zeilenende, Makro wird aufgezeichnet… links in der Statusleiste und ein roter REC-Chip rechts",
+    },
+    markdownFormatBar: {
+      title: "Markdown-Formatleiste",
+      caption: "Text auswählen, und die Formatleiste erscheint darüber.",
+      alt: "Eine Markdown-Datei mit drei ausgewählten Wörtern und der Formatleiste darüber: fett, kursiv, durchgestrichen, Code, Link, Aufzählungs-, nummerierte und Aufgabenlisten, Blockzitat, Tabelle und eine Auswahl der Überschriftenebene mit Normal",
+    },
+    markdownLint: {
+      title: "Markdown-Lint",
+      caption: "Lint-Probleme als Wellenlinien, eine Zählung in der Statusleiste und das Fenster Markdown-Lint mit der Regel hinter jedem Problem.",
+      alt: "lint.md mit Wellenlinien unter den absichtlichen Problemen und darunter das Werkzeugfenster Markdown-Lint: lint.md 18 Probleme, dann Zeilen wie Ln 1:1 MD041 First line in a file should be a top-level heading und Ln 6:1 MD001 Heading levels should increment by one level at a time; die Statusleiste zählt 18 Lint-Probleme",
+    },
+    markdownBacklinks: {
+      title: "Rückverweise",
+      caption: "Das Fenster Rückverweise listet jede Notiz, die auf die geöffnete verlinkt.",
+      alt: "ideas.md geöffnet mit dem Werkzeugfenster Rückverweise darunter: 6 Links auf diese Datei, gruppiert unter archive/old-plan.md und index.md, jeweils mit Zeilennummer und Linktext",
+    },
+    httpEnvironments: {
+      title: "HTTP-Umgebungen",
+      caption: "Das Menü des Env-Badges: Wählen Sie eine Umgebung oder öffnen Sie die Dateien, die sie definieren.",
+      alt: "environments.http geöffnet, mit dem aus dem Env-Badge aufgeklappten Umgebungsmenü: dev, prod und local, Keine Umgebung angehakt, sowie http-client.env.json öffnen und http-client.private.env.json öffnen",
+    },
+    editorGroups: {
+      title: "Editorgruppen",
+      caption: "Editorgruppe nach rechts teilen: ein Test neben dem, was er testet, jede Gruppe mit eigenen Tabs.",
+      alt: "Zwei Editorgruppen nebeneinander: Shelf.java links und ShelfTest.java rechts, jede mit eigener Tableiste, eigenem Cursor und eigener Bildlaufleiste",
+    },
+    terminalFind: {
+      title: "Suchen im Terminal",
+      caption: "Die Suche im Terminal hebt jeden Treffer im Verlauf hervor und zählt sie.",
+      alt: "Das Werkzeugfenster Terminal nach git log --oneline, mit geöffneter Suchleiste darüber: map eingegeben, jeder Treffer in den Commit-Betreffs hervorgehoben, 4 von 4, ein Aa-Schalter, Pfeile nach oben und unten und eine Schließen-Schaltfläche",
+    },
+    testResults: {
+      title: "Testergebnisse",
+      caption: "Testergebnisse nach einem Maven-Testlauf: Zählungen in der Kopfzeile, jeder Test im Baum.",
+      alt: "Das Werkzeugfenster Testergebnisse nach einem Maven-Lauf: 9 von 9 Tests bestanden mit vollem grünen Balken und 2,0 s, ein Filterfeld, der Baum der Methoden von ShelfTest, jede mit Häkchen und Zeit, und rechts die Zusammenfassung des Laufs: 9 bestanden, 0 fehlgeschlagen, 0 übersprungen",
+    },
+    packageScripts: {
+      title: "Paket-Skripte",
+      caption: "Paket-Skripte listet die Skripte aus der package.json des Projekts, dazu install und ci; ein Doppelklick führt eines aus.",
+      alt: "package.json geöffnet neben dem Werkzeugfenster Paket-Skripte: Build-Wurzel npm, ein Filterfeld, der Abschnitt Skripte mit start, build, test und lint und ein Abschnitt Allgemein mit install und ci",
+    },
+    lspCodeActions: {
+      title: "Code-Aktionen",
+      caption: "Code-Aktionen öffnen sich am Cursor: zuerst Korrekturen, dann Hilfen und Refactorings.",
+      alt: "Shelf.java mit dem Cursor in einer Zeile mit falschem Typ und der Liste der Code-Aktionen am Cursor: zwei Korrektur-Zeilen, Change type of label to double und Change type of total to String, dann eine Hilfe-Zeile, Add final modifier for label, jede mit einer Beschriftung in Worten",
+    },
+    lspProblems: {
+      title: "Probleme",
+      caption: "Diagnosen: eine Wellenlinie im Editor, ein Zähler oben rechts und das Fenster Probleme mit der Liste.",
+      alt: "Shelf.java mit einer roten Wellenlinie unter einem Typfehler in Zeile 44, einer roten Markierung in der Randleiste, dem Problemzähler oben rechts im Editor mit 1 und darunter das Werkzeugfenster Probleme: 1 Problem in 1 Datei, gruppiert unter Java und Shelf.java",
+    },
+    lspRename: {
+      title: "Umbenennen",
+      caption: "Symbol umbenennen: Die Eingabe ist vorausgefüllt, und der Server hat die Stelle bereits geprüft.",
+      alt: "Die Eingabe Symbol umbenennen über Shelf.java: ein Feld Neuer Name, vorausgefüllt mit discountFor, dem Symbol unter dem Cursor, mit den Schaltflächen Abbrechen und OK",
+    },
+    editBreakpoint: {
+      title: "Haltepunkt bearbeiten",
+      caption: "Haltepunkt bearbeiten: eine Bedingung, eine Trefferzahl oder eine Protokollmeldung, die ihn zum Logpoint macht.",
+      alt: "Das Formular Haltepunkt bearbeiten für Shelf.java Zeile 50 über dem Editor: der Code der Zeile über den Feldern, ein Feld Bedingung mit der Eingabe item.price() > 1.0, eine leere Protokollmeldung, ein Feld Trefferzahl mit dem Hinweis, dass bei jedem Treffer oder bei einer Zahl wie 5 beim fünften Treffer angehalten wird, Aktiviert angehakt, Nach Treffer entfernen und die Schaltflächen Abbrechen und OK",
+    },
+    debugAttachToProcess: {
+      title: "An Prozess anhängen",
+      caption: "An Prozess anhängen: Programme, die auf einen Debugger warten, stehen zuerst, dann die ohne Debugging gestarteten.",
+      alt: "Die Liste An Prozess anhängen über Main.java: com.example.inventory.InventoryServer (PID 11), Java · lauscht auf localhost:5005; server.js (PID 13), Node.js · lauscht auf localhost:9229; worker.py (PID 15), Python · lauscht auf localhost:5678; dann com.example.inventory.ReportJob (PID 12) und watch.js (PID 14), nicht zum Debuggen gestartet, jeweils mit dem Hinweis, womit man sie starten muss",
+    },
+    debugLambdaBreakpoint: {
+      title: "Lambda-Haltepunkte",
+      caption: "Ein Lambda-Haltepunkt: das λ auf seinem Punkt und das Menü, das festlegt, wo er anhält.",
+      alt: "Shelf.java mit einem Haltepunkt in Zeile 56, .filter(item -> item.price() < 1.0), dessen Punkt ein λ trägt, und das Kontextmenü des Punkts: Haltepunkt bearbeiten…, Haltepunkt deaktivieren, Haltepunkt entfernen, In der Zeile anhalten nicht angehakt, In Lambda 1 anhalten: item -> item.price() < 1.0) angehakt, und Haltepunkte…",
+    },
+    debugMemberMarks: {
+      title: "Markierungen für Methoden und Felder",
+      caption: "Ein Feld-Überwachungspunkt an seinem Feld und ein Methoden-Haltepunkt an seiner Methode.",
+      alt: "Shelf.java mit der Markierung eines Feld-Überwachungspunkts, einem Punkt mit Auge, neben Zeile 13, private final List<Item> items;, und der Markierung eines Methoden-Haltepunkts, einem Punkt mit hineinzeigendem Pfeil, neben Zeile 39, Receipt checkout(int limit) {",
+    },
+    debugPinnedValues: {
+      title: "Angeheftete Werte",
+      caption: "Drei Werte, an eine Zeile angeheftet und beim Anhalten ausgewertet.",
+      alt: "Shelf.java angehalten in Zeile 52 in checkout, mit total, subtotal und item.name() an Zeile 54 angeheftet, der schließenden Klammer der Schleife, die ◆ total = 4.560000 · subtotal = 8.250000 · item.name() = \"Notebook\" zeigt, und darunter das Fenster Debuggen mit Aufrufliste und Variablen",
+    },
+    debugGoGoroutines: {
+      title: "Go debuggen",
+      caption: "Ein Go-Programm, in einer Goroutine angehalten: Jede Goroutine ist ein Thread in der Thread-Ansicht.",
+      alt: "restock.go angehalten in Zeile 16, restocked++, in einer Goroutine, die restock startet, mit Inline-Werten in den Zeilen darüber, und darunter das Fenster Debuggen: die Thread-Ansicht mit den Goroutinen des Programms, etwa [Go 1] sync.runtime_SemacquireWaitGroup, mehreren runtime.gopark und der angehaltenen main.restock.func1, Variablen mit w, mu, restocked und wg und die Ausgabe des Programms in der Konsole",
+    },
+    debugRustValues: {
+      title: "Rust debuggen",
+      caption: "Ein Rust-Programm an einem Haltepunkt: Ein Vec klappt zu seinen Elementen auf, und jeder String liest sich als sein Text.",
+      alt: "shelf.rs angehalten in Zeile 49, total += subtotal, mit Inline-Werten wie item: {sku:\"A-2\", name:\"Notebook\", quantity:3, …} in den Zeilen darüber, und darunter das Fenster Debuggen: die Aufrufliste bei shelf::shelf::checkout und Variablen mit lines, einem Vec<String> der Größe 2, aufgeklappt zu \"A-1  Pencil …\" und \"A-2  Notebook …\", dann total, item und discount = None",
+    },
+    debugSettingsGo: {
+      title: "Go-Debugger-Einstellungen",
+      caption: "Die Go-Karte: Delve wurde dort gefunden, wo go install es ablegt.",
+      alt: "Die Sprachauswahl unter Einstellungen → Debuggen auf Go (Delve) gestellt, darunter die Karte Go (Delve): Go-Debuggen (Delve) aktivieren eingeschaltet, ein leeres Pfadfeld für Delve (dlv) mit Durchsuchen… und Erkannt: dlv gefunden (/home/ada/go/bin/dlv), mit der Schaltfläche Installieren auf Installiert",
+    },
+    debugHistory: {
+      title: "Debug-Verlauf",
+      caption: "Ein früherer Halt, aus dem Debug-Verlauf zurückgelesen: Ein aufzeichnender Haltepunkt hat sechs Halte festgehalten, während das Programm weiterlief.",
+      alt: "shelf.go während einer Go-Debug-Sitzung, gezeigt bei Halt 4 von 7: Zeile 42, total += subtotal, grau markiert mit ihren Inline-Werten total: 19.919 und subtotal: 4.8; das Fenster Debuggen darunter zeigt das Banner Halt 4 um 22:33:59, Haltepunkt: main.checkout (shelf.go:42), Werte wie zu jenem Zeitpunkt, das Programm ist weitergelaufen, mit einem Link Zurück zum aktuellen Halt, die Aufrufliste bei main.checkout, Variablen mit den seit Halt 3 geänderten Werten hervorgehoben und die Konsole mit Halt 1 aufgezeichnet bis Halt 6 aufgezeichnet",
+    },
+    debugHistoryList: {
+      title: "Liste des Debug-Verlaufs",
+      caption: "Debuggen: Verlauf anzeigen… listet die Halte der Sitzung, den neuesten zuerst.",
+      alt: "Die Liste des Debug-Verlaufs: Halt 7, Haltepunkt, main.checkout — shelf.go:46, dann Halte 6 bis 1, jeweils ein Haltepunkt in main.checkout bei shelf.go:42, mit der Uhrzeit jedes Halts",
+    },
+    debugDisassembly: {
+      title: "Disassembly-Ansicht",
+      caption: "Die Disassembly-Ansicht: die Instruktionen rund um die angehaltene Zeile, jeder Abschnitt mit seiner Quellzeile beschriftet.",
+      alt: "shelf.go angehalten in Zeile 39 eines Go-Programms, mit der Disassembly-Ansicht des Fensters Debuggen neben den Variablen: Maschineninstruktionen wie CALL main.discountFor(SB) und MOVSD_XMM X0, 0x58(SP) mit ihren Adressen, Abschnitte beschriftet mit shelf.go:37, shelf.go:38 und shelf.go:39, und die Instruktion, an der der Frame steht, hervorgehoben",
+    },
+    debugSettingsCpp: {
+      title: "C- und C++-Debugger-Einstellungen",
+      caption: "Die Karte für Rust, C und C++: C und C++ können von CodeLLDB zu GDB wechseln.",
+      alt: "Die Sprachauswahl unter Einstellungen → Debuggen auf Rust, C und C++ (CodeLLDB) gestellt, darunter diese Karte: Rust-Debuggen (CodeLLDB) aktivieren eingeschaltet, C- und C++-Debuggen (CodeLLDB) aktivieren eingeschaltet, C- und C++-Debugger auf CodeLLDB gestellt mit dem Hinweis, dass GDB über seinen eigenen DAP-Modus debuggt (GDB 14 oder neuer), ein leerer GDB-Pfad, ein leerer Pfad für CodeLLDB (codelldb) mit Durchsuchen… und Erkannt: codelldb gefunden",
+    },
+    debugSettingsLanguages: {
+      title: "Sprachauswahl für Debugger",
+      caption: "Eine Sprache nach der anderen: Die Sprachauswahl listet jede Sprache mit Debugger.",
+      alt: "Die geöffnete Sprachauswahl unter Einstellungen → Debuggen mit Java, Python, JavaScript (Node.js), Go (Delve), Rust, C und C++ (CodeLLDB), C# (netcoredbg), Ruby (rdbg), PHP (Xdebug) und Bash (bashdb), C# ausgewählt; dahinter die Karte C# (netcoredbg) mit ihrem Aktivierungsschalter, dem Pfadfeld für netcoredbg und einer Schaltfläche Installieren…",
+    },
+    debugSessions: {
+      title: "Mehrere Debug-Sitzungen",
+      caption: "Ein Programm und einer seiner Tests, jeder in einer eigenen Sitzung, mit je einem Tab im Fenster Debuggen.",
+      alt: "Das Fenster Debuggen mit zwei Go-Sitzungen: die Tabs main.go · angehalten und TestCheckoutTotals · angehalten über der Symbolleiste, rechts Alle stoppen, und die Sitzung des Tests angezeigt, angehalten in Zeile 8 von shelf_test.go mit lines und total unter Variablen",
+    },
+    debugBothQuestion: {
+      title: "Beide debuggen",
+      caption: "Eine weitere Datei zu debuggen, während eine Sitzung läuft, fragt zuerst nach: Beide debuggen, Beenden und debuggen oder Abbrechen.",
+      alt: "Die Frage Eine weitere Datei debuggen?: main.go wird gerade debuggt. shelf_test.go zusätzlich in einer eigenen Sitzung debuggen, oder main.go beenden und stattdessen shelf_test.go debuggen? mit den Schaltflächen Beenden und debuggen, Abbrechen und Beide debuggen",
+    },
+    debugCompounds: {
+      title: "Debug-Verbünde",
+      caption: "Ein Verbund aus zwei gespeicherten Ausführungskonfigurationen, erstellt mit Debuggen: Verbünde bearbeiten….",
+      alt: "Das Fenster Verbünde: links ein Verbund namens Server and worker; rechts sein Name, die Liste Gemeinsam zu debuggende Ausführungskonfigurationen mit API server und Restock worker angehakt und Web client und Price check nicht, Wird eine gestoppt, werden alle gestoppt angehakt und die Schaltflächen Hinzufügen, Entfernen, Debuggen und Schließen",
+    },
+    debugTriggeredBreakpoint: {
+      title: "Ausgelöste Haltepunkte",
+      caption: "Ein Haltepunkt, der wartet, bis ein anderer getroffen wird, gewählt mit Debuggen: Ausgelösten Haltepunkt hinzufügen….",
+      alt: "shelf.js mit Haltepunkten in den Zeilen 12 und 13 und einem Sanduhr-Haltepunkt in Zeile 21, unter der Liste Debuggen: Ausgelösten Haltepunkt hinzufügen… für Zeile 21, mit shelf.js:12 angehakt und shelf.js:13 darunter",
+    },
+    debugBreakpointGroups: {
+      title: "Haltepunktgruppen",
+      caption: "Haltepunkte in benannten Gruppen, gemeinsam ein- und ausgeschaltet; Alt+G in der Liste schaltet eine Gruppe um.",
+      alt: "Die Liste Haltepunkte: shelf.js:12 und shelf.js:13 deaktiviert in der Gruppe checkout, und shelf.js:21, das wartet, bis shelf.js:12 getroffen wird, in der Gruppe report",
+    },
+    debugAddLogpoint: {
+      title: "Logpoint hinzufügen",
+      caption: "Umschalt+Klick in die Randleiste oder Logpoint hinzufügen ausführen: Das Formular fragt nur nach der Meldung, und geschweifte Klammern fügen einen Wert ein.",
+      alt: "Das Formular Logpoint hinzufügen für shelf.js Zeile 13: der Code der Zeile über einem Feld Protokollmeldung mit {item.name}: total = {total}, ein Hinweis, dass das Programm nicht anhält, und Abbrechen und OK",
+    },
+    debugLogpointConsole: {
+      title: "Logpoint-Ausgabe",
+      caption: "Ein Logpoint schreibt bei jedem Durchlauf eine Zeile in die Debug-Konsole und hält das Programm nie an.",
+      alt: "Eine angehaltene JavaScript-Sitzung mit der blauen Raute eines Logpoints in Zeile 13 von shelf.js und der Debug-Konsole mit einer protokollierten Zeile pro Artikel, von Pencil: total = 0 bis Marker",
+    },
+    debugLoadedSources: {
+      title: "Geladene Quellen",
+      caption: "Die Skripte, die ein Node.js-Programm geladen hat: zuerst die Datei des Projekts, dann die eigenen, schreibgeschützten Module von Node.js.",
+      alt: "Die Liste Debuggen: Geladene Quellen… über einer angehaltenen JavaScript-Sitzung: shelf.js als Projektordner markiert, dann <node_internals>-Module, als schreibgeschützt vom Debugger markiert",
+    },
+    debugModules: {
+      title: "Module",
+      caption: "Die Assemblys, die ein C#-Programm geladen hat: zuerst die eigenen mit geladenen Symbolen, dann die der .NET-Laufzeit.",
+      alt: "Die Liste Debuggen: Module… über einer angehaltenen C#-Sitzung: Shelf.dll mit geladenen Symbolen, dann System.Collections.dll, System.Console.dll, System.Linq.dll und weitere .NET-Assemblys ohne gefundene Symbole, jeweils mit ihrem Pfad",
+    },
+    debugEvalSource: {
+      title: "Code ohne Datei",
+      caption: "Über eval ausgeführter Code öffnet sich schreibgeschützt an der Stelle, an der das Programm darin angehalten hat.",
+      alt: "Ein schreibgeschützter Tab namens <eval>/VM46947589 mit einer Funktion report, deren Zeile debugger; als aktuelle Zeile markiert ist, und die Aufrufliste global.report:3, VM46947589 über shelf.js",
+    },
+    debugMarkObject: {
+      title: "Objekt markieren",
+      caption: "Ein mit pencil beschriftetes Objekt, wiedererkannt in einer Überwachung und in einer Variablen.",
+      alt: "Variablen in einer angehaltenen Java-Sitzung: die Überwachung items.get(0) und die lokale Variable item lauten beide [pencil] Item@11, gefolgt vom Text des Elements, Item[sku=A-1, name=Pencil, quantity=12, price=0.4]",
+    },
+    debugViewAsJson: {
+      title: "Als JSON anzeigen",
+      caption: "Ein String, geöffnet mit Anzeigen als ▸ JSON: eingerückt, hervorgehoben und schreibgeschützt.",
+      alt: "Ein schreibgeschützter Tab namens order (JSON) mit eingerücktem JSON mit lines, sku, qty und total, und Variablen auf den String order gefiltert",
+    },
+    trustFolder: {
+      title: "Vertrauenswürdige Ordner",
+      caption: "Vor dem ersten Build in einem Ordner listet Editora auf, was laufen würde, und fragt nach.",
+      alt: "Der Dialog Im Ordner java bauen?: Ein Build in diesem Ordner führt Code aus, den der Ordner selbst mitbringt, die pom.xml-Plug-ins, die laufen würden, nach Koordinaten aufgelistet, eine Warnung, dass ein Build Ihre Dateien lesen, ändern oder löschen kann, der Pfad des Ordners und die Schaltflächen Abbrechen und Ordner vertrauen und ausführen",
+    },
+    githubPrReview: {
+      title: "Pull-Request-Review",
+      caption: "Pull-Request-Diff ansehen: die Beschreibung, die Dateiliste und ein schreibgeschützter Diff einen Klick entfernt.",
+      alt: "Ein Tab mit den geänderten Dateien eines Pull Requests: die Beschreibung als Markdown in einer Karte gerendert, die Links Auf GitHub öffnen, Review absenden… und Aktualisieren, und die geänderten Dateien mit Statusbuchstaben und Plus- und Minuszahlen",
+    },
+    settingsToolWindows: {
+      title: "Einstellungen der Werkzeugfenster",
+      caption: "Einstellungen → Werkzeugfenster: die Schaltfläche jedes Fensters ein- oder ausblenden, seine Seite wählen und die Leisten anordnen.",
+      alt: "Die Einstellungen auf der Seite Werkzeugfenster: eine Zeile Anordnung mit Standardlayout wiederherstellen, dann die Fenster unter Links und Rechts aufgelistet, jede Zeile mit einem Schalter, einem Seitenmenü und Pfeilen nach oben und unten",
+    },
+  },
+  more: {
+    projectMap: "Mehr über die Projektkarte",
+    httpClient: "Mehr über den HTTP-Client",
+    markdownPreview: "Mehr über die Markdown-Vorschau",
+    git: "Mehr über Git",
+    buildTools: "Mehr über Build-Werkzeuge",
+    docsWorkspace: "Die Doku zum Arbeitsbereich lesen",
+    docsNavigation: "Die Doku zur Navigation lesen",
+    docsBookmarksNotes: "Die Doku zu Lesezeichen und Notizen lesen",
+    docsTroubleshooting: "Die Doku zur Fehlerbehebung lesen",
+    runFiles: "Mehr über das Ausführen von Dateien",
+    runConfigurations: "Mehr über Ausführungskonfigurationen",
+    remoteSftp: "Mehr über entfernte Dateien",
+    themesFonts: "Mehr über Designs und Schriften",
+    settingsSync: "Mehr über die Einstellungssynchronisierung",
+    docsEditing: "Die Doku zur Bearbeitung lesen",
+    docsThemesFonts: "Die Doku zu Designs und Schriften lesen",
+    docsSnippetsTemplates: "Die Doku zu Snippets und Vorlagen lesen",
+    docsHtml: "Die Doku zu HTML lesen",
+    docsLanguages: "Die Doku zu Sprachen lesen",
+    docsPreviews: "Die Doku zu Vorschauen lesen",
+    docsEncryptedFiles: "Die Doku zu verschlüsselten Dateien lesen",
+    docsKeymaps: "Die Doku zu Tastenbelegungen lesen",
+    docsAi: "Die Doku zur KI lesen",
+    docsMcp: "Die Doku zum MCP-Server lesen",
+    docsExternalTools: "Die Doku zu externen Werkzeugen lesen",
+    docsPlugins: "Die Doku zu Plug-ins lesen",
+    docsLsp: "Die Doku zu Sprachservern lesen",
+    docsDeployments: "Die Doku zu Bereitstellungen lesen",
+    docsGit: "Die Doku zu Git lesen",
+    docsMacros: "Die Doku zu Makros lesen",
+    docsMarkdown: "Die Doku zu Markdown lesen",
+    docsHttpClient: "Die Doku zum HTTP-Client lesen",
+    docsTerminal: "Die Doku zum Terminal lesen",
+    docsBuildTools: "Die Doku zu Build-Werkzeugen lesen",
+    docsRunDebug: "Die Doku zu Ausführen und Debuggen lesen",
+    docsGithub: "Die Doku zu GitHub lesen",
+  },
+} satisfies Translation<"screenshots">;

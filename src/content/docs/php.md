@@ -2,7 +2,7 @@
 title: "PHP"
 description: "Running PHP scripts, web apps and PHPUnit tests, and debugging PHP with Xdebug."
 category: Languages
-order: 14
+order: 16
 ---
 
 PHP gets code intelligence from `phpactor`, runs scripts, web apps and PHPUnit
@@ -33,12 +33,14 @@ is:
 [Debugging PHP](#debugging)). Pressed in a class file of a web app, Debug
 serves the app that file is part of.
 
+![shelf.php in the editor, the Structure panel listing the Item class and the checkout and parseQuantity functions with their return types, and the Run panel with the script's output and Process finished with exit code 0](/screenshots/docs/lang-php.png "A PHP script run with Run File.")
+
 ## Tests
 
 **Run Test at Caret** (`test.runAtCaret`) in a PHPUnit test file runs only the
 test the caret is in (`--filter`): a method named `test…`, or marked `#[Test]`
 or `@test`. Elsewhere in the file, all its tests run. The results fill
-[Test Results](/docs/build-tools#test-runner).
+[Test Results](/docs/test-runner).
 
 ## Debugging
 
@@ -57,7 +59,7 @@ runs it, with Xdebug turned on for that run, and stops at your breakpoints:
   test the caret is in: a method named `test…`, or marked `#[Test]` or
   `@test`. Elsewhere in the file, all its tests run.
 
-The program's output reaches the Debug console. PHP's [exception breakpoints](/docs/debugging#exception-breakpoints)
+The program's output reaches the Debug console. PHP's [exception breakpoints](/docs/debugging-breakpoints#exception-breakpoints)
 (exceptions, errors, warnings, notices, deprecations, or everything) are off by
 default.
 
@@ -68,7 +70,7 @@ launch.json. PHP you start yourself then stops at your breakpoints: a request
 to your own web server, or a script run with `XDEBUG_SESSION` set, when Xdebug
 is set to connect (`xdebug.mode=debug`, with `xdebug.start_with_request=yes`
 or a trigger). The session listens until you stop it. A
-[launch.json](/docs/debugging#launchjson-configurations) `php` configuration without a
+[launch.json](/docs/debugging-sessions#launchjson-configurations) `php` configuration without a
 `program`, VS Code's *Listen for Xdebug*, does the same with its own port and
 path mappings.
 

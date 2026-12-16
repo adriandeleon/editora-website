@@ -2,7 +2,7 @@
 title: "Shell & Bash"
 description: "The Bash language server, ShellCheck and shfmt, running shell scripts, and debugging Bash."
 category: Languages
-order: 20
+order: 22
 ---
 
 Shell scripts get code intelligence from `bash-language-server` with ShellCheck and shfmt, run from the gutter, and Bash scripts debug with bashdb. What every language shares is on the [language servers](/docs/lsp), [running](/docs/run-debug) and [debugging](/docs/debugging) pages.
@@ -81,6 +81,8 @@ which copy the server runs. Left empty, they use the copy Editora installed,
 else the program of that name on your `PATH`. A path you enter always wins.
 On a [remote host](/docs/lsp#language-servers-on-a-remote-host), in a container and in
 WSL, ShellCheck and shfmt are the ones that side's `PATH` finds.
+
+![shelf.sh with ShellCheck findings underlined and the Problems window listing three of them with their codes: item appears unused (SC2034), missing_variable is referenced but not assigned (SC2154), and Double quote to prevent globbing and word splitting (SC2086)](/screenshots/docs/shell-shellcheck.png "ShellCheck findings from the Bash server, underlined in the script and listed in Problems.")
 
 ### Bash server options
 
@@ -242,9 +244,9 @@ shebang. A script of another shell, such as a `.zsh` or `.fish` file or a
 script and debug that.
 
 Variables lists only what bashdb gives, such as `$PWD` and `$?`. Read a
-variable in a [watch](/docs/debugging#watches), the Debug console or by hovering it: `total`,
+variable in a [watch](/docs/debugging-values#watches), the Debug console or by hovering it: `total`,
 `$total` and `${total}` all give its value. Bash has no exceptions, so there
-are no exception breakpoints. A [launch.json](/docs/debugging#launchjson-configurations)
+are no exception breakpoints. A [launch.json](/docs/debugging-sessions#launchjson-configurations)
 `bashdb` configuration launches a script as VS Code does; Bash Debug can't
 attach to a script that is already running.
 

@@ -18,7 +18,7 @@ these tools, in four groups:
 
 | Group | Tools |
 | --- | --- |
-| **Reads** | `list_open_files`, `list_tabs`, `read_buffer`, `get_selection`, `get_diagnostics`, `document_symbols`, `lsp_definition`, `lsp_references`, `lsp_hover`, `workspace_symbols`, `local_history`, `test_results`, `debug_state`, `git_status`, `todo_scan`, `find_in_files`, `list_commands` |
+| **Reads** | `list_open_files`, `list_tabs`, `read_buffer`, `get_selection`, `get_diagnostics`, `document_symbols`, `lsp_definition`, `lsp_references`, `lsp_hover`, `workspace_symbols`, `local_history`, `test_results`, `debug_state`, `spring_beans`, `spring_mappings`, `spring_live`, `git_status`, `todo_scan`, `find_in_files`, `list_commands` |
 | **Writes** | `edit_buffer` (undoable str-replace edits), `propose_edit` (the same edit, shown to you to accept or reject first), `save_buffer` |
 | **Actions** | `open_file`, `execute_command` |
 | **Review** | `list_review_comments`, `add_review_comment`, `reply_to_review_comment`, `resolve_review_comment` |
@@ -109,6 +109,8 @@ too, and a rejection comes back to the agent as an error with your reason. It
 is on by default, and the update that made it so turned it on for an existing
 install too; turned off, `edit_buffer` applies at once.
 
+![A Proposed: Shelf.java tab: Claude Code proposes this change to Shelf.java because each subtotal should round to cents, a Why not field for a reason sent back with Reject, Edit, Reject and Accept buttons, and a side-by-side diff of the one changed line](/screenshots/docs/mcp-proposed-edit.png "An agent's proposed edit, waiting for Accept or Reject.")
+
 ### Commands an agent runs
 
 Before `execute_command` runs a command, Editora asks: *Run "Git: Push" for
@@ -138,7 +140,7 @@ already applied. So an agent can save any open buffer that has a file,
 including text you have typed and not saved yet. It cannot save an untitled
 buffer (that takes Save As in the editor) or a file it may not write (see
 [Which files an agent can reach](#which-files-an-agent-can-reach)). It is the
-editor's usual save, and [Local History](/docs/workspace#local-file-history),
+editor's usual save, and [Local History](/docs/local-history),
 when on, records it as it records yours.
 
 ### Code intelligence and Local History
@@ -151,6 +153,10 @@ These read tools answer as the editor would, for a file open in the window:
   path.
 - `workspace_symbols` finds the project's symbols by part of their name,
   through the active file's language server.
+- `spring_beans`, `spring_mappings` and `spring_live` answer from the
+  [Spring Boot](/docs/spring-boot#for-agents-spring_beans-spring_mappings-spring_live)
+  language server: the project's beans and how they are wired, its request
+  mappings, and the running app's live data.
 - `local_history` lists an open file's Local History revisions, newest first
   (time, reason, label, size), or returns one revision's text with
   `revision` (0 is the newest).
@@ -171,10 +177,12 @@ Two more read what a window shows, without running anything:
 
 ### Review comments
 
-An agent can take part in [code review](/docs/code-review) in the window's Git
-repository:
+An agent can take part in [code review](/docs/code-review) on any file of a Git
+repository, with nothing for you to open first (see
+[Which files an agent can reach](#which-files-an-agent-can-reach)):
 
-- `list_review_comments` lists the threads (of one file, with `path`), each
+- `list_review_comments` lists the threads (of one file, with `path`; of the
+  repository at `root`, see below), each
   with its lines where they are now, its state, and its comments.
 - `add_review_comment` starts a thread on lines of a file, with an optional
   `suggestion`, and for a finding a `severity` (`blocker`, `important`,
@@ -188,7 +196,8 @@ A finding you dismissed on some lines is not added there again:
 `add_review_comment` refuses it and gives the agent your reason.
 
 These tools change no file: they write only the review threads. A comment goes
-only on a file the agent may open (see below), and none reaches GitHub.
+only on a file the agent may open (see below), and the file is open in a window
+before the comment is written, so you see it. None reaches GitHub.
 
 ### Prompts
 
@@ -198,24 +207,55 @@ moment:
 
 | Prompt | What it asks the agent |
 | --- | --- |
-| `review_changes` | Review the repository's uncommitted changes (the changed files are listed; the agent reads the diff with `git`) and record each finding with `add_review_comment`. Optional `focus`, e.g. `security`. |
-| `fix_open_comments` | Do what each open review comment asks and resolve it with a note, or reply when it disagrees. Optional `path`: one file's comments. |
+| `review_changes` | Review the repository's uncommitted changes (the changed files are listed; the agent reads the diff with `git`) and record each finding with `add_review_comment`. Optional `focus`, e.g. `security`, and `root`: the repository to review. |
+| `fix_open_comments` | Do what each open review comment asks and resolve it with a note, or reply when it disagrees. Optional `path`: one file's comments; `root`: the repository's. |
 | `explain_selection` | Explain the code selected in the editor, or the caret's line. |
 
 ### Which files an agent can reach
 
-The tools act on the window the MCP server belongs to, whichever window has
-the focus: `find_in_files` and `todo_scan` search that window's project,
-together with the unsaved text of its open buffers, and `todo_scan` gives each
-marker's file, line and column. Nothing of an [encrypted file](/docs/encrypted-files)
+A tool that names a file acts in the window it is about: the window that shows
+the file, else the window whose project folder holds it. So an agent reaches
+every window's files, whichever window started the server or has the focus, and
+`list_open_files` lists the open files of every window. A tool that names no
+file acts on the window the MCP server belongs to (the first one that turned it
+on): `find_in_files` and `todo_scan` search that window's project, together
+with the unsaved text of its open buffers, and `todo_scan` gives each marker's
+file, line and column. `get_selection` is the exception: it reads the window you
+were in last, where you selected the text.
+
+An agent working in another checkout or worktree names it with **`root`**, the
+absolute path of the repository (or a folder in it): `git_status`,
+`find_in_files`, `todo_scan`, `list_review_comments` and the `review_changes` and
+`fix_open_comments` prompts then answer for that repository, from the window
+whose project holds it, whichever window started the server. When no window has
+it, its repository opens as a project in a window of its own, as for
+`open_file` below. A `root` that cannot be reached (in no Git repository, say) is
+refused, never answered with another repository's status. Without `root`, these
+answer for the server's window, as before; the `git-status` and `reviews`
+resources always do.
+
+Editora does not guess the repository from what the agent opened last: one
+server serves every connected client, so a CLI session reviewing one worktree
+and a desktop session in another would steer each other's answers. Nothing of an [encrypted file](/docs/encrypted-files)
 reaches an agent: `read_buffer` refuses it, `find_in_files` and `todo_scan`
 leave it out, and `get_selection` gives no selected text in it.
 
-`open_file` opens a file only when it is **inside that window's project
-folder**, or selects one that is already open there. A link inside the project
-that leads out of it counts as outside. In a window with no project, it opens
-nothing new. A refused request tells the agent that you have to open the file
-yourself.
+`open_file` selects a file where it is already open, or opens it in the window
+whose **project folder** holds it. When no window has it, a file of a **Git
+repository** opens all the same, with no step of yours: the repository becomes a
+project in a window of its own, as **Open Folder** would make it, and the window
+comes forward so you see what the agent opened. `add_review_comment` does the
+same for a file no window has, before it writes the comment. Reviewing a branch
+checked out in another worktree just works. With Projects turned off, the file
+opens in the server's window instead.
+
+Opening a repository this way trusts nothing: its language servers, build and
+run configurations wait for your trust as for any folder you open. `open_file`
+refuses a file in **no Git repository and no open project** (such as a file
+in your home folder), a file of a repository that holds your home folder (a
+dotfiles repository), version-control metadata such as `.git/`, and Editora's
+[config folder](/docs/configuration). A link counts where it leads. A refused
+request tells the agent that you have to open the file yourself.
 
 Files you open yourself, wherever they are, can be read and edited by the
 agent like any other open buffer, with one exception: `edit_buffer` and
@@ -365,8 +405,9 @@ The MCP server and `editora mcp` remain the supported route.
 
 The server binds to loopback only (never the network), requires the bearer
 token, stays off until you enable it, and shows a security notice first.
-`open_file` is confined to the window's project and the write tools refuse the
-config folder and version-control metadata (see
+`open_file` opens only files of open projects and Git repositories, never one
+of your home folder's own files, and the write tools refuse the config folder
+and version-control metadata (see
 [Which files an agent can reach](#which-files-an-agent-can-reach)). Even so,
 `execute_command` can run almost any command (not the plugin or trust ones;
 see [Plugins and trust](#plugins-and-trust)), so each one is asked about first

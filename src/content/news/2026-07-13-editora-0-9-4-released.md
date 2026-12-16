@@ -13,7 +13,7 @@ window chrome (toolbar, tab bar, breadcrumb, tool stripes) but **keeps the full
 editor view** (line numbers, status bar, minimap, column ruler, and current-line
 highlight), so you get a focused surface that still shows where you are. Toggle it
 with `C-c C-e`, the palette, Settings → Interface → Modes, the floating **"E"**
-button, or the `--expert` flag. See [Focus modes](/docs/workspace#focus-modes).
+button, or the `--expert` flag. See [Focus modes](/docs/workspace-layout#focus-modes).
 
 Also in this release:
 

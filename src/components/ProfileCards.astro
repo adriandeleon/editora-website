@@ -2,6 +2,12 @@
 // "Three ways to work": a card per profile (who it is for, what it gives you,
 // how to open it), then what the three share. The data is src/lib/profiles.ts.
 import { profiles } from "../lib/profiles";
+import { lspServerCount } from "../lib/editora";
+import { langOf } from "../i18n/locales";
+import { ui, fmt } from "../i18n/ui";
+
+const t = ui(langOf(Astro.url)).profiles;
+const shared = t.shared;
 
 // One small line icon per profile: a text caret, a window with panels, and
 // parallel branches (sessions, each in a worktree of its own).
@@ -11,24 +17,6 @@ const icons: Record<string, string> = {
   ade: '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="18" cy="16" r="2"/><path d="M6 7v10M6 12c0-3 4-4 10-4M6 12c0 3 4 4 10 4"/>',
 };
 
-const shared = [
-  {
-    title: "One app, one install",
-    body: "The editor and the IDE are the same window, scaled up or down; the ADE is a second window of the same running Editora.",
-  },
-  {
-    title: "Your settings follow you",
-    body: "Keymap, theme, fonts, language servers and agent setup are shared. Learn a key once and it works in all three.",
-  },
-  {
-    title: "Move between them freely",
-    body: "Ctrl+Alt+A flips between the IDE and the ADE on the same project, and a file link in a session opens it in the IDE.",
-  },
-  {
-    title: "Still yours",
-    body: "No account and no telemetry. AI is off until you turn it on, and the agent is a program you install and choose.",
-  },
-];
 ---
 
 <div class="pcards">
@@ -49,23 +37,23 @@ const shared = [
           />
           <span class="pcard-step">{String(i + 1).padStart(2, "0")}</span>
         </div>
-        <p class="pcard-verb">{p.verb}</p>
+        <p class="pcard-verb">{t[p.id].verb}</p>
         <h3>
-          {p.title}
-          {p.status && <span class="beta-pill alpha-pill">{p.status}</span>}
+          {t[p.id].title}
+          {p.alpha && <span class="beta-pill alpha-pill">{t.alpha}</span>}
         </h3>
-        <p class="pcard-for">{p.forWhom}</p>
+        <p class="pcard-for">{t[p.id].forWhom}</p>
         <ul>
-          {p.points.map((pt) => (
-            <li>{pt}</li>
+          {t[p.id].points.map((pt) => (
+            <li set:html={fmt(pt, { count: lspServerCount })} />
           ))}
         </ul>
         <p class="pcard-launch">
-          <code>{p.launch.cmd}</code>
-          <span>{p.launch.note}</span>
+          <code>{p.launch}</code>
+          <span>{t[p.id].launchNote}</span>
         </p>
         <a class="pcard-more" href={`#${p.anchor}`}>
-          Explore the {p.name} <span aria-hidden="true">&darr;</span>
+          {fmt(t.section.explore, { name: t[p.id].name })} <span aria-hidden="true">&darr;</span>
         </a>
       </article>
     ))

@@ -25,4 +25,4 @@ The command palette finds anything you can name, but it is hard to browse. The m
 - **On macOS** the menus sit in the system menu bar.
 - **Hide it** with **View: Toggle Menu Bar**. It hides itself in Zen and Expert mode, and [Simple mode](/features/simple-ui-mode/) keeps a reduced menu bar, because a first-time user is the person most likely to browse.
 
-**On by default.** Turn it off in **Settings → Interface → Window chrome**. See the [Workspace guide](/docs/workspace/#window-chrome).
+**On by default.** Turn it off in **Settings → Interface → Window chrome**. See the [Workspace guide](/docs/workspace-layout/#window-chrome).

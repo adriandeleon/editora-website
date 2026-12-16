@@ -11,4 +11,4 @@
 // from the release itself.
 //
 // Set it back to null when the next release is regenerated.
-export const guideRef: string | null = null;
+export const guideRef: string | null = "guide/v0.31.0";

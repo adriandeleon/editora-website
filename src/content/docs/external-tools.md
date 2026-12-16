@@ -64,5 +64,14 @@ and console output appears in the
 External Tools tool window (`tool.externalTools`). A tool that writes to the
 console opens it at launch, with a spinner that turns until the tool exits; a
 tool that writes into the editor spins the External Tools header instead.
-External tools run locally only: on a file in a remote (SFTP) folder they
-refuse and say so in the status line.
+On a file in a [remote folder](/docs/remote), a tool runs on that file's host,
+over the same SSH connection: `$FilePath$`, `$FileDir$` and `$ProjectFileDir$`
+are the host's paths, and a **Working directory** you set is a folder on the
+host. This needs *Run commands on the remote host* on; with it off, the status
+line says so and nothing runs.
+The same goes for a local project whose tools run
+[in a container](/docs/remote#tools-in-a-container) or
+[in WSL](/docs/remote#tools-in-wsl-windows): a tool runs there, with that
+container's or distribution's paths, so a tool that opens a program on this
+machine (`open`, `code`, `explorer.exe`) is not found there. Until you allow
+that container or distribution, or with the switch off, tools run here.

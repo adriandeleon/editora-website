@@ -7,6 +7,8 @@ order: 7
 
 Groovy gets code intelligence from `gls`, runs scripts and classes from the gutter, and debugs on the Java debugger.
 
+![shelf.groovy in the editor with a run marker on line 1, the list of items, and the Structure panel listing the checkout and parseQuantity methods with their return types](/screenshots/docs/lang-groovy.png "A Groovy script and its outline in the Structure panel.")
+
 ## Language server
 
 The Groovy server is `gls`, from the gvy project. Install it from its Settings → LSP card, the banner
@@ -54,9 +56,9 @@ test the caret is in, or the whole class when the caret is between tests:
 Run Test at Caret and Debug Test at Caret need a Maven or Gradle project, as
 the gutter's ▶ icons do. The test runs through the build's test task (Maven's
 `-Dtest=`, Gradle's `--tests`), and its results fill
-[Test Results](/docs/build-tools#test-runner). **Debug Test at Caret**
+[Test Results](/docs/test-runner). **Debug Test at Caret**
 (`test.debugAtCaret`) starts the test JVM suspended and attaches the debugger
-to it, as for a [Java test](/docs/build-tools#test-runner).
+to it, as for a [Java test](/docs/test-runner).
 
 ## Debugging
 

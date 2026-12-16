@@ -19,4 +19,4 @@ Nothing is switched off. Language servers, Git, and every command and keybinding
 
 The other three ways to run the editor are [Expert mode](/features/expert-mode/), [Simple UI mode](/features/simple-ui-mode/), and the [full IDE](/features/full-ide/).
 
-See the [Focus modes guide](/docs/workspace/#focus-modes).
+See the [Focus modes guide](/docs/workspace-layout/#focus-modes).

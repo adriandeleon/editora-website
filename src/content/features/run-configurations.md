@@ -8,8 +8,6 @@ description: "Save how a main class, script, make target or npm script runs, wit
 alt: "A Python script run configuration: script, interpreter, arguments, working folder, console and Run on"
 ---
 
----
----
 A run configuration saves how something launches, so you pick it in the toolbar and press **Run** or **Debug** instead of retyping arguments. The choice is remembered across restarts, and a configuration can be shared with the project.
 
 ## What a configuration holds
@@ -32,7 +30,7 @@ Choose a **Type** in **Run: Edit Run Configurations…**:
 - a **C**, **C++**, **Go**, **Rust** or **Dart** program, built the way Debug builds it
 - a **make target**
 
-Every kind but shell and make can be debugged, and a [compound](/docs/debugging/#compounds) starts several configurations together. A Bash script is debugged from its own tab instead.
+Every kind but shell and make can be debugged, and a [compound](/docs/debugging-sessions/#compounds) starts several configurations together. A Bash script is debugged from its own tab instead.
 
 ## Run a step first
 

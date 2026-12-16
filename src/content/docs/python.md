@@ -2,7 +2,7 @@
 title: "Python"
 description: "Pyright and the Python interpreter, sub-projects and formatting, running scripts, and debugging Python with debugpy."
 category: Languages
-order: 16
+order: 18
 ---
 
 Python gets code intelligence from Pyright, runs a script from its `__main__` guard, and debugs with debugpy. What every language shares is on the [language servers](/docs/lsp), [running](/docs/run-debug) and [debugging](/docs/debugging) pages; this page is what is particular to Python.
@@ -33,7 +33,7 @@ The first match wins:
    folder with a `pyvenv.cfg`, looked for from the file's folder up to the
    project root. Pyright and the status-bar item look from the folder Pyright
    is rooted at, so a [Python sub-project](#python-sub-projects) finds its own.
-   Only in a [trusted folder](/docs/workspace#trusted-folders): the environment's
+   Only in a [trusted folder](/docs/trusted-folders): the environment's
    `python` is whatever the folder ships, and Pyright runs the interpreter it is
    told. Until then the next steps answer, and the status item's tooltip says
    the folder's environment waits for trust;
@@ -125,6 +125,8 @@ To use another server, set the Python command in **Settings → LSP**, for examp
 `basedpyright-langserver --stdio`. If that command is not found, the banner
 names it and offers **Settings…**, rather than installing Pyright.
 
+![shelf.py with the caret on a call to checkout and Pyright's hover card: def checkout(shelf: tuple[Item, ...], limit: int) -> tuple[list[str], float] and its docstring; the status bar shows LSP: pyright-langserver and Python 3.13.5 (PATH)](/screenshots/docs/python-hover.png "Pyright's hover: the inferred signature and the docstring.")
+
 ### Python quick fixes
 
 Pyright answers a request for code actions with nothing, so Editora adds its
@@ -183,7 +185,7 @@ formatter found, a save says so in the status bar.
 ## Running
 
 <a id="running-scripts"></a>Run, Python [run configurations](/docs/run-debug#run-configurations), the
-[test runner](/docs/build-tools#test-runner) and the debugger all use the same
+[test runner](/docs/test-runner) and the debugger all use the same
 Python. The status-bar item on a Python file shows which one and why, for
 example `Python 3.13.5 (.venv)`; click it, or use **Python: Select
 Interpreter** (`python.selectInterpreter`), to pick another for the project
@@ -228,7 +230,7 @@ either variable differently.
 A `.pyi` stub gets no ▶, and neither do `__init__.py` and `conftest.py` unless
 they have a `__main__` guard. A guard inside a string or docstring does not
 count. A test file (`test_*.py`, `*_test.py`) gets a ▶ for each test instead,
-and Run on it runs its tests: see [Test runner](/docs/build-tools#test-runner).
+and Run on it runs its tests: see [Test runner](/docs/test-runner).
 
 ## Web apps
 
@@ -265,7 +267,7 @@ the framework, such as `app.py (Flask)`.
 
 Python tests run with pytest, or with `unittest` when pytest isn't installed,
 with a ▶ on each test, Run Test at Caret, and their results in Test Results;
-see [Python tests](/docs/build-tools#python-tests). Debugging a test is
+see [Python tests](/docs/test-runner#python-tests). Debugging a test is
 described at the end of [Debugging](#debugging).
 
 ## Debugging
@@ -292,14 +294,14 @@ the Python card of Settings → LSP.
 
 A process the program starts, with `multiprocessing` or as a Python
 subprocess, is debugged too, in a session of its own beside the program's (see
-[Several sessions](/docs/debugging#several-sessions)). Its tab is named as debugpy names it,
+[Several sessions](/docs/debugging-sessions#several-sessions)). Its tab is named as debugpy names it,
 such as *Subprocess 1234*. Its breakpoints stop, and the Debug window shows it
 when it stops. Stopping the program stops its subprocesses, and a subprocess's
 tab goes once it ends, unless it is the one shown. Restart isn't available in a
 subprocess's session: restart the program that started it. To run
 subprocesses without the debugger, turn off **Debug Python subprocesses** on
 the Python card of **Settings → Debugging**. A program debugged on a
-[remote host](/docs/debugging#debugging-on-a-remote-host) runs its subprocesses without the
+[remote host](/docs/debugging-adapters#debugging-on-a-remote-host) runs its subprocesses without the
 debugger.
 
 A breakpoint on a line of a **Django or Jinja template** stops on that line.
@@ -312,7 +314,7 @@ on the Python card of **Settings → Debugging** sets it for every project:
 remote folder isn't detected, so pick Django and Jinja there.
 
 A pandas DataFrame or Series, or a numpy array, opens as a table of its rows
-with [View as DataFrame or View as Array](/docs/debugging#dataframes-and-numpy-arrays).
+with [View as DataFrame or View as Array](/docs/debugging-values#dataframes-and-numpy-arrays).
 
 A pytest test is debugged from its test file:
 
@@ -320,7 +322,7 @@ A pytest test is debugged from its test file:
   (the whole file outside any test).
 - The editor's right-click menu on a test has **Debug This Test** (or **Debug
   This Class**).
-- In [Test Results](/docs/build-tools#test-runner), a Python test's
+- In [Test Results](/docs/test-runner), a Python test's
   right-click menu has **Debug This Test** (a class row: **Debug This Class**).
 
 The test runs as `python -m pytest` with its node id, from the project root (the

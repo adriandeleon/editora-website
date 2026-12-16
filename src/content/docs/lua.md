@@ -2,11 +2,13 @@
 title: "Lua"
 description: "Lua code intelligence with lua-language-server, and debugging with Local Lua Debugger."
 category: Languages
-order: 13
+order: 15
 ---
 
 Lua gets code intelligence from **lua-language-server** and debugging from
 **Local Lua Debugger**, the debugger of VS Code's Local Lua Debugger extension.
+
+![shelf.lua in the editor and the Structure panel listing its local functions item, checkout and parse_quantity, with the line each starts on](/screenshots/docs/lang-lua.png "A Lua script and its outline in the Structure panel.")
 
 ## Language server
 

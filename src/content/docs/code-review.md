@@ -55,6 +55,8 @@ can:
 (`review.previous`) move the caret from thread to thread in the file, and
 wrap around at the ends.
 
+![A review thread open over line 50 of Shelf.java: the path and line, the comment Round the subtotal to cents before it goes into total with its author and time, a reply field, and the Reply, Resolve, Dismiss, Apply Suggestion, Fix with Agent, Edit and Delete buttons](/screenshots/docs/review-comment.png "A comment's thread, opened at its line.")
+
 ## When the code changes
 
 A thread is anchored to the text of its lines and a little of what surrounds
@@ -128,6 +130,8 @@ active file's repository, by file. Type to filter by path, text or author.
 a thread at its lines with its card, **Delete** deletes it, and each row's
 menu has **Open**, **Resolve** or **Reopen**, and **Delete**.
 
+![Shelf.java with a comment marker and its first words at the end of line 50, and the Review Comments window on the right listing that open thread under its file, with a filter field and a Resolved toggle](/screenshots/docs/review-comments-window.png "The Review Comments window lists the project's threads by file.")
+
 ## Agents
 
 An agent connected over [MCP](/docs/mcp#review-comments), such as Claude Code,
@@ -161,6 +165,18 @@ They work on any thread, a comment of yours too.
 
 A dismissed finding stays dismissed: an agent that tries to add a finding on
 the same lines again is refused and told your reason.
+
+### Sending all your comments at once
+
+**Send Review Comments to Agent** (`review.sendWaitingToAgent`, in the AI menu,
+and **Send to Agent** at the top of the Review Comments window) sends the AI
+Agent every open thread of the repository you are reviewing whose last word is
+yours, in one message, file by file and line by line. Comment on the lines of a
+diff as you read it, then send them all: the agent's fixes come back as its
+next turn, which you review like any other. The button counts the threads
+waiting. Each thread is sent once; reply to it (after the agent answered, say)
+and it waits again. An agent's own finding is not sent back to it until you
+reply. Resolve each thread once it is done.
 
 ## Keeping threads in the project
 

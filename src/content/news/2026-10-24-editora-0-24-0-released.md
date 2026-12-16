@@ -43,7 +43,7 @@ Download it from the
   `App.java:[5,18]` clickable, says **Stopped** for a build you stopped, and keeps
   the previous run.
 
-[More about Maven](/docs/build-tools#maven).
+[More about Maven](/docs/maven).
 
 ## Narrow from the Structure window
 

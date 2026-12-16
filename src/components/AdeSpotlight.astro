@@ -5,39 +5,11 @@
 // against it when the ADE changes.
 import { adeGuide } from "../lib/profiles";
 import { docsBase } from "../lib/editora";
+import { langOf } from "../i18n/locales";
+import { ui, fmt } from "../i18n/ui";
 
-const points = [
-  {
-    title: "Many sessions, one list",
-    body: "Every agent session across your projects in one sidebar, each with a status: working, waiting on you, done or failed. One key jumps to the next one that needs you.",
-  },
-  {
-    title: "A worktree per session",
-    body: "On a Git project each session gets its own worktree and branch, so agents work side by side without touching your checkout or each other.",
-  },
-  {
-    title: "Everything beside the transcript",
-    body: "Plan, Diff, Terminal, Files, Run, Problems, PR, Preview, History, Git and Debug panes follow the open session, with badges that say what changed.",
-  },
-  {
-    title: "Review, then take the work",
-    body: "Keep or undo each hunk, see which changed lines no test ran, then commit, merge into the base branch, push or open a pull request.",
-  },
-  {
-    title: "Your agent, Editora's tools",
-    body: "Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, Qwen Code, OpenCode or any ACP agent, given Editora's diagnostics, code navigation, test results and browser.",
-  },
-  {
-    title: "The IDE is one key away",
-    body: "A file link opens it in the IDE at that line. Edits land in your open buffers, undoable, with a Local History copy taken first.",
-  },
-];
-
-const when = [
-  ["You write the code and ask the agent for help on the side", "The agent does the work while you watch, answer and review"],
-  ["One session at a time is enough", "Several sessions run at once, in one project or several"],
-  ["You want the agent's edits in your open buffers right away", "Each session should work on a branch of its own"],
-];
+const t = ui(langOf(Astro.url)).profiles.spotlight;
+const points = t.points;
 ---
 
 <div class="ade-shot">
@@ -46,13 +18,13 @@ const when = [
     href="/screenshots/ade/ade-diff-pane.webp"
     data-lb="ade"
     data-lb-dark="/screenshots/ade/ade-diff-pane.dark.webp"
-    data-lb-caption="The ADE's Diff pane: what the session changed, hunk by hunk."
-    data-lb-alt="The ADE's Diff pane beside a session's transcript"
+    data-lb-caption={t.shotCaption}
+    data-lb-alt={t.shotAlt}
   >
     <img
       class="v-light"
       src="/screenshots/ade/ade-diff-pane.webp"
-      alt="The ADE: a finished session's transcript, with Review and Undo for its turn, and the Diff pane showing its branch against master, two files and three hunks"
+      alt={t.shotAlt}
       width="2880"
       height="1720"
       loading="lazy"
@@ -61,14 +33,14 @@ const when = [
     <img
       class="v-dark"
       src="/screenshots/ade/ade-diff-pane.dark.webp"
-      alt="The ADE: a finished session's transcript, with Review and Undo for its turn, and the Diff pane showing its branch against master, two files and three hunks"
+      alt={t.shotAlt}
       width="2880"
       height="1720"
       loading="lazy"
       decoding="async"
     />
   </a>
-  <p class="ade-cap">The Diff pane: what the session changed, hunk by hunk, before any of it reaches your branch.</p>
+  <p class="ade-cap">{t.shotCaption}</p>
 </div>
 
 <div class="ade-points">
@@ -82,32 +54,24 @@ const when = [
   }
 </div>
 
-<h3 class="ade-when-title">The AI Agent panel or the ADE?</h3>
-<p class="ade-when-lead">
-  Both run the same agents over the same sessions: a session started in one shows in the other.
-</p>
-<div class="ade-when" role="table" aria-label="When to use the IDE's AI Agent panel and when to use the ADE">
+<h3 class="ade-when-title">{t.when.heading}</h3>
+<p class="ade-when-lead">{t.when.lead}</p>
+<div class="ade-when" role="table" aria-label={t.when.label}>
   <div class="ade-when-row ade-when-head" role="row">
-    <span role="columnheader">The AI Agent panel in the IDE, when…</span>
-    <span role="columnheader">The ADE, when…</span>
+    <span role="columnheader">{t.when.ideHead}</span>
+    <span role="columnheader">{t.when.adeHead}</span>
   </div>
   {
-    when.map(([ide, ade]) => (
+    t.when.rows.map((r) => (
       <div class="ade-when-row" role="row">
-        <span role="cell">{ide}</span>
-        <span role="cell">{ade}</span>
+        <span role="cell">{r.ide}</span>
+        <span role="cell">{r.ade}</span>
       </div>
     ))
   }
 </div>
 
-<p class="ade-note">
-  The ADE is <strong>alpha</strong> and in active development. AI is off in a new
-  Editora: turn it on, install an agent, then open the ADE with
-  <code>editora --ade</code> or <kbd>Ctrl+Alt+A</kbd>. Read the
-  <a href={adeGuide}>ADE guide</a>, or the <a href={`${docsBase}/ai/`}>AI guide</a>
-  for setting up an agent.
-</p>
+<p class="ade-note" set:html={fmt(t.note, { guide: adeGuide, ai: `${docsBase}/ai/` })} />
 
 <style>
   .ade-shot {

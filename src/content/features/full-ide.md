@@ -17,4 +17,4 @@ Some features work as soon as you open a folder, and some wait for their tool or
 
 Every piece of the interface can be shown or hidden on its own from the **View** menu or **Settings → Interface**. For a whole-window change, use one of the other three ways to run the editor: [Zen mode](/features/zen-mode/) and [Expert mode](/features/expert-mode/) hide parts of the interface and leave every feature running, and [Simple UI mode](/features/simple-ui-mode/) hides more and also switches the heavier features off.
 
-See the [Window chrome guide](/docs/workspace/#window-chrome).
+See the [Window chrome guide](/docs/workspace-layout/#window-chrome).

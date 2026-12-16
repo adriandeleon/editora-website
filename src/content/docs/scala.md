@@ -2,10 +2,12 @@
 title: "Scala"
 description: "Metals, running Scala programs and scripts, and debugging Scala."
 category: Languages
-order: 19
+order: 21
 ---
 
 Scala gets code intelligence from Metals, runs programs and `.sc` scripts from the gutter, and debugs through Metals.
+
+![Shelf.test.scala in the editor, a munit suite whose tests check out the shelf, and the Structure panel listing the ShelfSuite and the Shelf, Pricing and Restock calls inside its tests](/screenshots/docs/lang-scala.png "A munit suite in Scala and its outline in the Structure panel.")
 
 ## Language server
 
@@ -55,7 +57,7 @@ sbt and Mill compile and run the build's own Scala code (`build.sbt` and
 `project/`, `build.mill` or `build.sc`), and Scala CLI given a project folder
 runs the macros and compiler plugins of every source there. So the first run in
 a folder you have not trusted asks you to
-[trust the folder](/docs/workspace#trusted-folders), as the
+[trust the folder](/docs/trusted-folders), as the
 [build tools](/docs/build-tools) do, and so does Debug; declining runs nothing.
 A file Scala CLI runs on its own is run without asking.
 
@@ -71,7 +73,7 @@ compiler, so it takes longer.
 Scala tests run with the build's own test task from its
 [tasks window](/docs/build-tools): `test` in sbt, `__.test` in Mill, `test` in
 Scala CLI. Their output stays in the Output console, since the
-[Test Results](/docs/build-tools#test-runner) window does not read it yet, and a
+[Test Results](/docs/test-runner) window does not read it yet, and a
 Scala test file has no ▶ per test.
 
 ## Debugging

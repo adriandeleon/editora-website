@@ -8,8 +8,6 @@ description: "Split the editor into groups with their own tabs, nest the splits,
 alt: "Two editor groups side by side: a CSV file on the left and a Markdown file on the right"
 ---
 
----
----
 Put two or more files side by side, each group with its own tabs, so a header sits beside its implementation or a test beside what it tests.
 
 - **Split** with **View: Split Editor Group Right** or **View: Split Editor Group Down**, which move the current file into a new group.
@@ -21,4 +19,4 @@ Put two or more files side by side, each group with its own tabs, so a header si
 
 All five commands are in the palette and can be bound to keys. To see two parts of the *same* file, **View: Split Editor — Side by Side** (`C-x 3` in the Emacs keymap) splits one file into two views, and it combines with groups.
 
-See the [Editor groups guide](/docs/workspace/#editor-groups-two-files-at-once).
+See the [Editor groups guide](/docs/workspace-layout/#editor-groups-two-files-at-once).

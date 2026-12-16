@@ -2,7 +2,7 @@
 title: "Ruby"
 description: "Running Ruby files, RSpec, Minitest and Rails, and debugging Ruby."
 category: Languages
-order: 17
+order: 19
 ---
 
 Ruby gets code intelligence from `ruby-lsp`, runs scripts, tests and web apps
@@ -13,7 +13,7 @@ from the gutter, and debugs with rdbg.
 Ruby's language server is `ruby-lsp`. Editora finds it on the PATH or installs
 it for you; see [language servers](/docs/lsp#servers-are-auto-detected-never-bundled).
 
-It starts only in a [trusted folder](/docs/workspace#trusted-folders): it loads
+It starts only in a [trusted folder](/docs/trusted-folders): it loads
 every Ruby LSP add-on (`ruby_lsp/**/addon.rb`) in the folder and runs Bundler on
 the project's `Gemfile`, both code from the folder. A Ruby file in a folder you
 have not trusted says so, with **Trust Folder**.
@@ -43,6 +43,8 @@ as *Serving http://127.0.0.1:3000*.
 `app/` or `config/`, such as a controller, or in a Rack app's `app.rb`, Debug
 serves the app.
 
+![shelf.rb from the Ruby sample in the editor, a run marker on line 1, the Structure panel listing its checkout and parse_quantity methods, and the Run panel below with the script's output and Process finished with exit code 0](/screenshots/docs/lang-ruby.png "Run File on a Ruby script: the output goes to the Run panel.")
+
 ## Tests
 
 **Run Test at Caret** (`test.runAtCaret`) in an RSpec or Minitest file runs
@@ -50,7 +52,7 @@ only the test at the caret: for RSpec the example or group on that line
 (`rspec file:line`), in a Rails app the test on that line
 (`bin/rails test file:line`), and for plain Minitest the `def test_…` or
 `test "…"` the caret is in (`-n test_name`). Run File runs the whole file. The
-results fill [Test Results](/docs/build-tools#test-runner).
+results fill [Test Results](/docs/test-runner).
 
 ## Debugging
 
@@ -79,7 +81,7 @@ in its `Gemfile` (`gem "debug", group: :development`; Rails apps list it
 already): rdbg's debug server loads `irb`, which is no longer a default gem.
 Without it the Debug console shows rdbg's own message asking for it. The program's output
 reaches the Debug console. Ruby's
-[exception breakpoints](/docs/debugging#exception-breakpoints), **Ruby: any raised exception**
+[exception breakpoints](/docs/debugging-breakpoints#exception-breakpoints), **Ruby: any raised exception**
 and **Ruby: RuntimeError**, are off by default, as in VS Code.
 
 ## Installing rdbg
@@ -90,5 +92,5 @@ Debugging**, else on the PATH, else in your own gem folders (such as
 `gem install --user-install debug`, which puts it in your gem folder, since a
 system Ruby's own gem folder belongs to root.
 
-A [launch.json](/docs/debugging#launchjson-configurations) `rdbg` configuration can also run a
+A [launch.json](/docs/debugging-sessions#launchjson-configurations) `rdbg` configuration can also run a
 script under `bundle exec`, or attach to a program started with `rdbg --open`.

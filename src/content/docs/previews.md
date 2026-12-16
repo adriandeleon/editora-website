@@ -85,8 +85,10 @@ pom, so a `pom-template.xml` or an `effective-pom.xml` gets the same view.
 switches to the standard XML rendering and back. Settings → Editor → File
 previews turns the summary off entirely.
 
-Poms also carry a [Maven submenu](/docs/build-tools#the-maven-submenu) on their
+Poms also carry a [Maven submenu](/docs/maven#the-maven-submenu) on their
 right-click menu.
+
+![A pom.xml in Preview mode: the artifact name shelf-debug-demo and its coordinates, then Dependencies with junit-jupiter 5.13.4 in test scope, Plugins with their versions in a column, and Properties with their values, under a row filter](/screenshots/docs/pom-preview.png "A pom.xml's summary preview: versions read down one column.")
 
 ## Config files, decoded to plain English
 
@@ -126,6 +128,34 @@ half-typed file still shows the rest.
   event's label, tags, line and dates.
 - The **Markwhen Timeline** [file template](/docs/snippets-templates#file-templates)
   starts a year with groups, ranges and coloured tags.
+
+## Jupyter notebooks
+
+A Jupyter notebook (`.ipynb`) opens as its JSON text. Its preview shows the
+notebook as Jupyter does, in place of the JSON tree:
+
+- **Markdown cells** are rendered as Markdown, with images attached to the
+  cell.
+- **Code cells** are highlighted in the notebook's language under their
+  `In [n]:`. `In [ ]:` marks a cell that never ran.
+- **Outputs** come after their cell:
+  - printed text, and what went to `stderr`;
+  - each value in its text form, which is how a pandas table shows; the
+    cell's own value (its last expression) comes under `Out [n]:`, as in
+    Jupyter;
+  - images (PNG, JPEG, GIF and SVG);
+  - an error's traceback, without its colour codes.
+
+Nothing in a notebook is run. An output that is only HTML shows its text, and
+an interactive widget is named rather than drawn. The preview is read-only:
+edit the JSON in the editor, or the notebook in Jupyter, and the preview
+follows. Its lines are not the JSON's, so it doesn't scroll along with the
+editor, and a double-click doesn't jump to the source. It prints and exports
+to PDF like a Markdown file.
+
+A notebook in nbformat 3 or older, or one that is not valid JSON, shows why it
+can't be read. Turn the preview off with **Jupyter notebook preview** in the
+**File previews** card; a notebook then gets the JSON tree.
 
 ## Viewers
 

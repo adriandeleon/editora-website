@@ -8,8 +8,6 @@ description: "Reopen a file in the encoding it is really in, or save it in anoth
 alt: "A Shift_JIS text file opened as ISO-8859-1, its encoding shown in the warning colour in the status bar, with Reopen with Encoding filtered to Shift_JIS"
 ---
 
----
----
 Open a file in the encoding it was really written in, or save it in the one another tool expects, without a byte lost on the way. Editora reads UTF-8 unless a byte-order mark or [`.editorconfig`](/features/editorconfig/) says otherwise, and a file that is not valid UTF-8 still opens with every byte kept, its encoding drawn in the warning colour in the status bar because it is a guess.
 
 Click the encoding in the status bar, or use the palette:

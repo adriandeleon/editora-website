@@ -1,0 +1,500 @@
+// Dutch strings for screenshots; English source: src/i18n/strings/en/screenshots.ts.
+import type { Translation } from "../../ui";
+
+export default {
+  title: "Schermafbeeldingen — Editora",
+  description:
+    "{total} schermafbeeldingen van Editora, de toetsenbordgestuurde editor: de editor, de Projectkaart, Git, de HTTP-client, voorbeelden, uitvoeren en debuggen, instellingen en meer.",
+  heading: "Schermafbeeldingen",
+  lead: "{total} afbeeldingen van Editora, allemaal gemaakt in de echte app. Klik op een afbeelding om die op volledige grootte te zien, en blader dan met <kbd>←</kbd> en <kbd>→</kbd> door de rest.",
+  jump: "Secties met schermafbeeldingen",
+  sections: {
+    highlights: {
+      title: "Hoogtepunten",
+      lead: "De afbeeldingen die de startpagina afspeelt.",
+    },
+    projectMap: {
+      title: "Projectkaart",
+      lead: "Je project als kaart, in een eigen venster.",
+    },
+    aroundTheEditor: {
+      title: "Rond de editor",
+      lead: "Meer van de app: toolvensters, Git, code uitvoeren, externe bestanden en instellingen.",
+    },
+    fromTheDocs: {
+      title: "Uit de documentatie",
+      lead: "Bewerken, voorbeelden, taalservers, versleuteling en de instellingenpagina's, zoals de gebruikersdocumentatie ze toont.",
+    },
+  },
+  featureMore: "Meer over {title}",
+  shots: {
+    editor: {
+      title: "Editor",
+      caption: "Een Java-bestand met markeringen om samen te vouwen, de minimap, het toolvenster Project en een statusbalk die niet in de weg zit.",
+      alt: "De Editora-editor: een Java-bestand met syntaxiskleuring, een marge met regelnummers en markeringen om samen te vouwen, een minimap, het toolvenster Project en een statusbalk",
+    },
+    projectMap: {
+      title: "Projectkaart",
+      caption: "De Projectkaart legt het pad naar een bestand uit als kolommen op een canvas, met de Structuur van het bestand daarachter.",
+      alt: "Het venster Projectkaart: mapkolommen van de projectroot tot een Java-package, het geselecteerde Shelf.java, de kolom Structuur ervan en een kolom met de leden van de klasse Shelf, verbonden door lijnen",
+    },
+    httpResponse: {
+      title: "HTTP-client",
+      caption: "Voer een verzoek uit een .http-bestand uit en het antwoord opent ernaast, met een testhandler die het resultaat controleert.",
+      alt: "Een .http-bestand met een GET-verzoek en de bijbehorende responshandler, met het antwoordpaneel ernaast: een knop Uitvoeren, een statuslabel 200 OK, de antwoordkiezer, de tabbladen Inhoud, Headers, Verzoek en Notities, en de opgemaakte JSON-inhoud",
+    },
+    markdownPreview: {
+      title: "Markdown",
+      caption: "Markdown in de modus Gesplitst: de bron links, het live voorbeeld rechts.",
+      alt: "Een Markdown-bestand in de modus Gesplitst: de bron links en rechts het weergegeven voorbeeld met een kop, een takenlijst, een tabel en een codeblok",
+    },
+    gitLog: {
+      title: "Git-log",
+      caption: "De Git-log met de commitgrafiek, en daaronder de details en bestanden van de geselecteerde commit.",
+      alt: "De Git-log gemaximaliseerd: een commitgrafiek naast de hash, branch- en taglabels, het onderwerp, de auteur en de datum van elke rij, en daaronder de details en gewijzigde bestanden van de geselecteerde mergecommit",
+    },
+    terminal: {
+      title: "Terminal",
+      caption: "De geïntegreerde terminal, gestart in de projectmap, onder het bestand dat je bewerkt.",
+      alt: "Het toolvenster Terminal onder de editor, waarin git status --short en git log --oneline in de projectmap draaien",
+    },
+    maven: {
+      title: "Maven",
+      caption: "Het toolvenster Maven naast een pom.xml: de lifecyclefasen en de profielen die de pom declareert.",
+      alt: "Het toolvenster Maven naast een geopende pom.xml: een werkbalk, de buildroot gemarkeerd als Vertrouwd, een zoekveld, de Lifecycle-fasen van clean tot deploy, en de profielen van het project",
+    },
+    references: {
+      title: "Aanroepers als kaarten",
+      caption: "Aanroepers als kaarten tonen: elke aanroeplocatie opent rond de declaratie, elk met een eigen lijn.",
+      alt: "Aanroepers als kaarten tonen op Pricing.apply: de aanroepers in Shelf.checkout en twee tests in ShelfTest openen als kaarten rond Pricing.java, elk ermee verbonden door een lijn met de naam als label",
+    },
+    recentChanges: {
+      title: "Recente wijzigingen",
+      caption: "Recente wijzigingen tonen kleurt de rijen waar het werk gebeurt; tooltips noemen de eigenaars.",
+      alt: "Recente wijzigingen tonen op de Editora-repository: rijen gekleurd en onderstreept naar hoe vaak ze zijn gewijzigd, met een tooltip die 5 commits in 90 dagen meldt, laatste: Adrian De Leon, 2 weken geleden, en Eigenaars: @adriandeleon uit .github/CODEOWNERS",
+    },
+    trail: {
+      title: "Routes",
+      caption: "Een route leidt het team door de code, met een notitie bij elke halte.",
+      alt: "Een route die wordt afgespeeld: de balk toont Halte 2 van 4, Pricing.discountFor, de kaart markeert de regels van die methode en de notitie van de halte staat ernaast",
+    },
+    filters: {
+      title: "Filters",
+      caption: "Filters maken de kaart smaller en tellen wat ze verbergen.",
+      alt: "Git gewijzigd met Niet-overeenkomende verbergen aan: alleen de gewijzigde bestanden en de mappen die ernaartoe leiden blijven staan, met een badge 65 rijen verborgen en aantallen getoond/totaal bij elke kolom",
+    },
+    projectMapCard: {
+      title: "Voorbeeldkaarten",
+      caption: "Een voorbeeldkaart opent in de richting van de kaart, voorbij de kolom van het bestand.",
+      alt: "Een alleen-lezen voorbeeldkaart voor Shelf.java op de Projectkaart, geopend voorbij de kolom van het bestand en met een lijn verbonden met de rij ervan, met Java-code met syntaxiskleuring",
+    },
+    welcome: {
+      title: "Welkom",
+      caption: "De welkomstpagina, met het toolvenster Project ernaast geopend.",
+      alt: "Het tabblad Welkom met het Editora-logo, een lijst Starten (Nieuw bestand, Bestand openen, Map openen als project, Git-repository klonen, Opdrachtpalet) met sneltoetsen, en de lijsten Recente projecten en Recente bestanden",
+    },
+    commandPalette: {
+      title: "Opdrachtpalet",
+      caption: "Het palet na het typen van fold: elke overeenkomende opdracht, haar sneltoets en wat de gemarkeerde doet.",
+      alt: "Het opdrachtpalet boven een Java-bestand met fold getypt: Beeld: Samenvouwen, Alles samenvouwen, Samenvouwen aan/uit en Niveau 1 tot 5 samenvouwen, elk met de toetscombinatie, daaronder de beschrijving van de gemarkeerde rij en een hintregel die de toetsen noemt",
+    },
+    bookmarks: {
+      title: "Bladwijzers",
+      caption: "Het toolvenster Bladwijzers groepeert bladwijzers per project en bestand.",
+      alt: "Het toolvenster Bladwijzers naast Shelf.java: bladwijzers gegroepeerd onder het huidige project en dan per bestand, elk met de tekst en het nummer van de regel; de marge van de editor markeert de regel met de bladwijzer",
+    },
+    fileInformation: {
+      title: "Bestandsinformatie",
+      caption: "Bestandsinformatie: datums, grootte, codering, regeleinden, aantallen en het teken onder de cursor.",
+      alt: "Het toolvenster Bestandsinformatie naast een Java-bestand, met de secties Bestand, Tekstinstellingen, Aantal en Teken",
+    },
+    doctor: {
+      title: "Doctor",
+      caption: "Doctor zet wat aandacht nodig heeft bovenaan en vouwt de secties samen waar alles in orde is.",
+      alt: "Het tabblad Doctor: een samenvattingsregel met 1 waarschuwing, 23 OK, 9 niet geïnstalleerd en 3 uit, een sectie Aandacht nodig met de GitHub CLI die niet is aangemeld, dan Versiebeheer, Zoeken en Versleuteling samengevouwen tot één regel en de rijen van Voorbeeld en diagrammen",
+    },
+    gitCommit: {
+      title: "Commit",
+      caption: "Het venster Commit toont wijzigingen en niet-gevolgde bestanden met hun aantallen regels; de marge van de editor toont dezelfde wijzigingen.",
+      alt: "Het toolvenster Commit naast de editor: Shelf.java onder Wijzigingen met +3 −2 regels, twee niet-gevolgde items, de selectievakjes Aanpassen en Ondertekenen en een commitbericht dat wordt getypt; de marge van de editor markeert de gewijzigde regels",
+    },
+    gitBlame: {
+      title: "Blame",
+      caption: "Blame-annotaties in de marge; regels die je nog niet hebt gecommit, zeggen dat ook.",
+      alt: "Een Java-bestand met de blame-marge aan: elke regel toont de auteur en datum, en de drie gewijzigde regels tonen Jij · Niet-gecommitte wijzigingen",
+    },
+    runFile: {
+      title: "Een bestand uitvoeren",
+      caption: "Een Python-script na een run: de ▶ in de marge, het runtimelabel en de opdrachtregel boven de uitvoer.",
+      alt: "hello.py met een groene uitvoerpijl in de marge bij de __main__-guard, en daaronder het toolvenster Uitvoeren met het runtimelabel Python 3.13, Proces beëindigd met exitcode 0, de gedempte opdrachtregel en de uitvoer van het script",
+    },
+    runConfigurations: {
+      title: "Uitvoerconfiguraties",
+      caption: "Toevoegen begint bij het geopende bestand: hier een configuratie voor een Python-script, vooraf ingevuld vanuit hello.py.",
+      alt: "Het venster Uitvoerconfiguraties met een item hello.py in de lijst en het formulier ervan: Naam, Type (Python-script), Script, Interpreter, Interpreteropties, Programmaargumenten, Werkmap, Omgeving, Vóór het starten, Console en Uitvoeren op",
+    },
+    remoteConnect: {
+      title: "SFTP",
+      caption: "Verbinding maken met een host via SFTP.",
+      alt: "De dialoog Verbinden met SFTP boven de editor, met de velden Host, Poort, Gebruiker, Authenticatie, Sleutelbestand, Geheim en Pad",
+    },
+    settings: {
+      title: "Instellingen",
+      caption: "Het venster Instellingen: pagina's in de zijbalk, elk met een eigen pictogram, en een live voorbeeld.",
+      alt: "Het venster Instellingen op de pagina Weergave: de bereikknoppen Alle projecten en Dit project, een zoekveld, een zijbalk met pagina's en pictogrammen, en de instellingen voor taal, lettertype, thema en editorthema boven een live voorbeeld",
+    },
+    settingsSync: {
+      title: "Instellingensynchronisatie",
+      caption: "Instellingen → Synchronisatie voordat je verbinding maakt: een Git-repository neemt je instellingen mee tussen computers.",
+      alt: "De pagina Synchronisatie van het venster Instellingen: een veld Repository-URL, een veld Branch met de knoppen Verbinden en Maken op GitHub, een rij Status, schakelaars voor fragmenten, afkortingen, sjablonen en het persoonlijk woordenboek, en het interval voor automatisch synchroniseren",
+    },
+    multipleCursors: {
+      title: "Meerdere cursors",
+      caption: "Alle voorkomens selecteren maakt van elke Item in het bestand een cursor.",
+      alt: "Shelf.java met elk voorkomen van Item tegelijk geselecteerd: elk voorkomen gemarkeerd met een eigen cursor, door de voorbeeldlijst heen en in de methoden eronder",
+    },
+    hexViewer: {
+      title: "Hexviewer",
+      caption: "Een binair bestand opent als een dump met offset, hex en ASCII.",
+      alt: "sample.bin alleen-lezen geopend in de hexviewer: een offsetkolom, zestien bytes per rij in hex en rechts de afdrukbare tekens",
+    },
+    themePicker: {
+      title: "Thema's",
+      caption: "App-thema instellen toont elk thema; typ om te filteren.",
+      alt: "De kiezer App-thema instellen boven de editor: een filterveld boven een lijst die begint met Editora Light, Editora Dark, Primer, Nord, Cupertino, Dracula en de thema's Army en Autumn",
+    },
+    snippetPicker: {
+      title: "Fragmenten",
+      caption: "Fragment: Invoegen… toont de fragmenten voor de taal van het bestand, elk met de trigger en een voorbeeld.",
+      alt: "De kiezer Fragment invoegen boven een Java-bestand: elke trigger (main, psvm, cmain, class, interface, record, enum, sealed, package, import, ctor, method) met de beschrijving en een voorbeeld van de inhoud",
+    },
+    templatePicker: {
+      title: "Bestandssjablonen",
+      caption: "Nieuw bestand uit sjabloon toont waar elk sjabloon vandaan komt en wat het maakt.",
+      alt: "De kiezer Nieuw bestand uit sjabloon: Java Class, Java Compact Source, HTML Page, Markdown Document, Python Script, Node.js Script, Shell Script, Zsh Script, JUnit 5 Test en meer, elk gemarkeerd als Meegeleverd met een beschrijving",
+    },
+    notes: {
+      title: "Persoonlijke notities",
+      caption: "Een persoonlijke notitie bij een regel: gekleurd in de editor, vermeld in het toolvenster Persoonlijke notities.",
+      alt: "Het toolvenster Persoonlijke notities naast Shelf.java met een notitie bij regel 48, Check the discount rounding before the release; de regel met de notitie is gekleurd in de editor en gemarkeerd in de marge",
+    },
+    htmlStructure: {
+      title: "HTML-structuur",
+      caption: "Structuur zonder taalserver: elementen gelabeld met de tag, dan #id, dan .class.",
+      alt: "widget.html met het toolvenster Structuur geopend en geen taalserver: html, head, body, main.widget, h1, p#count.count en div.buttons, elk met de regel",
+    },
+    spellCheck: {
+      title: "Spellingcontrole",
+      caption: "In code leest de spellingcontrole commentaar en strings, geen identifiers.",
+      alt: "Een Java-bestand waarvan het commentaar en de string verkeerd gespelde woorden bevatten, rood onderstreept, terwijl identifiers en sleutelwoorden met rust worden gelaten",
+    },
+    openapiPreview: {
+      title: "Voorbeeld van API-documentatie",
+      caption: "Een OpenAPI-specificatie wordt naast de bron weergegeven als API-documentatie.",
+      alt: "petstore.yaml in gesplitste weergave: links de YAML en rechts API-documentatie met de titel Pet Store 1.0.0, met de server en kaarten voor de GET- en POST-endpoints met hun parameters en antwoorden",
+    },
+    crontabPreview: {
+      title: "Crontab-voorbeeld",
+      caption: "Een crontab ontcijferd: elk schema in gewone taal met de volgende runs, en een verkeerde regel gemarkeerd.",
+      alt: "deploy.crontab in gesplitste weergave: rechts elk schema ontcijferd, zoals Every 15 minutes en At 02:30, Monday through Friday, met de volgende uitvoertijden, en een foute regel gemarkeerd omdat minuut 99 buiten het bereik valt",
+    },
+    encryptRecipients: {
+      title: "Versleuteling",
+      caption: "De ontvangerkiezer met twee gekozen personen; een sleutel die alleen kan ondertekenen staat onderaan.",
+      alt: "De kiezer README.md versleutelen in de modus Openbare sleutels: Ada Lovelace en Sam Rivera aangevinkt en als chips getoond, Release Team niet aangevinkt, een sleutel die alleen kan ondertekenen grijs onderaan, een menu Formaat en een knop Versleutelen voor 2 mensen",
+    },
+    settingsKeymaps: {
+      title: "Sneltoetsen",
+      caption: "Instellingen → Sneltoetsen: kies een sneltoetsenschema en koppel dan elke opdracht in de lijst eronder opnieuw.",
+      alt: "Instellingen op de pagina Sneltoetsen: het menu Sneltoetsenschema ingesteld op Emacs, en daaronder een filterbare lijst van elke opdracht met de toetscombinatie of Geen sneltoets",
+    },
+    settingsAi: {
+      title: "AI-instellingen",
+      caption: "Instellingen → AI: de hoofdschakelaar voor elke AI-functie.",
+      alt: "Instellingen op de pagina AI: de hoofdschakelaar AI inschakelen aangezet, met de beschrijving, en de pagina's AI-agent en AI-acties onder AI in de zijbalk",
+    },
+    settingsMcp: {
+      title: "MCP-server",
+      caption: "Instellingen → MCP-server terwijl de server draait, met de knop die de verbindingsopdracht kopieert.",
+      alt: "Instellingen op de pagina MCP-server: de schakelaar MCP-server inschakelen aan, en de rij Server met Draait op een http://127.0.0.1-endpoint, met de knoppen Verbindingsopdracht kopiëren en Nieuw token",
+    },
+    settingsExternalTools: {
+      title: "Externe tools",
+      caption: "Een tool die Prettier uitvoert op het huidige bestand.",
+      alt: "Instellingen op de pagina Externe tools met één tool, Prettier: Opdracht npx, Argumenten prettier --write $FilePath$, een lege werkmap, Standaardinvoer Geen, Uitvoer In console tonen en Ingeschakeld aan, met de lijst met macro's eronder",
+    },
+    settingsPlugins: {
+      title: "Plug-ins",
+      caption: "Instellingen → Plug-ins met plug-ins aangezet en nog niets geïnstalleerd.",
+      alt: "Instellingen op de pagina Plug-ins: Plug-ins inschakelen aan, de sectie Geïnstalleerde plug-ins met Plug-ins opnieuw laden en de plug-inmap, de knoppen Plug-ins zoeken en Installeren vanuit bestand, en de Registry-URL",
+    },
+    lspReferences: {
+      title: "Verwijzingen zoeken",
+      caption: "Verwijzingen zoeken in een Java-project, gegroepeerd per bestand.",
+      alt: "Shelf.java met de cursor op discountFor en daaronder het toolvenster Verwijzingen: 2 verwijzingen naar discountFor in 2 bestanden, één in Shelf.java op 48:41 met de regel, en één in ShelfTest.java",
+    },
+    lspHover: {
+      title: "Documentatie bij hover",
+      caption: "Documentatie bij hover: de signatuur en Javadoc bij de cursor.",
+      alt: "Een hoverpopup boven discountFor in Shelf.java met de signatuur Discount com.example.shelf.Pricing.discountFor(Item item), de Javadoc en de parameter",
+    },
+    deployments: {
+      title: "Deployments",
+      caption: "Een ingevulde deployment naar een staginghost.",
+      alt: "Het venster Deployments met één deployment, staging: Host staging.example.com, poort 22, Gebruiker ada, automatische authenticatie, Map op host /srv/apps/shelf, een lege lijst Weglaten en de selectievakjes onder Opties, met de knoppen Nu uitrollen en Sluiten",
+    },
+    findInFiles: {
+      title: "Zoeken in bestanden",
+      caption: "Zoeken in bestanden: resultaten gegroepeerd per bestand, met een ripgrep-badge als die de zoekopdracht deed.",
+      alt: "Het toolvenster Zoeken in bestanden naast een Java-bestand: de zoekterm discountFor, schakelaars voor hoofdlettergevoelig, regex en heel woord, velden voor vervangen, opnemen en uitsluiten, en dan 4 resultaten in 4 bestanden gegroepeerd onder Pricing.java, Shelf.java, ShelfTest.java en README.md",
+    },
+    gitBranches: {
+      title: "Branches",
+      caption: "De branchpopup: eerst acties, dan lokale en externe branches, elke sectie inklapbaar.",
+      alt: "De popup Branches boven een Java-bestand: een zoekveld, een sectie Acties met Nieuwe branch, Project bijwerken (Pull), Fetch, Push, Wijzigingen stashen, Stash ongedaan maken en Commit met hun toetscombinaties, dan Lokaal met master aangevinkt en de upstream origin/master, en Extern met origin/master",
+    },
+    gitPeekChange: {
+      title: "Een wijziging bekijken",
+      caption: "Wijziging bij cursor bekijken toont één hunk ten opzichte van HEAD, met knoppen om die terug te draaien of te stagen.",
+      alt: "Shelf.java met twee gewijzigde regels gemarkeerd in de marge en de kaart voor de wijziging bij de cursor: Toegevoegd, wijziging 2 van 2, de regel uit de werkmap in groen, en de knoppen Vorige, Volgende, Hunk terugdraaien, Hunk stagen, Oude tekst kopiëren en Diff openen",
+    },
+    macroRecording: {
+      title: "Macro's",
+      caption: "Tijdens het opnemen toont de statusbalk REC; klik erop om te stoppen.",
+      alt: "Shelf.java terwijl een macro wordt opgenomen: aan het eind van een regel is net commentaar getypt, links in de statusbalk staat Macro wordt opgenomen… en rechts een rood label REC",
+    },
+    markdownFormatBar: {
+      title: "Markdown-opmaakbalk",
+      caption: "Selecteer tekst en de opmaakbalk verschijnt erboven.",
+      alt: "Een Markdown-bestand met drie geselecteerde woorden en de opmaakbalk erboven: vet, cursief, doorhalen, code, link, lijsten met opsommingstekens, nummers en taken, blokcitaat, tabel, en een kiezer voor het kopniveau met Normaal",
+    },
+    markdownLint: {
+      title: "Markdown-lint",
+      caption: "Lintproblemen als kronkellijnen, een aantal in de statusbalk en het venster Markdown Lint met de regel achter elk probleem.",
+      alt: "lint.md met kronkellijnen onder de opzettelijke problemen en daaronder het toolvenster Markdown Lint: lint.md 18 issues, en dan rijen zoals Ln 1:1 MD041 First line in a file should be a top-level heading en Ln 6:1 MD001 Heading levels should increment by one level at a time; de statusbalk telt 18 lintproblemen",
+    },
+    markdownBacklinks: {
+      title: "Backlinks",
+      caption: "Het venster Backlinks toont elke notitie die naar de geopende notitie linkt.",
+      alt: "ideas.md geopend met daaronder het toolvenster Backlinks: 6 links naar dit bestand, gegroepeerd onder archive/old-plan.md en index.md, elk met het regelnummer en de linktekst",
+    },
+    httpEnvironments: {
+      title: "HTTP-omgevingen",
+      caption: "Het menu van het label Env: kies een omgeving, of open de bestanden die ze definiëren.",
+      alt: "environments.http geopend met het omgevingsmenu uitgeklapt vanuit het label Env: dev, prod en local, Geen omgeving aangevinkt, en http-client.env.json openen en http-client.private.env.json openen",
+    },
+    editorGroups: {
+      title: "Editorgroepen",
+      caption: "Editorgroep rechts splitsen: een test naast wat hij test, elke groep met eigen tabbladen.",
+      alt: "Twee editorgroepen naast elkaar: Shelf.java links en ShelfTest.java rechts, elk met een eigen tabbladenstrook, cursor en schuifbalk",
+    },
+    terminalFind: {
+      title: "Zoeken in de terminal",
+      caption: "Zoeken in de terminal markeert elke overeenkomst in de scrollback en telt ze.",
+      alt: "Het toolvenster Terminal na git log --oneline, met de zoekbalk erboven geopend: map getypt, elke overeenkomst gemarkeerd in de commitonderwerpen, 4 van 4, een schakelaar Aa, pijlen omhoog en omlaag en een sluitknop",
+    },
+    testResults: {
+      title: "Testresultaten",
+      caption: "Testresultaten na een Maven-testrun: aantallen in de kop, elke test in de boom.",
+      alt: "Het toolvenster Testresultaten na een Maven-run: 9 van 9 tests geslaagd met een volle groene balk en 2,0 s, een filterveld, de boom met de methoden van ShelfTest, elk aangevinkt met de tijd, en rechts de samenvatting van de run: 9 geslaagd, 0 mislukt, 0 overgeslagen",
+    },
+    packageScripts: {
+      title: "Pakketscripts",
+      caption: "Pakketscripts toont de scripts uit de package.json van het project, plus install en ci; dubbelklik om er een uit te voeren.",
+      alt: "package.json geopend naast het toolvenster Pakketscripts: Buildroot npm, een filterveld, de sectie Scripts met start, build, test en lint, en een sectie Veelgebruikt met install en ci",
+    },
+    lspCodeActions: {
+      title: "Codeacties",
+      caption: "Codeacties openen bij de cursor: eerst oplossingen, dan hulpacties en refactorings.",
+      alt: "Shelf.java met de cursor op een regel met een verkeerd type en de lijst met codeacties geopend bij de cursor: twee rijen Repareren, Change type of label to double en Change type of total to String, dan een rij Hulp, Add final modifier for label, elk in woorden gelabeld",
+    },
+    lspProblems: {
+      title: "Problemen",
+      caption: "Diagnostiek: een kronkellijn in de editor, een teller rechtsboven en het venster Problemen met de lijst.",
+      alt: "Shelf.java met een rode kronkellijn onder een typefout op regel 44, een rode markering in de marge, de probleemteller rechtsboven in de editor op 1, en daaronder het toolvenster Problemen: 1 probleem in 1 bestand, gegroepeerd onder Java en Shelf.java",
+    },
+    lspRename: {
+      title: "Hernoemen",
+      caption: "Symbool hernoemen: de prompt is vooraf ingevuld, en de server heeft de plek al gecontroleerd.",
+      alt: "De prompt Symbool hernoemen boven Shelf.java: een veld Nieuwe naam vooraf ingevuld met discountFor, het symbool onder de cursor, met de knoppen Annuleren en OK",
+    },
+    editBreakpoint: {
+      title: "Breakpoint bewerken",
+      caption: "Breakpoint bewerken: een voorwaarde, een aantal hits, of een logbericht dat er een logpoint van maakt.",
+      alt: "Het formulier Breakpoint bewerken voor Shelf.java regel 50 boven de editor: de code van de regel boven de velden, een veld Voorwaarde met item.price() > 1.0 getypt, een leeg Logbericht, een veld Aantal hits met de hint Every hit, or a number: 5 stops on the fifth hit, Ingeschakeld aangevinkt, Verwijderen na hit, en de knoppen Annuleren en OK",
+    },
+    debugAttachToProcess: {
+      title: "Aan proces koppelen",
+      caption: "Aan proces koppelen: programma's die op een debugger wachten staan bovenaan, daarna die zonder debuggen zijn gestart.",
+      alt: "De lijst Aan proces koppelen boven Main.java: com.example.inventory.InventoryServer (pid 11), Java · listening on localhost:5005; server.js (pid 13), Node.js · listening on localhost:9229; worker.py (pid 15), Python · listening on localhost:5678; dan com.example.inventory.ReportJob (pid 12) en watch.js (pid 14), niet gestart om te debuggen, elk met waarmee je het moet starten",
+    },
+    debugLambdaBreakpoint: {
+      title: "Lambda-breakpoints",
+      caption: "Een lambda-breakpoint: de λ op de stip, en het menu dat kiest waar hij stopt.",
+      alt: "Shelf.java met een breakpoint op regel 56, .filter(item -> item.price() < 1.0), met een λ op de stip, en het contextmenu van de stip: Breakpoint bewerken…, Breakpoint uitschakelen, Breakpoint verwijderen, Op de regel stoppen niet aangevinkt, Stoppen in lambda 1: item -> item.price() < 1.0) aangevinkt, en Breakpoints…",
+    },
+    debugMemberMarks: {
+      title: "Markeringen voor methoden en velden",
+      caption: "Een veld-watchpoint gemarkeerd bij het veld en een methode-breakpoint bij de methode.",
+      alt: "Shelf.java met de markering van een veld-watchpoint, een stip met een oog, naast regel 13, private final List<Item> items;, en de markering van een methode-breakpoint, een stip met een pijl erin, naast regel 39, Receipt checkout(int limit) {",
+    },
+    debugPinnedValues: {
+      title: "Vastgezette waarden",
+      caption: "Drie waarden vastgezet op één regel, geëvalueerd bij de stop.",
+      alt: "Shelf.java gepauzeerd op regel 52 in checkout, met total, subtotal en item.name() vastgezet op regel 54, de sluitaccolade van de lus, die ◆ total = 4.560000 · subtotal = 8.250000 · item.name() = \"Notebook\" toont, en daaronder het venster Debuggen met de call stack en Variabelen",
+    },
+    debugGoGoroutines: {
+      title: "Go debuggen",
+      caption: "Een Go-programma gestopt in een goroutine: elke goroutine is een thread in de weergave Threads.",
+      alt: "restock.go gepauzeerd op regel 16, restocked++, in een goroutine die restock start, met inline waarden op de regels erboven, en daaronder het venster Debuggen: de weergave Threads met de goroutines van het programma, zoals [Go 1] sync.runtime_SemacquireWaitGroup, enkele runtime.gopark en de onderbroken main.restock.func1, Variabelen met w, mu, restocked en wg, en de uitvoer van het programma in de console",
+    },
+    debugRustValues: {
+      title: "Rust debuggen",
+      caption: "Een Rust-programma bij een breakpoint: een Vec klapt open tot de items, en elke String toont gewoon de tekst.",
+      alt: "shelf.rs gepauzeerd op regel 49, total += subtotal, met inline waarden zoals item: {sku:\"A-2\", name:\"Notebook\", quantity:3, …} op de regels erboven, en daaronder het venster Debuggen: de call stack bij shelf::shelf::checkout, en Variabelen met lines, een Vec<String> met grootte 2, opengeklapt tot \"A-1  Pencil …\" en \"A-2  Notebook …\", dan total, item en discount = None",
+    },
+    debugSettingsGo: {
+      title: "Instellingen voor de Go-debugger",
+      caption: "De Go-kaart: Delve gevonden op de plek waar go install hem neerzet.",
+      alt: "De taalkiezer van Instellingen → Debugging op Go (Delve), en daaronder de kaart Go (Delve): Go-debugging inschakelen (Delve) aan, een leeg veld Pad van Delve (dlv) met Bladeren…, en Gedetecteerd dlv: gevonden (/home/ada/go/bin/dlv) met de knop Installeren die Geïnstalleerd toont",
+    },
+    debugHistory: {
+      title: "Debuggeschiedenis",
+      caption: "Een eerdere stop, teruggelezen uit de Debuggeschiedenis: een opnemend breakpoint bewaarde zes stops terwijl het programma doorliep.",
+      alt: "shelf.go tijdens een Go-debugsessie, getoond bij stop 4 van 7: regel 42, total += subtotal, is grijs gemarkeerd met de inline waarden total: 19.919 en subtotal: 4.8; het venster Debuggen eronder heeft de banner Stop 4 om 22:33:59, breakpoint: main.checkout (shelf.go:42). Waarden zoals ze toen waren; het programma is doorgelopen, met een link Terug naar de actuele stop, de call stack bij main.checkout, Variabelen met de waarden die sinds stop 3 zijn gewijzigd gemarkeerd, en de console met Recorded stop 1 tot Recorded stop 6",
+    },
+    debugHistoryList: {
+      title: "Lijst van de Debuggeschiedenis",
+      caption: "Debuggen: Geschiedenis tonen… toont de stops van de sessie, nieuwste eerst.",
+      alt: "De lijst van de Debuggeschiedenis: Stop 7, breakpoint, main.checkout — shelf.go:46, dan Stops 6 tot 1, elk een breakpoint in main.checkout bij shelf.go:42, met de tijd van elke stop",
+    },
+    debugDisassembly: {
+      title: "Weergave Disassembly",
+      caption: "De weergave Disassembly: de instructies rond de gestopte regel, elke reeks gelabeld met de bronregel.",
+      alt: "shelf.go gepauzeerd op regel 39 in een Go-programma, met de weergave Disassembly van het venster Debuggen geopend naast Variabelen: machine-instructies zoals CALL main.discountFor(SB) en MOVSD_XMM X0, 0x58(SP) met hun adressen, reeksen gelabeld shelf.go:37, shelf.go:38 en shelf.go:39, en de instructie waar het frame staat gemarkeerd",
+    },
+    debugSettingsCpp: {
+      title: "Instellingen voor de C- en C++-debugger",
+      caption: "De kaart voor Rust, C en C++: C en C++ kunnen van CodeLLDB naar GDB overschakelen.",
+      alt: "De taalkiezer van Instellingen → Debugging op Rust, C and C++ (CodeLLDB), en daaronder die kaart: Rust-debugging inschakelen (CodeLLDB) aan, C- en C++-debugging inschakelen (CodeLLDB) aan, Debugger voor C en C++ ingesteld op CodeLLDB met de hint dat GDB debugt via zijn eigen DAP-modus (GDB 14 of nieuwer), een leeg GDB-pad, een leeg pad voor CodeLLDB (codelldb) met Bladeren…, en Gedetecteerd codelldb: gevonden",
+    },
+    debugSettingsLanguages: {
+      title: "Taalkiezer voor debuggers",
+      caption: "Eén taal tegelijk: de taalkiezer toont elke taal met een debugger.",
+      alt: "De taalkiezer van Instellingen → Debugging geopend, met Java, Python, JavaScript (Node.js), Go (Delve), Rust, C and C++ (CodeLLDB), C# (netcoredbg), Ruby (rdbg), PHP (Xdebug) en Bash (bashdb), met C# gekozen; erachter de kaart C# (netcoredbg) met de schakelaar om in te schakelen, het padveld voor netcoredbg en een knop Installeren…",
+    },
+    debugSessions: {
+      title: "Meerdere debugsessies",
+      caption: "Een programma en een van zijn tests, elk in een eigen sessie, met een tabblad voor elk in het venster Debuggen.",
+      alt: "Het venster Debuggen met twee Go-sessies: de tabbladen main.go · suspended en TestCheckoutTotals · suspended boven de werkbalk, Alles stoppen rechts, en de sessie van de test getoond, gepauzeerd op regel 8 van shelf_test.go met lines en total in Variabelen",
+    },
+    debugBothQuestion: {
+      title: "Beide debuggen",
+      caption: "Een ander bestand debuggen terwijl een sessie loopt, vraagt eerst: Beide debuggen, Stoppen en debuggen, of Annuleren.",
+      alt: "De vraag Een ander bestand debuggen?: main.go wordt gedebugd. shelf_test.go ook debuggen, in een eigen sessie, of main.go stoppen en in plaats daarvan shelf_test.go debuggen? met de knoppen Stoppen en debuggen, Annuleren en Beide debuggen",
+    },
+    debugCompounds: {
+      title: "Debug-compounds",
+      caption: "Een compound van twee opgeslagen uitvoerconfiguraties, gemaakt in Debuggen: Compounds bewerken….",
+      alt: "Het venster Compounds: links een compound met de naam Server and worker; rechts de Naam, de lijst Uitvoerconfiguraties om samen te debuggen met API server en Restock worker aangevinkt en Web client en Price check niet, Eén stoppen stopt ze allemaal aangevinkt, en de knoppen Toevoegen, Verwijderen, Debuggen en Sluiten",
+    },
+    debugTriggeredBreakpoint: {
+      title: "Getriggerde breakpoints",
+      caption: "Een breakpoint dat wacht tot een ander wordt geraakt, gekozen met Debuggen: Getriggerd breakpoint toevoegen….",
+      alt: "shelf.js met breakpoints op regel 12 en 13 en een zandloper-breakpoint op regel 21, onder de lijst Debuggen: Getriggerd breakpoint toevoegen… voor regel 21 met shelf.js:12 aangevinkt en shelf.js:13 eronder",
+    },
+    debugBreakpointGroups: {
+      title: "Breakpointgroepen",
+      caption: "Breakpoints in benoemde groepen, samen aan en uit te zetten; Alt+G in de lijst zet een groep om.",
+      alt: "De lijst Breakpoints: shelf.js:12 en shelf.js:13 uitgeschakeld in de groep checkout, en shelf.js:21 wachtend tot shelf.js:12 wordt geraakt, in de groep report",
+    },
+    debugAddLogpoint: {
+      title: "Logpoint toevoegen",
+      caption: "Shift+klik in de marge of voer Logpoint toevoegen uit: het formulier vraagt alleen om het bericht, en accolades voegen een waarde in.",
+      alt: "Het formulier Logpoint toevoegen voor shelf.js regel 13: de code van de regel boven een veld Logbericht met {item.name}: total = {total}, een hint dat het programma niet pauzeert, en Annuleren en OK",
+    },
+    debugLogpointConsole: {
+      title: "Uitvoer van logpoints",
+      caption: "Een logpoint schrijft bij elke doorgang een regel in de Debug-console en stopt het programma nooit.",
+      alt: "Een gepauzeerde JavaScript-sessie met de blauwe ruit van een logpoint op regel 13 van shelf.js en de Debug-console met één gelogde regel per item, van Pencil: total = 0 tot Marker",
+    },
+    debugLoadedSources: {
+      title: "Geladen bronnen",
+      caption: "De scripts die een Node.js-programma heeft geladen: eerst het bestand van het project, dan de eigen modules van Node.js, alleen-lezen.",
+      alt: "De lijst Debuggen: Geladen bronnen… boven een gepauzeerde JavaScript-sessie: shelf.js gemarkeerd als projectmap, dan modules uit <node_internals> gemarkeerd als alleen-lezen, uit de debugger",
+    },
+    debugModules: {
+      title: "Modules",
+      caption: "De assemblies die een C#-programma heeft geladen: eerst de eigen, met symbolen geladen, dan die van de .NET-runtime.",
+      alt: "De lijst Debuggen: Modules… boven een gepauzeerde C#-sessie: Shelf.dll met Symbols loaded, dan System.Collections.dll, System.Console.dll, System.Linq.dll en andere .NET-assemblies met Symbols not found, elk met het pad",
+    },
+    debugEvalSource: {
+      title: "Code zonder bestand",
+      caption: "Code die via eval is uitgevoerd, opent alleen-lezen waar het programma erin stopte.",
+      alt: "Een alleen-lezen tabblad met de naam <eval>/VM46947589 met een functie report, de debugger; regel gemarkeerd als huidige regel, en de call stack global.report:3, VM46947589 boven shelf.js",
+    },
+    debugMarkObject: {
+      title: "Object markeren",
+      caption: "Een object met het label pencil, herkend in een watch en in een variabele.",
+      alt: "Variabelen in een gepauzeerde Java-sessie: de watch items.get(0) en de lokale variabele item tonen allebei [pencil] Item@11 gevolgd door de tekst van het item, Item[sku=A-1, name=Pencil, quantity=12, price=0.4]",
+    },
+    debugViewAsJson: {
+      title: "Weergeven als JSON",
+      caption: "Een string geopend met Weergeven als ▸ JSON: opgemaakt, met kleuring en alleen-lezen.",
+      alt: "Een alleen-lezen tabblad met de naam order (JSON) met ingesprongen JSON met lines, sku, qty en total, en Variabelen gefilterd op de string order",
+    },
+    trustFolder: {
+      title: "Vertrouwde mappen",
+      caption: "Voor de eerste build in een map toont Editora wat er zou worden uitgevoerd en vraagt het eerst.",
+      alt: "De dialoog Bouwen in de map java?: een build in deze map voert code uit die de map zelf aanlevert, de pom.xml-plug-ins die zouden draaien, opgesomd per coördinaat, een waarschuwing dat een build je bestanden kan lezen, wijzigen of verwijderen, het pad van de map, en de knoppen Annuleren en Map vertrouwen en uitvoeren",
+    },
+    githubPrReview: {
+      title: "Review van pull requests",
+      caption: "Diff van pull request reviewen: de beschrijving, de lijst met bestanden en een alleen-lezen diff, één klik verwijderd.",
+      alt: "Een tabblad met gewijzigde bestanden voor een pull request: de beschrijving als Markdown weergegeven in een kaart, de links Openen op GitHub, Review indienen… en Vernieuwen, en de gewijzigde bestanden met hun statusletters en aantallen plussen en minnen",
+    },
+    settingsToolWindows: {
+      title: "Instellingen voor toolvensters",
+      caption: "Instellingen → Toolvensters: toon of verberg de knop van elk venster, kies de kant en orden de balken.",
+      alt: "Instellingen op de pagina Toolvensters: een rij Indeling met Standaardindeling herstellen, dan de vensters onder Links en Rechts, elke rij met een schakelaar, een menu voor de kant en pijlen omhoog en omlaag",
+    },
+  },
+  more: {
+    projectMap: "Meer over de Projectkaart",
+    httpClient: "Meer over de HTTP-client",
+    markdownPreview: "Meer over het Markdown-voorbeeld",
+    git: "Meer over Git",
+    buildTools: "Meer over build-tools",
+    docsWorkspace: "Lees de documentatie over de werkruimte",
+    docsNavigation: "Lees de documentatie over navigeren",
+    docsBookmarksNotes: "Lees de documentatie over bladwijzers en notities",
+    docsTroubleshooting: "Lees de documentatie over probleemoplossing",
+    runFiles: "Meer over bestanden uitvoeren",
+    runConfigurations: "Meer over uitvoerconfiguraties",
+    remoteSftp: "Meer over externe bestanden",
+    themesFonts: "Meer over thema's en lettertypen",
+    settingsSync: "Meer over instellingensynchronisatie",
+    docsEditing: "Lees de documentatie over bewerken",
+    docsThemesFonts: "Lees de documentatie over thema's en lettertypen",
+    docsSnippetsTemplates: "Lees de documentatie over fragmenten en sjablonen",
+    docsHtml: "Lees de documentatie over HTML",
+    docsLanguages: "Lees de documentatie over talen",
+    docsPreviews: "Lees de documentatie over voorbeelden",
+    docsEncryptedFiles: "Lees de documentatie over versleutelde bestanden",
+    docsKeymaps: "Lees de documentatie over sneltoetsenschema's",
+    docsAi: "Lees de documentatie over AI",
+    docsMcp: "Lees de documentatie over de MCP-server",
+    docsExternalTools: "Lees de documentatie over externe tools",
+    docsPlugins: "Lees de documentatie over plug-ins",
+    docsLsp: "Lees de documentatie over taalservers",
+    docsDeployments: "Lees de documentatie over deployments",
+    docsGit: "Lees de documentatie over Git",
+    docsMacros: "Lees de documentatie over macro's",
+    docsMarkdown: "Lees de documentatie over Markdown",
+    docsHttpClient: "Lees de documentatie over de HTTP-client",
+    docsTerminal: "Lees de documentatie over de terminal",
+    docsBuildTools: "Lees de documentatie over build-tools",
+    docsRunDebug: "Lees de documentatie over uitvoeren en debuggen",
+    docsGithub: "Lees de documentatie over GitHub",
+  },
+} satisfies Translation<"screenshots">;

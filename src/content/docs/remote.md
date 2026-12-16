@@ -2,7 +2,7 @@
 title: Remote files (SFTP)
 description: Edit files on an SSH host, and run Git, builds, language servers and debuggers there, in a container or in WSL.
 category: Workspace
-order: 4
+order: 9
 beta: true
 ---
 
@@ -15,7 +15,8 @@ it.
 
 On a host you allow to run commands, the tools Editora drives run **on that
 host**, over the same SSH connection: Git and `gh`, ripgrep, builds, tests and
-Run, language servers, debuggers, and the watch for outside changes. See
+Run, [external tools](/docs/external-tools), language servers, debuggers, and
+the watch for outside changes. See
 [What works remotely, and what doesn't](#what-works-remotely-and-what-doesnt).
 
 A project on this machine can have its tools run elsewhere too, while you edit
@@ -78,6 +79,8 @@ apply. `ProxyCommand` is not supported. A config that cannot be read at all is
 ignored, and the connect goes on as if there were none. The file, and every
 file it includes, is read again when it changes.
 
+![The Connect to SFTP form over shelf.py: Host staging picked from the From ssh config menu, Port 2222 and User ada filled in from the config, Automatic (like ssh) login, Path /srv/shelf, and under the fields the line From ~/.ssh/config: HostName staging.example.com · IdentityFile /home/ada/.ssh/id_ed25519](/screenshots/docs/remote-ssh-config.png "A host from ~/.ssh/config: the form shows what the config says about it.")
+
 ### When a connect fails
 
 A connect that fails says why, in a dialog with advice and the underlying
@@ -103,7 +106,7 @@ open but cannot be saved until you reconnect.
 
 A remote folder is a project like a local one: it is listed with your other
 projects in the project switcher (`project.switch`), and it has its own window,
-its own saved tabs and layout, and its own [trust](/docs/workspace#trusted-folders).
+its own saved tabs and layout, and its own [trust](/docs/trusted-folders).
 A folder on a server and a local folder with the same path are trusted
 separately.
 
@@ -127,6 +130,8 @@ Editora asks the server whether it is still there every 30 seconds and gives up
 after three unanswered asks, so a network that silently drops the connection is
 noticed in about a minute and a half rather than whenever the system's TCP
 timeout fires.
+
+![A project window for the remote folder shelf: the Project tree lists its Python files, test_shelf.py is open in the editor with a cloud on its tab, and the status bar shows SFTP and No Git](/screenshots/docs/remote-project.png "A remote folder open as a project in its own window.")
 
 ## Saved sites
 
@@ -232,7 +237,8 @@ logins never ask the agent, and the agent is never forwarded to the server.
 
 Editora verifies the server's host key against `~/.ssh/known_hosts`, the
 default file `ssh` uses, so a host you've already accepted at the terminal
-connects with no prompt. That is the only file read: a `UserKnownHostsFile`
+connects with no prompt. Host names are matched as `ssh` matches them, ignoring
+case, hashed entries included. That is the only file read: a `UserKnownHostsFile`
 in your SSH config and the system-wide `ssh_known_hosts` are not, so a host
 known only there asks once. A host you've never connected to shows its fingerprint and asks you
 first (**Unknown Host Key**); **Connect** saves the key to `known_hosts`, so you
@@ -244,6 +250,8 @@ wave it through, since a changed key is how an impersonation attempt looks.
 The error says so, and gives the command that removes the old entry
 (`ssh-keygen -R host`, or `ssh-keygen -R [host]:port` for a port other than
 22) for when the server was reinstalled or its key replaced on purpose.
+
+![The Unknown Host Key question: The authenticity of host staging.example.com can't be established, its ssh-ed25519 key fingerprint, advice to check it against the server's before connecting, and Cancel and Connect buttons](/screenshots/docs/remote-host-key.png "The first connect to a host asks about its key.")
 
 ## What works remotely, and what doesn't
 
@@ -339,17 +347,15 @@ itself (the prompt, history, `SSH_*`, the display) are left out.
 
 These work only on files on this machine, whatever a host allows:
 
-- [Local History](/docs/workspace#local-file-history)
+- [Local History](/docs/local-history)
 - the [HTTP client](/docs/http-client) and the
-  [HTML live preview](/docs/html#live-preview): a remote HTML file has no globe,
+  [HTML live preview](/docs/html-live-preview): a remote HTML file has no globe,
   and the HTML Preview commands say it is on a remote host
-- [external tools](/docs/external-tools)
 - *Reveal in File Manager* and *Save as Administrator*
 - following a growing [log file](/docs/log-viewer) opened from the host; to
   follow one on a host, use **Log: Open Log Stream…** with
   [File over SSH](/docs/log-viewer#live-logs-from-other-places)
-- `.editorconfig` files, a project's committed `.editora/settings.json`, and a
-  Markdown lint configuration file
+- a project's committed `.editora/settings.json`
 - Go to Symbol in Project, which would have to read every source file over the
   network
 - the Astro language server, and debugging languages other than Python,
@@ -374,11 +380,16 @@ on the host too.
 - **Save As** on a remote tab writes a **local copy**, and the tab becomes that
   local file. This also works after the connection is gone, so unsaved remote
   work can always be kept.
-- An `.editorconfig` is not read for remote files, so a remote file in an
-  encoding other than UTF-8 needs its
+- A remote file follows the [`.editorconfig`](/docs/editorconfig) above it on
+  the host, its charset included, as a local file does. Without one, a file in
+  an encoding other than UTF-8 needs its
   [encoding chosen](/docs/workspace#file-encodings) with *Buffer: Reopen with
   Encoding…* or *Save with Encoding…*. The choice is remembered for that file,
   as for a local one.
+- A remote Markdown file is linted by the
+  [markdownlint config](/docs/markdown#project-configuration) above it on the
+  host, as a local file is. What a host's folders hold is kept for a minute; a
+  config saved in Editora applies at once.
 
 Personal notes on a remote file are stored under the path you opened it by, not
 the target of a symlink, so a file opened through a symlink and by its real
@@ -462,7 +473,8 @@ project's tools run on this machine, as for any local folder.
 | [GitHub](/docs/github) | The container's own `gh`, signed in there. |
 | [Run, builds and tests](/docs/run-debug#running-in-a-container-or-wsl) | Run on a file, a main class, run configurations, with output, input and Stop as locally; and Maven, Gradle, npm, Cargo and Go builds and test runs, with output and Stop (the Output console takes no input). Java is the container's own. |
 | [Language servers](/docs/lsp#language-servers-in-a-container-or-wsl) | Each server runs in the container, the one its `PATH` finds. Java's jdtls keeps its index in the container. In a folder you have not trusted, servers that load the project's build wait, as locally ([details](/docs/lsp#servers-that-load-a-projects-build)). |
-| [Debugging](/docs/debugging#debugging-in-a-container-or-wsl) | Python (debugpy), JavaScript (vscode-js-debug) and Java (java-debug in the container's jdtls), as on an SSH host. |
+| [Debugging](/docs/debugging-adapters#debugging-in-a-container-or-wsl) | Python (debugpy), JavaScript (vscode-js-debug) and Java (java-debug in the container's jdtls), as on an SSH host. |
+| [External tools](/docs/external-tools#running) | Each tool, with the container's paths in its macros. |
 
 The tools are the ones the container's `PATH` finds; the per-host tool commands
 under **Settings → Remote → This Host** belong to saved SSH sites. Settings that

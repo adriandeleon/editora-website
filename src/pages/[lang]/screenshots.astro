@@ -1,0 +1,9 @@
+---
+// The Screenshots page in each translated language: see src/views/Screenshots.astro.
+import Screenshots from "../../views/Screenshots.astro";
+import { langPaths } from "../../i18n/locales";
+
+export const getStaticPaths = langPaths;
+---
+
+<Screenshots />

@@ -2,10 +2,12 @@
 title: "Kotlin"
 description: "JetBrains' Kotlin language server, running Kotlin files and scripts, Kotlin tests, and debugging Kotlin."
 category: Languages
-order: 12
+order: 14
 ---
 
 Kotlin gets code intelligence from JetBrains' Kotlin LSP, runs `.kt` files and `.kts` scripts from the gutter, and debugs on the Java debugger.
+
+![ShelfTest.kt in the editor with run markers in the gutter beside the test class and each test method, and the Structure panel listing the tests by their backtick names](/screenshots/docs/lang-kotlin.png "A JUnit 5 test class in Kotlin: each test has its own run marker.")
 
 ## Language server
 
@@ -72,9 +74,9 @@ test the caret is in, or the whole class when the caret is between tests:
 Run Test at Caret and Debug Test at Caret need a Maven or Gradle project, as
 the gutter's ▶ icons do. The test runs through the build's test task (Maven's
 `-Dtest=`, Gradle's `--tests`), and its results fill
-[Test Results](/docs/build-tools#test-runner). **Debug Test at Caret**
+[Test Results](/docs/test-runner). **Debug Test at Caret**
 (`test.debugAtCaret`) starts the test JVM suspended and attaches the debugger
-to it, as for a [Java test](/docs/build-tools#test-runner).
+to it, as for a [Java test](/docs/test-runner).
 
 ## Debugging
 

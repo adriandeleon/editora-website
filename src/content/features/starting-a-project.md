@@ -39,4 +39,4 @@ A folder's **New ▸** submenu offers about sixty file types, grouped by family,
 - **The type you meant**: `notes.json` under Text File gives you JSON, not `notes.json.txt`.
 - **Safe**: an existing file is never overwritten.
 
-See the [Build tools guide](/docs/build-tools/#new-maven-project).
+See the [Maven guide](/docs/maven/#new-maven-project).
