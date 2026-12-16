@@ -1,0 +1,206 @@
+---
+// The hero's picture: three tabs, one per profile, each showing what that
+// profile looks like. The editor is the animated command palette (it shows the
+// verb: type, find, run); the IDE and the ADE are real captures, with a dark
+// twin the dark site themes show. Without JavaScript every panel but the first
+// stays hidden and the tabs do nothing, which still reads as one picture.
+import PaletteDemo from "./PaletteDemo.astro";
+import { profiles } from "../lib/profiles";
+
+const shots: Record<string, { src: string; dark: string; alt: string; w: number; h: number } | null> = {
+  editor: null,
+  ide: {
+    src: "/screenshots/hero/editor.webp",
+    dark: "/screenshots/hero/editor.dark.webp",
+    alt: "Editora's IDE window editing a Java file, with the project tree, the minimap and a tool window open",
+    w: 2720,
+    h: 1700,
+  },
+  ade: {
+    src: "/screenshots/ade/ade-window.webp",
+    dark: "/screenshots/ade/ade-window.dark.webp",
+    alt: "Editora's ADE window: a sessions sidebar across two projects, an agent's transcript at work in its own worktree, and its plan in the side pane",
+    w: 2880,
+    h: 1720,
+  },
+};
+const captions: Record<string, string> = {
+  editor: "The command palette, animated. Every action is a command you can search or bind.",
+  ide: "The IDE window: language servers, Git, the debugger and tool windows around your code.",
+  ade: "The ADE window: agent sessions, each in its own worktree, with the plan beside the transcript.",
+};
+---
+
+<div class="pswitch" data-pswitch>
+  <div class="ps-tabs" role="tablist" aria-label="Editora's profiles">
+    {
+      profiles.map((p, i) => (
+        <button
+          type="button"
+          role="tab"
+          class="ps-tab"
+          id={`ps-tab-${p.id}`}
+          aria-controls={`ps-panel-${p.id}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+          data-id={p.id}
+        >
+          <span class="ps-verb">{p.verb}</span>
+          <span class="ps-name">
+            {p.name}
+            {p.status && <span class="beta-pill alpha-pill">{p.status}</span>}
+          </span>
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    profiles.map((p, i) => {
+      const s = shots[p.id];
+      return (
+        <figure
+          class="ps-panel"
+          id={`ps-panel-${p.id}`}
+          role="tabpanel"
+          aria-labelledby={`ps-tab-${p.id}`}
+          hidden={i !== 0}
+        >
+          {s ? (
+            <div class="ps-frame">
+              <img class="v-light" src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async" />
+              <img class="v-dark" src={s.dark} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async" />
+            </div>
+          ) : (
+            <PaletteDemo />
+          )}
+          <figcaption>
+            {captions[p.id]} <a href={`#${p.anchor}`}>More about the {p.name}&nbsp;&darr;</a>
+          </figcaption>
+        </figure>
+      );
+    })
+  }
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-pswitch]")) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>(".ps-tab")];
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = root.querySelector<HTMLElement>(`#${t.getAttribute("aria-controls")}`);
+        if (panel) panel.hidden = !on;
+      }
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (e) => {
+        const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (e.key === "Home") select(tabs[0], true);
+        else if (e.key === "End") select(tabs[tabs.length - 1], true);
+        else if (step) select(tabs[(i + step + tabs.length) % tabs.length], true);
+        else return;
+        e.preventDefault();
+      });
+    });
+  }
+</script>
+
+<style>
+  .pswitch {
+    width: 100%;
+  }
+
+  .ps-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin: 0 auto 1rem;
+    max-width: 34rem;
+    padding: 0.3rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-soft);
+  }
+
+  .ps-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0.55rem 0.5rem;
+    font: inherit;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .ps-tab:hover {
+    color: var(--text);
+  }
+
+  .ps-tab[aria-selected="true"] {
+    color: var(--text);
+    background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  .ps-verb {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--faint);
+  }
+
+  .ps-tab[aria-selected="true"] .ps-verb {
+    color: var(--accent);
+  }
+
+  .ps-name {
+    font-weight: 700;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .ps-name :global(.alpha-pill) {
+    margin-left: 0.35rem;
+  }
+
+  .ps-panel {
+    margin: 0;
+  }
+
+  .ps-frame {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg-soft);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  }
+
+  .ps-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    text-align: center;
+    color: var(--faint);
+    font-size: 0.85rem;
+    margin: 0.9rem 0 0;
+  }
+
+  @media (max-width: 420px) {
+    .ps-name :global(.alpha-pill) {
+      display: none;
+    }
+  }
+</style>

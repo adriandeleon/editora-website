@@ -4,7 +4,10 @@ import { getCollection } from "astro:content";
 import { groupedFeatures, groupId } from "../lib/features";
 import { version, repo, lspServerCount, docsBase } from "../lib/editora";
 import { whatsNew } from "../lib/whatsnew";
-import PaletteDemo from "../components/PaletteDemo.astro";
+import ProfileSwitcher from "../components/ProfileSwitcher.astro";
+import ProfileCards from "../components/ProfileCards.astro";
+import AdeSpotlight from "../components/AdeSpotlight.astro";
+import { profiles } from "../lib/profiles";
 import PageToc from "../components/PageToc.astro";
 import SpeedChart from "../components/SpeedChart.astro";
 import ModeLadder from "../components/ModeLadder.astro";
@@ -88,6 +91,9 @@ const perfStats = [
   },
 ];
 
+// The three chapters' headers, numbered in the profiles' order.
+const chapter = Object.fromEntries(profiles.map((p, i) => [p.id, { ...p, n: String(i + 1).padStart(2, "0") }]));
+
 const platforms = [
   { name: "macOS", note: "DMG installer (x64 / arm64), or Homebrew on Apple Silicon" },
   { name: "Windows", note: "MSI installer (x64)" },
@@ -103,16 +109,19 @@ const platforms = [
     <div class="hero-inner">
       <img class="hero-logo" src={logo} alt="Editora logo" width="96" height="96" />
       <p class="hero-name">Editora</p>
-      <h1 class="hero-title">IDE power at text-editor speed</h1>
+      <h1 class="hero-title">
+        <span>Write it.</span> <span>Build it.</span> <span class="hero-accent">Delegate it.</span>
+      </h1>
       <p class="tagline">
-        A keyboard-driven editor where every action is a command, a keystroke
-        or a fuzzy command-palette search away. Pick your keymap (Emacs,
-        VS&nbsp;Code, Sublime, IntelliJ, CUA) or bind your own. Fast and
-        quiet: no accounts, no telemetry.
+        One fast, keyboard-driven app with three ways to work: a
+        <a href="#editor">power-user text editor</a>, a
+        <a href="#ide">full IDE</a>, and an <a href="#ade">ADE</a> for running
+        coding agents side by side. Use the one the task needs and move between
+        them without changing tools. No accounts, no telemetry.
       </p>
       <div class="cta">
         <a id="dl-hero" class="btn btn-primary" href="#download">Download</a>
-        <a class="btn btn-ghost" href="#see-it">See the editor</a>
+        <a class="btn btn-ghost" href="#profiles">Three ways to work</a>
       </div>
       <p class="hero-free">
         Free and open source for macOS, Windows and Linux.
@@ -134,16 +143,98 @@ const platforms = [
     </div>
 
     <div class="hero-media">
-      <PaletteDemo />
-      <p class="hero-media-cap">
-        The command palette, animated. Every action is searchable and rebindable.
-      </p>
+      <ProfileSwitcher />
     </div>
   </section>
 
   <div class="main-inner">
+    <section id="profiles" class="section">
+      <h2>One Editora, three ways to work</h2>
+      <p class="section-lead">
+        Editora scales with the task instead of asking you to pick a tool. Open
+        it as a lean text editor, grow it into an IDE for a project, or hand the
+        work to coding agents in the ADE, all in the same app.
+      </p>
+      <ProfileCards />
+      <p class="why-cta">
+        <a class="btn btn-primary" href="#download">Download Editora</a>
+        <span
+          >Free and open source, for macOS, Windows, and Linux. <a
+            href="/compare">See how it compares</a
+          >.</span
+        >
+      </p>
+    </section>
+    <header id="editor" class="chapter chapter-editor">
+      <p class="chapter-kicker"><span class="chapter-n">{chapter.editor.n}</span> {chapter.editor.verb}</p>
+      <h2 class="chapter-title">
+        {chapter.editor.title}
+        {chapter.editor.status && <span class="beta-pill alpha-pill">{chapter.editor.status}</span>}
+      </h2>
+      <p class="chapter-lead">
+        A keyboard-first text editor for people who'd rather keep their hands on
+        the keys. Every action is a command you can bind or fuzzy-search, with
+        the editing power of Emacs and the speed to open a multi-gigabyte log.
+      </p>
+    </header>
+    <section id="keymaps" class="section">
+      <h2>Your keymap, your keys</h2>
+      <p class="section-lead">
+        Bring the muscle memory you already have. Pick a keymap and every
+        shortcut follows, or rebind any command to whatever you like.
+      </p>
+      <KeymapCompare />
+    </section>
+    <section id="modes" class="section">
+      <h2>As much interface as you want</h2>
+      <p class="section-lead">
+        The same window goes from a blank page to a full IDE and back without
+        reopening anything. Zen and Expert hide the interface; Simple UI also
+        switches the heavy features off.
+      </p>
+      <ModeLadder />
+    </section>
+    <section id="themes" class="section">
+      <h2>Make it yours</h2>
+      <p class="section-lead">
+        Ships with 25+ editor themes (and you can add your own). Try a few here and the whole site recolors to match.
+      </p>
+      <ThemeGallery />
+    </section>
+    <section id="performance" class="section">
+      <h2>Built for speed</h2>
+      <p class="section-lead">
+        Editora keeps the UI thread free. Work happens incrementally, off the UI
+        thread, and only on what is visible.
+      </p>
+      <div class="perf">
+        {
+          perfStats.map((s) => (
+            <div class="perf-item">
+              <strong>{s.stat}</strong>
+              <span>{s.body}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      <SpeedChart />
+    </section>
+    <header id="ide" class="chapter chapter-ide">
+      <p class="chapter-kicker"><span class="chapter-n">{chapter.ide.n}</span> {chapter.ide.verb}</p>
+      <h2 class="chapter-title">
+        {chapter.ide.title}
+        {chapter.ide.status && <span class="beta-pill alpha-pill">{chapter.ide.status}</span>}
+      </h2>
+      <p class="chapter-lead">
+        Open a project and the same editor becomes an IDE: {lspServerCount}
+        language servers, step debugging, Git and GitHub, run &amp; test, build
+        tools and live previews. Each starts once its tool is installed, and it
+        stays responsive on huge files.
+      </p>
+    </header>
     <section id="see-it" class="section see-it">
-      <h2>A look at the editor</h2>
+      <h2>A look at the IDE</h2>
       <p class="section-lead">
         The actual editor, not a mockup: the code, the Project Map, Git, the
         HTTP Client and more. Click a picture to see it full size.
@@ -155,70 +246,44 @@ const platforms = [
         galleryCount={galleryCount}
       />
     </section>
-    <section id="why" class="section why">
-      <h2>Why Editora</h2>
-      <p class="section-lead">
-        A keyboard-first editor for people who'd rather keep their hands on the
-        keys. Free, open source, and the same on macOS, Windows, and Linux.
-      </p>
-      <div class="pillars">
-        <div class="pillar">
-          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="6" width="20" height="12" rx="2" />
-            <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" />
-          </svg>
-          <h3>Keyboard-first</h3>
-          <p>
-            Every action is a command you can bind or fuzzy-search. There are five
-            rebindable keymaps: Emacs, VS&nbsp;Code, Sublime, IntelliJ, and CUA.
-            Macros, multiple cursors, and a prefix argument are built in.
-          </p>
-        </div>
-        <div class="pillar">
-          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="6" y="6" width="12" height="12" rx="1.5" />
-            <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2" />
-          </svg>
-          <h3>A full IDE, no bloat</h3>
-          <p>
-            {lspServerCount} language servers and step debugging (each starts
-            once its tool is installed), git &amp; GitHub, run &amp; test, all in one app that stays responsive
-            on huge files. It needs no account or subscription and sends no
-            telemetry.
-          </p>
-        </div>
-        <div class="pillar">
-          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-            <circle cx="12" cy="12" r="3" />
-          </svg>
-          <h3>Previews everything</h3>
-          <p>
-            Markdown, Mermaid, CSV grids, diagrams, PDFs, and more (15+ formats
-            in all) render live beside the source, without an external browser.
-          </p>
-        </div>
+    <section id="features" class="section">
+      <div class="features-head">
+        <h2>Features</h2>
+        <a class="features-all" href="/features">All {featureTotal} features &rarr;</a>
       </div>
-
-      <h3 class="why-sub">One editor, four ways to run it</h3>
-      <p class="why-sub-lead">
-        Editora scales with the task instead of asking you to pick a tool. The
-        same app goes from a blank page for writing to a full IDE and back without
-        reopening anything.
+      <p class="section-lead">
+        A few highlights. The <a href="/features">features page</a> has every
+        one, grouped by what you are doing.
       </p>
-      <ModeLadder />
-
-      <p class="why-cta">
-        <a class="btn btn-primary" href="#download">Download Editora</a>
-        <span
-          >Free and open source, for macOS, Windows, and Linux. <a
-            href="/compare">See how it compares</a
-          >.</span
-        >
+      <div class="grid">
+        {previewFeatures.map((f) => <FeatureCard feature={f} />)}
+      </div>
+      <nav class="feature-areas" aria-label="Feature areas">
+        {
+          featureGroups.map((g) => (
+            <a href={`/features#${groupId(g.title)}`}>
+              {g.title}
+              <span>{g.items.length}</span>
+            </a>
+          ))
+        }
+      </nav>
+    </section>
+    <section id="map" class="section">
+      <MapSpotlight />
+    </section>
+    <section id="languages" class="section">
+      <h2>Works with your stack</h2>
+      <p class="section-lead">
+        Syntax highlighting for dozens of languages, and completion,
+        go-to-definition, and diagnostics from {lspServerCount} language
+        servers. Live previews cover the formats you read most.
       </p>
-
-      <h3 class="why-sub">Uses the tools you already have</h3>
-      <p class="why-sub-lead">
+      <LanguageWall />
+    </section>
+    <section id="tools" class="section">
+      <h2>Uses the tools you already have</h2>
+      <p class="section-lead">
         Editora doesn't bundle its own copy of your toolchain. It shells out to
         the CLIs already on your machine, so you get your versions and your
         config. Git, Mermaid, the diagram tools, Typst, language servers and
@@ -226,7 +291,22 @@ const platforms = [
       </p>
       <ToolBelt />
     </section>
-
+    <header id="ade" class="chapter chapter-ade">
+      <p class="chapter-kicker"><span class="chapter-n">{chapter.ade.n}</span> {chapter.ade.verb}</p>
+      <h2 class="chapter-title">
+        {chapter.ade.title}
+        {chapter.ade.status && <span class="beta-pill alpha-pill">{chapter.ade.status}</span>}
+      </h2>
+      <p class="chapter-lead">
+        A second window built around agent sessions instead of files. Start
+        several coding agents across your projects, each on a branch of its own,
+        and follow their plans, diffs, terminals and tests while you review what
+        to keep.
+      </p>
+    </header>
+    <section id="ade-detail" class="section">
+      <AdeSpotlight />
+    </section>
     {
       latest.length > 0 && (
         <section id="latest" class="section">
@@ -281,81 +361,6 @@ const platforms = [
         </section>
       )
     }
-
-    <section id="features" class="section">
-      <div class="features-head">
-        <h2>Features</h2>
-        <a class="features-all" href="/features">All {featureTotal} features &rarr;</a>
-      </div>
-      <p class="section-lead">
-        A few highlights. The <a href="/features">features page</a> has every
-        one, grouped by what you are doing.
-      </p>
-      <div class="grid">
-        {previewFeatures.map((f) => <FeatureCard feature={f} />)}
-      </div>
-      <nav class="feature-areas" aria-label="Feature areas">
-        {
-          featureGroups.map((g) => (
-            <a href={`/features#${groupId(g.title)}`}>
-              {g.title}
-              <span>{g.items.length}</span>
-            </a>
-          ))
-        }
-      </nav>
-    </section>
-
-    <section id="map" class="section">
-      <MapSpotlight />
-    </section>
-
-    <section id="languages" class="section">
-      <h2>Works with your stack</h2>
-      <p class="section-lead">
-        Syntax highlighting for dozens of languages, and completion,
-        go-to-definition, and diagnostics from {lspServerCount} language
-        servers. Live previews cover the formats you read most.
-      </p>
-      <LanguageWall />
-    </section>
-
-    <section id="keymaps" class="section">
-      <h2>Your keymap, your keys</h2>
-      <p class="section-lead">
-        Bring the muscle memory you already have. Pick a keymap and every
-        shortcut follows, or rebind any command to whatever you like.
-      </p>
-      <KeymapCompare />
-    </section>
-
-    <section id="themes" class="section">
-      <h2>Make it yours</h2>
-      <p class="section-lead">
-        Ships with 25+ editor themes (and you can add your own). Try a few here and the whole site recolors to match.
-      </p>
-      <ThemeGallery />
-    </section>
-
-    <section id="performance" class="section">
-      <h2>Built for speed</h2>
-      <p class="section-lead">
-        Editora keeps the UI thread free. Work happens incrementally, off the UI
-        thread, and only on what is visible.
-      </p>
-      <div class="perf">
-        {
-          perfStats.map((s) => (
-            <div class="perf-item">
-              <strong>{s.stat}</strong>
-              <span>{s.body}</span>
-            </div>
-          ))
-        }
-      </div>
-
-      <SpeedChart />
-    </section>
 
     <section id="download" class="section">
       <h2>Download</h2>
@@ -1043,6 +1048,11 @@ const platforms = [
     }
   }
 
+  /* The chapters' wash runs the full window width; clip it there. */
+  main {
+    overflow-x: clip;
+  }
+
   .main-inner {
     max-width: var(--maxw);
     margin: 0 auto;
@@ -1071,13 +1081,6 @@ const platforms = [
     color: var(--muted);
     margin: 0 0 2rem;
     max-width: 42rem;
-  }
-
-  .why p {
-    max-width: 46rem;
-    color: var(--muted);
-    font-size: 1.05rem;
-    margin: 0.5rem 0 0;
   }
 
   .grid {
@@ -1200,52 +1203,77 @@ const platforms = [
 
   /* --- hero motion (coded command-palette demo) --- */
   .hero-media {
-    max-width: 760px;
+    max-width: 1040px;
     margin: 0 auto;
     padding: 0 1.25rem 3.5rem;
   }
-  .hero-media-cap {
-    text-align: center;
-    color: var(--faint);
-    font-size: 0.85rem;
-    margin: 0.9rem 0 0;
-  }
 
-  /* --- Why: pillars --- */
-  .pillars {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.5rem;
-    margin-top: 2rem;
+  .hero-title span {
+    white-space: nowrap;
   }
-  .pillar-icon {
-    width: 30px;
-    height: 30px;
+  .hero-accent {
     color: var(--accent);
   }
-  .pillar h3 {
-    font-size: 1.15rem;
-    margin: 0.75rem 0 0.4rem;
-    color: var(--text);
-  }
-  .pillar p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.95rem;
-  }
 
-  /* Sub-sections inside "Why Editora" (mode ladder, external tools). */
-  .why-sub {
-    font-size: 1.3rem;
-    margin: 3.5rem 0 0.4rem;
-    padding-top: 2.5rem;
-    border-top: 1px solid var(--border-soft);
-    letter-spacing: -0.01em;
+  /* --- Chapters: one per profile (editor, IDE, ADE) --- */
+  .chapter {
+    position: relative;
+    padding: 5.5rem 0 1rem;
+    scroll-margin-top: 3.5rem;
   }
-  .why-sub-lead {
-    color: var(--muted);
-    margin: 0;
+  .chapter::before {
+    /* A wash of the accent behind the chapter's title, so the three chapters
+       read as the page's spine rather than as three more sections. */
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw) auto;
+    height: 100%;
+    background: radial-gradient(
+      700px 260px at 20% 0%,
+      color-mix(in srgb, var(--accent) 11%, transparent),
+      transparent 70%
+    );
+    pointer-events: none;
+    z-index: -1;
+  }
+  .chapter-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .chapter-n {
+    font-family: var(--mono);
+    font-weight: 500;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: 6px;
+  }
+  h2.chapter-title {
+    font-size: clamp(2rem, 5vw, 2.9rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.9rem;
+  }
+  .chapter-title .beta-pill {
+    font-size: 0.8rem;
+    vertical-align: 0.6em;
+  }
+  .chapter-lead {
     max-width: 46rem;
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+  /* The first section after a chapter header needs no rule of its own. */
+  .chapter + .section {
+    border-top: none;
+    padding-top: 2.5rem;
   }
 
   /* A second, mid-page conversion point: Download otherwise sits far below the
