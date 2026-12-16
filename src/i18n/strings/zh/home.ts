@@ -4,13 +4,8 @@ import type { Translation } from "../../ui";
 export default {
   hero: {
     logoAlt: "Editora 标志",
-    title: "IDE 的能力，文本编辑器的速度",
-    tagline:
-      "一款键盘驱动的编辑器，每个操作都是一条命令，只需一次按键或一次命令面板模糊搜索即可执行。选择你的键位映射（Emacs、VS&nbsp;Code、Sublime、IntelliJ、CUA），或自己绑定按键。快速而安静：无需账号，没有遥测。",
     download: "下载",
-    seeIt: "看看编辑器",
     free: '免费开源，支持 macOS、Windows 和 Linux。<a href="#download">其他平台和软件包</a>',
-    mediaCaption: "命令面板动画演示。每个操作都可以搜索，也都可以重新绑定。",
   },
   badges: {
     license: "MIT 许可证",
@@ -21,30 +16,9 @@ export default {
     ciOther: "构建 {status}",
   },
   seeIt: {
-    heading: "编辑器一览",
     lead: "这是真实的编辑器，而不是效果图：代码、项目地图、Git、HTTP 客户端等等。点击图片可查看原尺寸。",
   },
   why: {
-    heading: "为什么选择 Editora",
-    lead: "一款键盘优先的编辑器，献给习惯双手不离键盘的人。免费、开源，在 macOS、Windows 和 Linux 上体验一致。",
-    pillars: {
-      keyboard: {
-        title: "键盘优先",
-        body: "每个操作都是一条可以绑定或模糊搜索的命令。共有五套可重新绑定的键位映射：Emacs、VS&nbsp;Code、Sublime、IntelliJ 和 CUA。内置宏、多光标和前缀参数。",
-      },
-      ide: {
-        title: "完整的 IDE，毫不臃肿",
-        body: "{count} 个语言服务器和单步调试（各自在相应工具安装后启动）、git &amp; GitHub、运行与测试，全部集中在一个应用里，即使打开超大文件也能保持流畅响应。无需账号或订阅，不发送任何遥测数据。",
-      },
-      previews: {
-        title: "什么都能预览",
-        body: "Markdown、Mermaid、CSV 表格、图表、PDF 等（共 15 种以上格式）在源码旁实时渲染，无需外部浏览器。",
-      },
-    },
-    modes: {
-      heading: "一个编辑器，四种运行方式",
-      lead: "Editora 随任务伸缩，而不是让你挑选工具。同一个应用可以从一张用于写作的白纸变成完整的 IDE，再变回来，全程无需重新打开任何东西。",
-    },
     cta: {
       button: "下载 Editora",
       text: '免费开源，支持 macOS、Windows 和 Linux。<a href="/compare">看看它与其他编辑器的对比</a>。',

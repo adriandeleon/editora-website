@@ -4,13 +4,8 @@ import type { Translation } from "../../ui";
 export default {
   hero: {
     logoAlt: "Logotipo de Editora",
-    title: "La potencia de un IDE a la velocidad de un editor de texto",
-    tagline:
-      "Un editor controlado por teclado en el que cada acción es un comando, a un atajo o a una búsqueda difusa en la paleta de comandos. Elige tu mapa de teclado (Emacs, VS&nbsp;Code, Sublime, IntelliJ, CUA) o define el tuyo. Rápido y discreto: sin cuentas ni telemetría.",
     download: "Descargar",
-    seeIt: "Ver el editor",
     free: 'Libre y de código abierto para macOS, Windows y Linux. <a href="#download">Otras plataformas y paquetes</a>',
-    mediaCaption: "La paleta de comandos, animada. Cada acción se puede buscar y reasignar.",
   },
   badges: {
     license: "Licencia MIT",
@@ -21,30 +16,9 @@ export default {
     ciOther: "compilación: {status}",
   },
   seeIt: {
-    heading: "Un vistazo al editor",
     lead: "El editor de verdad, no una maqueta: el código, el Mapa del proyecto, Git, el cliente HTTP y más. Haz clic en una imagen para verla a tamaño completo.",
   },
   why: {
-    heading: "Por qué Editora",
-    lead: "Un editor pensado para el teclado, para quien prefiere no soltar las teclas. Libre, de código abierto e igual en macOS, Windows y Linux.",
-    pillars: {
-      keyboard: {
-        title: "El teclado primero",
-        body: "Cada acción es un comando que puedes asignar a una tecla o encontrar con búsqueda difusa. Hay cinco mapas de teclado reasignables: Emacs, VS&nbsp;Code, Sublime, IntelliJ y CUA. Las macros, los múltiples cursores y el argumento prefijo vienen incluidos.",
-      },
-      ide: {
-        title: "Un IDE completo, sin peso de más",
-        body: "{count} servidores de lenguaje y depuración paso a paso (cada uno arranca en cuanto su herramienta está instalada), git y GitHub, ejecución y pruebas, todo en una aplicación que sigue respondiendo con archivos enormes. No necesita cuenta ni suscripción y no envía telemetría.",
-      },
-      previews: {
-        title: "Vista previa de todo",
-        body: "Markdown, Mermaid, tablas CSV, diagramas, PDF y más (más de 15 formatos en total) se muestran en vivo junto al código fuente, sin navegador externo.",
-      },
-    },
-    modes: {
-      heading: "Un editor, cuatro formas de usarlo",
-      lead: "Editora se adapta a la tarea en lugar de obligarte a elegir herramienta. La misma aplicación pasa de una página en blanco para escribir a un IDE completo, y vuelta, sin reabrir nada.",
-    },
     cta: {
       button: "Descargar Editora",
       text: 'Libre y de código abierto, para macOS, Windows y Linux. <a href="/compare">Mira cómo se compara</a>.',

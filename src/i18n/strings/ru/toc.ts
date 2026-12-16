@@ -5,8 +5,6 @@ export default {
   title: "На этой странице",
   items: {
     top: "В начало",
-    seeIt: "Редактор",
-    why: "Почему Editora",
     latest: "Новости",
     whatsNew: "Что нового",
     features: "Возможности",

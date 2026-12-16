@@ -4,13 +4,8 @@ import type { Translation } from "../../ui";
 export default {
   hero: {
     logoAlt: "Editora-Logo",
-    title: "IDE-Leistung mit der Geschwindigkeit eines Texteditors",
-    tagline:
-      "Ein tastaturgesteuerter Editor, in dem jede Aktion ein Befehl ist: einen Tastendruck oder eine unscharfe Suche in der Befehlspalette entfernt. Wählen Sie Ihre Tastenbelegung (Emacs, VS&nbsp;Code, Sublime, IntelliJ, CUA) oder legen Sie eigene fest. Schnell und unaufdringlich: keine Konten, keine Telemetrie.",
     download: "Herunterladen",
-    seeIt: "Den Editor ansehen",
     free: 'Kostenlos und Open Source für macOS, Windows und Linux. <a href="#download">Weitere Plattformen und Pakete</a>',
-    mediaCaption: "Die Befehlspalette, animiert. Jede Aktion ist durchsuchbar und neu belegbar.",
   },
   badges: {
     license: "MIT-Lizenz",
@@ -21,30 +16,9 @@ export default {
     ciOther: "Build {status}",
   },
   seeIt: {
-    heading: "Ein Blick auf den Editor",
     lead: "Der echte Editor, kein Mockup: der Code, die Projektkarte, Git, der HTTP-Client und mehr. Klicken Sie auf ein Bild, um es in voller Größe zu sehen.",
   },
   why: {
-    heading: "Warum Editora",
-    lead: "Ein Editor, bei dem die Tastatur an erster Stelle steht, für alle, die die Hände lieber auf den Tasten lassen. Kostenlos, Open Source und gleich unter macOS, Windows und Linux.",
-    pillars: {
-      keyboard: {
-        title: "Tastatur zuerst",
-        body: "Jede Aktion ist ein Befehl, den Sie belegen oder unscharf suchen können. Es gibt fünf anpassbare Tastenbelegungen: Emacs, VS&nbsp;Code, Sublime, IntelliJ und CUA. Makros, mehrere Cursor und ein Präfix-Argument sind eingebaut.",
-      },
-      ide: {
-        title: "Eine vollständige IDE, ohne Ballast",
-        body: "{count} Sprachserver und schrittweises Debugging (jeweils verfügbar, sobald das Werkzeug installiert ist), Git &amp; GitHub, Ausführen &amp; Testen, alles in einer App, die auch bei riesigen Dateien flüssig bleibt. Sie braucht kein Konto und kein Abo und sendet keine Telemetrie.",
-      },
-      previews: {
-        title: "Vorschau für alles",
-        body: "Markdown, Mermaid, CSV-Tabellen, Diagramme, PDFs und mehr (über 15 Formate insgesamt) werden live neben dem Quelltext gerendert, ohne externen Browser.",
-      },
-    },
-    modes: {
-      heading: "Ein Editor, vier Arten, ihn zu nutzen",
-      lead: "Editora wächst mit der Aufgabe, statt Sie ein Werkzeug wählen zu lassen. Dieselbe App wird von der leeren Seite zum Schreiben zur vollständigen IDE und zurück, ohne dass Sie etwas neu öffnen.",
-    },
     cta: {
       button: "Editora herunterladen",
       text: 'Kostenlos und Open Source, für macOS, Windows und Linux. <a href="/compare">So schneidet es im Vergleich ab</a>.',

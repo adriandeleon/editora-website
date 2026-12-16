@@ -5,8 +5,6 @@ export default {
   title: "इस पेज पर",
   items: {
     top: "ऊपर",
-    seeIt: "एडिटर",
-    why: "Editora क्यों",
     latest: "समाचार",
     whatsNew: "नया क्या है",
     features: "सुविधाएँ",

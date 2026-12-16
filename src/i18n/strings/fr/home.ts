@@ -4,13 +4,8 @@ import type { Translation } from "../../ui";
 export default {
   hero: {
     logoAlt: "Logo d’Editora",
-    title: "La puissance d’un IDE, la vitesse d’un éditeur de texte",
-    tagline:
-      "Un éditeur piloté au clavier où chaque action est une commande, à une touche ou à une recherche approximative dans la palette de commandes près. Choisissez votre jeu de raccourcis (Emacs, VS&nbsp;Code, Sublime, IntelliJ, CUA) ou définissez le vôtre. Rapide et discret : pas de compte, pas de télémétrie.",
     download: "Télécharger",
-    seeIt: "Voir l’éditeur",
     free: 'Libre et gratuit pour macOS, Windows et Linux. <a href="#download">Autres plateformes et paquets</a>',
-    mediaCaption: "La palette de commandes, en animation. Chaque action se recherche et se réaffecte.",
   },
   badges: {
     license: "Licence MIT",
@@ -21,30 +16,9 @@ export default {
     ciOther: "build {status}",
   },
   seeIt: {
-    heading: "Un aperçu de l’éditeur",
     lead: "Le véritable éditeur, pas une maquette : le code, la Carte du projet, Git, le client HTTP et plus encore. Cliquez sur une image pour l’afficher en taille réelle.",
   },
   why: {
-    heading: "Pourquoi Editora",
-    lead: "Un éditeur pensé d’abord pour le clavier, pour ceux qui préfèrent garder les mains sur les touches. Libre, gratuit et identique sous macOS, Windows et Linux.",
-    pillars: {
-      keyboard: {
-        title: "Le clavier d’abord",
-        body: "Chaque action est une commande que vous pouvez lier à une touche ou retrouver par recherche approximative. Cinq jeux de raccourcis modifiables sont fournis : Emacs, VS&nbsp;Code, Sublime, IntelliJ et CUA. Macros, curseurs multiples et argument préfixe sont intégrés.",
-      },
-      ide: {
-        title: "Un IDE complet, sans lourdeur",
-        body: "{count} serveurs de langage et le débogage pas à pas (chacun démarre dès que son outil est installé), Git &amp; GitHub, exécution &amp; tests, le tout dans une seule application qui reste réactive sur des fichiers énormes. Elle ne demande ni compte ni abonnement et n’envoie aucune télémétrie.",
-      },
-      previews: {
-        title: "Un aperçu de tout",
-        body: "Markdown, Mermaid, grilles CSV, diagrammes, PDF et plus encore (plus de 15 formats en tout) s’affichent en direct à côté de la source, sans navigateur externe.",
-      },
-    },
-    modes: {
-      heading: "Un éditeur, quatre façons de l’utiliser",
-      lead: "Editora s’adapte à la tâche au lieu de vous faire choisir un outil. La même application passe d’une page blanche pour écrire à un IDE complet, et inversement, sans rien rouvrir.",
-    },
     cta: {
       button: "Télécharger Editora",
       text: 'Libre et gratuit, pour macOS, Windows et Linux. <a href="/compare">Voir la comparaison avec les autres éditeurs</a>.',

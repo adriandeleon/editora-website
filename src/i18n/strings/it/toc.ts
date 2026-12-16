@@ -5,8 +5,6 @@ export default {
   title: "In questa pagina",
   items: {
     top: "Inizio",
-    seeIt: "L’editor",
-    why: "Perché Editora",
     latest: "Notizie",
     whatsNew: "Novità",
     features: "Funzionalità",

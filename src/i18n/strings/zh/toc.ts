@@ -5,8 +5,6 @@ export default {
   title: "本页内容",
   items: {
     top: "顶部",
-    seeIt: "编辑器",
-    why: "为什么选择 Editora",
     latest: "新闻",
     whatsNew: "新增功能",
     features: "功能",

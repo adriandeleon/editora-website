@@ -6,13 +6,15 @@ import { whatsNew } from "../../../lib/whatsnew";
 export default {
   hero: {
     logoAlt: "Editora logo",
-    title: "IDE power at text-editor speed",
-    tagline:
-      "A keyboard-driven editor where every action is a command, a keystroke or a fuzzy command-palette search away. Pick your keymap (Emacs, VS&nbsp;Code, Sublime, IntelliJ, CUA) or bind your own. Fast and quiet: no accounts, no telemetry.",
+    /** The headline: one sentence per profile (editor, IDE, ADE); keep the spans and the class. */
+    headline:
+      '<span>Write it.</span> <span>Build it.</span> <span class="hero-accent">Delegate it.</span>',
+    intro:
+      'One fast, keyboard-driven app with three ways to work: a <a href="#editor">power-user text editor</a>, a <a href="#ide">full IDE</a>, and an <a href="#ade">ADE</a> for running coding agents side by side. Use the one the task needs and move between them without changing tools. No accounts, no telemetry.',
     download: "Download",
-    seeIt: "See the editor",
+    /** The second hero button, to the profile cards. */
+    profiles: "Three ways to work",
     free: 'Free and open source for macOS, Windows and Linux. <a href="#download">Other platforms and packages</a>',
-    mediaCaption: "The command palette, animated. Every action is searchable and rebindable.",
   },
   badges: {
     license: "MIT License",
@@ -27,31 +29,11 @@ export default {
     ciOther: "build {status}",
   },
   seeIt: {
-    heading: "A look at the editor",
     lead: "The actual editor, not a mockup: the code, the Project Map, Git, the HTTP Client and more. Click a picture to see it full size.",
   },
+  /** Two parts of the old "Why Editora" section, kept under their keys: the
+      download prompt after the profile cards, and the IDE chapter's tools section. */
   why: {
-    heading: "Why Editora",
-    lead: "A keyboard-first editor for people who'd rather keep their hands on the keys. Free, open source, and the same on macOS, Windows, and Linux.",
-    pillars: {
-      keyboard: {
-        title: "Keyboard-first",
-        body: "Every action is a command you can bind or fuzzy-search. There are five rebindable keymaps: Emacs, VS&nbsp;Code, Sublime, IntelliJ, and CUA. Macros, multiple cursors, and a prefix argument are built in.",
-      },
-      ide: {
-        title: "A full IDE, no bloat",
-        /** {count}: the number of language servers Editora supports. */
-        body: "{count} language servers and step debugging (each starts once its tool is installed), git &amp; GitHub, run &amp; test, all in one app that stays responsive on huge files. It needs no account or subscription and sends no telemetry.",
-      },
-      previews: {
-        title: "Previews everything",
-        body: "Markdown, Mermaid, CSV grids, diagrams, PDFs, and more (15+ formats in all) render live beside the source, without an external browser.",
-      },
-    },
-    modes: {
-      heading: "One editor, four ways to run it",
-      lead: "Editora scales with the task instead of asking you to pick a tool. The same app goes from a blank page for writing to a full IDE and back without reopening anything.",
-    },
     cta: {
       button: "Download Editora",
       text: 'Free and open source, for macOS, Windows, and Linux. <a href="/compare">See how it compares</a>.',

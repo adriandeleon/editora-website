@@ -20,6 +20,7 @@ import themes from "./themes";
 import map from "./map";
 import carousel from "./carousel";
 import toc from "./toc";
+import profiles from "./profiles";
 
 export default {
   common,
@@ -42,4 +43,5 @@ export default {
   map,
   carousel,
   toc,
+  profiles,
 };

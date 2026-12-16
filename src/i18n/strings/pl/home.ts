@@ -4,13 +4,8 @@ import type { Translation } from "../../ui";
 export default {
   hero: {
     logoAlt: "Logo Editory",
-    title: "Moc IDE w tempie edytora tekstu",
-    tagline:
-      "Sterowany klawiaturą edytor, w którym każda akcja to polecenie, dostępne skrótem klawiszowym albo rozmytym wyszukiwaniem w palecie poleceń. Wybierz mapę klawiszy (Emacs, VS&nbsp;Code, Sublime, IntelliJ, CUA) lub przypisz własne skróty. Szybki i dyskretny: bez kont, bez telemetrii.",
     download: "Pobierz",
-    seeIt: "Zobacz edytor",
     free: 'Darmowy i otwarty, na macOS, Windows i Linuksa. <a href="#download">Inne platformy i pakiety</a>',
-    mediaCaption: "Paleta poleceń w akcji. Każdą akcję można wyszukać i przypisać do innego skrótu.",
   },
   badges: {
     license: "Licencja MIT",
@@ -21,30 +16,9 @@ export default {
     ciOther: "build: {status}",
   },
   seeIt: {
-    heading: "Rzut oka na edytor",
     lead: "Prawdziwy edytor, nie makieta: kod, Mapa projektu, Git, Klient HTTP i więcej. Kliknij obraz, aby zobaczyć go w pełnym rozmiarze.",
   },
   why: {
-    heading: "Dlaczego Editora",
-    lead: "Edytor stworzony z myślą o klawiaturze, dla tych, którzy wolą nie odrywać rąk od klawiszy. Darmowy, otwarty i taki sam na macOS, Windows i Linuksie.",
-    pillars: {
-      keyboard: {
-        title: "Klawiatura przede wszystkim",
-        body: "Każda akcja to polecenie, które możesz przypisać do skrótu albo znaleźć rozmytym wyszukiwaniem. Do wyboru jest pięć map klawiszy z możliwością zmiany skrótów: Emacs, VS&nbsp;Code, Sublime, IntelliJ i CUA. Makra, wiele kursorów i argument prefiksowy są wbudowane.",
-      },
-      ide: {
-        title: "Pełne IDE bez balastu",
-        body: "{count} serwerów języka i debugowanie krokowe (każde startuje, gdy tylko zainstalujesz jego narzędzie), git i GitHub, uruchamianie i testy, wszystko w jednej aplikacji, która pozostaje responsywna nawet przy ogromnych plikach. Nie wymaga konta ani subskrypcji i nie wysyła telemetrii.",
-      },
-      previews: {
-        title: "Podgląd wszystkiego",
-        body: "Markdown, Mermaid, siatki CSV, diagramy, pliki PDF i więcej (łącznie ponad 15 formatów) renderują się na żywo obok źródła, bez zewnętrznej przeglądarki.",
-      },
-    },
-    modes: {
-      heading: "Jeden edytor, cztery sposoby pracy",
-      lead: "Editora dopasowuje się do zadania, zamiast kazać ci wybierać narzędzie. Ta sama aplikacja przechodzi od pustej kartki do pisania do pełnego IDE i z powrotem, bez ponownego otwierania czegokolwiek.",
-    },
     cta: {
       button: "Pobierz Editorę",
       text: 'Darmowa i otwarta, na macOS, Windows i Linuksa. <a href="/compare">Zobacz, jak wypada na tle innych</a>.',

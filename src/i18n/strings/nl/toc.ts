@@ -5,8 +5,6 @@ export default {
   title: "Op deze pagina",
   items: {
     top: "Boven",
-    seeIt: "De editor",
-    why: "Waarom Editora",
     latest: "Nieuws",
     whatsNew: "Wat is er nieuw",
     features: "Functies",

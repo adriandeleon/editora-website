@@ -4,13 +4,8 @@ import type { Translation } from "../../ui";
 export default {
   hero: {
     logoAlt: "Editora-logo",
-    title: "De kracht van een IDE op de snelheid van een teksteditor",
-    tagline:
-      "Een toetsenbordgestuurde editor waarin elke actie een opdracht is, één toetscombinatie of één fuzzy zoekopdracht in het opdrachtpalet verwijderd. Kies je sneltoetsenschema (Emacs, VS&nbsp;Code, Sublime, IntelliJ, CUA) of stel je eigen toetsen in. Snel en rustig: geen accounts, geen telemetrie.",
     download: "Downloaden",
-    seeIt: "Bekijk de editor",
     free: 'Gratis en open source voor macOS, Windows en Linux. <a href="#download">Andere platforms en pakketten</a>',
-    mediaCaption: "Het opdrachtpalet, geanimeerd. Elke actie is doorzoekbaar en aan een andere toets te koppelen.",
   },
   badges: {
     license: "MIT-licentie",
@@ -21,30 +16,9 @@ export default {
     ciOther: "build {status}",
   },
   seeIt: {
-    heading: "Een kijkje in de editor",
     lead: "De echte editor, geen mockup: de code, de Projectkaart, Git, de HTTP-client en meer. Klik op een afbeelding om die op volledige grootte te zien.",
   },
   why: {
-    heading: "Waarom Editora",
-    lead: "Een editor waarin het toetsenbord voorop staat, voor wie zijn handen liever op de toetsen houdt. Gratis, open source en hetzelfde op macOS, Windows en Linux.",
-    pillars: {
-      keyboard: {
-        title: "Toetsenbord eerst",
-        body: "Elke actie is een opdracht die je aan een toets kunt koppelen of fuzzy kunt zoeken. Er zijn vijf aanpasbare sneltoetsenschema's: Emacs, VS&nbsp;Code, Sublime, IntelliJ en CUA. Macro's, meerdere cursors en een prefixargument zijn ingebouwd.",
-      },
-      ide: {
-        title: "Een volledige IDE, zonder ballast",
-        body: "{count} taalservers en stapsgewijs debuggen (elk start zodra de bijbehorende tool is geïnstalleerd), git &amp; GitHub, uitvoeren &amp; testen, alles in één app die ook bij enorme bestanden responsief blijft. Er is geen account of abonnement nodig en er wordt geen telemetrie verstuurd.",
-      },
-      previews: {
-        title: "Voorbeelden van alles",
-        body: "Markdown, Mermaid, CSV-rasters, diagrammen, PDF's en meer (in totaal 15+ formaten) worden live naast de bron weergegeven, zonder externe browser.",
-      },
-    },
-    modes: {
-      heading: "Eén editor, vier manieren om hem te gebruiken",
-      lead: "Editora schaalt mee met de taak, in plaats van je een tool te laten kiezen. Dezelfde app gaat van een leeg vel om op te schrijven naar een volledige IDE en weer terug, zonder iets opnieuw te openen.",
-    },
     cta: {
       button: "Editora downloaden",
       text: 'Gratis en open source, voor macOS, Windows en Linux. <a href="/compare">Bekijk hoe het zich verhoudt</a>.',

@@ -1,0 +1,184 @@
+---
+// The home page's ADE chapter body: what the agent window does, a real capture
+// of its Diff pane, and when to reach for it rather than the IDE's AI Agent
+// panel. Facts here follow Editora's user-docs/guide/ade.md; check them
+// against it when the ADE changes.
+import { adeGuide } from "../lib/profiles";
+import { docsBase } from "../lib/editora";
+import { langOf } from "../i18n/locales";
+import { ui, fmt } from "../i18n/ui";
+
+const t = ui(langOf(Astro.url)).profiles.spotlight;
+const points = t.points;
+---
+
+<div class="ade-shot">
+  <a
+    class="ade-frame"
+    href="/screenshots/ade/ade-diff-pane.webp"
+    data-lb="ade"
+    data-lb-dark="/screenshots/ade/ade-diff-pane.dark.webp"
+    data-lb-caption={t.shotCaption}
+    data-lb-alt={t.shotAlt}
+  >
+    <img
+      class="v-light"
+      src="/screenshots/ade/ade-diff-pane.webp"
+      alt={t.shotAlt}
+      width="2880"
+      height="1720"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      class="v-dark"
+      src="/screenshots/ade/ade-diff-pane.dark.webp"
+      alt={t.shotAlt}
+      width="2880"
+      height="1720"
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+  <p class="ade-cap">{t.shotCaption}</p>
+</div>
+
+<div class="ade-points">
+  {
+    points.map((p) => (
+      <div class="ade-point">
+        <h3>{p.title}</h3>
+        <p>{p.body}</p>
+      </div>
+    ))
+  }
+</div>
+
+<h3 class="ade-when-title">{t.when.heading}</h3>
+<p class="ade-when-lead">{t.when.lead}</p>
+<div class="ade-when" role="table" aria-label={t.when.label}>
+  <div class="ade-when-row ade-when-head" role="row">
+    <span role="columnheader">{t.when.ideHead}</span>
+    <span role="columnheader">{t.when.adeHead}</span>
+  </div>
+  {
+    t.when.rows.map((r) => (
+      <div class="ade-when-row" role="row">
+        <span role="cell">{r.ide}</span>
+        <span role="cell">{r.ade}</span>
+      </div>
+    ))
+  }
+</div>
+
+<p class="ade-note" set:html={fmt(t.note, { guide: adeGuide, ai: `${docsBase}/ai/` })} />
+
+<style>
+  .ade-shot {
+    margin-top: 2rem;
+  }
+
+  .ade-frame {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg-soft);
+    line-height: 0;
+  }
+
+  .ade-frame:hover {
+    border-color: var(--accent);
+  }
+
+  .ade-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .ade-cap {
+    text-align: center;
+    color: var(--faint);
+    font-size: 0.85rem;
+    margin: 0.75rem 0 0;
+  }
+
+  .ade-points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+    gap: 1.5rem 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .ade-point h3 {
+    font-size: 1.05rem;
+    margin: 0 0 0.35rem;
+  }
+
+  .ade-point p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+
+  .ade-when-title {
+    font-size: 1.3rem;
+    margin: 3rem 0 0.4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .ade-when-lead {
+    color: var(--muted);
+    margin: 0 0 1.25rem;
+  }
+
+  .ade-when {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .ade-when-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ade-when-row + .ade-when-row {
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .ade-when-row span {
+    padding: 0.75rem 1rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  .ade-when-row span + span {
+    border-left: 1px solid var(--border-soft);
+  }
+
+  .ade-when-head span {
+    background: var(--bg-soft);
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .ade-note {
+    margin: 1.75rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    max-width: 46rem;
+  }
+
+  @media (max-width: 560px) {
+    .ade-when-row {
+      grid-template-columns: 1fr;
+    }
+    .ade-when-row span + span {
+      border-left: none;
+      border-top: 1px dashed var(--border-soft);
+    }
+  }
+</style>

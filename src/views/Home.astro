@@ -6,7 +6,10 @@ import { getCollection } from "astro:content";
 import { groupedFeatures, groupId } from "../lib/features";
 import { version, repo, lspServerCount, docsBase } from "../lib/editora";
 import { whatsNew } from "../lib/whatsnew";
-import PaletteDemo from "../components/PaletteDemo.astro";
+import ProfileSwitcher from "../components/ProfileSwitcher.astro";
+import ProfileCards from "../components/ProfileCards.astro";
+import AdeSpotlight from "../components/AdeSpotlight.astro";
+import { profiles } from "../lib/profiles";
 import PageToc from "../components/PageToc.astro";
 import SpeedChart from "../components/SpeedChart.astro";
 import ModeLadder from "../components/ModeLadder.astro";
@@ -24,6 +27,7 @@ import { ui, fmt } from "../i18n/ui";
 
 const lang = langOf(Astro.url);
 const t = ui(lang).home;
+const tp = ui(lang).profiles;
 // What stays English on a translated page (News posts, the build commands'
 // comments) says so there.
 const enOnly = lang !== DEFAULT_LANG ? "en" : undefined;
@@ -81,6 +85,14 @@ const previewFeatures = previewIds.map((id) => {
 
 const perfStats = t.performance.stats;
 
+// The three chapters' headers, numbered in the profiles' order.
+const chapter = Object.fromEntries(
+  profiles.map((p, i) => [
+    p.id,
+    { n: String(i + 1).padStart(2, "0"), alpha: p.alpha, ...tp[p.id] },
+  ]),
+);
+
 const platforms = [
   { name: "macOS", note: t.download.platforms.macos },
   { name: "Windows", note: t.download.platforms.windows },
@@ -103,7 +115,7 @@ const scriptStrings = {
 };
 ---
 
-<Layout>
+<Layout title={tp.meta.title} description={tp.meta.description}>
   <PageToc />
 
   <main data-i18n={JSON.stringify(scriptStrings)}>
@@ -111,11 +123,11 @@ const scriptStrings = {
     <div class="hero-inner">
       <img class="hero-logo" src={logo} alt={t.hero.logoAlt} width="96" height="96" />
       <p class="hero-name">Editora</p>
-      <h1 class="hero-title">{t.hero.title}</h1>
-      <p class="tagline" set:html={t.hero.tagline} />
+      <h1 class="hero-title" set:html={t.hero.headline} />
+      <p class="tagline" set:html={t.hero.intro} />
       <div class="cta">
         <a id="dl-hero" class="btn btn-primary" href="#download">{t.hero.download}</a>
-        <a class="btn btn-ghost" href="#see-it">{t.hero.seeIt}</a>
+        <a class="btn btn-ghost" href="#profiles">{t.hero.profiles}</a>
       </div>
       <p class="hero-free" set:html={t.hero.free} />
 
@@ -134,14 +146,69 @@ const scriptStrings = {
     </div>
 
     <div class="hero-media">
-      <PaletteDemo />
-      <p class="hero-media-cap">{t.hero.mediaCaption}</p>
+      <ProfileSwitcher />
     </div>
   </section>
 
   <div class="main-inner">
+    <section id="profiles" class="section">
+      <h2>{tp.section.heading}</h2>
+      <p class="section-lead">{tp.section.lead}</p>
+      <ProfileCards />
+      <p class="why-cta">
+        <a class="btn btn-primary" href="#download">{t.why.cta.button}</a>
+        <span set:html={t.why.cta.text} />
+      </p>
+    </section>
+    <header id="editor" class="chapter">
+      <p class="chapter-kicker"><span class="chapter-n">{chapter.editor.n}</span> {chapter.editor.verb}</p>
+      <h2 class="chapter-title">
+        {chapter.editor.title}
+        {chapter.editor.alpha && <span class="beta-pill alpha-pill">{tp.alpha}</span>}
+      </h2>
+      <p class="chapter-lead" set:html={chapter.editor.lead} />
+    </header>
+    <section id="keymaps" class="section">
+      <h2>{t.keymaps.heading}</h2>
+      <p class="section-lead">{t.keymaps.lead}</p>
+      <KeymapCompare />
+    </section>
+    <section id="modes" class="section">
+      <h2>{tp.modes.heading}</h2>
+      <p class="section-lead">{tp.modes.lead}</p>
+      <ModeLadder />
+    </section>
+    <section id="themes" class="section">
+      <h2>{t.themes.heading}</h2>
+      <p class="section-lead">{t.themes.lead}</p>
+      <ThemeGallery />
+    </section>
+    <section id="performance" class="section">
+      <h2>{t.performance.heading}</h2>
+      <p class="section-lead">{t.performance.lead}</p>
+      <div class="perf">
+        {
+          perfStats.map((s) => (
+            <div class="perf-item">
+              <strong>{s.stat}</strong>
+              <span>{s.body}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      <SpeedChart />
+    </section>
+    <header id="ide" class="chapter">
+      <p class="chapter-kicker"><span class="chapter-n">{chapter.ide.n}</span> {chapter.ide.verb}</p>
+      <h2 class="chapter-title">
+        {chapter.ide.title}
+        {chapter.ide.alpha && <span class="beta-pill alpha-pill">{tp.alpha}</span>}
+      </h2>
+      <p class="chapter-lead" set:html={fmt(chapter.ide.lead, { count: lspServerCount })} />
+    </header>
     <section id="see-it" class="section see-it">
-      <h2>{t.seeIt.heading}</h2>
+      <h2>{tp.look.heading}</h2>
       <p class="section-lead">{t.seeIt.lead}</p>
       <ShotCarousel
         shots={tourShots}
@@ -150,50 +217,50 @@ const scriptStrings = {
         galleryCount={galleryCount}
       />
     </section>
-    <section id="why" class="section why">
-      <h2>{t.why.heading}</h2>
-      <p class="section-lead">{t.why.lead}</p>
-      <div class="pillars">
-        <div class="pillar">
-          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="6" width="20" height="12" rx="2" />
-            <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" />
-          </svg>
-          <h3>{t.why.pillars.keyboard.title}</h3>
-          <p set:html={t.why.pillars.keyboard.body} />
-        </div>
-        <div class="pillar">
-          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="6" y="6" width="12" height="12" rx="1.5" />
-            <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2" />
-          </svg>
-          <h3>{t.why.pillars.ide.title}</h3>
-          <p set:html={fmt(t.why.pillars.ide.body, { count: lspServerCount })} />
-        </div>
-        <div class="pillar">
-          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-            <circle cx="12" cy="12" r="3" />
-          </svg>
-          <h3>{t.why.pillars.previews.title}</h3>
-          <p>{t.why.pillars.previews.body}</p>
-        </div>
+    <section id="features" class="section">
+      <div class="features-head">
+        <h2>{t.features.heading}</h2>
+        <a class="features-all" href="/features" set:html={fmt(t.features.all, { count: featureTotal })} />
       </div>
-
-      <h3 class="why-sub">{t.why.modes.heading}</h3>
-      <p class="why-sub-lead">{t.why.modes.lead}</p>
-      <ModeLadder />
-
-      <p class="why-cta">
-        <a class="btn btn-primary" href="#download">{t.why.cta.button}</a>
-        <span set:html={t.why.cta.text} />
-      </p>
-
-      <h3 class="why-sub">{t.why.tools.heading}</h3>
-      <p class="why-sub-lead">{t.why.tools.lead}</p>
+      <p class="section-lead" set:html={t.features.lead} />
+      <div class="grid">
+        {previewFeatures.map((f) => <FeatureCard feature={f} />)}
+      </div>
+      <nav class="feature-areas" aria-label={t.features.areas}>
+        {
+          featureGroups.map((g) => (
+            <a href={`/features#${groupId(g.key)}`}>
+              {g.title}
+              <span>{g.items.length}</span>
+            </a>
+          ))
+        }
+      </nav>
+    </section>
+    <section id="map" class="section">
+      <MapSpotlight />
+    </section>
+    <section id="languages" class="section">
+      <h2>{t.languages.heading}</h2>
+      <p class="section-lead">{fmt(t.languages.lead, { count: lspServerCount })}</p>
+      <LanguageWall />
+    </section>
+    <section id="tools" class="section">
+      <h2>{t.why.tools.heading}</h2>
+      <p class="section-lead">{t.why.tools.lead}</p>
       <ToolBelt />
     </section>
-
+    <header id="ade" class="chapter">
+      <p class="chapter-kicker"><span class="chapter-n">{chapter.ade.n}</span> {chapter.ade.verb}</p>
+      <h2 class="chapter-title">
+        {chapter.ade.title}
+        {chapter.ade.alpha && <span class="beta-pill alpha-pill">{tp.alpha}</span>}
+      </h2>
+      <p class="chapter-lead" set:html={chapter.ade.lead} />
+    </header>
+    <section id="ade-detail" class="section">
+      <AdeSpotlight />
+    </section>
     {
       latest.length > 0 && (
         <section id="latest" class="section">
@@ -245,66 +312,6 @@ const scriptStrings = {
         </section>
       )
     }
-
-    <section id="features" class="section">
-      <div class="features-head">
-        <h2>{t.features.heading}</h2>
-        <a class="features-all" href="/features" set:html={fmt(t.features.all, { count: featureTotal })} />
-      </div>
-      <p class="section-lead" set:html={t.features.lead} />
-      <div class="grid">
-        {previewFeatures.map((f) => <FeatureCard feature={f} />)}
-      </div>
-      <nav class="feature-areas" aria-label={t.features.areas}>
-        {
-          featureGroups.map((g) => (
-            <a href={`/features#${groupId(g.key)}`}>
-              {g.title}
-              <span>{g.items.length}</span>
-            </a>
-          ))
-        }
-      </nav>
-    </section>
-
-    <section id="map" class="section">
-      <MapSpotlight />
-    </section>
-
-    <section id="languages" class="section">
-      <h2>{t.languages.heading}</h2>
-      <p class="section-lead">{fmt(t.languages.lead, { count: lspServerCount })}</p>
-      <LanguageWall />
-    </section>
-
-    <section id="keymaps" class="section">
-      <h2>{t.keymaps.heading}</h2>
-      <p class="section-lead">{t.keymaps.lead}</p>
-      <KeymapCompare />
-    </section>
-
-    <section id="themes" class="section">
-      <h2>{t.themes.heading}</h2>
-      <p class="section-lead">{t.themes.lead}</p>
-      <ThemeGallery />
-    </section>
-
-    <section id="performance" class="section">
-      <h2>{t.performance.heading}</h2>
-      <p class="section-lead">{t.performance.lead}</p>
-      <div class="perf">
-        {
-          perfStats.map((s) => (
-            <div class="perf-item">
-              <strong>{s.stat}</strong>
-              <span>{s.body}</span>
-            </div>
-          ))
-        }
-      </div>
-
-      <SpeedChart />
-    </section>
 
     <section id="download" class="section">
       <h2>{t.download.heading}</h2>
@@ -979,6 +986,11 @@ const scriptStrings = {
     }
   }
 
+  /* The chapters' wash runs the full window width; clip it there. */
+  main {
+    overflow-x: clip;
+  }
+
   .main-inner {
     max-width: var(--maxw);
     margin: 0 auto;
@@ -1007,13 +1019,6 @@ const scriptStrings = {
     color: var(--muted);
     margin: 0 0 2rem;
     max-width: 42rem;
-  }
-
-  .why p {
-    max-width: 46rem;
-    color: var(--muted);
-    font-size: 1.05rem;
-    margin: 0.5rem 0 0;
   }
 
   .grid {
@@ -1136,52 +1141,79 @@ const scriptStrings = {
 
   /* --- hero motion (coded command-palette demo) --- */
   .hero-media {
-    max-width: 760px;
+    max-width: 1040px;
     margin: 0 auto;
     padding: 0 1.25rem 3.5rem;
   }
-  .hero-media-cap {
-    text-align: center;
-    color: var(--faint);
-    font-size: 0.85rem;
-    margin: 0.9rem 0 0;
-  }
 
-  /* --- Why: pillars --- */
-  .pillars {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.5rem;
-    margin-top: 2rem;
+  /* The headline comes from the strings as HTML, so its spans carry no scope
+     attribute. */
+  .hero-title :global(span) {
+    white-space: nowrap;
   }
-  .pillar-icon {
-    width: 30px;
-    height: 30px;
+  .hero-title :global(.hero-accent) {
     color: var(--accent);
   }
-  .pillar h3 {
-    font-size: 1.15rem;
-    margin: 0.75rem 0 0.4rem;
-    color: var(--text);
-  }
-  .pillar p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.95rem;
-  }
 
-  /* Sub-sections inside "Why Editora" (mode ladder, external tools). */
-  .why-sub {
-    font-size: 1.3rem;
-    margin: 3.5rem 0 0.4rem;
-    padding-top: 2.5rem;
-    border-top: 1px solid var(--border-soft);
-    letter-spacing: -0.01em;
+  /* --- Chapters: one per profile (editor, IDE, ADE) --- */
+  .chapter {
+    position: relative;
+    padding: 5.5rem 0 1rem;
+    scroll-margin-top: 3.5rem;
   }
-  .why-sub-lead {
-    color: var(--muted);
-    margin: 0;
+  .chapter::before {
+    /* A wash of the accent behind the chapter's title, so the three chapters
+       read as the page's spine rather than as three more sections. */
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw) auto;
+    height: 100%;
+    background: radial-gradient(
+      700px 260px at 20% 0%,
+      color-mix(in srgb, var(--accent) 11%, transparent),
+      transparent 70%
+    );
+    pointer-events: none;
+    z-index: -1;
+  }
+  .chapter-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .chapter-n {
+    font-family: var(--mono);
+    font-weight: 500;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: 6px;
+  }
+  h2.chapter-title {
+    font-size: clamp(2rem, 5vw, 2.9rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.9rem;
+  }
+  .chapter-title .beta-pill {
+    font-size: 0.8rem;
+    vertical-align: 0.6em;
+  }
+  .chapter-lead {
     max-width: 46rem;
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+  /* The first section after a chapter header needs no rule of its own. */
+  .chapter + .section {
+    border-top: none;
+    padding-top: 2.5rem;
   }
 
   /* A second, mid-page conversion point: Download otherwise sits far below the

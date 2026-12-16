@@ -4,13 +4,8 @@ import type { Translation } from "../../ui";
 export default {
   hero: {
     logoAlt: "Logo di Editora",
-    title: "La potenza di un IDE alla velocità di un editor di testo",
-    tagline:
-      "Un editor guidato dalla tastiera in cui ogni azione è un comando, raggiungibile con una combinazione di tasti o con una ricerca approssimata nella palette dei comandi. Scegli la tua mappatura (Emacs, VS&nbsp;Code, Sublime, IntelliJ, CUA) o crea la tua. Veloce e discreto: niente account, niente telemetria.",
     download: "Scarica",
-    seeIt: "Guarda l’editor",
     free: 'Gratuito e open source per macOS, Windows e Linux. <a href="#download">Altre piattaforme e pacchetti</a>',
-    mediaCaption: "La palette dei comandi, animata. Ogni azione si può cercare e riassegnare.",
   },
   badges: {
     license: "Licenza MIT",
@@ -21,30 +16,9 @@ export default {
     ciOther: "build {status}",
   },
   seeIt: {
-    heading: "Uno sguardo all’editor",
     lead: "L’editor vero, non un mockup: il codice, la Mappa del progetto, Git, il client HTTP e altro. Fai clic su un’immagine per vederla a grandezza intera.",
   },
   why: {
-    heading: "Perché Editora",
-    lead: "Un editor pensato per la tastiera, per chi preferisce tenere le mani sui tasti. Gratuito, open source e identico su macOS, Windows e Linux.",
-    pillars: {
-      keyboard: {
-        title: "Prima di tutto la tastiera",
-        body: "Ogni azione è un comando che puoi associare a un tasto o cercare in modo approssimato. Ci sono cinque mappature riassegnabili: Emacs, VS&nbsp;Code, Sublime, IntelliJ e CUA. Macro, cursori multipli e argomento prefisso sono integrati.",
-      },
-      ide: {
-        title: "Un IDE completo, senza zavorra",
-        body: "{count} language server e debug passo passo (ognuno parte una volta installato il suo strumento), git &amp; GitHub, esecuzione &amp; test, tutto in un’unica app che resta reattiva anche su file enormi. Non serve un account né un abbonamento, e non invia telemetria.",
-      },
-      previews: {
-        title: "Anteprima di tutto",
-        body: "Markdown, Mermaid, griglie CSV, diagrammi, PDF e altro (oltre 15 formati in tutto) vengono resi dal vivo accanto al sorgente, senza un browser esterno.",
-      },
-    },
-    modes: {
-      heading: "Un editor, quattro modi di usarlo",
-      lead: "Editora si adatta al compito invece di costringerti a scegliere uno strumento. La stessa app passa da una pagina bianca per scrivere a un IDE completo e ritorno, senza riaprire nulla.",
-    },
     cta: {
       button: "Scarica Editora",
       text: 'Gratuito e open source, per macOS, Windows e Linux. <a href="/compare">Guarda il confronto con gli altri editor</a>.',

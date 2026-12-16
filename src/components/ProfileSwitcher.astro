@@ -1,0 +1,189 @@
+---
+// The hero's picture: three tabs, one per profile, each showing what that
+// profile looks like. The editor is the animated command palette (it shows the
+// verb: type, find, run); the IDE and the ADE are real captures, with a dark
+// twin the dark site themes show. Without JavaScript every panel but the first
+// stays hidden and the tabs do nothing, which still reads as one picture.
+import PaletteDemo from "./PaletteDemo.astro";
+import { profiles } from "../lib/profiles";
+import { langOf } from "../i18n/locales";
+import { ui, fmt } from "../i18n/ui";
+
+const t = ui(langOf(Astro.url)).profiles;
+---
+
+<div class="pswitch" data-pswitch>
+  <div class="ps-tabs" role="tablist" aria-label={t.switcher.label}>
+    {
+      profiles.map((p, i) => (
+        <button
+          type="button"
+          role="tab"
+          class="ps-tab"
+          id={`ps-tab-${p.id}`}
+          aria-controls={`ps-panel-${p.id}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+          data-id={p.id}
+        >
+          <span class="ps-verb">{t[p.id].verb}</span>
+          <span class="ps-name">
+            {t[p.id].name}
+            {p.alpha && <span class="beta-pill alpha-pill">{t.alpha}</span>}
+          </span>
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    profiles.map((p, i) => {
+      const s = p.shot;
+      const alt = p.id === "editor" ? "" : t[p.id].alt;
+      return (
+        <figure
+          class="ps-panel"
+          id={`ps-panel-${p.id}`}
+          role="tabpanel"
+          aria-labelledby={`ps-tab-${p.id}`}
+          hidden={i !== 0}
+        >
+          {s ? (
+            <div class="ps-frame">
+              <img class="v-light" src={s.src} alt={alt} width={s.width} height={s.height} loading="lazy" decoding="async" />
+              <img class="v-dark" src={s.dark} alt={alt} width={s.width} height={s.height} loading="lazy" decoding="async" />
+            </div>
+          ) : (
+            <PaletteDemo />
+          )}
+          <figcaption>
+            {t[p.id].caption}{" "}
+            <a href={`#${p.anchor}`} set:html={fmt(t.switcher.more, { name: t[p.id].name })} />
+          </figcaption>
+        </figure>
+      );
+    })
+  }
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-pswitch]")) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>(".ps-tab")];
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = root.querySelector<HTMLElement>(`#${t.getAttribute("aria-controls")}`);
+        if (panel) panel.hidden = !on;
+      }
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (e) => {
+        const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (e.key === "Home") select(tabs[0], true);
+        else if (e.key === "End") select(tabs[tabs.length - 1], true);
+        else if (step) select(tabs[(i + step + tabs.length) % tabs.length], true);
+        else return;
+        e.preventDefault();
+      });
+    });
+  }
+</script>
+
+<style>
+  .pswitch {
+    width: 100%;
+  }
+
+  .ps-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin: 0 auto 1rem;
+    max-width: 34rem;
+    padding: 0.3rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-soft);
+  }
+
+  .ps-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0.55rem 0.5rem;
+    font: inherit;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .ps-tab:hover {
+    color: var(--text);
+  }
+
+  .ps-tab[aria-selected="true"] {
+    color: var(--text);
+    background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  .ps-verb {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--faint);
+  }
+
+  .ps-tab[aria-selected="true"] .ps-verb {
+    color: var(--accent);
+  }
+
+  .ps-name {
+    font-weight: 700;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .ps-name :global(.alpha-pill) {
+    margin-left: 0.35rem;
+  }
+
+  .ps-panel {
+    margin: 0;
+  }
+
+  .ps-frame {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg-soft);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  }
+
+  .ps-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    text-align: center;
+    color: var(--faint);
+    font-size: 0.85rem;
+    margin: 0.9rem 0 0;
+  }
+
+  @media (max-width: 420px) {
+    .ps-name :global(.alpha-pill) {
+      display: none;
+    }
+  }
+</style>
