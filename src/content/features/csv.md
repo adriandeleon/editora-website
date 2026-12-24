@@ -8,8 +8,6 @@ description: "Rainbow CSV and TSV columns, a field readout, an editable grid wit
 alt: "A CSV file shown as a table in Preview, with a filter box and a first-row-is-header switch"
 ---
 
----
----
 Work with CSV and TSV files as a table when you want to read or edit the data, or as text with every column in its own colour when you want to see the raw file.
 
 ## In the editor

@@ -2,9 +2,27 @@
 import { getCollection } from "astro:content";
 import Layout from "./Layout.astro";
 import { releaseSeries } from "../lib/release-series";
+import { DEFAULT_LANG, LANGS, splitLocale, localizeHref } from "../i18n/locales";
+import { ui, fmt } from "../i18n/ui";
 
+// A translated What's New (src/pages/[lang]/whats-new/) has its page text in
+// its language and the release notes, the changelog, in English
+// (docs/i18n-design.md, decision 3).
 const { frontmatter, headings = [] } = Astro.props;
 const activeSeries = frontmatter.series;
+const { lang, path } = splitLocale(Astro.url.pathname);
+const translated = lang !== DEFAULT_LANG;
+const t = ui(lang).whatsNew;
+// The newest series is /whats-new/ itself, titled just "What's New".
+const title = translated
+  ? path === "/whats-new/"
+    ? t.title
+    : fmt(t.seriesTitle, { series: activeSeries })
+  : frontmatter.title;
+const description = translated
+  ? fmt(t.description, { series: activeSeries })
+  : (frontmatter.description ?? `Release notes for Editora ${activeSeries}.x, straight from the changelog.`);
+const canonicalPath = frontmatter.canonical && localizeHref(frontmatter.canonical, lang);
 
 // "On this page": each release in the series (a "## [x.y.z] - date" heading), its
 // sections (Added, Changed, Fixed…), and the news post that announced it, if any.
@@ -16,7 +34,7 @@ const announcements = new Map(
 );
 const releaseHeading = /^\[?([0-9][^\]\s]*)\]?\s*(?:[-–—]\s*([0-9]{4}-[0-9]{2}-[0-9]{2}))?/;
 const fmtDate = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString(translated ? LANGS[lang].tag : "en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -46,22 +64,19 @@ for (const h of headings as Heading[]) {
 ---
 
 <Layout
-  title={`${frontmatter.title} — Editora`}
-  description={frontmatter.description ?? `Release notes for Editora ${activeSeries}.x, straight from the changelog.`}
-  canonicalPath={frontmatter.canonical}
+  title={`${title} — Editora`}
+  description={description}
+  canonicalPath={canonicalPath}
 >
   <main class="page">
     <header class="page-heading">
-      <h1>What's New in {activeSeries}.x</h1>
-      <p class="lead">
-        Everything shipped in the {activeSeries}.x release series, straight from
-        the changelog. Each release's announcement, with the highlights, is on
-        <a href="/news">News</a>.
-      </p>
+      <h1>{fmt(t.heading, { series: activeSeries })}</h1>
+      <p class="lead" set:html={fmt(t.lead, { series: activeSeries })} />
+      {translated && <p class="english-note">{t.englishNotes}</p>}
     </header>
     <div class="release-layout">
-      <aside class="series-nav" aria-label="Release series">
-        <span class="series-label">Release series</span>
+      <aside class="series-nav" aria-label={t.seriesLabel}>
+        <span class="series-label">{t.seriesLabel}</span>
         <nav>
           {
             releaseSeries.map((item) => (
@@ -79,7 +94,7 @@ for (const h of headings as Heading[]) {
       <article class="doc release-notes">
         {
           releases.length > 0 && (
-            <nav class="release-toc" aria-label="On this page">
+            <nav class="release-toc" aria-label={t.onThisPage}>
               <ul>
                 {releases.map((r) => (
                   <li>
@@ -88,11 +103,11 @@ for (const h of headings as Heading[]) {
                     </a>
                     {r.date && <span class="release-date">{r.date}</span>}
                     {r.sections.map((sec) => (
-                      <a href={`#${sec.slug}`}>{sec.text}</a>
+                      <a href={`#${sec.slug}`} lang={translated ? "en" : undefined}>{sec.text}</a>
                     ))}
                     {r.post && (
                       <a href={r.post} class="release-post">
-                        Announcement
+                        {t.announcement}
                       </a>
                     )}
                   </li>
@@ -101,7 +116,7 @@ for (const h of headings as Heading[]) {
             </nav>
           )
         }
-        <slot />
+        {translated ? <div lang="en"><slot /></div> : <slot />}
       </article>
     </div>
   </main>
@@ -120,6 +135,11 @@ for (const h of headings as Heading[]) {
     font-size: 2.4rem;
     margin: 0 0 0.5rem;
     letter-spacing: -0.02em;
+  }
+  .english-note {
+    margin: 0.75rem 0 0;
+    color: var(--faint);
+    font-size: 0.9rem;
   }
   .lead {
     color: var(--muted);

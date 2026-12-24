@@ -8,8 +8,6 @@ description: "Split the editor into groups with their own tabs, nest the splits,
 alt: "Two editor groups side by side: a CSV file on the left and a Markdown file on the right"
 ---
 
----
----
 Put two or more files side by side, each group with its own tabs, so a header sits beside its implementation or a test beside what it tests.
 
 - **Split** with **View: Split Editor Group Right** or **View: Split Editor Group Down**, which move the current file into a new group.

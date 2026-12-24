@@ -26,6 +26,7 @@ AI in Editora stays out of the way until you ask for it: quick actions on the co
 - **Point it at the code.** **Add to Agent Prompt** adds a selection, a diff's change or a review thread to the prompt, and **Fix with Agent** sends it a review finding.
 - **It gets Editora's tools.** While the [MCP server](/features/mcp/) is on, the agent can also read diagnostics and review comments and propose edits through it.
 - **It stays in the project.** Its file reads and writes stay inside the project folder of its window, and it asks you to trust a folder before its first prompt there.
+- **A window of its own.** To run several agents side by side, open the [ADE](/features/ade/).
 
 ## Your model, your keys
 

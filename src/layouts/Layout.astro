@@ -2,6 +2,9 @@
 import { version, repo, docsBase } from "../lib/editora";
 import SiteSearch from "../components/SiteSearch.astro";
 import { appDocs } from "../lib/app-docs";
+import LanguageSwitcher from "../components/LanguageSwitcher.astro";
+import { LANGS, LOCALES, DEFAULT_LANG, splitLocale, isTranslatedPath, pageIn } from "../i18n/locales";
+import { ui, fmt } from "../i18n/ui";
 
 interface Props {
   title?: string;
@@ -18,9 +21,13 @@ interface Props {
   noindex?: boolean;
 }
 
+// The page's language comes from its URL (/de/… is German); see src/i18n/.
+const { lang, path: neutralPath } = splitLocale(Astro.url.pathname);
+const t = ui(lang).common;
+
 const {
-  title = "Editora: a keyboard-driven programmer's text editor",
-  description = "Editora is a fast, keyboard-driven, open-source programmer's editor for macOS, Windows and Linux. Every action is a command: use your keymap or the palette.",
+  title = t.meta.title,
+  description = t.meta.description,
   ogImage,
   canonicalPath,
   noindex = false,
@@ -43,48 +50,62 @@ const withSlash = (p: string) => (p.endsWith("/") ? p : `${p}/`);
 const canonical = new URL(withSlash(canonicalPath ?? Astro.url.pathname), Astro.site).href;
 const ogImageUrl = new URL(ogImage ?? "/og-image.png", Astro.site).href;
 
+// Site paths below are written in English; on a translated page
+// src/middleware.ts points the ones that have a translation at it.
 const nav = [
-  { href: url("features"), label: "Features" },
-  { href: url("news"), label: "News" },
-  { href: url(`${docsRel}/`), label: "Docs" },
-  { href: `${repo}/discussions`, label: "Discussions", external: true },
-  { href: url("plugins"), label: "Plugins" },
-  { href: repo, label: "GitHub", external: true },
+  { href: url("features"), label: t.nav.features },
+  { href: url("news"), label: t.nav.news },
+  { href: url(`${docsRel}/`), label: t.nav.docs },
+  { href: `${repo}/discussions`, label: t.nav.discussions, external: true },
+  { href: url("plugins"), label: t.nav.plugins },
+  { href: repo, label: t.nav.github, external: true },
 ];
 
 const footerCols = [
   {
-    title: "Documentation",
+    title: t.footer.documentation,
     links: [
-      { href: url(`${docsRel}/getting-started/`), label: "Getting Started" },
-      { href: url(`${docsRel}/configuration/`), label: "Configuration" },
-      { href: url(`${docsRel}/plugins/`), label: "Plugins guide" },
-      { href: url(`${docsRel}/faq/`), label: "FAQ" },
-      { href: url("commands"), label: "Commands" },
-      { href: url("keybindings"), label: "Keybindings" },
+      { href: url(`${docsRel}/getting-started/`), label: t.footer.gettingStarted },
+      { href: url(`${docsRel}/configuration/`), label: t.footer.configuration },
+      { href: url(`${docsRel}/plugins/`), label: t.footer.pluginsGuide },
+      { href: url(`${docsRel}/faq/`), label: t.footer.faq },
+      { href: url("commands"), label: t.footer.commands },
+      { href: url("keybindings"), label: t.footer.keybindings },
     ],
   },
   {
-    title: "Project",
+    title: t.footer.project,
     links: [
-      { href: url("plugins"), label: "Plugins" },
-      { href: url("news"), label: "News" },
-      { href: url("whats-new"), label: "What's new" },
-      { href: url("compare"), label: "How it compares" },
-      { href: url("screenshots"), label: "Screenshots" },
-      { href: `${repo}/blob/master/CHANGELOG.md`, label: "Changelog" },
+      { href: url("plugins"), label: t.footer.plugins },
+      { href: url("news"), label: t.footer.news },
+      { href: url("whats-new"), label: t.footer.whatsNew },
+      { href: url("compare"), label: t.footer.compare },
+      { href: url("screenshots"), label: t.footer.screenshots },
+      { href: `${repo}/blob/master/CHANGELOG.md`, label: t.footer.changelog },
     ],
   },
   {
-    title: "Open source",
+    title: t.footer.openSource,
     links: [
-      { href: repo, label: "GitHub" },
-      { href: `${repo}/releases`, label: "Releases" },
-      { href: `${repo}/blob/master/LICENSE`, label: "MIT License" },
-      { href: `${repo}/issues`, label: "Report an issue" },
+      { href: repo, label: t.footer.github },
+      { href: `${repo}/releases`, label: t.footer.releases },
+      { href: `${repo}/blob/master/LICENSE`, label: t.footer.license },
+      { href: `${repo}/issues`, label: t.footer.reportIssue },
     ],
   },
 ];
+
+// The page's other languages, for hreflang. Only a page with translations
+// has them (and then English is also the x-default); the guide, News and the
+// per-command pages are English only.
+const translated = LOCALES.length > 1 && isTranslatedPath(neutralPath) && !noindex;
+const alternates = translated
+  ? LOCALES.map((l) => ({
+      hreflang: LANGS[l].tag,
+      href: new URL(withSlash(pageIn(neutralPath, l)), Astro.site).href,
+    }))
+  : [];
+const xDefault = translated ? new URL(withSlash(neutralPath), Astro.site).href : null;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -100,8 +121,8 @@ const jsonLd = {
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 };
 
-// Highlight the active top-level page.
-const path = Astro.url.pathname.replace(/\/$/, "");
+// Highlight the active top-level page (by its English path).
+const path = neutralPath.replace(/\/$/, "");
 const isActive = (href: string) => {
   const h = href.replace(/\/$/, "");
   if (h === url("").replace(/\/$/, "")) return path === h;
@@ -110,7 +131,7 @@ const isActive = (href: string) => {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={LANGS[lang].tag}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -124,16 +145,19 @@ const isActive = (href: string) => {
     {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:site_name" content="Editora" />
+    {lang !== DEFAULT_LANG && <meta property="og:locale" content={LANGS[lang].tag.replace("-", "_")} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
     <link rel="icon" type="image/png" href={url("favicon.png")} />
     <link rel="apple-touch-icon" href={url("apple-touch-icon.png")} />
     <link
       rel="alternate"
       type="application/rss+xml"
-      title="Editora News"
+      title={t.meta.rssTitle}
       href={url("news/rss.xml")}
     />
     <script
@@ -159,7 +183,7 @@ const isActive = (href: string) => {
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#content">Skip to content</a>
+    <a class="skip-link" href="#content">{t.skipLink}</a>
     <header class="site-nav">
       <div class="nav-inner">
         <a class="brand" href={url("")}>
@@ -176,9 +200,9 @@ const isActive = (href: string) => {
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
-          <span>Menu</span>
+          <span>{t.menu}</span>
         </button>
-        <nav class="nav-links" id="site-links" aria-label="Site">
+        <nav class="nav-links" id="site-links" aria-label={t.nav.label}>
           {
             nav.map((item) => (
               <a
@@ -210,9 +234,9 @@ const isActive = (href: string) => {
             ))
           }
           <SiteSearch />
-          <label class="theme-picker" title="Editor theme">
-            <span class="sr-only">Theme</span>
-            <select id="theme-select" aria-label="Editor theme">
+          <label class="theme-picker" title={t.theme.title}>
+            <span class="sr-only">{t.theme.label}</span>
+            <select id="theme-select" aria-label={t.theme.title}>
               <option value="editora-dark">Editora Dark</option>
               <option value="editora-light">Editora Light</option>
               <option value="primer-dark">Primer Dark</option>
@@ -223,6 +247,7 @@ const isActive = (href: string) => {
               <option value="islands-dark">Islands Dark</option>
             </select>
           </label>
+          {LOCALES.length > 1 && <LanguageSwitcher />}
         </nav>
       </div>
     </header>
@@ -279,9 +304,7 @@ const isActive = (href: string) => {
             <img src={url("editora-icon.svg")} alt="" width="24" height="24" />
             <span>Editora</span>
           </a>
-          <p class="footer-tag">
-            A keyboard-driven, cross-platform programmer's text editor.
-          </p>
+          <p class="footer-tag">{t.footer.tagline}</p>
         </div>
         {
           footerCols.map((col) => (
@@ -294,10 +317,13 @@ const isActive = (href: string) => {
           ))
         }
       </div>
-      <p class="footer-base">
-        Editora v{version}. Free &amp; open source under the MIT License. Created
-        by <a href="https://www.adeleon.dev">Adrián De León</a>.
-      </p>
+      <p
+        class="footer-base"
+        set:html={fmt(t.footer.base, {
+          version,
+          author: `<a href="https://www.adeleon.dev">Adrián De León</a>`,
+        })}
+      />
     </footer>
 
     {/* Cloudflare Web Analytics; the copy inside the app has none. */}
@@ -523,6 +549,24 @@ const isActive = (href: string) => {
       color 0.2s ease;
   }
 
+  /* Hindi and Chinese pages: the system font stack has no Devanagari or Han
+     in its first fonts, so name each platform's good one rather than leave the
+     browser to pick whichever font has the glyphs (for Han that can be a
+     Japanese face). Latin text keeps the system UI font. No font is bundled. */
+  html:lang(hi) {
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Devanagari",
+      "Nirmala UI", "Kohinoor Devanagari", "Devanagari Sangam MN", Roboto, Helvetica,
+      Arial, sans-serif;
+  }
+  html:lang(hi) body {
+    line-height: 1.75;
+  }
+  html:lang(zh-Hans) {
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC",
+      "Source Han Sans SC", Roboto, Helvetica, Arial, sans-serif;
+  }
+
   /* Inline code is the usual offender: ids like `view.toggleSimpleMode` and
      shell snippets have no spaces to wrap at. */
   :not(pre) > code {
@@ -674,10 +718,12 @@ const isActive = (href: string) => {
     align-items: center;
     flex-wrap: wrap;
     justify-content: flex-end;
-    /* Eight links, the search trigger and the theme picker have to share the
-       980px bar, so the row is deliberately tight: keep enough slack that a
-       platform with wider font metrics still fits on one line. */
-    gap: 0.5rem 0.85rem;
+    /* Six links, search, the theme picker and the language menu share the
+       980px bar in every language, so the row is deliberately tight: keep
+       enough slack that a platform with wider font metrics still fits on one
+       line. French and Russian are the longest; shorten a nav label there
+       before widening anything. */
+    gap: 0.5rem 0.7rem;
     font-size: 0.9rem;
     min-width: 0;
   }
@@ -945,9 +991,10 @@ const isActive = (href: string) => {
     display: none;
   }
 
-  /* Below this width the eight links, search and theme picker no longer fit
-     one row, so they fold behind the Menu button. */
-  @media (max-width: 860px) {
+  /* Below this width the links, search, theme picker and language menu no
+     longer fit one row in every language, so they fold behind the Menu
+     button. */
+  @media (max-width: 1000px) {
     .nav-inner {
       flex-wrap: wrap;
       row-gap: 0.5rem;

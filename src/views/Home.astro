@@ -1,0 +1,1240 @@
+---
+// The home page, in the language of its URL: src/pages/index.astro and
+// src/pages/[lang]/index.astro both render it.
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import { groupedFeatures, groupId } from "../lib/features";
+import { version, repo, lspServerCount, docsBase } from "../lib/editora";
+import { whatsNew } from "../lib/whatsnew";
+import PaletteDemo from "../components/PaletteDemo.astro";
+import PageToc from "../components/PageToc.astro";
+import SpeedChart from "../components/SpeedChart.astro";
+import ModeLadder from "../components/ModeLadder.astro";
+import ToolBelt from "../components/ToolBelt.astro";
+import LanguageWall from "../components/LanguageWall.astro";
+import KeymapCompare from "../components/KeymapCompare.astro";
+import ThemeGallery from "../components/ThemeGallery.astro";
+import FeatureCard from "../components/FeatureCard.astro";
+import MapSpotlight from "../components/MapSpotlight.astro";
+import ShotCarousel from "../components/ShotCarousel.astro";
+import Lightbox from "../components/Lightbox.astro";
+import { tourShots, gallerySections } from "../lib/screenshots";
+import { DEFAULT_LANG, LANGS, langOf } from "../i18n/locales";
+import { ui, fmt } from "../i18n/ui";
+
+const lang = langOf(Astro.url);
+const t = ui(lang).home;
+// What stays English on a translated page (News posts, the build commands'
+// comments) says so there.
+const enOnly = lang !== DEFAULT_LANG ? "en" : undefined;
+
+const base = import.meta.env.BASE_URL;
+const url = (p: string) => `${base}/${p}`.replace(/\/{2,}/g, "/");
+const logo = url("editora-icon.svg");
+
+// Latest news for the home-page teaser. Same-day items tie-break on version
+// (newest release first), then on the link.
+const latest = (await getCollection("news"))
+  .map((e) => ({
+    href: `/news/${e.id}`,
+    title: e.data.title,
+    description: e.data.description,
+    date: e.data.date,
+    version: e.data.version,
+    beta: e.data.beta,
+  }))
+  .sort(
+    (a, b) =>
+      b.date.valueOf() - a.date.valueOf() ||
+      (b.version ?? "").localeCompare(a.version ?? "", undefined, { numeric: true }) ||
+      b.href.localeCompare(a.href),
+  )
+  .slice(0, 4);
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString(LANGS[lang].tag, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+
+const galleryCount = (await gallerySections(lang)).reduce((n, s) => n + s.shots.length, 0);
+
+const featureGroups = await groupedFeatures(lang);
+const featureTotal = featureGroups.reduce((n, g) => n + g.items.length, 0);
+// The home page shows a few features as a taste; /features has them all. The
+// Project Map has a section of its own below, so it is not one of these.
+const previewIds = [
+  "command-driven-core",
+  "search-everywhere",
+  "lsp",
+  "debugging",
+  "git",
+  "previews",
+];
+const allFeatures = featureGroups.flatMap((g) => g.items);
+const previewFeatures = previewIds.map((id) => {
+  const f = allFeatures.find((x) => x.id === id);
+  if (!f) throw new Error(`home feature preview: no feature "${id}"`);
+  return f;
+});
+
+const perfStats = t.performance.stats;
+
+const platforms = [
+  { name: "macOS", note: t.download.platforms.macos },
+  { name: "Windows", note: t.download.platforms.windows },
+  { name: "Linux", note: t.download.platforms.linux },
+];
+
+// The highlights in this language where it has them (src/lib/whatsnew.ts).
+const highlights = whatsNew.map((n) => ({ ...n, ...t.whatsNew.items[n.key] }));
+
+// The strings the download and badge script below puts on the page. `locale`
+// formats the star count; English leaves it to the browser, as before.
+const scriptStrings = {
+  download: t.download.buttonFor,
+  downloadVersion: t.download.buttonForVersion,
+  assets: t.download.assets,
+  ciPassing: t.badges.ciPassing,
+  ciFailure: t.badges.ciFailure,
+  ciOther: t.badges.ciOther,
+  locale: lang !== DEFAULT_LANG ? LANGS[lang].tag : undefined,
+};
+---
+
+<Layout>
+  <PageToc />
+
+  <main data-i18n={JSON.stringify(scriptStrings)}>
+  <section id="top" class="hero">
+    <div class="hero-inner">
+      <img class="hero-logo" src={logo} alt={t.hero.logoAlt} width="96" height="96" />
+      <p class="hero-name">Editora</p>
+      <h1 class="hero-title">{t.hero.title}</h1>
+      <p class="tagline" set:html={t.hero.tagline} />
+      <div class="cta">
+        <a id="dl-hero" class="btn btn-primary" href="#download">{t.hero.download}</a>
+        <a class="btn btn-ghost" href="#see-it">{t.hero.seeIt}</a>
+      </div>
+      <p class="hero-free" set:html={t.hero.free} />
+
+      <div class="badges">
+        <a id="badge-stars" class="badge" href={repo} hidden>
+          <span class="badge-icon">★</span>
+          <span id="badge-stars-count">—</span>
+        </a>
+        <a class="badge" href={`${repo}/blob/master/LICENSE`}>{t.badges.license}</a>
+        <a id="badge-ci" class="badge" href={`${repo}/actions/workflows/ci.yml`} hidden>
+          <span id="badge-ci-dot" class="badge-dot"></span>
+          <span id="badge-ci-text">{t.badges.ci}</span>
+        </a>
+        <a class="badge" href={repo}>{t.badges.github}</a>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <PaletteDemo />
+      <p class="hero-media-cap">{t.hero.mediaCaption}</p>
+    </div>
+  </section>
+
+  <div class="main-inner">
+    <section id="see-it" class="section see-it">
+      <h2>{t.seeIt.heading}</h2>
+      <p class="section-lead">{t.seeIt.lead}</p>
+      <ShotCarousel
+        shots={tourShots}
+        group="tour"
+        galleryHref={url("screenshots")}
+        galleryCount={galleryCount}
+      />
+    </section>
+    <section id="why" class="section why">
+      <h2>{t.why.heading}</h2>
+      <p class="section-lead">{t.why.lead}</p>
+      <div class="pillars">
+        <div class="pillar">
+          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="12" rx="2" />
+            <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" />
+          </svg>
+          <h3>{t.why.pillars.keyboard.title}</h3>
+          <p set:html={t.why.pillars.keyboard.body} />
+        </div>
+        <div class="pillar">
+          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="6" width="12" height="12" rx="1.5" />
+            <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2" />
+          </svg>
+          <h3>{t.why.pillars.ide.title}</h3>
+          <p set:html={fmt(t.why.pillars.ide.body, { count: lspServerCount })} />
+        </div>
+        <div class="pillar">
+          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <h3>{t.why.pillars.previews.title}</h3>
+          <p>{t.why.pillars.previews.body}</p>
+        </div>
+      </div>
+
+      <h3 class="why-sub">{t.why.modes.heading}</h3>
+      <p class="why-sub-lead">{t.why.modes.lead}</p>
+      <ModeLadder />
+
+      <p class="why-cta">
+        <a class="btn btn-primary" href="#download">{t.why.cta.button}</a>
+        <span set:html={t.why.cta.text} />
+      </p>
+
+      <h3 class="why-sub">{t.why.tools.heading}</h3>
+      <p class="why-sub-lead">{t.why.tools.lead}</p>
+      <ToolBelt />
+    </section>
+
+    {
+      latest.length > 0 && (
+        <section id="latest" class="section">
+          <div class="latest-head">
+            <h2>{t.latest.heading}</h2>
+            <span class="latest-links">
+              <a href="/news">{t.latest.all}</a>
+            </span>
+          </div>
+          <div class="latest-grid">
+            {latest.map((p) => (
+              <a class="latest-card" href={p.href}>
+                {p.beta && (
+                  <span class="latest-tags">
+                    <span class="beta-pill">{t.latest.beta}</span>
+                  </span>
+                )}
+                <span class="latest-title" lang={enOnly}>{p.title}</span>
+                {p.description && <span class="latest-desc" lang={enOnly}>{p.description}</span>}
+                <span class="latest-date">{fmtDate(p.date)}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      highlights.length > 0 && (
+        <section id="whats-new" class="section">
+          <h2>{t.whatsNew.heading}</h2>
+          <p class="section-lead" set:html={t.whatsNew.lead} />
+          <ul class="news">
+            {highlights.map((n) => (
+              <li>
+                <span class="news-title" set:html={n.title} />
+                {n.detail && (
+                  <span class="news-detail">
+                    {t.whatsNew.separator}
+                    <span set:html={n.detail} />
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p class="whats-new-more">
+            <a href="/whats-new" set:html={t.whatsNew.more} />
+          </p>
+        </section>
+      )
+    }
+
+    <section id="features" class="section">
+      <div class="features-head">
+        <h2>{t.features.heading}</h2>
+        <a class="features-all" href="/features" set:html={fmt(t.features.all, { count: featureTotal })} />
+      </div>
+      <p class="section-lead" set:html={t.features.lead} />
+      <div class="grid">
+        {previewFeatures.map((f) => <FeatureCard feature={f} />)}
+      </div>
+      <nav class="feature-areas" aria-label={t.features.areas}>
+        {
+          featureGroups.map((g) => (
+            <a href={`/features#${groupId(g.key)}`}>
+              {g.title}
+              <span>{g.items.length}</span>
+            </a>
+          ))
+        }
+      </nav>
+    </section>
+
+    <section id="map" class="section">
+      <MapSpotlight />
+    </section>
+
+    <section id="languages" class="section">
+      <h2>{t.languages.heading}</h2>
+      <p class="section-lead">{fmt(t.languages.lead, { count: lspServerCount })}</p>
+      <LanguageWall />
+    </section>
+
+    <section id="keymaps" class="section">
+      <h2>{t.keymaps.heading}</h2>
+      <p class="section-lead">{t.keymaps.lead}</p>
+      <KeymapCompare />
+    </section>
+
+    <section id="themes" class="section">
+      <h2>{t.themes.heading}</h2>
+      <p class="section-lead">{t.themes.lead}</p>
+      <ThemeGallery />
+    </section>
+
+    <section id="performance" class="section">
+      <h2>{t.performance.heading}</h2>
+      <p class="section-lead">{t.performance.lead}</p>
+      <div class="perf">
+        {
+          perfStats.map((s) => (
+            <div class="perf-item">
+              <strong>{s.stat}</strong>
+              <span>{s.body}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      <SpeedChart />
+    </section>
+
+    <section id="download" class="section">
+      <h2>{t.download.heading}</h2>
+      <p class="section-lead" set:html={t.download.lead} />
+      <div class="platforms">
+        {
+          platforms.map((p) => (
+            <div class="platform">
+              <strong>{p.name}</strong>
+              <span>{p.note}</span>
+            </div>
+          ))
+        }
+      </div>
+      <div class="cta">
+        <span class="dl-split">
+          <a
+            id="dl-primary"
+            class="btn btn-primary dl-main"
+            href={`${repo}/releases/latest`}
+            data-repo={repo}
+          >
+            {t.download.button}
+          </a>
+          <button
+            id="dl-toggle"
+            class="btn btn-primary dl-caret"
+            type="button"
+            aria-expanded="false"
+            aria-controls="dl-menu"
+            aria-label={t.download.toggle}
+            hidden
+          >
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div id="dl-menu" class="dl-menu" hidden></div>
+        </span>
+        <a class="btn btn-ghost" href={`${repo}/releases`}>{t.download.allReleases}</a>
+      </div>
+      <p id="dl-sub" class="note" set:html={t.download.sub} />
+      <p class="note" set:html={t.download.packages} />
+      <p
+        class="note"
+        set:html={fmt(t.download.installSteps, { docs: `${docsBase}/getting-started/#install` })}
+      />
+      <p
+        class="note"
+        set:html={fmt(t.download.signing, { docs: `${docsBase}/getting-started/#checking-a-download` })}
+      />
+    </section>
+
+    <section id="quickstart" class="section">
+      <h2 set:html={t.quickstart.heading} />
+      <p class="section-lead" set:html={t.quickstart.lead} />
+      <div class="code-window">
+        <div class="code-chrome">
+          <span class="dot"></span><span class="dot"></span><span class="dot"
+          ></span>
+          <span class="code-title">{t.quickstart.terminal}</span>
+        </div>
+        <pre lang={enOnly}><code><span class="tok-comment"># Clone</span>
+<span class="tok-keyword">git</span> clone {repo}.git
+<span class="tok-keyword">cd</span> Editora
+
+<span class="tok-comment"># Run the app</span>
+./mvnw javafx:run
+
+<span class="tok-comment"># Build a native installer (DMG / MSI / DEB)</span>
+./mvnw clean <span class="tok-flag">-Pdist</span> package
+
+<span class="tok-comment"># Build a self-contained runnable jar</span>
+./mvnw <span class="tok-flag">-Pfatjar</span> package
+<span class="tok-keyword">java</span> <span class="tok-flag">-jar</span> target/Editora-*.jar</code></pre>
+      </div>
+      <p class="note built-note">{t.quickstart.builtNote}</p>
+    </section>
+  </div>
+  </main>
+
+  <script is:inline define:vars={{ repo }}>
+    (function () {
+      var api = repo.replace("https://github.com/", "https://api.github.com/repos/");
+      // This page's strings (scriptStrings in the frontmatter).
+      var root = document.querySelector("main[data-i18n]");
+      var t = root ? JSON.parse(root.getAttribute("data-i18n")) : {};
+      function fill(s, vars) {
+        return s.replace(/\{(\w+)\}/g, function (m, k) {
+          return k in vars ? vars[k] : m;
+        });
+      }
+
+      // --- OS-detected download ---
+      (function () {
+        var btn = document.getElementById("dl-primary");
+        if (!btn) return;
+        var ua = navigator.userAgent;
+        var plat = navigator.platform || "";
+        // Phones and tablets cannot run any build: iOS and Android would
+        // otherwise match "Mac" and "Linux" below and be handed a DMG or a
+        // .deb. iPadOS asks for desktop pages with a Mac user agent, so a
+        // touch screen on "Mac" counts as an iPad. They keep the plain
+        // Download button, which leads to the platform list.
+        var mobile =
+          /iPhone|iPad|iPod|Android|Mobile/i.test(ua) ||
+          (/Mac/i.test(ua) && navigator.maxTouchPoints > 1);
+        // The package types each OS gets, in order of preference; they match
+        // the release assets' extensions.
+        var os = "Linux",
+          exts = [".deb", ".appimage", ".rpm", ".tar.gz"];
+        if (/Mac/i.test(ua)) {
+          os = "macOS";
+          exts = [".dmg"];
+        } else if (/Win/i.test(ua)) {
+          os = "Windows";
+          exts = [".msi"];
+        }
+        // The hero button mirrors this one, so a newcomer gets the right
+        // installer from the first screen instead of scrolling to #download.
+        var hero = document.getElementById("dl-hero");
+        function setLabel(text, href) {
+          btn.textContent = text;
+          if (href) btn.href = href;
+          if (hero) {
+            hero.textContent = text;
+            if (href) hero.href = href;
+          }
+        }
+        if (!mobile) setLabel(fill(t.download, { os: os }));
+
+        // Detect CPU arch. Browsers report "MacIntel"/"Intel" even on Apple
+        // Silicon, so beyond the UA/platform string (which catches Linux/Windows
+        // ARM) use userAgentData.architecture (Chromium) and a WebGL "Apple GPU"
+        // renderer heuristic (works in Safari) to catch M-series Macs.
+        function webglIsApple() {
+          try {
+            var c = document.createElement("canvas");
+            var gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+            if (!gl) return false;
+            var dbg = gl.getExtension("WEBGL_debug_renderer_info");
+            var r = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : "";
+            return /apple/i.test(r) && !/intel|amd|radeon|nvidia/i.test(r);
+          } catch (e) {
+            return false;
+          }
+        }
+        function detectArm(cb) {
+          if (/aarch64|arm64|armv8|\barm\b/i.test(ua + " " + plat)) return cb(true);
+          if (os === "Windows") return cb(false);
+          var uad = navigator.userAgentData;
+          if (uad && uad.getHighEntropyValues) {
+            uad
+              .getHighEntropyValues(["architecture"])
+              .then(function (v) {
+                cb(/arm|aarch/i.test(v.architecture || "") || webglIsApple());
+              })
+              .catch(function () {
+                cb(webglIsApple());
+              });
+            return;
+          }
+          cb(webglIsApple());
+        }
+
+        detectArm(function (isArm) {
+          // Never hand a visitor a package built for the other CPU. The one
+          // cross-arch fallback is ARM macOS/Windows to x64, which both run
+          // under emulation; Linux ARM cannot run an x64 .deb, and no x64
+          // machine runs an arm64 build. With no match the button keeps its
+          // link to the releases page.
+          var archPrefs = isArm ? (os === "Linux" ? ["arm64"] : ["arm64", "x64"]) : ["x64"];
+          // Try to deep-link the matching asset from the latest release.
+          fetch(api + "/releases/latest")
+            .then(function (r) {
+              return r.ok ? r.json() : null;
+            })
+            .then(function (rel) {
+              if (!rel || !rel.assets) return;
+              var pick = null;
+              // Arch first, then the OS's package types in order of preference
+              // (asset names end with e.g. "-linux-x64.deb"). So Linux ARM, which
+              // ships no .deb, gets "-linux-arm64.tar.gz" rather than the x64
+              // .deb.
+              for (var a = 0; a < archPrefs.length && !pick; a++) {
+                for (var e = 0; e < exts.length && !pick; e++) {
+                  for (var i = 0; i < rel.assets.length; i++) {
+                    if (rel.assets[i].name.toLowerCase().endsWith("-" + archPrefs[a] + exts[e])) {
+                      pick = rel.assets[i];
+                      break;
+                    }
+                  }
+                }
+              }
+              if (pick && !mobile) {
+                setLabel(
+                  rel.tag_name
+                    ? fill(t.downloadVersion, { os: os, version: rel.tag_name })
+                    : fill(t.download, { os: os }),
+                  pick.browser_download_url
+                );
+              }
+              buildMenu(rel);
+            })
+            .catch(function () {});
+        });
+
+        // --- Every build, one click away ---
+        // Asset names look like "Editora-0.9.5-macos-arm64.dmg"; anything that
+        // doesn't (checksums.txt) is skipped, and so are the signatures beside
+        // the Linux downloads ("…-linux-x64.deb.asc"), which are not builds.
+        function assetInfo(name) {
+          if (/\.(asc|sig|sha256)$/i.test(name)) return null;
+          var m = name.match(/-(macos|windows|linux)-(arm64|aarch64|x64|x86_64)\.(.+)$/i);
+          if (!m) return null;
+          var p = m[1].toLowerCase();
+          var arm = /arm|aarch/i.test(m[2]);
+          var label =
+            p === "macos"
+              ? arm
+                ? t.assets.macosArm
+                : t.assets.macosIntel
+              : p === "windows"
+                ? arm
+                  ? t.assets.windowsArm
+                  : t.assets.windowsX64
+                : arm
+                  ? t.assets.linuxArm
+                  : t.assets.linuxX64;
+          return {
+            plat: p,
+            arm: arm,
+            ext: m[3],
+            label: label,
+            meta: "." + m[3] + " · " + (arm ? "aarch64" : "x86_64"),
+          };
+        }
+
+        function rank(map, key, dflt) {
+          var v = map[String(key).toLowerCase()];
+          return v === undefined ? dflt : v;
+        }
+
+        function buildMenu(rel) {
+          var menu = document.getElementById("dl-menu");
+          var toggle = document.getElementById("dl-toggle");
+          if (!menu || !toggle || !rel || !rel.assets) return;
+
+          var items = [];
+          for (var i = 0; i < rel.assets.length; i++) {
+            var info = assetInfo(rel.assets[i].name);
+            if (!info) continue;
+            info.url = rel.assets[i].browser_download_url;
+            items.push(info);
+          }
+          if (!items.length) return;
+
+          // macOS, Windows, Linux; native installers before portable jars.
+          var platRank = { macos: 0, windows: 1, linux: 2 };
+          var extRank = { dmg: 0, msi: 0, deb: 1, rpm: 2, appimage: 3, "tar.gz": 4, jar: 5 };
+          items.sort(function (a, b) {
+            return (
+              rank(platRank, a.plat, 9) - rank(platRank, b.plat, 9) ||
+              // Apple Silicon first on macOS, x86 first elsewhere.
+              (a.plat === "macos" ? (b.arm ? 1 : 0) - (a.arm ? 1 : 0) : (a.arm ? 1 : 0) - (b.arm ? 1 : 0)) ||
+              rank(extRank, a.ext, 9) - rank(extRank, b.ext, 9) ||
+              a.ext.localeCompare(b.ext)
+            );
+          });
+
+          menu.textContent = "";
+          items.forEach(function (it) {
+            var a = document.createElement("a");
+            a.className = "dl-item";
+            a.href = it.url;
+            var main = document.createElement("span");
+            main.className = "dl-item-main";
+            var name = document.createElement("span");
+            name.className = "dl-item-name";
+            name.textContent = it.label;
+            var meta = document.createElement("span");
+            meta.className = "dl-item-meta";
+            meta.textContent = it.meta;
+            main.appendChild(name);
+            main.appendChild(meta);
+            var arrow = document.createElement("span");
+            arrow.className = "dl-item-arrow";
+            arrow.setAttribute("aria-hidden", "true");
+            arrow.textContent = "→";
+            a.appendChild(main);
+            a.appendChild(arrow);
+            a.addEventListener("click", close);
+            menu.appendChild(a);
+          });
+          toggle.hidden = false;
+
+          function close() {
+            menu.hidden = true;
+            toggle.setAttribute("aria-expanded", "false");
+          }
+          toggle.addEventListener("click", function (e) {
+            e.stopPropagation();
+            if (menu.hidden) {
+              menu.hidden = false;
+              toggle.setAttribute("aria-expanded", "true");
+            } else {
+              close();
+            }
+          });
+          document.addEventListener("click", function (e) {
+            if (!menu.hidden && !menu.contains(e.target) && !toggle.contains(e.target)) close();
+          });
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && !menu.hidden) {
+              close();
+              toggle.focus();
+            }
+          });
+        }
+      })();
+
+      // --- GitHub stars ---
+      fetch(api)
+        .then(function (r) {
+          return r.ok ? r.json() : null;
+        })
+        .then(function (d) {
+          if (!d || typeof d.stargazers_count !== "number") return;
+          // Only surface the star count once it reads as social proof rather
+          // than a liability; below the threshold the "Open source on GitHub"
+          // badge already invites a star.
+          if (d.stargazers_count < 25) return;
+          var el = document.getElementById("badge-stars");
+          document.getElementById("badge-stars-count").textContent =
+            d.stargazers_count.toLocaleString(t.locale);
+          el.hidden = false;
+        })
+        .catch(function () {});
+
+      // --- CI status (latest run on default branch) ---
+      // Finished runs on master only: a PR branch's run (or one still going)
+      // says nothing about the code people download. Cancelled and skipped
+      // runs (superseded pushes) are passed over for the last real result.
+      fetch(api + "/actions/workflows/ci.yml/runs?branch=master&status=completed&per_page=10")
+        .then(function (r) {
+          return r.ok ? r.json() : null;
+        })
+        .then(function (d) {
+          if (!d || !d.workflow_runs) return;
+          var run = d.workflow_runs.filter(function (r) {
+            return r.conclusion === "success" || r.conclusion === "failure";
+          })[0];
+          if (!run) return;
+          var ok = run.conclusion === "success";
+          var el = document.getElementById("badge-ci");
+          document.getElementById("badge-ci-text").textContent = ok
+            ? t.ciPassing
+            : run.conclusion === "failure"
+              ? t.ciFailure
+              : fill(t.ciOther, { status: run.conclusion || run.status || "unknown" });
+          document.getElementById("badge-ci-dot").style.background = ok
+            ? "#3fb950"
+            : "#d29922";
+          el.hidden = false;
+        })
+        .catch(function () {});
+    })();
+  </script>
+  <Lightbox />
+</Layout>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(
+        1200px 600px at 50% -20%,
+        color-mix(in srgb, var(--accent) 16%, transparent),
+        transparent 60%
+      ),
+      var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 4rem 1.25rem 2.5rem;
+    text-align: center;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 1.25rem;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+  }
+
+  .badge:hover {
+    color: var(--text);
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* `.badge { display: inline-flex }` (author CSS) otherwise overrides the UA
+     `[hidden] { display: none }`, so a not-yet-loaded / gated badge would still
+     show. This restores the hidden attribute for the stars + CI badges. */
+  .badge[hidden] {
+    display: none;
+  }
+
+  .badge-icon {
+    color: var(--bookmark);
+  }
+
+  .badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--faint);
+  }
+
+  /* What's new */
+  .news {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    /* min() so the 380px track floor can't exceed the viewport: on a 375px
+       phone a bare minmax(380px, …) forced every row wider than the screen and
+       scrolled the whole page sideways. */
+    grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
+    gap: 0.75rem 2rem;
+  }
+
+  .news li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 0.95rem;
+  }
+
+  .news-title {
+    font-weight: 600;
+  }
+
+  .news-detail {
+    color: var(--muted);
+  }
+
+  .whats-new-more {
+    margin: 1.25rem 0 0;
+    font-weight: 600;
+  }
+
+  /* Latest news teaser */
+  .latest-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .latest-links {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .latest-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .latest-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    color: var(--text);
+  }
+  .latest-card:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+  .latest-tags {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .latest-tags .beta-pill {
+    margin-left: 0;
+  }
+  .latest-title {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .latest-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .latest-date {
+    color: var(--faint);
+    font-size: 0.8rem;
+    margin-top: auto;
+  }
+
+  .hero-logo {
+    margin-bottom: 1rem;
+  }
+
+  .hero-name {
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.5rem;
+    color: var(--text);
+  }
+
+  .hero-title {
+    font-size: clamp(1.4rem, 3.5vw, 2.15rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+    margin: 0 0 1rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.1;
+    margin: 0 0 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-free {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 1rem 0 0;
+  }
+
+  .tagline {
+    font-size: 1.2rem;
+    color: var(--muted);
+    margin: 0 auto 2rem;
+    max-width: 38rem;
+  }
+
+  .cta {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.7rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: transform 0.05s ease, background 0.15s ease;
+  }
+
+  .btn:hover {
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .btn-ghost {
+    border-color: var(--border);
+    color: var(--text);
+    background: var(--bg-soft);
+  }
+
+  /* Split download button: OS-detected primary + a caret opening every build. */
+  .dl-split {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .dl-split .dl-main {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .dl-split .dl-caret {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-left: 1px solid color-mix(in srgb, var(--on-accent) 35%, transparent);
+    padding: 0.7rem 1rem;
+    font: inherit;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+
+  .dl-menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    z-index: 30;
+    min-width: 21rem;
+    /* Every build is one row, so cap the height rather than run off-screen. */
+    max-height: min(60vh, 30rem);
+    overflow-y: auto;
+    padding: 0.4rem;
+    text-align: left;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+  }
+
+  /* The rows are built at runtime, so they carry no Astro scope attribute:
+     these have to be :global() under the scoped menu. */
+  .dl-menu :global(.dl-item) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 9px;
+    color: var(--text);
+  }
+
+  .dl-menu :global(.dl-item:hover),
+  .dl-menu :global(.dl-item:focus-visible) {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    text-decoration: none;
+  }
+
+  .dl-menu :global(.dl-item-main) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .dl-menu :global(.dl-item-name) {
+    font-weight: 600;
+  }
+
+  .dl-menu :global(.dl-item-meta) {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .dl-menu :global(.dl-item-arrow) {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  @media (max-width: 480px) {
+    .dl-menu {
+      min-width: min(21rem, calc(100vw - 2.5rem));
+    }
+  }
+
+  .main-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  .section {
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--border);
+    /* The header is sticky, so a jump from the page index (or any #anchor)
+       would otherwise land with the heading tucked underneath it. */
+    scroll-margin-top: 4.5rem;
+  }
+
+  .section:last-child {
+    border-bottom: none;
+  }
+
+  h2 {
+    font-size: 1.9rem;
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .section-lead {
+    color: var(--muted);
+    margin: 0 0 2rem;
+    max-width: 42rem;
+  }
+
+  .why p {
+    max-width: 46rem;
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .perf {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.25rem 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .perf-item {
+    border-left: 2px solid var(--accent);
+    padding: 0.1rem 0 0.1rem 1rem;
+  }
+
+  .perf-item strong {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .perf-item span {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .platforms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .platform {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .platform strong {
+    font-size: 1.1rem;
+  }
+
+  .platform span {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .note {
+    color: var(--muted);
+    font-size: 0.875rem;
+    margin-top: 1.25rem;
+  }
+
+  .code-window {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg-soft);
+  }
+
+  .code-chrome {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 0.9rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .code-chrome .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--faint);
+    opacity: 0.5;
+  }
+
+  .code-chrome .dot:nth-child(1) {
+    background: #ff7b72;
+    opacity: 0.8;
+  }
+  .code-chrome .dot:nth-child(2) {
+    background: var(--bookmark);
+    opacity: 0.8;
+  }
+  .code-chrome .dot:nth-child(3) {
+    background: #7ee787;
+    opacity: 0.8;
+  }
+
+  .code-chrome .code-title {
+    margin-left: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--faint);
+  }
+
+  pre {
+    margin: 0;
+    padding: 1.25rem;
+    overflow-x: auto;
+    line-height: 1.7;
+  }
+
+  pre code {
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+
+  /* --- hero motion (coded command-palette demo) --- */
+  .hero-media {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 1.25rem 3.5rem;
+  }
+  .hero-media-cap {
+    text-align: center;
+    color: var(--faint);
+    font-size: 0.85rem;
+    margin: 0.9rem 0 0;
+  }
+
+  /* --- Why: pillars --- */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .pillar-icon {
+    width: 30px;
+    height: 30px;
+    color: var(--accent);
+  }
+  .pillar h3 {
+    font-size: 1.15rem;
+    margin: 0.75rem 0 0.4rem;
+    color: var(--text);
+  }
+  .pillar p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  /* Sub-sections inside "Why Editora" (mode ladder, external tools). */
+  .why-sub {
+    font-size: 1.3rem;
+    margin: 3.5rem 0 0.4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border-soft);
+    letter-spacing: -0.01em;
+  }
+  .why-sub-lead {
+    color: var(--muted);
+    margin: 0;
+    max-width: 46rem;
+  }
+
+  /* A second, mid-page conversion point: Download otherwise sits far below the
+     part of the page that does the persuading. */
+  .why-cta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 2.5rem 0 0;
+  }
+  .why-cta span {
+    color: var(--faint);
+    font-size: 0.9rem;
+  }
+
+  /* --- Features preview: a few cards, then every area with its count --- */
+  .features-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .features-all {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .feature-areas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+  }
+  .feature-areas a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-soft);
+    color: var(--text);
+    font-size: 0.88rem;
+  }
+  .feature-areas a:hover {
+    text-decoration: none;
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .feature-areas span {
+    color: var(--faint);
+    font-size: 0.8em;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

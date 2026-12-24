@@ -1,14 +1,20 @@
 // Hand-written highlights of the current release for the home page's
 // "What's new" block. Update it with each release, from that release's news
 // post; scripts/GenRoadmap.java no longer writes this file.
+//
+// This is the English text. Translations go in src/i18n/strings/<lang>/home.ts
+// under whatsNew.items, keyed by each entry's `key`: give every entry a short,
+// unique key (a slug of its subject) and a new one when its text is rewritten,
+// so a translation never shows beside a highlight it was not made from. An
+// entry whose key a language lacks is shown in English.
 
-export type NewsItem = { title: string; detail: string };
+export type NewsItem = { key: string; title: string; detail: string };
 
 export const whatsNew: NewsItem[] = [
-  { title: "The Editora Agent", detail: "A coding agent built in: it reads code through the language server, runs and debugs tests, asks before running anything, and never sends your secrets to the model." },
-  { title: "A first-class AI Agent panel", detail: "Steps as cards, agent changes in the gutter with Keep and Undo, chats in worktrees of their own, and an agent layout that gives the chat the window." },
-  { title: "Spring Boot", detail: "New projects and starters from Initializr, run and debug configurations, a Spring Boot tool window, configuration-file help, and beans on the Project Map." },
-  { title: "Live Collab (beta)", detail: "Edit one project together, each in your own Editora, with the host's language server for everyone. No account and no server of ours." },
-  { title: "Code coverage", detail: "Your tools' LCOV, Cobertura, JaCoCo or Go reports in the gutter, the status bar and the Project Map, and Run Tests with Coverage." },
-  { title: "GitLab, rebase and plugins", detail: "GitLab (alpha) through glab, interactive rebase, GitHub notifications, and plugins (now Beta) that bring languages and decorate files." },
+  { key: "ade-window", title: "The ADE (alpha)", detail: "A second window built around agent sessions: several at once, each in its own Git worktree, with its plan, diff, terminal and tests beside the transcript." },
+  { key: "ade-control", title: "Agent work you can check and undo", detail: "Each turn says whether the agent checked its changes, a second agent can review them, and Rewind also puts back files a shell command changed." },
+  { key: "agents-refactor-debug", title: "Agents refactor and debug", detail: "Through the MCP server, agents rename, fix and format with the language server, and run a failing test under the debugger." },
+  { key: "activity", title: "Activity", detail: "One tab shows what Editora and every program it started cost in CPU and memory, and stops or restarts them." },
+  { key: "ru-zh-hi", title: "Russian, Chinese and Hindi", detail: "The interface now comes in eleven languages. The new translations are machine-made and await a native speaker's review." },
+  { key: "java-memory", title: "Lighter Java projects", detail: "Java projects share one library index, so each further project or worktree adds about 18 MB instead of 153 MB." },
 ];

@@ -16,25 +16,30 @@
 // Listed in the order the sections actually appear on the page: a table of
 // contents that disagrees with the document reads as broken, and the
 // current-section highlight is derived from the same sequence.
+import { langOf } from "../i18n/locales";
+import { ui } from "../i18n/ui";
+
+const t = ui(langOf(Astro.url)).toc;
+
 const items = [
-  { id: "top", label: "Top" },
-  { id: "see-it", label: "The editor" },
-  { id: "why", label: "Why Editora" },
-  { id: "latest", label: "News" },
-  { id: "whats-new", label: "What's new" },
-  { id: "features", label: "Features" },
-  { id: "map", label: "Project Map" },
-  { id: "languages", label: "Your stack" },
-  { id: "keymaps", label: "Keymaps" },
-  { id: "themes", label: "Themes" },
-  { id: "performance", label: "Speed" },
-  { id: "download", label: "Download" },
-  { id: "quickstart", label: "From source" },
+  { id: "top", label: t.items.top },
+  { id: "see-it", label: t.items.seeIt },
+  { id: "why", label: t.items.why },
+  { id: "latest", label: t.items.latest },
+  { id: "whats-new", label: t.items.whatsNew },
+  { id: "features", label: t.items.features },
+  { id: "map", label: t.items.map },
+  { id: "languages", label: t.items.languages },
+  { id: "keymaps", label: t.items.keymaps },
+  { id: "themes", label: t.items.themes },
+  { id: "performance", label: t.items.performance },
+  { id: "download", label: t.items.download },
+  { id: "quickstart", label: t.items.quickstart },
 ];
 ---
 
-<nav class="page-toc" aria-label="On this page">
-  <span class="toc-title">On this page</span>
+<nav class="page-toc" aria-label={t.title}>
+  <span class="toc-title">{t.title}</span>
   <ul>
     {
       items.map((i) => (
