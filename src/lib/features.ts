@@ -1,6 +1,8 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { getCollection, type CollectionEntry } from "astro:content";
+import { DEFAULT_LANG, type Lang } from "../i18n/locales";
+import { ui, fmt } from "../i18n/ui";
 
 export const GROUP_ORDER = [
   "Keyboard & commands",
@@ -14,26 +16,74 @@ export const GROUP_ORDER = [
 ];
 
 export type FeatureGroup = {
+  /** The group's English name, which its anchor is made from (groupId). */
+  key: string;
+  /** The group's name in the language asked for. */
   title: string;
   items: CollectionEntry<"features">[];
 };
 
-/** All features grouped (in GROUP_ORDER) and ordered within each group. */
-export async function groupedFeatures(): Promise<FeatureGroup[]> {
-  const all = await getCollection("features");
+/**
+ * A feature's translation, if there is one: src/content/features-i18n/<lang>/<slug>.md
+ * (docs/i18n-design.md). It carries the translated title, summary, description, alt
+ * text and body; the group and order are the English page's.
+ */
+export async function featureTranslation(
+  id: string,
+  lang: Lang,
+): Promise<CollectionEntry<"featuresI18n"> | undefined> {
+  if (lang === DEFAULT_LANG) return undefined;
+  return (await translations()).get(`${lang}/${id}`);
+}
+
+let translationIndex: Promise<Map<string, CollectionEntry<"featuresI18n">>> | undefined;
+const translations = () =>
+  (translationIndex ??= getCollection("featuresI18n").then(
+    (all) => new Map(all.map((e) => [e.id, e])),
+  ));
+
+/**
+ * The feature as a page in `lang` shows it: the English entry with the
+ * translation's title, summary, description and alt text, where it has one.
+ */
+export async function localizeFeature(
+  f: CollectionEntry<"features">,
+  lang: Lang,
+): Promise<CollectionEntry<"features">> {
+  const tr = await featureTranslation(f.id, lang);
+  if (!tr) return f;
+  const { title, summary, description, alt } = tr.data;
+  return { ...f, data: { ...f.data, title, summary, description, alt: alt ?? f.data.alt } };
+}
+
+/** The name of a feature group ("Git & diff") in `lang`. */
+export const groupTitle = (key: string, lang: Lang): string =>
+  (ui(lang).features.groups as Record<string, string>)[key] ?? key;
+
+/**
+ * All features grouped (in GROUP_ORDER) and ordered within each group, with
+ * their titles and summaries in `lang`. The order is the English one in every
+ * language, so the grid reads the same everywhere.
+ */
+export async function groupedFeatures(lang: Lang = DEFAULT_LANG): Promise<FeatureGroup[]> {
+  const all = await Promise.all(
+    (await getCollection("features")).map(async (f) => ({ en: f, shown: await localizeFeature(f, lang) })),
+  );
   const groupNames = [
-    ...new Set([...GROUP_ORDER, ...all.map((f) => f.data.group)]),
+    ...new Set([...GROUP_ORDER, ...all.map((f) => f.en.data.group)]),
   ];
   return groupNames
-    .map((title) => ({
-      title,
+    .map((key) => ({
+      key,
+      title: groupTitle(key, lang),
       items: all
-        .filter((f) => f.data.group === title)
+        .filter((f) => f.en.data.group === key)
         .sort(
           (a, b) =>
-            a.data.order - b.data.order ||
-            a.data.title.localeCompare(b.data.title),
-        ),
+            a.en.data.order - b.en.data.order ||
+            a.en.data.title.localeCompare(b.en.data.title),
+        )
+        .map((f) => f.shown),
     }))
     .filter((g) => g.items.length > 0);
 }
@@ -69,8 +119,8 @@ export function featureShot(id: string): string | null {
  * has one (it describes what the picture shows), else a generic fallback.
  * Typed loosely so it works before and after the collection schema has `alt`.
  */
-export function featureShotAlt(f: CollectionEntry<"features">): string {
+export function featureShotAlt(f: CollectionEntry<"features">, lang: Lang = DEFAULT_LANG): string {
   const d: object = f.data;
   if ("alt" in d && typeof d.alt === "string" && d.alt.trim()) return d.alt;
-  return `${f.data.title} in Editora`;
+  return fmt(ui(lang).features.shotAlt, { title: f.data.title });
 }

@@ -3,7 +3,12 @@
 // the advantage it is, plus Doctor (the health screen that reports on all of
 // them). Tool list mirrors what the app actually shells out to.
 import { lspServerCount } from "../lib/editora";
-import { commandGroups } from "../lib/commands";
+import { commandTitle } from "../lib/command-i18n";
+import { langOf } from "../i18n/locales";
+import { ui, fmt } from "../i18n/ui";
+
+const lang = langOf(Astro.url);
+const t = ui(lang).toolbelt;
 
 const base = import.meta.env.BASE_URL;
 const url = (p: string) => `${base}/${p}`.replace(/\/{2,}/g, "/");
@@ -14,35 +19,21 @@ const doctorShot = { src: url("screenshots/doctor.jpg"), width: 2720, height: 17
 
 // The palette shows a command's title, not its id, so name it the same way;
 // looked up so a renamed command changes here too.
-const doctorTitle =
-  commandGroups.flatMap((g) => g.commands).find((c) => c.id === "view.doctor")?.title ?? "View: Doctor";
+const doctorTitle = commandTitle("view.doctor", lang) ?? "View: Doctor";
 
 const tools = [
-  { name: "git", note: "Version control, blame, diffs" },
-  { name: "gh", note: "Pull requests, issues, CI runs" },
-  { name: "ripgrep", note: "Faster Find in Files" },
-  { name: `${lspServerCount} language servers`, note: "Completion, diagnostics" },
-  { name: "Debug adapters", note: "Java, Python, JS/TS, Go, Rust, C/C++, C# and more" },
-  { name: "mmdc", note: "Mermaid diagrams" },
-  { name: "dot / plantuml", note: "Graphviz and PlantUML" },
-  { name: "typst", note: "Typst documents" },
-  { name: "mvn / gradle / npm", note: "Builds, tests, tasks" },
+  { name: "git", note: t.tools.git },
+  { name: "gh", note: t.tools.gh },
+  { name: "ripgrep", note: t.tools.ripgrep },
+  { name: fmt(t.tools.languageServers, { count: lspServerCount }), note: t.tools.languageServersNote },
+  { name: t.tools.debugAdapters, note: t.tools.debugAdaptersNote },
+  { name: "mmdc", note: t.tools.mmdc },
+  { name: "dot / plantuml", note: t.tools.diagrams },
+  { name: "typst", note: t.tools.typst },
+  { name: "mvn / gradle / npm", note: t.tools.builds },
 ];
 
-const reasons = [
-  {
-    title: "Your versions, your config",
-    body: "The git you already configured, the language server your project pins, the build wrapper the repo ships. No second copy drifting out of date.",
-  },
-  {
-    title: "Nothing you can't use is in the way",
-    body: "Git, Mermaid, the diagram tools and Typst stay hidden until their tool is detected, so the interface only shows what works on your machine. Language servers and debuggers start once they are installed, and a banner offers the missing ones.",
-  },
-  {
-    title: "A smaller app",
-    body: "No bundled toolchains to inflate the download or go stale, and nothing extra to trust. The tools are the ones you already installed.",
-  },
-];
+const reasons = [t.reasons.versions, t.reasons.inTheWay, t.reasons.smaller];
 ---
 
 <div class="belt">
@@ -75,30 +66,17 @@ const reasons = [
           <path d="M12 21s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.7-7 10-7 10Z" />
           <path d="M8.5 11h2l1-2 1.5 4 1-2h2" />
         </svg>
-        Doctor
+        {t.doctor.heading}
       </h4>
-      <p>
-        Because the tools live outside the app, Editora ships a health screen
-        that shows exactly what it found. Every integration is listed with its
-        version and resolved path, warnings for anything half-configured (a
-        <code>gh</code> that isn't signed in, a JDK too old to run a file), and
-        a red row for what's missing.
-      </p>
-      <p>
-        Missing tools that Editora knows how to fetch get an
-        <strong>Install…</strong> button right there, and the whole screen
-        re-checks live, without a restart.
-      </p>
-      <p class="doctor-run">
-        Run it from the palette: <strong>{doctorTitle}</strong> &middot;
-        <a href="/features/doctor">More about Doctor</a>
-      </p>
+      <p set:html={t.doctor.health} />
+      <p set:html={t.doctor.install} />
+      <p class="doctor-run" set:html={fmt(t.doctor.run, { command: `<strong>${doctorTitle}</strong>` })} />
     </div>
 
     <figure class="doctor-shot">
       <img
         src={doctorShot.src}
-        alt="Editora's Doctor screen at its Build Tools section: Maven, npm, Cargo, Go, Clojure CLI, Leiningen and jkit found, five more not installed"
+        alt={t.doctor.alt}
         width={doctorShot.width}
         height={doctorShot.height}
         loading="lazy"
@@ -190,7 +168,8 @@ const reasons = [
     font-size: 0.92rem;
     line-height: 1.6;
   }
-  .doctor-copy strong {
+  /* The paragraphs are set:html, so their <strong>s carry no scope attribute. */
+  .doctor-copy :global(strong) {
     color: var(--text);
   }
   .doctor-run {

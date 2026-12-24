@@ -1,0 +1,275 @@
+---
+// "How Editora compares" — the honest positioning page, and the proper home
+// for the startup benchmark (the home page only has room for one line of
+// methodology). In the language of its URL: src/pages/compare.astro and
+// src/pages/[lang]/compare.astro both render it.
+//
+// Rules for this page: every number is one we measured ourselves, on one
+// machine, with one method, and the method is written out in full below the
+// table. Nothing here should claim a win Editora does not have; where the
+// single-file lead over VS Code is too small to feel, the page says so. The
+// figures live in src/lib/bench.ts, shared with the home page's chart.
+import Layout from "../layouts/Layout.astro";
+import { repo, lspServerCount, version } from "../lib/editora";
+import { editoraInternal, machine, measured, projectWarmup, startup } from "../lib/bench";
+import { DEFAULT_LANG, LANGS, langOf } from "../i18n/locales";
+import { ui, fmt } from "../i18n/ui";
+
+const lang = langOf(Astro.url);
+const t = ui(lang).compare;
+const tag = LANGS[lang].tag;
+const machineLabels: Record<string, string | undefined> = t.startup.machine;
+
+/** A duration in seconds, two decimals, in the page's language: 521 → "0.52s". */
+const secs = (ms: number) =>
+  fmt(t.table.seconds, {
+    // Rounded as toFixed rounds (0.575 → 0.57), then written the language's way.
+    n: Number((ms / 1000).toFixed(2)).toLocaleString(tag, { minimumFractionDigits: 2 }),
+  });
+const span = (r: { lo: number; hi: number }) => fmt(t.table.span, { lo: secs(r.lo), hi: secs(r.hi) });
+
+// The month the figures were taken ("October 2026"), in the page's language.
+const monthDate = new Date(`1 ${measured.month} 12:00`);
+const month = (
+  isNaN(monthDate.getTime())
+    ? measured.month
+    : monthDate.toLocaleDateString(tag, { month: "long", year: "numeric" })
+).replace(" ", "\u00a0");
+
+const fileMs = (name: string) => startup.file.find((r) => r.name === name)!.ms;
+// With three timed runs, the slowest, the median and the fastest are the runs.
+const ijProject = startup.project.find((r) => r.name === "IntelliJ IDEA")!;
+const warmedUp = startup.project.find((r) => r.name === projectWarmup.name)!;
+// Editora's lead over VS Code on the single file, and the gap between its
+// window appearing and its first painted frame.
+const leadMs = fileMs("VS Code") - fileMs("Editora");
+const paintGapMs = Math.round((editoraInternal.firstPaintMs - editoraInternal.windowMs) / 100) * 100;
+const rerunNote =
+  measured.editoraVersion === version ? "" : ` ${fmt(t.startup.rerun, { version })}`;
+
+// Where Editora genuinely differs, and where it plainly does not.
+const r = t.strengths.rows;
+const rows = [
+  r.keybindings,
+  r.commands,
+  r.modes,
+  { ...r.languages, editora: fmt(r.languages.editora, { count: lspServerCount }) },
+  r.debugging,
+  r.account,
+  r.extensibility,
+];
+// The machine's specifications are product data and stay in English.
+const enLang = lang !== DEFAULT_LANG ? "en" : undefined;
+---
+
+<Layout
+  title={t.title}
+  description={t.description}
+  ogImage="og/compare.png"
+>
+  <main class="doc compare">
+    <h1>{t.heading}</h1>
+    <p class="lead">{t.lead}</p>
+
+    <h2>{t.startup.heading}</h2>
+    <p
+      set:html={fmt(t.startup.intro, {
+        month,
+        version: measured.editoraVersion,
+        rerun: rerunNote,
+      })}
+    />
+    <p>{t.startup.others}</p>
+    <dl class="machine">
+      {
+        machine.map(([k, v]) => (
+          <>
+            <dt>{machineLabels[k] ?? k}</dt>
+            <dd lang={enLang}>{v}</dd>
+          </>
+        ))
+      }
+    </dl>
+    <p class="note">{t.startup.oneMachine}</p>
+    <p class="note" set:html={t.startup.replaced} />
+
+    <h3>{t.file.heading}</h3>
+    <table>
+      <thead>
+        <tr><th>{t.table.editor}</th><th>{t.table.median}</th><th>{t.table.range}</th></tr>
+      </thead>
+      <tbody>
+        {
+          startup.file.map((r) => (
+            <tr class={r.self ? "is-self" : ""}>
+              <td>{r.name} <span class="ver">{r.ver}</span></td>
+              <td><strong>{secs(r.ms)}</strong></td>
+              <td class="range">{span(r)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p
+      class="note"
+      set:html={fmt(t.file.note, {
+        lead: leadMs,
+        window: editoraInternal.windowMs,
+        paint: editoraInternal.firstPaintMs,
+      })}
+    />
+
+    <h3>{t.project.heading}</h3>
+    <table>
+      <thead>
+        <tr><th>{t.table.editor}</th><th>{t.table.median}</th><th>{t.table.range}</th></tr>
+      </thead>
+      <tbody>
+        {
+          startup.project.map((r) => (
+            <tr class={r.self ? "is-self" : ""}>
+              <td>{r.name} <span class="ver">{r.ver}</span></td>
+              <td><strong>{secs(r.ms)}</strong></td>
+              <td class="range">{span(r)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p
+      class="note"
+      set:html={fmt(t.project.note, {
+        hi: secs(ijProject.hi),
+        median: secs(ijProject.ms),
+        lo: secs(ijProject.lo),
+        warmupEditor: projectWarmup.name,
+        warmup: secs(projectWarmup.ms),
+        settled: secs(warmedUp.ms),
+      })}
+    />
+
+    <h2>{t.method.heading}</h2>
+    <p set:html={t.method.watcher} />
+    <p set:html={t.method.anyWindow} />
+    <p set:html={t.method.flags} />
+    <p set:html={fmt(t.method.limits, { gap: paintGapMs })} />
+
+    <h2>{t.strengths.heading}</h2>
+    <table class="matrix">
+      <thead>
+        <tr><th>&nbsp;</th><th>Editora</th><th>VS Code, IntelliJ, Emacs</th></tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r) => (
+            <tr>
+              <th scope="row">{r.what}</th>
+              <td>{r.editora}</td>
+              <td class="others">{r.others}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+
+    <h2>{t.wrongChoice.heading}</h2>
+    <ul>
+      <li>{t.wrongChoice.extension}</li>
+      <li>{t.wrongChoice.refactoring}</li>
+      <li>{t.wrongChoice.emacs}</li>
+    </ul>
+
+    <h2>{t.fits.heading}</h2>
+    <p>{t.fits.text}</p>
+    <p set:html={fmt(t.fits.links, { repo })} />
+  </main>
+</Layout>
+
+<style>
+  .compare table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0 0.5rem;
+    font-size: 0.92rem;
+  }
+  .compare th,
+  .compare td {
+    text-align: left;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+  }
+  .compare thead th {
+    color: var(--text);
+    border-bottom-color: var(--border);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .compare tbody td {
+    color: var(--muted);
+  }
+  .compare tr.is-self td {
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+  .compare .machine {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 0.35rem 1rem;
+    margin: 1.25rem 0 0.5rem;
+    font-size: 0.88rem;
+  }
+  .compare .machine dt {
+    color: var(--faint);
+  }
+  .compare .machine dd {
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.92em;
+  }
+
+  @media (max-width: 560px) {
+    .compare .machine {
+      grid-template-columns: 1fr;
+      gap: 0 0;
+    }
+    .compare .machine dt {
+      margin-top: 0.6rem;
+    }
+  }
+
+  .compare .ver {
+    color: var(--faint);
+    font-size: 0.82em;
+    font-family: var(--mono);
+  }
+  .compare .range {
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 0.85em;
+  }
+  .compare .matrix th[scope="row"] {
+    color: var(--text);
+    width: 11rem;
+    font-weight: 600;
+  }
+  .compare .matrix .others {
+    color: var(--faint);
+  }
+  .compare .note {
+    color: var(--faint);
+    font-size: 0.86rem;
+    margin: 0 0 2rem;
+  }
+
+  @media (max-width: 620px) {
+    .compare .matrix th[scope="row"] {
+      width: auto;
+    }
+    .compare table {
+      font-size: 0.85rem;
+    }
+  }
+</style>

@@ -8,8 +8,6 @@ description: "Save how a main class, script, make target or npm script runs, wit
 alt: "A Python script run configuration: script, interpreter, arguments, working folder, console and Run on"
 ---
 
----
----
 A run configuration saves how something launches, so you pick it in the toolbar and press **Run** or **Debug** instead of retyping arguments. The choice is remembered across restarts, and a configuration can be shared with the project.
 
 ## What a configuration holds

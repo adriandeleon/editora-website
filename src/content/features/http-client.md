@@ -8,8 +8,6 @@ description: "Run .http and .rest requests from the editor or with editora http 
 alt: "An .http file with two requests and a test script, beside the JSON response of a 200 OK"
 ---
 
----
----
 Try an API without leaving the editor. Write requests in a `.http` or `.rest` file, send one with the green ▶ beside it, and read the response next to the request that produced it. Nothing else to install.
 
 **HTTP: Run Request at Caret** is `C-c C-c` in the Emacs keymap and `Ctrl+Alt+R` in the other keymaps (see the [keybindings](/keybindings/) for macOS). **HTTP: Run All Requests in File** is `C-c C-r` in the Emacs keymap.

@@ -618,8 +618,6 @@ See the [Emacs editing model guide](/docs/editing/#the-emacs-editing-model).
         "Run the file you are looking at from a gutter ▶: a script, a program or a project's <code>main</code> class, in most of the languages Editora supports. Output, input and clickable stack traces are in the Run console.",
         "Run a Java, Python, Node.js, shell, Kotlin, Ruby, PHP, Go or Rust file, and many more, from a gutter button, with input and clickable stack traces.",
         """
----
----
 A green ▶ in the gutter runs the file you are looking at, with nothing to set up first. It picks the runtime the project asks for, such as its `.venv`, its `.nvmrc` or its JDK, and works with language services turned off.
 
 ## What the ▶ runs
@@ -660,8 +658,6 @@ See the [Running programs guide](/docs/run-debug/#running-files).
         "Save how a main class, a script, a program, a make target or an npm script launches, with its arguments, environment and a before-launch step, then run or debug it from the toolbar and share it with the project.",
         "Save how a main class, script, make target or npm script runs, with arguments, environment and a before-launch step, and share it in the project.",
         """
----
----
 A run configuration saves how something launches, so you pick it in the toolbar and press **Run** or **Debug** instead of retyping arguments. The choice is remembered across restarts, and a configuration can be shared with the project.
 
 ## What a configuration holds
@@ -781,8 +777,6 @@ Each language's debugger is installed separately: its card in **Settings → Deb
         "Run <code>.http</code> / <code>.rest</code> requests from a gutter ▶ or a key, with environments, variables, request chaining, and a response view that shows exactly what was sent. Built on the JDK HTTP client.",
         "Run .http and .rest requests from the editor or with editora http on the command line, with environments, variables, chaining and tests.",
         """
----
----
 Try an API without leaving the editor. Write requests in a `.http` or `.rest` file, send one with the green ▶ beside it, and read the response next to the request that produced it. Nothing else to install.
 
 **HTTP: Run Request at Caret** is `C-c C-c` in the Emacs keymap and `Ctrl+Alt+R` in the other keymaps (see the [keybindings](/keybindings/) for macOS). **HTTP: Run All Requests in File** is `C-c C-r` in the Emacs keymap.
@@ -854,8 +848,6 @@ A Java project builds, runs, debugs and is analysed on the versions it names, so
         "Keep the project here and run it on an SSH host. Before each run, Editora copies what changed to a folder there, then runs or debugs the program in that copy.",
         "Edit a project locally and run or debug it on an SSH host: Editora copies only what changed to a folder there before each run.",
         """
----
----
 A **deployment** lets you edit a project on this machine and run its programs on another one: a server with the database, a GPU box, or a machine with the right operating system. The sources, language servers, Git and Local History stay here. It is the reverse of a [remote folder](/features/remote-sftp/), where the project itself lives on the host.
 
 - **Run on.** In the Run Configurations window, **Run on** picks **This machine** or one of the project's deployments. Run then saves the project's edited files, copies what changed to the deployment's folder, and runs the program there, with the host's interpreters and tools, and with output, input and Stop over the same connection.
@@ -1144,8 +1136,6 @@ See your page in a real browser while you write it: click the globe and the page
         "See a project as a <strong>map</strong>: folders as columns on a canvas, code you follow as connected cards, branch review, dependencies and hotspots, and trails that walk a team through the code.",
         "See a project as a map in its own window: folder columns on a canvas, code cards, callers and hierarchies as connected cards, hotspots and trails.",
         """
----
----
 The Project Map lays a [project](/features/projects/) out as folders on a canvas, with the code open in cards beside them, so you can explore a codebase, follow a call chain or review a branch without losing your place. It opens in a **window of its own**: `C-c o m` in the Emacs keymap, `Alt+Shift+1` in the others (`Cmd+Shift+1` on macOS), or the **Map** button in the Project tool window.
 
 ## Browse the folders
@@ -1278,8 +1268,6 @@ See the [Maven guide](/docs/maven/#new-maven-project).
         "Split the editor into independent groups with their own tabs to see two files at once, nest the splits, drag a tab between them, and get the whole arrangement back on the next launch.",
         "Split the editor into groups with their own tabs, nest the splits, drag tabs between them, and get the same layout back on the next launch.",
         """
----
----
 Put two or more files side by side, each group with its own tabs, so a header sits beside its implementation or a test beside what it tests.
 
 - **Split** with **View: Split Editor Group Right** or **View: Split Editor Group Down**, which move the current file into a new group.
@@ -1397,8 +1385,6 @@ See the [Read-only and View mode guide](/docs/editing/#read-only-and-view-mode).
         "Edit files on a remote host over SSH/SFTP, each remote folder a project in its own window, and run Git, builds, tests, language servers and debuggers on the host, in a container, or in a WSL distribution.",
         "Edit a remote folder over SSH and SFTP as a project, and run Git, builds, tests, language servers and debuggers on the host, in a container or in WSL.",
         """
----
----
 Open a folder on a server and work in it as if it were on your machine: Editora edits the files over SSH and runs your tools on the host, so nothing has to be copied back and forth.
 
 ## Connect
@@ -1436,8 +1422,6 @@ See the [Remote files guide](/docs/remote/).
         "Reopen a file in the encoding it is really in, or save it in another one: Shift_JIS, GBK, windows-1251 and every other encoding the JDK knows. The choice is remembered per file.",
         "Reopen a file in the encoding it is really in, or save it in another, from Shift_JIS to windows-1251. The choice is remembered per file.",
         """
----
----
 Open a file in the encoding it was really written in, or save it in the one another tool expects, without a byte lost on the way. Editora reads UTF-8 unless a byte-order mark or [`.editorconfig`](/features/editorconfig/) says otherwise, and a file that is not valid UTF-8 still opens with every byte kept, its encoding drawn in the warning colour in the status bar because it is a guess.
 
 Click the encoding in the status bar, or use the palette:
@@ -1455,8 +1439,6 @@ See the [File encodings guide](/docs/workspace/#file-encodings).
         "Unsaved edits, including untitled buffers, are kept while you work and offered back on the next launch if Editora did not close normally. Restoring never writes to your files.",
         "Editora keeps a recovery copy of unsaved edits, untitled buffers included, and offers them back as unsaved tabs after a crash.",
         """
----
----
 Editora keeps a recovery copy of every buffer with unsaved edits, untitled ones included, in every window. The copies live in the config folder and are written as you work.
 
 If Editora did not close normally (a crash, a kill, a logout, a power loss), the next launch offers the edits back.
@@ -1475,8 +1457,6 @@ Buffers over about 16.8 million characters are not covered. **File: Recover Unsa
         "Snapshots of your files over time, taken on save, auto-save, and before an external reload, so you can diff or restore an earlier version with no Git required.",
         "Snapshots of your files on save, auto-save and external reloads, to diff or restore an earlier version, with labels and deleted-file recovery. No Git needed.",
         """
----
----
 Editora keeps earlier versions of your files on this machine, so a bad edit, a lost afternoon or an accidental delete can be undone even in a folder that is not in Git.
 
 ## What it keeps
@@ -1503,8 +1483,6 @@ History follows a file when you rename or move it, and old revisions are pruned 
         "Configurable regex patterns (TODO, FIXME, and your own) are highlighted in the editor and collected in a TODO tool window, with scrollbar and minimap stripes.",
         "TODO, FIXME and your own regex patterns are highlighted in the editor, listed in a TODO window, and marked on the scrollbar and minimap.",
         """
----
----
 Every TODO, FIXME and pattern of your own stands out where it is written and is collected in one list, so the notes you leave in code get picked up again.
 
 ## See them
@@ -1530,8 +1508,6 @@ Every TODO, FIXME and pattern of your own stands out where it is written and is 
         "Open a log file, a <code>.gz</code> log or a live stream from Docker, Kubernetes, journald or SSH for severity highlighting, Follow, filters by level, pattern and time, a summary, and logs merged by time.",
         "A log mode with severity colours, Follow, filters by level, pattern and time, summaries, merged logs, and live streams from Docker, Kubernetes or SSH.",
         """
----
----
 Editora reads server logs as records, not lines: each level in its own colour, new lines streaming in as they are written, and filters that cut a long log down to the part that matters. `.log` files open this way, and so do rotated logs, `catalina.out`, `syslog` and files whose content looks like a log.
 
 ## Read it
@@ -1568,8 +1544,6 @@ Logs open in View mode, read-only with an **Enable Editing** banner, and Follow 
         "Rainbow per-column coloring, a field readout, and an editable CSV grid with sort/filter, print, and export to PDF/Excel/ODF, plus align/shrink and Markdown-table interop.",
         "Rainbow CSV and TSV columns, a field readout, an editable grid with sort and filter, column alignment, and export to PDF, Excel and ODF.",
         """
----
----
 Work with CSV and TSV files as a table when you want to read or edit the data, or as text with every column in its own colour when you want to see the raw file.
 
 ## In the editor
@@ -1596,8 +1570,6 @@ Work with CSV and TSV files as a table when you want to read or edit the data, o
         "Shells in a Terminal tool window, on this machine or where the project runs: an SSH host, a container or WSL. Shell integration, find, and clickable paths.",
         "Shells in a Terminal tool window, on this machine, an SSH host, a container or WSL, with shell integration, find and clickable paths.",
         """
----
----
 The **Terminal** tool window runs shells inside Editora, one per tab, below the editor. It opens with `M-0` in the Emacs keymap, ``Ctrl+` `` in the CUA, Sublime Text and VS Code keymaps and `Alt+F12` in IntelliJ IDEA's (`Option+F12` on macOS), and **Open Terminal Here** on a tab, a folder in the Project tree or the breadcrumb starts a shell in that folder. A focused terminal owns the keyboard, so `Ctrl+C`, `Escape` and your shell's own shortcuts work as in any terminal, and `Shift+Escape` goes back to the editor.
 
 - **Where the project runs.** A [remote project](/features/remote-sftp/)'s terminal is a shell on its SSH host, and a folder whose tools run in a dev container or a WSL distribution gets a shell inside it. Each tab's chip names where its shell runs. When a connection drops, the output stays under a **Reconnect** banner.
@@ -1618,8 +1590,6 @@ See the [Terminal guide](/docs/terminal/).
         "Open, edit and save GnuPG-encrypted <code>.gpg</code>, <code>.pgp</code> and <code>.asc</code> files as the text inside them, with your own <code>gpg</code> and keyring. The plain text never reaches the disk.",
         "Edit GnuPG-encrypted .gpg, .pgp and .asc files as their plain text, with your own gpg and keyring. The plain text never reaches the disk.",
         """
----
----
 Open `notes.md.gpg` and you edit a Markdown file, with Markdown highlighting and preview. Save encrypts it again, for the same people and in the same format, before anything reaches the disk; a save that can't be encrypted writes nothing and says why. Editora uses the `gpg` you already have, with your keyring, trust settings, smartcards and passphrase cache, and never asks you to export a key.
 
 - **Encrypt File…** writes the active file encrypted beside the original (`notes.md` → `notes.md.gpg`, or `.asc` for ASCII armor), and Save As to a `.gpg` or `.asc` name does the same. The plain original stays until you choose **Move Original to Trash** or **Keep It**.

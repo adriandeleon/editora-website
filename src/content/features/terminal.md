@@ -8,8 +8,6 @@ description: "Shells in a Terminal tool window, on this machine, an SSH host, a 
 alt: "The Terminal tool window under a Java file, a local shell tab showing a git log graph in the project folder"
 ---
 
----
----
 The **Terminal** tool window runs shells inside Editora, one per tab, below the editor. It opens with `M-0` in the Emacs keymap, ``Ctrl+` `` in the CUA, Sublime Text and VS Code keymaps and `Alt+F12` in IntelliJ IDEA's (`Option+F12` on macOS), and **Open Terminal Here** on a tab, a folder in the Project tree or the breadcrumb starts a shell in that folder. A focused terminal owns the keyboard, so `Ctrl+C`, `Escape` and your shell's own shortcuts work as in any terminal, and `Shift+Escape` goes back to the editor.
 
 - **Where the project runs.** A [remote project](/features/remote-sftp/)'s terminal is a shell on its SSH host, and a folder whose tools run in a dev container or a WSL distribution gets a shell inside it. Each tab's chip names where its shell runs. When a connection drops, the output stays under a **Reconnect** banner.

@@ -1,0 +1,9 @@
+---
+// The features index in each translated language: see src/views/Features.astro.
+import Features from "../../../views/Features.astro";
+import { langPaths } from "../../../i18n/locales";
+
+export const getStaticPaths = langPaths;
+---
+
+<Features />

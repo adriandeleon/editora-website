@@ -1,0 +1,500 @@
+// Chinese strings for screenshots; English source: src/i18n/strings/en/screenshots.ts.
+import type { Translation } from "../../ui";
+
+export default {
+  title: "截图 — Editora",
+  description:
+    "键盘驱动编辑器 Editora 的 {total} 张截图：编辑器、项目地图、Git、HTTP 客户端、预览、运行与调试、设置等。",
+  heading: "截图",
+  lead: "{total} 张 Editora 图片，全部截自真实的应用。点击任意一张查看原尺寸，然后用 <kbd>←</kbd> 和 <kbd>→</kbd> 浏览其余图片。",
+  jump: "截图分区",
+  sections: {
+    highlights: {
+      title: "精选",
+      lead: "首页轮播的图片。",
+    },
+    projectMap: {
+      title: "项目地图",
+      lead: "把你的项目画成地图，放在独立的窗口里。",
+    },
+    aroundTheEditor: {
+      title: "编辑器周边",
+      lead: "应用的更多部分：工具窗口、Git、运行代码、远程文件和设置。",
+    },
+    fromTheDocs: {
+      title: "来自文档",
+      lead: "编辑、预览、语言服务器、加密和各个设置页面，即用户文档中展示的样子。",
+    },
+  },
+  featureMore: "进一步了解“{title}”",
+  shots: {
+    editor: {
+      title: "编辑器",
+      caption: "一个 Java 文件，带有折叠标记、缩略图、项目工具窗口和一个不碍事的状态栏。",
+      alt: "Editora 编辑器：一个带语法高亮的 Java 文件、带折叠标记的行号装订线、缩略图、项目工具窗口和状态栏",
+    },
+    projectMap: {
+      title: "项目地图",
+      caption: "项目地图把通往某个文件的路径以列的形式铺在画布上，文件的结构列在它后面。",
+      alt: "项目地图窗口：从项目根目录到某个 Java 包的文件夹列、选中的 Shelf.java、它的结构列，以及 Shelf 类成员的一列，彼此用连线相连",
+    },
+    httpResponse: {
+      title: "HTTP 客户端",
+      caption: "从 .http 文件运行请求，响应会在旁边打开，并由测试处理器检查结果。",
+      alt: "一个包含 GET 请求及其响应处理器的 .http 文件，旁边是响应窗格：运行按钮、200 OK 状态标签、响应选择器、正文、请求头、请求和笔记标签页，以及格式化后的 JSON 正文",
+    },
+    markdownPreview: {
+      title: "Markdown",
+      caption: "拆分模式下的 Markdown：左侧是源码，右侧是实时预览。",
+      alt: "拆分模式下的 Markdown 文件：左侧是源码，右侧是渲染后的预览，包含标题、任务列表、表格和代码块",
+    },
+    gitLog: {
+      title: "Git 日志",
+      caption: "Git 日志及其提交图，下方是所选提交的详情和文件。",
+      alt: "最大化的 Git 日志：每行的哈希旁边是提交图，还有分支和标签、主题、作者和日期；下方是所选合并提交的详情和更改的文件",
+    },
+    terminal: {
+      title: "终端",
+      caption: "集成终端，在项目文件夹中启动，位于你正在编辑的文件下方。",
+      alt: "编辑器下方的终端工具窗口，正在项目文件夹中运行 git status --short 和 git log --oneline",
+    },
+    maven: {
+      title: "Maven",
+      caption: "pom.xml 旁边的 Maven 工具窗口：生命周期各阶段以及 pom 中声明的配置文件。",
+      alt: "打开的 pom.xml 旁边的 Maven 工具窗口：工具栏、标记为“已信任”的构建根目录、搜索框、从 clean 到 deploy 的生命周期阶段，以及项目的配置文件",
+    },
+    references: {
+      title: "以卡片显示调用者",
+      caption: "将调用者显示为卡片：每个调用位置都在声明周围打开，各用一条连线相连。",
+      alt: "在 Pricing.apply 上使用“将调用者显示为卡片”：Shelf.checkout 中的调用者和两个 ShelfTest 测试以卡片形式在 Pricing.java 周围打开，各自用一条标有名称的连线与它相连",
+    },
+    recentChanges: {
+      title: "最近的更改",
+      caption: "“显示最近的更改”会让工作集中的行变暖；工具提示会列出负责人。",
+      alt: "在 Editora 仓库上使用“显示最近的更改”：各行按更改频率着色并加下划线，工具提示显示 90 天内 5 次提交，最近一次：Adrian De Leon，2 周前，以及负责人：来自 .github/CODEOWNERS 的 @adriandeleon",
+    },
+    trail: {
+      title: "导览路线",
+      caption: "导览路线带团队走一遍代码，每一站都有一条笔记。",
+      alt: "正在播放的导览路线：顶栏显示第 2 站，共 4 站，Pricing.discountFor；卡片高亮了该方法的代码行，这一站的笔记贴在旁边",
+    },
+    filters: {
+      title: "筛选",
+      caption: "筛选会缩小地图范围，并统计隐藏了多少内容。",
+      alt: "开启“隐藏不匹配项”的 Git 已更改筛选：只保留已更改的文件和通往它们的文件夹，显示“已隐藏 65 行”标记，每列都有显示数/总数计数",
+    },
+    projectMapCard: {
+      title: "预览卡片",
+      caption: "预览卡片顺着地图的流向，在文件所在列之后打开。",
+      alt: "项目地图上 Shelf.java 的只读预览卡片，在文件所在列之后打开，用连线与其所在行相连，显示带语法高亮的 Java 代码",
+    },
+    welcome: {
+      title: "欢迎",
+      caption: "欢迎页，旁边打开着项目工具窗口。",
+      alt: "欢迎标签页，带有 Editora 标志、一个“开始”列表（新建文件、打开文件、将文件夹作为项目打开、克隆 Git 仓库、命令面板）及其快捷键，还有“最近的项目”和“最近的文件”列表",
+    },
+    commandPalette: {
+      title: "命令面板",
+      caption: "输入 fold 之后的命令面板：每条匹配的命令、它的按键，以及高亮命令的作用。",
+      alt: "Java 文件上方的命令面板，已输入 fold：视图: 折叠、全部折叠、切换折叠以及折叠级别 1 到 5，每条都带有组合键，下方是高亮行的描述和一行按键提示",
+    },
+    bookmarks: {
+      title: "书签",
+      caption: "书签工具窗口按项目和文件对书签分组。",
+      alt: "Shelf.java 旁边的书签工具窗口：书签先归在当前项目下，再按文件分组，每条都带有该行的文本和行号；编辑器装订线标出了加书签的行",
+    },
+    fileInformation: {
+      title: "文件信息",
+      caption: "文件信息：日期、大小、编码、换行符、各项计数以及光标处的字符。",
+      alt: "Java 文件旁边的文件信息工具窗口，包含文件、文本设置、计数和字符几个部分",
+    },
+    doctor: {
+      title: "诊断",
+      caption: "诊断把需要关注的内容放在最前面，并折叠一切正常的部分。",
+      alt: "诊断标签页：摘要行显示 1 个警告、23 个正常、9 个未安装、3 个已关闭；“需要关注”部分列出未登录的 GitHub CLI，接着是折叠为一行的版本控制、搜索和加密，以及预览与图表各行",
+    },
+    gitCommit: {
+      title: "提交",
+      caption: "提交窗口列出更改和未跟踪的文件及其行数；编辑器装订线显示同样的更改。",
+      alt: "编辑器旁边的提交工具窗口：“更改”下的 Shelf.java 带有 +3 −2 行数，两个未跟踪条目，“修订”和“签署”复选框，以及正在输入的提交信息；编辑器装订线标出了更改的行",
+    },
+    gitBlame: {
+      title: "追溯",
+      caption: "装订线中的追溯注释；尚未提交的行会注明这一点。",
+      alt: "开启追溯装订线的 Java 文件：每行显示其作者和日期，三行已更改的行显示“你 · 未提交的更改”",
+    },
+    runFile: {
+      title: "运行文件",
+      caption: "运行之后的 Python 脚本：装订线中的 ▶、运行时标签，以及输出上方的命令行。",
+      alt: "hello.py 的 __main__ 守卫旁边的装订线中有一个绿色运行箭头，下方的运行工具窗口显示 Python 3.13 运行时标签、“进程已结束，退出码 0”、浅色的命令行以及脚本的输出",
+    },
+    runConfigurations: {
+      title: "运行配置",
+      caption: "“添加”从打开的文件开始：这里是一个 Python 脚本配置，已根据 hello.py 预先填好。",
+      alt: "运行配置窗口，列表中有一个 hello.py 条目及其表单：名称、类型（Python 脚本）、脚本、解释器、解释器选项、程序参数、工作目录、环境变量、启动前、控制台和运行位置",
+    },
+    remoteConnect: {
+      title: "SFTP",
+      caption: "通过 SFTP 连接到主机。",
+      alt: "编辑器上方的“连接到 SFTP”对话框，包含主机、端口、用户、身份验证、密钥文件、密钥口令和路径字段",
+    },
+    settings: {
+      title: "设置",
+      caption: "设置窗口：侧栏中的各个页面都有自己的图标，并带有实时预览。",
+      alt: "设置窗口的外观页面：用户和项目范围按钮、搜索框、带图标的页面侧栏，以及位于实时预览上方的语言、字体、主题和编辑器主题设置",
+    },
+    settingsSync: {
+      title: "设置同步",
+      caption: "连接之前的“设置 → 同步”：用一个 Git 仓库在多台机器之间同步你的设置。",
+      alt: "设置窗口的同步页面：仓库 URL 字段，带有“连接”和“在 GitHub 上创建”按钮的分支字段，状态行，代码片段、缩写、模板和个人词典的开关，以及自动同步间隔",
+    },
+    multipleCursors: {
+      title: "多光标",
+      caption: "“选择所有匹配项”把文件中的每个 Item 都变成一个光标。",
+      alt: "Shelf.java 中所有 Item 同时被选中：每处都高亮并带有自己的光标，遍布示例列表和下方的方法",
+    },
+    hexViewer: {
+      title: "十六进制查看器",
+      caption: "二进制文件以偏移量、十六进制和 ASCII 转储的形式打开。",
+      alt: "在十六进制查看器中以只读方式打开的 sample.bin：偏移量列、每行十六个字节的十六进制值，右侧是可打印字符",
+    },
+    themePicker: {
+      title: "主题",
+      caption: "“设置应用主题”列出所有主题；输入即可筛选。",
+      alt: "编辑器上方的“设置应用主题”选择器：筛选框下面是一个列表，开头是 Editora Light、Editora Dark、Primer、Nord、Cupertino、Dracula 以及 Army 和 Autumn 主题",
+    },
+    snippetPicker: {
+      title: "代码片段",
+      caption: "“代码片段: 插入…”列出适用于该文件语言的代码片段，每个都带有触发词和预览。",
+      alt: "Java 文件上方的插入代码片段选择器：每个触发词（main、psvm、cmain、class、interface、record、enum、sealed、package、import、ctor、method）及其描述和正文预览",
+    },
+    templatePicker: {
+      title: "文件模板",
+      caption: "“从模板新建文件”显示每个模板的来源以及它会生成什么。",
+      alt: "“从模板新建文件”选择器：Java Class、Java Compact Source、HTML Page、Markdown Document、Python Script、Node.js Script、Shell Script、Zsh Script、JUnit 5 Test 等，每个都标记为“内置”并带有描述",
+    },
+    notes: {
+      title: "个人笔记",
+      caption: "某一行上的个人笔记：在编辑器中着色，并列在个人笔记工具窗口中。",
+      alt: "Shelf.java 旁边的个人笔记工具窗口，列出第 48 行上的一条笔记“发布前检查折扣的舍入”；加了笔记的行在编辑器中着色，并在装订线中标出",
+    },
+    htmlStructure: {
+      title: "HTML 结构",
+      caption: "无需语言服务器的结构视图：元素依次标注为标签名、#id、.class。",
+      alt: "打开了结构工具窗口且没有语言服务器的 widget.html：html、head、body、main.widget、h1、p#count.count 和 div.buttons，每项都带有行号",
+    },
+    spellCheck: {
+      title: "拼写检查",
+      caption: "在代码中，拼写检查只检查注释和字符串，不检查标识符。",
+      alt: "一个 Java 文件，其注释和字符串中的拼写错误用红色下划线标出，而标识符和关键字不受影响",
+    },
+    openapiPreview: {
+      title: "API 文档预览",
+      caption: "OpenAPI 规范在源码旁预览为 API 文档。",
+      alt: "拆分视图中的 petstore.yaml：左侧是 YAML，右侧是标题为 Pet Store 1.0.0 的 API 文档，包含其服务器以及列出参数和响应的 GET 和 POST 端点卡片",
+    },
+    crontabPreview: {
+      title: "Crontab 预览",
+      caption: "解析后的 crontab：每个计划都用通俗的语言写出并列出接下来的运行时间，格式错误的行会被标出。",
+      alt: "拆分视图中的 deploy.crontab：右侧逐条解析每个计划，例如“每 15 分钟”和“周一至周五 02:30”，并列出接下来的运行时间；有一行因分钟值 99 超出范围而被标出",
+    },
+    encryptRecipients: {
+      title: "加密",
+      caption: "选中了两个人的收件人选择器；只能签名的密钥排在最后。",
+      alt: "公钥模式下的“加密 README.md”选择器：Ada Lovelace 和 Sam Rivera 已勾选并显示为标签，Release Team 未勾选，底部是一个灰显的仅签名密钥，还有格式菜单和“为 2 人加密”按钮",
+    },
+    settingsKeymaps: {
+      title: "键位映射",
+      caption: "设置 → 键位映射：选择一套键位映射，然后在下方列表中重新绑定任何命令。",
+      alt: "设置的键位映射页面：键位映射菜单设为 Emacs，下方是可筛选的全部命令列表，每条都带有其组合键或“未绑定”",
+    },
+    settingsAi: {
+      title: "AI 设置",
+      caption: "设置 → AI：所有 AI 功能的总开关。",
+      alt: "设置的 AI 页面：已打开的“启用 AI”总开关及其说明，侧栏中 AI 下列出了 AI 智能体和 AI 操作页面",
+    },
+    settingsMcp: {
+      title: "MCP 服务器",
+      caption: "服务器运行时的“设置 → MCP 服务器”，以及复制连接命令的按钮。",
+      alt: "设置的 MCP 服务器页面：已打开“启用 MCP 服务器”开关，服务器一行显示运行于某个 http://127.0.0.1 端点，并有“复制连接命令”和“新令牌”按钮",
+    },
+    settingsExternalTools: {
+      title: "外部工具",
+      caption: "一个对当前文件运行 Prettier 的工具。",
+      alt: "设置的外部工具页面，只有一个工具 Prettier：命令 npx，参数 prettier --write $FilePath$，工作目录为空，标准输入为无，输出为在控制台中显示，已启用，下方是宏列表",
+    },
+    settingsPlugins: {
+      title: "插件",
+      caption: "设置 → 插件，已开启插件但尚未安装任何插件。",
+      alt: "设置的插件页面：已打开“启用插件”，“已安装的插件”部分带有“重新加载插件”和插件文件夹，“浏览插件”和“从文件安装”按钮，以及注册表 URL",
+    },
+    lspReferences: {
+      title: "查找引用",
+      caption: "在 Java 项目中查找引用，按文件分组。",
+      alt: "光标位于 discountFor 上的 Shelf.java，下方是引用工具窗口：2 个文件中有 2 处对 discountFor 的引用，一处在 Shelf.java 的 48:41 并显示该行，另一处在 ShelfTest.java",
+    },
+    lspHover: {
+      title: "悬停文档",
+      caption: "悬停文档：光标处的签名和 Javadoc。",
+      alt: "Shelf.java 中 discountFor 上方的悬停弹窗，显示签名 Discount com.example.shelf.Pricing.discountFor(Item item)、它的 Javadoc 和参数",
+    },
+    deployments: {
+      title: "部署",
+      caption: "一个已填写好的、部署到预发布主机的配置。",
+      alt: "只有一个部署 staging 的部署窗口：主机 staging.example.com，端口 22，用户 ada，自动身份验证，主机上的文件夹 /srv/apps/shelf，空的排除列表和选项复选框，以及“立即部署”和“关闭”按钮",
+    },
+    findInFiles: {
+      title: "在文件中查找",
+      caption: "在文件中查找：匹配项按文件分组，由 ripgrep 执行搜索时会显示 ripgrep 标记。",
+      alt: "Java 文件旁边的在文件中查找工具窗口：查询词 discountFor，区分大小写、正则表达式和全字匹配开关，替换以及包含和排除字段，下方是 4 个文件中的 4 处匹配，分组在 Pricing.java、Shelf.java、ShelfTest.java 和 README.md 下",
+    },
+    gitBranches: {
+      title: "分支",
+      caption: "分支弹窗：先是操作，然后是本地和远程分支，每个部分都可以折叠。",
+      alt: "Java 文件上方的分支弹窗：搜索框，操作部分包含新建分支、更新项目（拉取）、获取、推送、储藏更改、取消储藏和提交及其组合键，然后是本地部分（勾选了 master 及其上游 origin/master），以及包含 origin/master 的远程部分",
+    },
+    gitPeekChange: {
+      title: "查看更改",
+      caption: "“查看光标处的更改”显示一个相对于 HEAD 的差异块，并提供还原或暂存它的按钮。",
+      alt: "装订线中标出两处更改行的 Shelf.java，以及光标处那处更改的查看卡片：新增，第 2 处更改，共 2 处，工作树中的行以绿色显示，还有上一个、下一个、还原差异块、暂存差异块、复制旧文本和打开差异按钮",
+    },
+    macroRecording: {
+      title: "宏",
+      caption: "录制时，状态栏会显示 REC；点击它即可停止。",
+      alt: "正在录制宏的 Shelf.java：刚在某行末尾输入了一条注释，状态栏左侧显示“正在录制宏…”，右侧是一个红色的 REC 标签",
+    },
+    markdownFormatBar: {
+      title: "Markdown 格式栏",
+      caption: "选中文本后，格式栏会出现在它的上方。",
+      alt: "选中了三个词的 Markdown 文件，上方是格式栏：粗体、斜体、删除线、代码、链接、无序列表、有序列表和任务列表、引用块、表格，以及显示为“正文”的标题级别选择器",
+    },
+    markdownLint: {
+      title: "Markdown 检查",
+      caption: "检查出的问题显示为波浪线，状态栏中有计数，Markdown 检查窗口列出了每个问题背后的规则。",
+      alt: "lint.md 中故意制造的问题下方有波浪线，下方是 Markdown 检查工具窗口：lint.md 18 个问题，然后是诸如 Ln 1:1 MD041 First line in a file should be a top-level heading 和 Ln 6:1 MD001 Heading levels should increment by one level at a time 的行；状态栏统计出 18 个检查问题",
+    },
+    markdownBacklinks: {
+      title: "反向链接",
+      caption: "反向链接窗口列出所有链接到当前打开笔记的笔记。",
+      alt: "打开的 ideas.md，下方是反向链接工具窗口：6 个指向此文件的链接，分组在 archive/old-plan.md 和 index.md 下，每个都带有行号和链接文本",
+    },
+    httpEnvironments: {
+      title: "HTTP 环境",
+      caption: "Env 标签的菜单：选择一个环境，或打开定义环境的文件。",
+      alt: "打开的 environments.http，从其 Env 标签下拉出环境菜单：dev、prod 和 local，勾选了“无环境”，还有“打开 http-client.env.json”和“打开 http-client.private.env.json”",
+    },
+    editorGroups: {
+      title: "编辑器组",
+      caption: "向右拆分编辑器组：测试与被测代码并排，每组都有自己的标签页。",
+      alt: "并排的两个编辑器组：左侧是 Shelf.java，右侧是 ShelfTest.java，各自有自己的标签栏、光标和滚动条",
+    },
+    terminalFind: {
+      title: "在终端中查找",
+      caption: "在终端中查找会高亮回滚缓冲区中的每个匹配项并计数。",
+      alt: "运行 git log --oneline 之后的终端工具窗口，上方打开了查找栏：已输入 map，提交主题中的每个匹配项都被高亮，显示 4/4，还有 Aa 开关、上下箭头和关闭按钮",
+    },
+    testResults: {
+      title: "测试结果",
+      caption: "Maven 测试运行后的测试结果：标题栏中显示计数，树中列出每个测试。",
+      alt: "Maven 运行后的测试结果工具窗口：9 个测试中 9 个通过，绿色进度条已满，耗时 2.0 s，一个筛选框，ShelfTest 各方法组成的树（每项都打了勾并带有耗时），右侧是运行摘要：9 个通过，0 个失败，0 个跳过",
+    },
+    packageScripts: {
+      title: "包脚本",
+      caption: "包脚本列出项目 package.json 中的脚本，外加 install 和 ci；双击即可运行。",
+      alt: "package.json 打开在包脚本工具窗口旁边：构建根目录 npm、一个筛选框、包含 start、build、test 和 lint 的脚本部分，以及包含 install 和 ci 的常用部分",
+    },
+    lspCodeActions: {
+      title: "代码操作",
+      caption: "代码操作在光标处打开：先是修复，然后是辅助和重构。",
+      alt: "光标位于类型错误的一行上的 Shelf.java，代码操作列表在光标处打开：两条修复，将 label 的类型更改为 double 和将 total 的类型更改为 String，然后是一条辅助，为 label 添加 final 修饰符，每条都用文字标注类别",
+    },
+    lspProblems: {
+      title: "问题",
+      caption: "诊断：编辑器中的波浪线、右上角的计数器，以及列出问题的问题窗口。",
+      alt: "Shelf.java 第 44 行的类型错误下方有红色波浪线，装订线中有红色标记，编辑器右上角的问题计数器显示 1，下方是问题工具窗口：1 个文件中有 1 个问题，分组在 Java 和 Shelf.java 下",
+    },
+    lspRename: {
+      title: "重命名",
+      caption: "重命名符号：输入框已预先填好，服务器也已经检查过该位置。",
+      alt: "Shelf.java 上方的重命名符号输入框：新名称字段已预填为光标处的符号 discountFor，并有“取消”和“确定”按钮",
+    },
+    editBreakpoint: {
+      title: "编辑断点",
+      caption: "编辑断点：条件、命中次数，或者把它变成日志点的日志消息。",
+      alt: "编辑器上方 Shelf.java 第 50 行的编辑断点表单：字段上方是该行代码，条件字段中输入了 item.price() > 1.0，日志消息为空，命中次数字段的提示为“每次命中，或一个数字：5 表示在第五次命中时停止”，已勾选“已启用”，还有“命中后移除”，以及“取消”和“确定”按钮",
+    },
+    debugAttachToProcess: {
+      title: "附加到进程",
+      caption: "附加到进程：先列出正在等待调试器的程序，然后是未以调试方式启动的程序。",
+      alt: "Main.java 上方的附加到进程列表：com.example.inventory.InventoryServer（pid 11），Java · 监听 localhost:5005；server.js（pid 13），Node.js · 监听 localhost:9229；worker.py（pid 15），Python · 监听 localhost:5678；然后是未以调试方式启动的 com.example.inventory.ReportJob（pid 12）和 watch.js（pid 14），每项都注明应以什么方式启动",
+    },
+    debugLambdaBreakpoint: {
+      title: "Lambda 断点",
+      caption: "Lambda 断点：圆点上的 λ，以及选择在何处停止的菜单。",
+      alt: "Shelf.java 第 56 行 .filter(item -> item.price() < 1.0) 上有一个断点，其圆点上带有 λ，以及该圆点的右键菜单：编辑断点…、禁用断点、移除断点、未勾选的“在该行停止”、已勾选的 Stop in Lambda 1: item -> item.price() < 1.0)，以及断点…",
+    },
+    debugMemberMarks: {
+      title: "方法与字段标记",
+      caption: "标在字段上的字段监视点，以及标在方法上的方法断点。",
+      alt: "Shelf.java 中第 13 行 private final List<Item> items; 旁边有字段监视点的标记（带眼睛的圆点），第 39 行 Receipt checkout(int limit) { 旁边有方法断点的标记（带箭头指入的圆点）",
+    },
+    debugPinnedValues: {
+      title: "固定的值",
+      caption: "三个值固定在同一行上，在停止时求值。",
+      alt: "Shelf.java 在 checkout 中第 52 行暂停，total、subtotal 和 item.name() 固定在第 54 行（循环的右花括号）上，显示 ◆ total = 4.560000 · subtotal = 8.250000 · item.name() = \"Notebook\"，下方是带调用栈和变量的调试窗口",
+    },
+    debugGoGoroutines: {
+      title: "调试 Go",
+      caption: "停在某个 goroutine 中的 Go 程序：每个 goroutine 在线程视图中都是一个线程。",
+      alt: "restock.go 在第 16 行 restocked++ 处暂停，位于 restock 启动的一个 goroutine 内，上方各行显示行内值；下方的调试窗口中，线程视图列出程序的各个 goroutine，例如 [Go 1] sync.runtime_SemacquireWaitGroup、若干 runtime.gopark 以及已挂起的 main.restock.func1，变量中有 w、mu、restocked 和 wg，控制台中是程序的输出",
+    },
+    debugRustValues: {
+      title: "调试 Rust",
+      caption: "停在断点处的 Rust 程序：Vec 可展开为各个元素，每个 String 都显示为其文本。",
+      alt: "shelf.rs 在第 49 行 total += subtotal 处暂停，上方各行显示行内值，例如 item: {sku:\"A-2\", name:\"Notebook\", quantity:3, …}；下方的调试窗口中，调用栈位于 shelf::shelf::checkout，变量中有 lines（大小为 2 的 Vec<String>，展开为 \"A-1  Pencil …\" 和 \"A-2  Notebook …\"），然后是 total、item 和 discount = None",
+    },
+    debugSettingsGo: {
+      title: "Go 调试器设置",
+      caption: "Go 卡片：在 go install 的安装位置找到了 Delve。",
+      alt: "“设置 → 调试”的语言选择器设为 Go (Delve)，其下是 Go (Delve) 卡片：已打开“启用 Go 调试 (Delve)”，空的 Delve (dlv) 路径字段和“浏览…”，检测到 dlv：已找到 (/home/ada/go/bin/dlv)，安装按钮显示为“已安装”",
+    },
+    debugHistory: {
+      title: "调试历史",
+      caption: "从调试历史中回看的一次较早的停止：程序继续运行时，记录型断点保存了六次停止。",
+      alt: "Go 调试会话中的 shelf.go，显示第 4 次停止（共 7 次）：第 42 行 total += subtotal 标为灰色，带有行内值 total: 19.919 和 subtotal: 4.8；下方调试窗口的横幅显示停止 4，22:33:59，断点：main.checkout (shelf.go:42)。显示的是当时的值；程序此后已继续运行，并有“返回实时停止处”链接，调用栈位于 main.checkout，变量中高亮了自第 3 次停止以来发生变化的值，控制台列出了已记录的停止 1 到已记录的停止 6",
+    },
+    debugHistoryList: {
+      title: "调试历史列表",
+      caption: "“调试: 显示历史…”按从新到旧的顺序列出本次会话的各次停止。",
+      alt: "调试历史列表：停止 7，断点，main.checkout — shelf.go:46，然后是停止 6 到 1，每个都是 main.checkout 中 shelf.go:42 处的断点，并带有每次停止的时间",
+    },
+    debugDisassembly: {
+      title: "反汇编视图",
+      caption: "反汇编视图：停止行附近的指令，每段都标注了对应的源代码行。",
+      alt: "Go 程序中在第 39 行暂停的 shelf.go，调试窗口的反汇编视图在变量旁边打开：诸如 CALL main.discountFor(SB) 和 MOVSD_XMM X0, 0x58(SP) 的机器指令及其地址，各段分别标为 shelf.go:37、shelf.go:38 和 shelf.go:39，栈帧当前所在的指令被高亮",
+    },
+    debugSettingsCpp: {
+      title: "C 和 C++ 调试器设置",
+      caption: "Rust、C 和 C++ 卡片：C 和 C++ 可以从 CodeLLDB 切换到 GDB。",
+      alt: "“设置 → 调试”的语言选择器设为 Rust, C and C++ (CodeLLDB)，其下是该卡片：已打开“启用 Rust 调试 (CodeLLDB)”和“启用 C 和 C++ 调试 (CodeLLDB)”，C 和 C++ 调试器设为 CodeLLDB，并提示 GDB 通过其自身的 DAP 模式调试（需要 GDB 14 或更高版本），GDB 路径为空，CodeLLDB (codelldb) 路径为空并有“浏览…”，检测到 codelldb：已找到",
+    },
+    debugSettingsLanguages: {
+      title: "调试器语言选择器",
+      caption: "一次一种语言：语言选择器列出所有带调试器的语言。",
+      alt: "打开的“设置 → 调试”语言选择器，列出 Java、Python、JavaScript (Node.js)、Go (Delve)、Rust, C and C++ (CodeLLDB)、C# (netcoredbg)、Ruby (rdbg)、PHP (Xdebug) 和 Bash (bashdb)，选中了 C#；后面是 C# (netcoredbg) 卡片，带有启用开关、netcoredbg 路径字段和“安装…”按钮",
+    },
+    debugSessions: {
+      title: "多个调试会话",
+      caption: "一个程序和它的一个测试，各在自己的会话中，调试窗口中各有一个标签页。",
+      alt: "包含两个 Go 会话的调试窗口：工具栏上方是 main.go · 已挂起和 TestCheckoutTotals · 已挂起两个标签页，右侧是“全部停止”，当前显示的是测试的会话，在 shelf_test.go 第 8 行暂停，变量中有 lines 和 total",
+    },
+    debugBothQuestion: {
+      title: "都调试",
+      caption: "在会话运行时调试另一个文件会先询问：都调试、停止并调试，或取消。",
+      alt: "询问“调试另一个文件？”：main.go 正在调试中。是在单独的会话中同时调试 shelf_test.go，还是停止 main.go 改为调试 shelf_test.go？下方有“停止并调试”“取消”和“都调试”按钮",
+    },
+    debugCompounds: {
+      title: "调试复合配置",
+      caption: "由两个已保存的运行配置组成的复合配置，在“调试: 编辑复合配置…”中创建。",
+      alt: "复合配置窗口：左侧是一个名为 Server and worker 的复合配置；右侧是它的名称、“要一起调试的运行配置”列表（勾选了 API server 和 Restock worker，未勾选 Web client 和 Price check）、已勾选的“停止其中一个即停止全部”，以及“添加”“移除”“调试”和“关闭”按钮",
+    },
+    debugTriggeredBreakpoint: {
+      title: "触发式断点",
+      caption: "一个等到另一个断点被命中后才生效的断点，通过“调试: 添加触发式断点…”选择。",
+      alt: "shelf.js 第 12 行和第 13 行有断点，第 21 行有一个沙漏形断点，下方是第 21 行的“调试: 添加触发式断点…”列表，勾选了 shelf.js:12，其下是 shelf.js:13",
+    },
+    debugBreakpointGroups: {
+      title: "断点组",
+      caption: "放在命名组中的断点，可以一起开启和关闭；在列表中按 Alt+G 可切换一个组。",
+      alt: "断点列表：checkout 组中已禁用的 shelf.js:12 和 shelf.js:13，以及 report 组中等待 shelf.js:12 被命中的 shelf.js:21",
+    },
+    debugAddLogpoint: {
+      title: "添加日志点",
+      caption: "Shift+点击装订线或运行“添加日志点”：表单只要求填写消息，花括号可以插入一个值。",
+      alt: "shelf.js 第 13 行的添加日志点表单：该行代码下方是日志消息字段，内容为 {item.name}: total = {total}，提示程序不会挂起，以及“取消”和“确定”",
+    },
+    debugLogpointConsole: {
+      title: "日志点输出",
+      caption: "日志点每次经过时都会在调试控制台中记录一行，而且从不停止程序。",
+      alt: "一个已暂停的 JavaScript 会话，shelf.js 第 13 行有日志点的蓝色菱形，调试控制台中每个条目各记录一行，从 Pencil: total = 0 到 Marker",
+    },
+    debugLoadedSources: {
+      title: "已加载的源",
+      caption: "Node.js 程序加载的脚本：先是项目的文件，然后是 Node.js 自身的模块（只读）。",
+      alt: "已暂停的 JavaScript 会话上方的“调试: 已加载的源…”列表：标记为项目文件夹的 shelf.js，然后是标记为只读、来自调试器的 <node_internals> 模块",
+    },
+    debugModules: {
+      title: "模块",
+      caption: "C# 程序加载的程序集：先是它自己的（已加载符号），然后是 .NET 运行时的。",
+      alt: "已暂停的 C# 会话上方的“调试: 模块…”列表：Shelf.dll 显示已加载符号，然后是 System.Collections.dll、System.Console.dll、System.Linq.dll 等 .NET 程序集，显示未找到符号，每项都带有路径",
+    },
+    debugEvalSource: {
+      title: "没有文件的代码",
+      caption: "通过 eval 运行的代码会以只读方式打开在程序停下的位置。",
+      alt: "一个名为 <eval>/VM46947589 的只读标签页，包含一个 report 函数，其中的 debugger; 行被标为当前行，调用栈为 global.report:3、VM46947589，位于 shelf.js 之上",
+    },
+    debugMarkObject: {
+      title: "标记对象",
+      caption: "一个标记为 pencil 的对象，在监视和变量中都能认出来。",
+      alt: "已暂停的 Java 会话中的变量：监视项 items.get(0) 和局部变量 item 都显示为 [pencil] Item@11，后跟该条目的文本 Item[sku=A-1, name=Pencil, quantity=12, price=0.4]",
+    },
+    debugViewAsJson: {
+      title: "查看为 JSON",
+      caption: "用“查看为 ▸ JSON”打开的字符串：已排版、已高亮，且为只读。",
+      alt: "一个名为 order (JSON) 的只读标签页，显示带缩进的 JSON，包含 lines、sku、qty 和 total，变量已筛选为字符串 order",
+    },
+    trustFolder: {
+      title: "受信任的文件夹",
+      caption: "在某个文件夹中首次构建之前，Editora 会列出将要运行的内容并征求你的同意。",
+      alt: "“在文件夹 java 中构建？”对话框：在此文件夹中构建会运行该文件夹自身提供的代码，按坐标列出将要运行的 pom.xml 插件，警告构建可以读取、更改或删除你的文件，显示文件夹路径，以及“取消”和“信任文件夹并运行”按钮",
+    },
+    githubPrReview: {
+      title: "拉取请求审查",
+      caption: "审查拉取请求差异：描述、文件列表，以及一键即可打开的只读差异。",
+      alt: "某个拉取请求的“更改的文件”标签页：卡片中以 Markdown 渲染的描述，“在 GitHub 上打开”“提交审查…”和“刷新”链接，以及带有状态字母和增删行数的已更改文件列表",
+    },
+    settingsToolWindows: {
+      title: "工具窗口设置",
+      caption: "设置 → 工具窗口：显示或隐藏每个窗口的按钮，选择它所在的一侧，并调整侧边条的顺序。",
+      alt: "设置的工具窗口页面：带有“还原默认布局”的布局行，然后是列在左侧和右侧下的各个窗口，每行都有一个开关、一个侧边菜单以及上下箭头",
+    },
+  },
+  more: {
+    projectMap: "进一步了解项目地图",
+    httpClient: "进一步了解 HTTP 客户端",
+    markdownPreview: "进一步了解 Markdown 预览",
+    git: "进一步了解 Git",
+    buildTools: "进一步了解构建工具",
+    docsWorkspace: "阅读工作区文档",
+    docsNavigation: "阅读导航文档",
+    docsBookmarksNotes: "阅读书签与笔记文档",
+    docsTroubleshooting: "阅读故障排除文档",
+    runFiles: "进一步了解运行文件",
+    runConfigurations: "进一步了解运行配置",
+    remoteSftp: "进一步了解远程文件",
+    themesFonts: "进一步了解主题和字体",
+    settingsSync: "进一步了解设置同步",
+    docsEditing: "阅读编辑文档",
+    docsThemesFonts: "阅读主题与字体文档",
+    docsSnippetsTemplates: "阅读代码片段与模板文档",
+    docsHtml: "阅读 HTML 文档",
+    docsLanguages: "阅读语言文档",
+    docsPreviews: "阅读预览文档",
+    docsEncryptedFiles: "阅读加密文件文档",
+    docsKeymaps: "阅读键位映射文档",
+    docsAi: "阅读 AI 文档",
+    docsMcp: "阅读 MCP 服务器文档",
+    docsExternalTools: "阅读外部工具文档",
+    docsPlugins: "阅读插件文档",
+    docsLsp: "阅读语言服务器文档",
+    docsDeployments: "阅读部署文档",
+    docsGit: "阅读 Git 文档",
+    docsMacros: "阅读宏文档",
+    docsMarkdown: "阅读 Markdown 文档",
+    docsHttpClient: "阅读 HTTP 客户端文档",
+    docsTerminal: "阅读终端文档",
+    docsBuildTools: "阅读构建工具文档",
+    docsRunDebug: "阅读运行与调试文档",
+    docsGithub: "阅读 GitHub 文档",
+  },
+} satisfies Translation<"screenshots">;

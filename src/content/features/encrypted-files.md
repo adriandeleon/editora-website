@@ -8,8 +8,6 @@ description: "Edit GnuPG-encrypted .gpg, .pgp and .asc files as their plain text
 alt: "Encrypting README.md: the recipient picker with two people chosen, a Format menu and an Encrypt for 2 People button"
 ---
 
----
----
 Open `notes.md.gpg` and you edit a Markdown file, with Markdown highlighting and preview. Save encrypts it again, for the same people and in the same format, before anything reaches the disk; a save that can't be encrypted writes nothing and says why. Editora uses the `gpg` you already have, with your keyring, trust settings, smartcards and passphrase cache, and never asks you to export a key.
 
 - **Encrypt File…** writes the active file encrypted beside the original (`notes.md` → `notes.md.gpg`, or `.asc` for ASCII armor), and Save As to a `.gpg` or `.asc` name does the same. The plain original stays until you choose **Move Original to Trash** or **Keep It**.

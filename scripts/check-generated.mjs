@@ -35,7 +35,7 @@ const GENERATORS = [
   // First: the guide copied from Editora's user-docs/, before GenPauta adds its
   // page to the same folder.
   ["SyncDocs.java", ["src/content/docs", "src/content/command-docs", "public/screenshots/docs"]],
-  ["GenCommands.java", ["src/lib/commands.ts"]],
+  ["GenCommands.java", ["src/lib/commands.ts", "src/lib/commands-i18n"]],
   [
     "GenRoadmap.java",
     ["src/lib/version.ts", "src/lib/release-series.ts", "src/pages/whats-new.md", "src/pages/whats-new"],

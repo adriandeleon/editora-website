@@ -8,8 +8,6 @@ description: "See a project as a map in its own window: folder columns on a canv
 alt: "The Project Map: folder columns joined by curves, a Java file selected and its Structure column"
 ---
 
----
----
 The Project Map lays a [project](/features/projects/) out as folders on a canvas, with the code open in cards beside them, so you can explore a codebase, follow a call chain or review a branch without losing your place. It opens in a **window of its own**: `C-c o m` in the Emacs keymap, `Alt+Shift+1` in the others (`Cmd+Shift+1` on macOS), or the **Map** button in the Project tool window.
 
 ## Browse the folders

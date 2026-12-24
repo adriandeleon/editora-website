@@ -12,46 +12,38 @@
 //             default but each waits for its server or adapter to be
 //             installed, so the copy must not say they run out of the box.
 import { lspServerCount } from "../lib/editora";
+import { commandTitle } from "../lib/command-i18n";
+import { langOf } from "../i18n/locales";
+import { ui, fmt } from "../i18n/ui";
+
+const lang = langOf(Astro.url);
+const t = ui(lang).modes;
 
 const modes = [
   {
     id: "zen",
     href: "/features/zen-mode",
-    name: "Zen",
+    ...t.zen,
     how: "C-c z",
-    tag: "Focus",
-    blurb:
-      "Only the text. Every bar, the gutter, and the minimap are hidden. Whatever you have switched on is still running behind it.",
-    shows: ["Nothing but your file"],
   },
   {
     id: "expert",
     href: "/features/expert-mode",
-    name: "Expert",
+    ...t.expert,
     how: "C-c C-e",
-    tag: "Focus",
-    blurb:
-      "Window chrome disappears, the editor stays whole: line numbers, minimap, status bar, current-line highlight.",
-    shows: ["Line numbers", "Minimap", "Status bar"],
   },
   {
     id: "simple",
     href: "/features/simple-ui-mode",
-    name: "Simple UI",
-    how: "View: Toggle Simple UI Mode",
-    tag: "Plain",
-    blurb:
-      "A plain text editor. Familiar toolbar and tabs, no gutter, and the heavy machinery switched off entirely.",
-    shows: ["Toolbar + tabs", "No LSP, git, or debug"],
+    ...t.simple,
+    // The palette command that switches it on, as the palette names it.
+    how: commandTitle("view.toggleSimpleMode", lang) ?? "View: Toggle Simple UI Mode",
   },
   {
     id: "full",
     href: "/features/full-ide",
-    name: "Full IDE",
-    how: "Default layout",
-    tag: "Everything",
-    blurb: `The whole interface: git and GitHub, build tools and live previews out of the box, plus ${lspServerCount} language servers and step debugging once their tools are installed.`,
-    shows: ["Tool windows", "Gutter + minimap", "Every feature available"],
+    ...t.full,
+    blurb: fmt(t.full.blurb, { count: lspServerCount }),
   },
 ];
 ---
@@ -59,7 +51,7 @@ const modes = [
 <div class="ladder">
   {
     modes.map((m, i) => (
-      <a class={`rung rung-${m.id}`} href={m.href} aria-label={`${m.name}: see the mode in detail`}>
+      <a class={`rung rung-${m.id}`} href={m.href} aria-label={fmt(t.detail, { name: m.name })}>
         <div class="rung-shot" aria-hidden="true">
           {/* top chrome: toolbar + tabs (Simple + Full only) */}
           <span class="mk-toolbar">
@@ -102,13 +94,7 @@ const modes = [
   }
 </div>
 
-<p class="ladder-note">
-  Zen and Expert only <em>hide</em> the interface; everything keeps
-  running underneath. Simple UI is the one that switches the heavy
-  features off. Each is a palette command away (Zen and Expert also have a chord
-  in the Emacs keymap, shown above), and Editora can launch straight into any of
-  them (<code>--zen</code>, <code>--expert</code>, <code>--simple</code>).
-</p>
+<p class="ladder-note" set:html={t.note} />
 
 <style>
   .ladder {

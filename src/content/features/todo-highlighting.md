@@ -8,8 +8,6 @@ description: "TODO, FIXME and your own regex patterns are highlighted in the edi
 alt: "TODO comments highlighted in a Java file, with the TODO window counting 1,309 matches in 163 files"
 ---
 
----
----
 Every TODO, FIXME and pattern of your own stands out where it is written and is collected in one list, so the notes you leave in code get picked up again.
 
 ## See them
