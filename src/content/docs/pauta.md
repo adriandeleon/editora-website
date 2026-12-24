@@ -13,7 +13,7 @@ required, a **SHOULD** is expected unless there is a stated reason.
 
 Editora is working toward **[Pauta 6.2.0](https://pauta-project.dev/6.2.0/)**.
 
-**Pauta conformance: Partial.** Editora does not meet every MUST of this edition yet: 6 are pending.
+**Pauta conformance: Partial.** Editora does not meet every MUST of this edition yet: 7 are pending.
 
 | Conformance | Means |
 |---|---|
@@ -27,7 +27,7 @@ and the conformance.
 
 ## Pending
 
-Rules Editora does not meet yet. Each one links the issue that tracks it. 9 rules: 6 MUST, 3 SHOULD.
+Rules Editora does not meet yet. Each one links the issue that tracks it. 10 rules: 7 MUST, 3 SHOULD.
 
 | Rule | Level | What is different | Link |
 |---|---|---|---|
@@ -37,6 +37,16 @@ Rules Editora does not meet yet. Each one links the issue that tracks it. 9 rule
 | <a href="https://pauta-project.dev/6.2.0/settings/#set-16" style="white-space: nowrap"><code>SET-16</code></a> | MUST | Whether plugins need a signed registry can be turned off from Settings and the Command Palette. | [#1568](https://github.com/adriandeleon/Editora/issues/1568) |
 | <a href="https://pauta-project.dev/6.2.0/tabs-and-panels/#tabs-13" style="white-space: nowrap"><code>TABS-13</code></a> | MUST | The Terminal command gives an open terminal the keyboard before it hides it, so its stripe button does not run it, and the File Information and External Tools commands are not named after their windows. | [#1565](https://github.com/adriandeleon/Editora/issues/1565) |
 | <a href="https://pauta-project.dev/6.2.0/toolbars-and-tooltips/#tbar-03" style="white-space: nowrap"><code>TBAR-03</code></a> | MUST | Some buttons keep words of their own where they say more than their command's title, such as Maximize or Restore on a tool window's header. | [#1564](https://github.com/adriandeleon/Editora/issues/1564) |
+| <a href="https://pauta-project.dev/6.2.0/tray-and-background/#tray-01" style="white-space: nowrap"><code>TRAY-01</code></a> | MUST | On Windows and macOS the ADE's tray icon is the system's own, reached without AWT, and on macOS it is made on the main thread, which is where the system requires it. | [#2511](https://github.com/adriandeleon/Editora/issues/2511) |
 | <a href="https://pauta-project.dev/6.2.0/accessibility/#acc-07" style="white-space: nowrap"><code>ACC-07</code></a> | SHOULD | The release steps include a pass with a screen reader, but no release has had that pass yet. | [#1561](https://github.com/adriandeleon/Editora/issues/1561) |
 | <a href="https://pauta-project.dev/6.2.0/templates/confirm-dialog/#conf-07" style="white-space: nowrap"><code>CONF-07</code></a> | SHOULD | Editora asks before a few actions that can be undone, such as moving a file to the trash. | [#1575](https://github.com/adriandeleon/Editora/issues/1575) |
 | <a href="https://pauta-project.dev/6.2.0/release/#rel-17" style="white-space: nowrap"><code>REL-17</code></a> | SHOULD | The Windows installer is not signed. | [#1578](https://github.com/adriandeleon/Editora/issues/1578) |
+
+## Deviations
+
+Recommendations Editora follows differently on purpose. Each one links the decision record that says why. 2 rules: 0 MUST, 2 SHOULD.
+
+| Rule | Level | What is different | Link |
+|---|---|---|---|
+| <a href="https://pauta-project.dev/6.2.0/release/#rel-25" style="white-space: nowrap"><code>REL-25</code></a> | SHOULD | Editora's automated builds cache Maven's downloads with a cache that falls back to the newest one when the build files change, which the JDK setup's own cache cannot do. | [Decision 0022](https://github.com/adriandeleon/Editora/blob/master/docs/decisions/0022-maven-cache-with-a-fallback.md) |
+| <a href="https://pauta-project.dev/6.2.0/tray-and-background/#tray-14" style="white-space: nowrap"><code>TRAY-14</code></a> | SHOULD | The ADE's tray icon is each system's own, reached without AWT, so AWT stays off on every system and the icon needs no restart. | [Decision 0025](https://github.com/adriandeleon/Editora/blob/master/docs/decisions/0025-native-tray-icon.md) |
