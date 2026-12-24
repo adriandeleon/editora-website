@@ -23,7 +23,7 @@ Crea uno snippet sul portatile e ritrovalo sul fisso. Non c’è nessun account 
 
 - **Voce per voce.** Due computer che hanno aggiunto ciascuno uno snippet li tengono entrambi. Se la stessa voce è cambiata su tutti e due, quello che sincronizza mantiene la sua versione e l’altra resta nella cronologia del repository.
 - **Prima i backup.** I file che una sincronizzazione sostituisce vengono copiati in una cartella di backup nella directory di configurazione.
-- **Errori in bella vista.** Una sincronizzazione che fallisce mostra "Sync ⚠" nella barra di stato, e la pagina Sincronizzazione mostra un’etichetta Connesso, Non connesso o La sincronizzazione non riesce, e spiega perché Connetti è stato rifiutato.
+- **Errori in bella vista.** Una sincronizzazione che fallisce mostra "Sinc. ⚠" nella barra di stato, e la pagina Sincronizzazione mostra un’etichetta Connesso, Non connesso o La sincronizzazione non riesce, e spiega perché Connetti è stato rifiutato.
 
 ## Cosa resta su ogni computer
 

@@ -32,7 +32,7 @@ export default {
     "Code intelligence (LSP)": "Inteligência de código (LSP)",
     "Language support": "Suporte a linguagens",
     Run: "Executar",
-    "Build tools": "Ferramentas de build",
+    "Build tools": "Ferramentas de compilação",
     Debugging: "Depuração",
     "Git & diff": "Git e diff",
     "Local history": "Histórico local",

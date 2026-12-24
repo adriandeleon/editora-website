@@ -51,7 +51,7 @@ export default {
     gitLog: {
       title: "Histórico do Git",
       caption: "O Histórico do Git com o seu grafo de commits e, embaixo, os detalhes e os arquivos do commit selecionado.",
-      alt: "O Histórico do Git maximizado: um grafo de commits ao lado do hash de cada linha, rótulos de branch e de tag, assunto, autor e data, e abaixo os detalhes e os arquivos alterados do commit de merge selecionado",
+      alt: "O Histórico do Git maximizado: um grafo de commits ao lado do hash de cada linha, rótulos de ramo e de tag, assunto, autor e data, e abaixo os detalhes e os arquivos alterados do commit de merge selecionado",
     },
     terminal: {
       title: "Terminal",
@@ -146,7 +146,7 @@ export default {
     settingsSync: {
       title: "Sincronização de configurações",
       caption: "Configurações → Sincronização antes de conectar: um repositório Git leva as suas configurações de uma máquina para outra.",
-      alt: "A página Sincronização da janela Configurações: um campo URL do repositório, um campo Ramo com os botões Conectar e Criar no GitHub, uma linha Estado, interruptores para trechos, abreviaturas, modelos e o dicionário pessoal, e o intervalo da sincronização automática",
+      alt: "A página Sincronização da janela Configurações: um campo URL do repositório, um campo Ramo com os botões Conectar e Criar no GitHub, uma linha Status, interruptores para trechos, abreviaturas, modelos e o dicionário pessoal, e o intervalo da sincronização automática",
     },
     multipleCursors: {
       title: "Múltiplos cursores",
@@ -204,9 +204,9 @@ export default {
       alt: "O seletor Criptografar README.md no modo Chaves públicas: Ada Lovelace e Sam Rivera marcados e exibidos como chips, Release Team desmarcado, uma chave só de assinatura acinzentada no fim, um menu Formato e um botão Criptografar para 2 pessoas",
     },
     settingsKeymaps: {
-      title: "Atalhos de teclado",
-      caption: "Configurações → Atalhos de teclado: escolha um mapa de teclas e reassocie qualquer comando na lista abaixo.",
-      alt: "As Configurações na página Atalhos de teclado: o menu de mapa de teclas definido como Emacs e, abaixo, uma lista filtrável de todos os comandos com o seu atalho ou Não atribuído",
+      title: "Mapas de teclas",
+      caption: "Configurações → Mapas de teclas: escolha um mapa de teclas e reassocie qualquer comando na lista abaixo.",
+      alt: "As Configurações na página Mapas de teclas: o menu de mapa de teclas definido como Emacs e, abaixo, uma lista filtrável de todos os comandos com o seu atalho ou Não atribuído",
     },
     settingsAi: {
       title: "Configurações de IA",
@@ -221,7 +221,7 @@ export default {
     settingsExternalTools: {
       title: "Ferramentas externas",
       caption: "Uma ferramenta que executa o Prettier no arquivo atual.",
-      alt: "As Configurações na página Ferramentas externas com uma ferramenta, Prettier: Comando npx, Argumentos prettier --write $FilePath$, um diretório de trabalho em branco, Entrada padrão None, Saída Mostrar na consola e Ativado ligado, com a lista de macros abaixo",
+      alt: "As Configurações na página Ferramentas externas com uma ferramenta, Prettier: Comando npx, Argumentos prettier --write $FilePath$, um diretório de trabalho em branco, Entrada padrão None, Saída Mostrar no console e Ativado ligado, com a lista de macros abaixo",
     },
     settingsPlugins: {
       title: "Plugins",
@@ -244,14 +244,14 @@ export default {
       alt: "A janela Implantações com uma implantação, staging: Servidor staging.example.com, porta 22, Usuário ada, autenticação automática, Pasta no servidor /srv/apps/shelf, uma lista Excluir vazia e as caixas de seleção de opções, com os botões Implantar agora e Fechar",
     },
     findInFiles: {
-      title: "Localizar nos arquivos",
-      caption: "Localizar nos arquivos: as correspondências agrupadas por arquivo, com um selo do ripgrep quando foi ele que fez a pesquisa.",
-      alt: "A janela de ferramentas Localizar nos arquivos ao lado de um arquivo Java: a consulta discountFor, opções de maiúsculas, regex e palavra inteira, campos de substituição, inclusão e exclusão, e então 4 correspondências em 4 arquivos agrupadas sob Pricing.java, Shelf.java, ShelfTest.java e README.md",
+      title: "Localizar em arquivos",
+      caption: "Localizar em arquivos: as correspondências agrupadas por arquivo, com um selo do ripgrep quando foi ele que fez a pesquisa.",
+      alt: "A janela de ferramentas Localizar em arquivos ao lado de um arquivo Java: a consulta discountFor, opções de maiúsculas, regex e palavra inteira, campos de substituição, inclusão e exclusão, e então 4 correspondências em 4 arquivos agrupadas sob Pricing.java, Shelf.java, ShelfTest.java e README.md",
     },
     gitBranches: {
-      title: "Branches",
-      caption: "O popup de branches: primeiro as ações, depois os branches locais e remotos, cada seção recolhível.",
-      alt: "O popup Ramos sobre um arquivo Java: um campo de pesquisa, uma seção de ações com Novo ramo, Atualizar projeto (Pull), Fetch, Push, Guardar alterações (stash), Recuperar stash e Commit com os seus atalhos, depois Local com master marcado e o seu upstream origin/master, e Remoto com origin/master",
+      title: "Ramos",
+      caption: "O popup de ramos: primeiro as ações, depois os ramos locais e remotos, cada seção recolhível.",
+      alt: "O popup Ramos sobre um arquivo Java: um campo de pesquisa, uma seção de ações com Novo ramo, Atualizar projeto (Pull), Fetch, Push, Salvar alterações (stash), Recuperar stash e Commit com os seus atalhos, depois Local com master marcado e o seu upstream origin/master, e Remoto com origin/master",
     },
     gitPeekChange: {
       title: "Espiar uma alteração",
@@ -261,7 +261,7 @@ export default {
     macroRecording: {
       title: "Macros",
       caption: "Enquanto você grava, a barra de status mostra REC; clique nele para parar.",
-      alt: "Shelf.java durante a gravação de uma macro: um comentário recém-digitado no fim de uma linha, A gravar macro… à esquerda da barra de status e um chip REC vermelho à direita",
+      alt: "Shelf.java durante a gravação de uma macro: um comentário recém-digitado no fim de uma linha, Gravando macro… à esquerda da barra de status e um chip REC vermelho à direita",
     },
     markdownFormatBar: {
       title: "Barra de formatação Markdown",
@@ -320,8 +320,8 @@ export default {
     },
     editBreakpoint: {
       title: "Editar ponto de interrupção",
-      caption: "Editar ponto de interrupção: uma condição, uma contagem de passagens ou uma mensagem de registo que o transforma em logpoint.",
-      alt: "O formulário Editar ponto de interrupção para a linha 50 de Shelf.java sobre o editor: o código da linha acima dos campos, um campo Condição com item.price() > 1.0 digitado, uma Mensagem de registo vazia, um campo Contagem de passagens cuja dica diz Cada passagem, ou um número: 5 para na quinta, Ativado marcado, Remover ao ser atingido, e os botões Cancelar e OK",
+      caption: "Editar ponto de interrupção: uma condição, uma contagem de passagens ou uma mensagem de registro que o transforma em logpoint.",
+      alt: "O formulário Editar ponto de interrupção para a linha 50 de Shelf.java sobre o editor: o código da linha acima dos campos, um campo Condição com item.price() > 1.0 digitado, uma Mensagem de registro vazia, um campo Contagem de passagens cuja dica diz Cada passagem, ou um número: 5 para na quinta, Ativado marcado, Remover ao ser atingido, e os botões Cancelar e OK",
     },
     debugAttachToProcess: {
       title: "Anexar a um processo",
@@ -356,12 +356,12 @@ export default {
     debugSettingsGo: {
       title: "Configurações do depurador Go",
       caption: "O cartão Go: o Delve encontrado onde o go install o coloca.",
-      alt: "O seletor de linguagem de Configurações → Depuração definido como Go (Delve) e, abaixo, o cartão Go (Delve): Ativar a depuração Go (Delve) ligado, um campo vazio para o caminho do Delve (dlv) com Procurar…, e dlv detetado: encontrado (/home/ada/go/bin/dlv), com o botão de instalação mostrando Instalado",
+      alt: "O seletor de linguagem de Configurações → Depuração definido como Go (Delve) e, abaixo, o cartão Go (Delve): Ativar a depuração Go (Delve) ligado, um campo vazio para o caminho do Delve (dlv) com Procurar…, e dlv detectado: encontrado (/home/ada/go/bin/dlv), com o botão de instalação mostrando Instalado",
     },
     debugHistory: {
       title: "Histórico de depuração",
       caption: "Uma parada anterior, relida do Histórico de depuração: um ponto de interrupção de gravação guardou seis paradas enquanto o programa continuava.",
-      alt: "shelf.go durante uma sessão de depuração Go, exibido na parada 4 de 7: a linha 42, total += subtotal, marcada em cinza com os seus valores em linha, total: 19.919 e subtotal: 4.8; a janela Depurar embaixo tem o aviso de que a parada 4, às 22:33:59, no ponto de interrupção main.checkout (shelf.go:42), mostra os valores daquele momento e que o programa continuou, com um link Voltar à paragem atual, a pilha de chamadas em main.checkout, as Variáveis com os valores alterados desde a parada 3 em destaque e o console listando as paradas gravadas de 1 a 6",
+      alt: "shelf.go durante uma sessão de depuração Go, exibido na parada 4 de 7: a linha 42, total += subtotal, marcada em cinza com os seus valores em linha, total: 19.919 e subtotal: 4.8; a janela Depurar embaixo tem o aviso de que a parada 4, às 22:33:59, no ponto de interrupção main.checkout (shelf.go:42), mostra os valores daquele momento e que o programa continuou, com um link Voltar à parada atual, a pilha de chamadas em main.checkout, as Variáveis com os valores alterados desde a parada 3 em destaque e o console listando as paradas gravadas de 1 a 6",
     },
     debugHistoryList: {
       title: "Lista do Histórico de depuração",
@@ -376,7 +376,7 @@ export default {
     debugSettingsCpp: {
       title: "Configurações do depurador de C e C++",
       caption: "O cartão Rust, C e C++: C e C++ podem trocar o CodeLLDB pelo GDB.",
-      alt: "O seletor de linguagem de Configurações → Depuração definido como Rust, C e C++ (CodeLLDB) e, abaixo, esse cartão: Ativar a depuração Rust (CodeLLDB) ligado, a depuração de C e C++ (CodeLLDB) ligada, Depurador de C e C++ definido como CodeLLDB, com a dica de que o GDB depura pelo seu próprio modo DAP (GDB 14 ou posterior), um caminho do GDB vazio, um caminho do CodeLLDB (codelldb) vazio com Procurar…, e codelldb detetado: encontrado",
+      alt: "O seletor de linguagem de Configurações → Depuração definido como Rust, C e C++ (CodeLLDB) e, abaixo, esse cartão: Ativar a depuração Rust (CodeLLDB) ligado, a depuração de C e C++ (CodeLLDB) ligada, Depurador de C e C++ definido como CodeLLDB, com a dica de que o GDB depura pelo seu próprio modo DAP (GDB 14 ou posterior), um caminho do GDB vazio, um caminho do CodeLLDB (codelldb) vazio com Procurar…, e codelldb detectado: encontrado",
     },
     debugSettingsLanguages: {
       title: "Seletor de linguagem do depurador",
@@ -411,7 +411,7 @@ export default {
     debugAddLogpoint: {
       title: "Adicionar logpoint",
       caption: "Shift+clique na margem ou execute Adicionar logpoint: o formulário pede só a mensagem, e as chaves incluem um valor.",
-      alt: "O formulário Adicionar logpoint para a linha 13 de shelf.js: o código da linha acima de um campo Mensagem de registo com {item.name}: total = {total}, uma dica de que o programa não é suspenso, e Cancelar e OK",
+      alt: "O formulário Adicionar logpoint para a linha 13 de shelf.js: o código da linha acima de um campo Mensagem de registro com {item.name}: total = {total}, uma dica de que o programa não é suspenso, e Cancelar e OK",
     },
     debugLogpointConsole: {
       title: "Saída de logpoints",
@@ -464,7 +464,7 @@ export default {
     httpClient: "Mais sobre o Cliente HTTP",
     markdownPreview: "Mais sobre a visualização de Markdown",
     git: "Mais sobre o Git",
-    buildTools: "Mais sobre as ferramentas de build",
+    buildTools: "Mais sobre as ferramentas de compilação",
     docsWorkspace: "Leia a documentação do espaço de trabalho",
     docsNavigation: "Leia a documentação de navegação",
     docsBookmarksNotes: "Leia a documentação de marcadores e notas",
@@ -493,7 +493,7 @@ export default {
     docsMarkdown: "Leia a documentação de Markdown",
     docsHttpClient: "Leia a documentação do Cliente HTTP",
     docsTerminal: "Leia a documentação do terminal",
-    docsBuildTools: "Leia a documentação de ferramentas de build",
+    docsBuildTools: "Leia a documentação de ferramentas de compilação",
     docsRunDebug: "Leia a documentação de execução e depuração",
     docsGithub: "Leia a documentação do GitHub",
   },

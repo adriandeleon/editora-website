@@ -11,14 +11,14 @@ Un progetto è una cartella che si apre nella sua finestra e ricorda come l’ha
 ## Una finestra per progetto
 
 - **Apri una cartella** con `C-x C-p` nella mappatura Emacs, oppure **Progetto: Apri cartella…** nella palette; cambia progetto con `C-x p` o **Progetto: Cambia…**.
-- **La sua sessione**: i file aperti con i loro cursori e le schede fissate, la scheda attiva, le piegature, la disposizione dei [gruppi di editor](/features/editor-groups/) e i pannelli tornano tutti.
+- **La sua sessione**: i file aperti con i loro cursori e le schede fissate, la scheda attiva, le piegature, la disposizione dei [gruppi di editor](/features/editor-groups/) e le finestre strumenti tornano tutte.
 - **Il suo ambito**: tutto ciò che c’è in una finestra agisce sul suo progetto, e segnalibri, note e [configurazioni di esecuzione](/features/run-configurations/) appartengono a esso.
 - **Anche le cartelle remote** sono progetti: una [cartella su un server](/features/remote-sftp/) ha la sua finestra, le sue schede e la sua attendibilità.
 - **Chiudere** un progetto ti riporta alla sessione globale.
 
 ## Albero e mappa
 
-Il pannello Progetto mostra la cartella come albero, con selezione multipla, trascinamento per spostare e le azioni sui file che ti aspetti. Il suo pulsante **Mappa** apre lo stesso progetto nella [Mappa del progetto](/features/project-map/), ed entrambi condividono lo stesso menu contestuale, quindi Nuovo, rinomina, Cronologia locale, segnalibri, Git e il resto funzionano in tutti e due.
+La finestra Progetto mostra la cartella come albero, con selezione multipla, trascinamento per spostare e le azioni sui file che ti aspetti. Il suo pulsante **Mappa** apre lo stesso progetto nella [Mappa del progetto](/features/project-map/), ed entrambi condividono lo stesso menu contestuale, quindi Nuovo, rinomina, Cronologia locale, segnalibri, Git e il resto funzionano in tutti e due.
 
 Per avviare un progetto da un archetipo o da un modello, vedi [Avviare un progetto](/features/starting-a-project/).
 
@@ -30,6 +30,6 @@ Un progetto può contenere `.editora/settings.json`, i cui valori sostituiscono 
 - **Strumenti**: il comando eseguito da ogni strumento di build, i programmi di debug per Java, Python e JavaScript, e il JDK e gli strumenti di build usati dal progetto.
 - **Language server**: quale viene eseguito per un linguaggio, e se viene eseguito del tutto.
 
-Così un repository può usare un rientro di due spazi e un server con JDK 17 mentre un altro usa le tabulazioni e JDK 25, senza dover cambiare un’impostazione globale. I valori si applicano una volta che la cartella è considerata attendibile, e `.editorconfig` ha comunque la precedenza. In una finestra di progetto, in cima alle Impostazioni si passa tra **Tutti i progetti** e **Questo progetto**, e **Progetto: modifica le impostazioni del progetto…** crea il file con un esempio. Aspetto, mappatura dei tasti e font restano personali.
+Così un repository può usare un rientro di due spazi e un server con JDK 17 mentre un altro usa le tabulazioni e JDK 25, senza dover cambiare un’impostazione globale. I valori si applicano una volta che la cartella è resa attendibile, e `.editorconfig` ha comunque la precedenza. In una finestra di progetto, in cima alle Impostazioni si passa tra **Tutti i progetti** e **Questo progetto**, e **Progetto: Modifica le impostazioni del progetto…** crea il file con un esempio. Aspetto, mappatura dei tasti e font restano personali.
 
 **Attivi per impostazione predefinita.** Disattivali in **Impostazioni → Area di lavoro** (**Attiva progetti**). Consulta la [guida ai progetti](/docs/workspace/#projects).

@@ -26,6 +26,6 @@ Fünf Monospace-Schriften werden mit der App ausgeliefert, sodass nichts install
 
 ## Eigene Designs
 
-Legen Sie ein Stylesheet in `themes/` in Ihrem Konfigurationsverzeichnis ab für ein vollständiges App-Design oder in `editor-themes/` nur für Syntaxfarben. Es erscheint unter **Eigene Designs** in der Auswahl. **Designs neu laden** unter **Einstellungen → Erscheinungsbild** oder **Thema: Benutzerthemen neu laden** in der Palette lädt es ohne Neustart.
+Legen Sie ein Stylesheet in `themes/` in Ihrem Konfigurationsverzeichnis ab für ein vollständiges App-Design oder in `editor-themes/` nur für Syntaxfarben. Es erscheint unter **Eigene Designs** in der Auswahl. **Designs neu laden** unter **Einstellungen → Erscheinungsbild** oder **Design: Eigene Designs neu laden** in der Palette lädt es ohne Neustart.
 
 Siehe den [Leitfaden zu Designs und Schriften](/docs/themes-fonts/#themes).

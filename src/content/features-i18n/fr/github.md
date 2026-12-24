@@ -13,7 +13,7 @@ Relisez des pull requests, suivez la CI et sautez vers une ligne en échec sans 
 - **Lisez une pull request dans l’éditeur.** **GitHub : Examiner le diff de la pull request…** ouvre un onglet Fichiers modifiés avec la description rendue en Markdown et le nombre de `+` et de `−` par fichier. Cliquez sur un fichier pour afficher son diff.
 - **Parcourez les modifications** avec `n` et `p` dans n’importe quel diff en lecture seule, et marquez chaque fichier comme vu au fur et à mesure, avec les marques de GitHub lui-même. **Modifications depuis votre dernière revue** n’affiche que ce qui est nouveau.
 - **Commentaires de ligne.** Le diff d’un fichier affiche les fils de revue sur leurs lignes : lisez-les, répondez, résolvez-les ou rouvrez-les, et rédigez vos propres commentaires ou suggestions de modification.
-- **Envoyez une revue**, pour approuver, demander des modifications ou commenter, avec **GitHub : soumettre l’examen…**. Vos brouillons partent avec elle sous forme de commentaires de ligne.
+- **Envoyez une revue**, pour approuver, demander des modifications ou commenter, avec **GitHub : Soumettre l’examen…**. Vos brouillons partent avec elle sous forme de commentaires de ligne.
 - **Récupérez une pull request** pour travailler dessus en local.
 
 ## Ouvrir et partager

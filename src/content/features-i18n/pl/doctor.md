@@ -8,7 +8,7 @@ source: "c635359f6222"
 
 Editora korzysta z narzędzi zainstalowanych na Twoim komputerze, zamiast dołączać własne kopie. Doctor pokazuje na jednej karcie, co znalazła, w jakiej wersji i gdzie to leży, oraz pomaga naprawić to, czego brakuje.
 
-Otworzysz go poleceniem **Widok: Doctor** z menu **Narzędzia** lub z palety, ze strony powitalnej albo przyciskiem **Otwórz Doctor** w dzienniku komunikatów.
+Otworzysz go poleceniem **Widok: Doctor** z menu **Narzędzia** lub z palety, z ekranu powitalnego albo przyciskiem **Otwórz Doctor** w dzienniku komunikatów.
 
 ## Co sprawdza
 

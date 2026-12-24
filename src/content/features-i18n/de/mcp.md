@@ -3,7 +3,7 @@ title: "MCP-Server"
 summary: "Lässt einen KI-Agenten wie Claude Code lesen, was in Editora geöffnet ist, Änderungen vorschlagen, die Sie annehmen oder ablehnen, und an Code-Reviews teilnehmen. Nur Loopback, fragt vor jeder Aktion, standardmäßig aus."
 description: "Ein MCP-Server nur auf Loopback in Editora: Agenten wie Claude Code lesen den Editorzustand, schlagen Änderungen vor, führen genehmigte Befehle aus und kommentieren Reviews."
 alt: "Einstellungen → MCP-Server mit eingeschaltetem Loopback-MCP-Server"
-source: "e26f8c4f37f0"
+source: "029d5cc9d37d"
 ---
 
 Der MCP-Server lässt einen KI-Agenten wie Claude Code mit dem Editor arbeiten, den Sie geöffnet haben. Der Agent sieht Ihre Dateien, Probleme und den Git-Status und handelt über Editoras eigene Befehle, sodass Sie sehen und rückgängig machen können, was er tut.
@@ -20,6 +20,7 @@ Der MCP-Server lässt einen KI-Agenten wie Claude Code mit dem Editor arbeiten, 
 - **Änderungen vorschlagen**: Eine Änderung öffnet sich als Diff mit der Begründung des Agenten, und Sie nehmen sie an, ändern sie oder lehnen sie ab.
 - **Genehmigte Befehle ausführen**: Vor jedem Befehl, den er ausführt, wird zuerst gefragt, mit **Immer erlauben** für einen, dem Sie vertrauen.
 - **An Code-Reviews teilnehmen**: Review-Threads auflisten, Befunde an Zeilen hinterlassen, antworten und auflösen, was er behoben hat.
+- **Refaktorieren und debuggen**: ein Symbol umbenennen, eine Schnellkorrektur anwenden oder über den Sprachserver formatieren und einen fehlschlagenden Test im Debugger ausführen.
 
 ## Bleibt in Ihrer Hand
 

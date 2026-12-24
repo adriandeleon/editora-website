@@ -6,7 +6,7 @@ export default {
   description:
     "Os cinco mapas de teclas do Editora (Emacs, CUA, Sublime Text, VS Code, IntelliJ IDEA): os atalhos padrão de cada comando no Windows, no Linux e no macOS, agrupados por área.",
   heading: "Atalhos de teclado",
-  lead: 'O Editora vem com cinco mapas de teclas; escolha um abaixo. O <strong>Emacs</strong> é o padrão; você pode mudar para qualquer um deles (ou reassociar qualquer comando) em <strong>Configurações → Atalhos de teclado</strong>. Cada atalho corresponde a um <strong>comando</strong>, então as mesmas ações também estão ao alcance da paleta de comandos (veja a <a href="/commands">lista completa de comandos</a>).',
+  lead: 'O Editora vem com cinco mapas de teclas; escolha um abaixo. O <strong>Emacs</strong> é o padrão; você pode mudar para qualquer um deles (ou reassociar qualquer comando) em <strong>Configurações → Mapas de teclas</strong>. Cada atalho corresponde a um <strong>comando</strong>, então as mesmas ações também estão ao alcance da paleta de comandos (veja a <a href="/commands">lista completa de comandos</a>).',
   legend: {
     emacs:
       "Os atalhos são escritos como o Editora os escreve. O mapa de teclas <strong>Emacs</strong> usa a notação do Emacs em todas as plataformas: <kbd>C-</kbd> Control, <kbd>M-</kbd> Alt / Option (Meta), <kbd>S-</kbd> Shift, <kbd>Cmd-</kbd> Command; teclas separadas por espaço formam uma sequência, por exemplo <kbd>C-x</kbd> e depois <kbd>C-s</kbd>.",

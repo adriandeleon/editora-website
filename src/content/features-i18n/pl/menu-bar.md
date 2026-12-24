@@ -21,6 +21,6 @@ Paleta poleceń znajdzie wszystko, co potrafisz nazwać, ale trudno ją przeglą
 - **Z klawiatury**: **Widok: Przenieś fokus na pasek menu** (`F10` w mapie klawiszy Emacs, `Ctrl+Shift+F10` w CUA, VS Code i Sublime Text) otwiera pierwsze menu.
 - **Jeden wiersz obramowania**: w Linuksie i Windows menu dzielą pasek tytułu okna, oddając edytorowi cały wiersz. Wyłącz **Scal pasek menu z paskiem tytułu** w **Ustawienia → Interfejs**, aby mieć systemowy pasek tytułu; zmiana działa po ponownym uruchomieniu.
 - **Na macOS** menu znajdują się na systemowym pasku menu.
-- **Ukryj go** poleceniem **Widok: Przełącz pasek menu**. Chowa się sam w trybach Zen i eksperta, a [tryb uproszczonego interfejsu](/features/simple-ui-mode/) zachowuje okrojony pasek menu, bo to nowy użytkownik najczęściej przegląda menu.
+- **Ukryj go** poleceniem **Widok: Przełącz pasek menu**. Chowa się sam w trybach Zen i eksperta, a [tryb prostego interfejsu](/features/simple-ui-mode/) zachowuje okrojony pasek menu, bo to nowy użytkownik najczęściej przegląda menu.
 
 **Domyślnie włączony.** Wyłączysz go w **Ustawienia → Interfejs → Obramowanie okna**. Zobacz [przewodnik po obszarze roboczym](/docs/workspace-layout/#window-chrome).

@@ -29,7 +29,7 @@ export default {
       body: "Een warmtekaart van recente wijzigingen over 90 dagen, eigenaars uit CODEOWNERS- of OWNERS-bestanden en een overzichtskaart van het project.",
     },
     trails: {
-      title: "Worksets en routes",
+      title: "Werksets en routes",
       body: "Sla een weergave op om naar terug te keren, of neem een rondleiding door de code op die het team kan committen.",
     },
   },

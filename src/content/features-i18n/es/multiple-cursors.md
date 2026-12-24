@@ -11,17 +11,17 @@ Cambia diez sitios a la vez en lugar de hacer la misma edición diez veces. Pon 
 ## Añadir cursores
 
 - **Arrastrar con Alt** dibuja una selección de columna o rectangular con un cursor en cada línea, en todos los mapas de teclado.
-- **Editar: añadir cursor en la siguiente coincidencia** añade un cursor en la siguiente coincidencia de la selección.
-- **Editar: añadir cursor arriba** y **Editar: añadir cursor abajo** apilan cursores en las líneas vecinas.
+- **Editar: Añadir cursor en la siguiente coincidencia** añade un cursor en la siguiente coincidencia de la selección.
+- **Editar: Añadir cursor arriba** y **Editar: Añadir cursor abajo** apilan cursores en las líneas vecinas.
 - **Editar: Seleccionar todas las apariciones** pone un cursor en cada aparición de la selección, o de la palabra bajo el cursor.
 - **Alt+Enter en la barra de búsqueda** pone un cursor en cada coincidencia, así que los interruptores de mayúsculas, expresión regular y palabra completa de la búsqueda deciden cuáles reciben uno.
-- **Editar: añadir cursores al final de las líneas** pone un cursor al final de cada línea seleccionada.
-- **Editar: dividir la selección en líneas** convierte una selección en una selección por cada línea que abarca.
+- **Editar: Añadir cursores al final de las líneas** pone un cursor al final de cada línea seleccionada.
+- **Editar: Dividir la selección en líneas** convierte una selección en una selección por cada línea que abarca.
 
 ## Ajustar el conjunto
 
-- **Editar: omitir coincidencia** mueve la selección más reciente a la siguiente coincidencia en lugar de añadir otra.
-- **Editar: quitar el último cursor añadido** retira el cursor más reciente, uno cada vez.
+- **Editar: Omitir coincidencia** mueve la selección más reciente a la siguiente coincidencia en lugar de añadir otra.
+- **Editar: Quitar el último cursor añadido** retira el cursor más reciente, uno cada vez.
 
 ## Editar en cada cursor
 

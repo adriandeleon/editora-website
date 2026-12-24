@@ -6,7 +6,7 @@ export default {
   description:
     "De vijf sneltoetsenschema's van Editora (Emacs, CUA, Sublime Text, VS Code, IntelliJ IDEA): de standaardtoetscombinaties van elke opdracht op Windows, Linux en macOS, gegroepeerd per gebied.",
   heading: "Sneltoetsen",
-  lead: 'Editora heeft vijf sneltoetsenschema\'s; kies er hieronder een. <strong>Emacs</strong> is de standaard; je kunt naar elk van de andere overschakelen (of elke opdracht opnieuw koppelen) in <strong>Instellingen → Sneltoetsen</strong>. Elke sneltoets hoort bij een <strong>opdracht</strong>, dus dezelfde acties zijn ook bereikbaar via het opdrachtpalet (zie de volledige <a href="/commands">lijst met opdrachten</a>).',
+  lead: 'Editora heeft vijf sneltoetsenschema\'s; kies er hieronder een. <strong>Emacs</strong> is de standaard; je kunt naar elk van de andere overschakelen (of elke opdracht opnieuw koppelen) in <strong>Instellingen → Sneltoetsenschema\'s</strong>. Elke sneltoets hoort bij een <strong>opdracht</strong>, dus dezelfde acties zijn ook bereikbaar via het opdrachtpalet (zie de volledige <a href="/commands">lijst met opdrachten</a>).',
   legend: {
     emacs:
       "Toetscombinaties staan hier zoals Editora ze schrijft. Het <strong>Emacs</strong>-sneltoetsenschema gebruikt op elk platform Emacs-notatie: <kbd>C-</kbd> Control, <kbd>M-</kbd> Alt / Option (Meta), <kbd>S-</kbd> Shift, <kbd>Cmd-</kbd> Command; door spaties gescheiden toetsen zijn een reeks, bijvoorbeeld <kbd>C-x</kbd> en daarna <kbd>C-s</kbd>.",

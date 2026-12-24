@@ -10,7 +10,7 @@ La modalità Expert toglie la cornice della finestra attorno all’editor e lasc
 
 È adatta a chi guida l’editor dalla tastiera e vuole recuperare spazio senza perdere l’orientamento nel file. Non viene disattivato nulla, quindi language server, Git e ogni comando continuano a funzionare.
 
-- Attivala o disattivala con `C-c C-e` nella mappatura Emacs, con **Vista: attiva/disattiva modalità Expert** dalla palette, da **Impostazioni → Interfaccia → Modalità**, oppure avvia l’editor già in questa modalità con l’opzione `--expert`.
+- Attivala o disattivala con `C-c C-e` nella mappatura Emacs, con **Vista: Attiva/disattiva modalità Expert** dalla palette, da **Impostazioni → Interfaccia → Modalità**, oppure avvia l’editor già in questa modalità con l’opzione `--expert`.
 - Un piccolo pulsante flottante **E** nell’angolo la disattiva di nuovo.
 - Vale per una sola finestra e non cambia mai le impostazioni salvate.
 - La modalità Expert e la [modalità Zen](/features/zen-mode/) si escludono a vicenda: attivarne una disattiva l’altra.

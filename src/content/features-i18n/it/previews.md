@@ -11,7 +11,7 @@ I file di dati e di configurazione grezzi sono difficili da leggere. Editora dà
 ## Dati e specifiche
 
 - **Alberi di dati** per JSON, YAML e TOML, comprimibili e colorati per tipo, e un albero degli elementi per XML.
-- **I pom di Maven come riepilogo**: coordinate, dipendenze, plugin, proprietà e profili in colonne allineate, invece del generico albero XML. **Maven: alterna riepilogo POM / vista XML** torna indietro.
+- **I pom di Maven come riepilogo**: coordinate, dipendenze, plugin, proprietà e profili in colonne allineate, invece del generico albero XML. **Maven: Alterna riepilogo POM / vista XML** torna indietro.
 - **Documentazione API** per un file OpenAPI 3 o Swagger 2: endpoint, badge dei metodi, parametri, risposte e schemi, con un interruttore per tornare all’albero.
 - **Linee temporali Markwhen** per i file `.mw` e `.markwhen`, con una vista calendario mensile ed esportazione JSON.
 

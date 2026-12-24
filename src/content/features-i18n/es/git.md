@@ -1,6 +1,6 @@
 ---
 title: "Integración con Git"
-summary: "Git nativo: rama en la barra de estado, barras de cambios en el margen frente a HEAD, un panel Confirmar, fusiones y rebases con un resolutor de conflictos, ramas, remotos, etiquetas, stashes y parches, un historial paginado con grafo de commits y blame."
+summary: "Git nativo: rama en la barra de estado, barras de cambios en el margen frente a HEAD, una ventana de herramientas Confirmar, fusiones y rebases con un resolutor de conflictos, ramas, remotos, etiquetas, stashes y parches, un historial paginado con grafo de commits y blame."
 description: "Git con tu propio git: rama en la barra de estado, barras de cambios en el margen, ventana Confirmar, resolutor de conflictos, historial paginado con grafo y blame."
 alt: "La ventana Confirmar junto a un archivo Java: un archivo cambiado, dos sin seguimiento y un mensaje de commit escrito"
 source: "3e97b8416730"

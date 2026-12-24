@@ -11,7 +11,7 @@ Prüfen Sie Pull Requests, verfolgen Sie die CI und springen Sie zu einer fehlsc
 ## Pull Requests prüfen
 
 - **Lesen Sie einen Pull Request im Editor.** **GitHub: Pull-Request-Diff ansehen…** öffnet einen Tab mit den geänderten Dateien, der Beschreibung als gerendertem Markdown und den Zählern `+` und `−` pro Datei. Klicken Sie auf eine Datei, um ihren Diff zu sehen.
-- **Gehen Sie die Änderungen durch** mit `n` und `p` in jedem schreibgeschützten Diff, und markieren Sie dabei jede Datei als angesehen, mit GitHubs eigenen Markierungen. **Änderungen seit deinem letzten Review** zeigt nur Neues.
+- **Gehen Sie die Änderungen durch** mit `n` und `p` in jedem schreibgeschützten Diff, und markieren Sie dabei jede Datei als angesehen, mit GitHubs eigenen Markierungen. **Änderungen seit Ihrem letzten Review** zeigt nur Neues.
 - **Zeilenkommentare.** Der Diff einer Datei zeigt die Review-Threads an ihren Zeilen: Sie können sie lesen, beantworten, auflösen oder wieder öffnen und eigene Kommentare oder Änderungsvorschläge entwerfen.
 - **Senden Sie ein Review ab**, um zu genehmigen, Änderungen anzufordern oder zu kommentieren, mit **GitHub: Pull-Request-Review absenden…**. Ihre Entwürfe gehen als Zeilenkommentare mit.
 - **Checken Sie einen Pull Request aus**, um lokal daran zu arbeiten.

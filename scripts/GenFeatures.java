@@ -22,7 +22,7 @@ record Feature(String slug, String group, int order, boolean beta,
 }
 
 // Features still in Alpha (earlier than beta): their pages get `alpha: true` and an Alpha pill.
-static final Set<String> ALPHA = Set.of("plugins");
+static final Set<String> ALPHA = Set.of("plugins", "ade");
 
 // Group labels (must match the order the cards render in).
 static final String KB = "Keyboard & commands";
@@ -1601,6 +1601,32 @@ While an encrypted file is open, Editora keeps its text out of crash recovery, L
 
 See the [Encrypted files guide](/docs/encrypted-files/).
 """),
+    new Feature("ade", CE, 0, false,
+        "ADE: agent sessions",
+        "A second kind of window, built around agent sessions: several at once across your projects, each in its own Git worktree, with its plan, diff, terminal and tests beside the transcript.",
+        "A window built around coding agent sessions: several at once, each in its own Git worktree, with its plan, diff, terminal and tests beside the transcript.",
+        """
+The **ADE** (agentic development environment) is a second kind of Editora window, for when the agent does the work and you watch, answer and review. It runs the same agents as the [AI Agent panel](/features/ai/), over the same sessions, so you can move between the two.
+
+## Several sessions at once
+
+- **One list across projects.** The sidebar shows which sessions are working, waiting on you or done.
+- **A worktree each.** In a Git repository, a new session works by default on a branch of its own, away from your files and from other sessions.
+- **Start from an issue.** Pick a GitHub or GitLab issue, and its text goes with the first prompt.
+
+## Everything beside the transcript
+
+- **Side panes** show the plan, the diff, a terminal, files, runs and tests, problems, the pull request, a browser preview, Git and the debugger.
+- **Checked or not.** A turn that changed code says whether the agent ran a check after its last edit.
+
+## You stay in control
+
+- **It asks first.** With Claude Code and the Editora Agent, publishing a package, deploying, or pushing a branch other than the session's own waits for your answer in every mode.
+- **Take it back.** **Rewind to Here…** puts the files back as they were before a prompt. In a Git repository that includes files a shell command changed.
+- **Review before you merge.** **AI Review** has a second, read-only agent comment on the changes. **Auto-fix**, once you turn it on, answers failed checks, conflicts and review comments on the pull request.
+
+**Alpha, and idle until you turn AI on.** Open it with **Window: Open ADE** or `editora --ade`. See the [ADE guide](/docs/ade/#before-you-start).
+"""),
     new Feature("ai", CE, 0, true,
         "AI assistance",
         "One-shot AI actions (explain, rewrite, commit message, inline completion) and an embedded coding agent over ACP. Anthropic, Codex, or a local model. Off by default.",
@@ -1624,6 +1650,7 @@ AI in Editora stays out of the way until you ask for it: quick actions on the co
 - **Point it at the code.** **Add to Agent Prompt** adds a selection, a diff's change or a review thread to the prompt, and **Fix with Agent** sends it a review finding.
 - **It gets Editora's tools.** While the [MCP server](/features/mcp/) is on, the agent can also read diagnostics and review comments and propose edits through it.
 - **It stays in the project.** Its file reads and writes stay inside the project folder of its window, and it asks you to trust a folder before its first prompt there.
+- **A window of its own.** To run several agents side by side, open the [ADE](/features/ade/).
 
 ## Your model, your keys
 
@@ -1758,13 +1785,13 @@ See the [Window chrome guide](/docs/workspace-layout/#window-chrome).
 """),
     new Feature("localized-ui", CE, 7, false,
         "Localized UI",
-        "The whole interface in English, Italian, Spanish, French, Portuguese, German, Dutch or Polish, chosen in Settings or taken from your system.",
-        "Editora's interface in English, Italian, Spanish, French, Portuguese, German, Dutch and Polish, picked in Settings or taken from your system locale.",
+        "The whole interface in English, Italian, Spanish, French, Portuguese, German, Dutch, Polish, Russian, Simplified Chinese or Hindi, chosen in Settings or taken from your system.",
+        "Editora's whole interface in eleven languages, from English and Spanish to Russian, Chinese and Hindi, picked in Settings or taken from your system locale.",
         """
 Work in the language you think in. Every part of the interface is translated: the menus, the command palette, toolbar tooltips, tool windows, Settings, dialogs and the status bar.
 
-- **Eight languages:** English, Italian, Spanish, French, Portuguese, German, Dutch and Polish. Every string exists in all eight, so no screen is half translated.
-- **Counts read right:** Polish takes the plural form a number's last digits call for, as in "22 pliki" but "12 plików".
+- **Eleven languages:** English, Italian, Spanish, French, Portuguese, German, Dutch, Polish, Russian, Simplified Chinese and Hindi. Every string exists in all eleven, so no screen is half translated.
+- **Counts read right:** Polish and Russian take the plural form a number's last digits call for, as in "22 pliki" but "12 plików".
 - **Pick one** in **Settings → Appearance → Language**, or leave it on **Automatic (system)** to follow your system language.
 - **Restart to apply.** The Language row says the change is waiting until you restart Editora.
 
@@ -1789,6 +1816,7 @@ The MCP server lets an AI agent such as Claude Code work with the editor you hav
 - **Propose edits**: an edit opens as a diff with the agent's reason, and you accept, change or reject it.
 - **Run commands you approve**: each command it runs is asked about first, with **Always Allow** for one you trust.
 - **Take part in code review**: list review threads, leave findings on lines, reply, and resolve what it fixed.
+- **Refactor and debug**: rename a symbol, apply a quick fix or format through the language server, and run a failing test under the debugger.
 
 ## Stays in your hands
 
@@ -1880,6 +1908,7 @@ See the [Doctor guide](/docs/doctor/#reading-the-report).
 // picture shows, kept short. A feature with none falls back to "<Title> in Editora".
 static final Map<String, String> ALT = Map.ofEntries(
     Map.entry("autocomplete", "A stand-in illustration of an editor, with faint lines of code and the word Autocomplete"),
+    Map.entry("ade", "The ADE window: a list of agent sessions, the open session's transcript, and its plan in a side pane"),
     Map.entry("ai", "Settings → AI Agent with the agent on, Claude Code as the active client, and editor context included in prompts"),
     Map.entry("auto-close-brackets", "A Python script whose last line has auto-closed brackets and quotes around the caret"),
     Map.entry("bookmarks-notes", "The Personal Note dialog over a Java file, with bookmark markers in the gutter"),

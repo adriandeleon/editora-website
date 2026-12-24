@@ -24,7 +24,7 @@ Doctor vérifie Git et le GitHub CLI, ripgrep, GnuPG, les outils d’aperçu et 
 
 - **Installer…** récupère l’outil, **Activer** allume une fonctionnalité désactivée, **Comment installer** explique les étapes quand Editora ne peut pas le faire, et **Paramètres…** ouvre la page qui le configure.
 - **Mettre à jour…** apparaît quand un serveur qu’Editora installe dans une version testée est plus ancien que cette version.
-- **Rechercher de nouvelles versions** consulte les dernières versions des autres outils, uniquement quand vous cliquez dessus, et les liste sous **Mises à jour disponibles**.
+- **Rechercher des versions plus récentes** consulte les dernières versions des autres outils, uniquement quand vous cliquez dessus, et les liste sous **Mises à jour disponibles**.
 - **Copier le rapport** place le rapport complet, avec la version d’Editora, le système d’exploitation et Java, dans le presse-papiers pour un rapport de bug.
 
 Voir le [guide de Doctor](/docs/doctor/#reading-the-report).

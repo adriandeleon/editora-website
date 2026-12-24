@@ -24,7 +24,7 @@ Stop een programma waar het misgaat, lees de waarden en stap erdoorheen, in éé
 
 ## Breakpoints zetten
 
-**Debuggen: Breakpoint aan/uit** is `C-c C-b` in het Emacs-sneltoetsenschema en `F9` in de sneltoetsenschema's CUA, Sublime Text en VS Code.
+**Debuggen: Breakpoint in-/uitschakelen** is `C-c C-b` in het Emacs-sneltoetsenschema en `F9` in de sneltoetsenschema's CUA, Sublime Text en VS Code.
 
 - **Voorwaarden en hit-aantallen** bepalen wanneer een breakpoint stopt, en een **tijdelijk** breakpoint verwijdert zichzelf na een hit.
 - **Logpoints** drukken een bericht af zonder te stoppen; Shift+klik in de marge om er een toe te voegen.

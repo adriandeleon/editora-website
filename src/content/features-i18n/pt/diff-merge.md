@@ -10,7 +10,7 @@ Veja exatamente o que mudou, aproveite as partes que quiser e resolva conflitos 
 
 ## Compare qualquer coisa
 
-- **Um arquivo com o Git**: **Diff: Comparar com HEAD** (`C-x v =` no mapa de teclas Emacs), ou com um commit, branch ou tag. Edições não salvas contam.
+- **Um arquivo com o Git**: **Diff: Comparar com HEAD** (`C-x v =` no mapa de teclas Emacs), ou com um commit, ramo ou tag. Edições não salvas contam.
 - **Dois arquivos ou duas pastas**, ou um arquivo com a área de transferência ou com um texto vazio.
 - **Um conjunto inteiro de alterações**: todas as alterações preparadas (staged) ou da árvore de trabalho, ou um arquivo `.patch`, abrem como uma única revisão que você percorre arquivo por arquivo.
 

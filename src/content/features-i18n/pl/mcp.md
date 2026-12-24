@@ -3,7 +3,7 @@ title: "Serwer MCP"
 summary: "Pozwala agentowi AI, takiemu jak Claude Code, czytać to, co jest otwarte w Editorze, proponować edycje, które akceptujesz lub odrzucasz, i brać udział w przeglądzie kodu. Tylko loopback, pyta przed działaniem, domyślnie wyłączony."
 description: "Serwer MCP w Editorze, dostępny tylko przez loopback: agenci tacy jak Claude Code czytają stan edytora, proponują edycje, uruchamiają zatwierdzone polecenia i komentują kod."
 alt: "Ustawienia → Serwer MCP z włączonym serwerem MCP na loopbacku"
-source: "e26f8c4f37f0"
+source: "029d5cc9d37d"
 ---
 
 Serwer MCP pozwala agentowi AI, takiemu jak Claude Code, pracować z edytorem, który masz otwarty. Agent widzi twoje pliki, problemy i stan Git, a działa przez własne polecenia Editory, więc widzisz, co robi, i możesz to cofnąć.
@@ -20,6 +20,7 @@ Serwer MCP pozwala agentowi AI, takiemu jak Claude Code, pracować z edytorem, k
 - **Proponować edycje**: edycja otwiera się jako diff z uzasadnieniem agenta, a ty ją akceptujesz, zmieniasz lub odrzucasz.
 - **Uruchamiać zatwierdzone polecenia**: o każde uruchamiane polecenie najpierw pyta, z opcją **Zawsze zezwalaj** dla tych, którym ufasz.
 - **Brać udział w przeglądzie kodu**: wypisywać wątki przeglądu, zostawiać uwagi przy wierszach, odpowiadać i rozwiązywać to, co naprawił.
+- **Refaktoryzacja i debugowanie**: zmiana nazwy symbolu, szybka poprawka lub formatowanie przez serwer językowy oraz uruchomienie nieudanego testu w debugerze.
 
 ## Kontrola pozostaje u ciebie
 

@@ -4,9 +4,9 @@ import type { Translation } from "../../ui";
 export default {
   title: "Registro dei plugin — Editora",
   description:
-    "Sfoglia i plugin di Editora, che estendono l’editor con comandi, pannelli e integrazioni e si installano dal registro integrato.",
+    "Sfoglia i plugin di Editora, che estendono l’editor con comandi, finestre strumenti e integrazioni e si installano dal registro integrato.",
   heading: "Plugin",
-  lead: "Editora è estensibile. I plugin aggiungono comandi, scorciatoie da tastiera, pannelli, voci del menu dell’editor e segmenti della barra di stato. Si scrivono in Java o si dichiarano in un manifest. I {count} plugin qui sotto sono nel registro ufficiale; puoi anche installarne uno da un <code>.zip</code> su disco.",
+  lead: "Editora è estensibile. I plugin aggiungono comandi, scorciatoie da tastiera, finestre strumenti, voci del menu dell’editor e segmenti della barra di stato. Si scrivono in Java o si dichiarano in un manifest. I {count} plugin qui sotto sono nel registro ufficiale; puoi anche installarne uno da un <code>.zip</code> su disco.",
   installing: "Installazione",
   steps: {
     enable:

@@ -18,7 +18,7 @@ Revise pull requests, acompanhe a CI e salte para uma linha com falha sem abrir 
 
 ## Abra e compartilhe
 
-- **Crie uma pull request** a partir dos commits do branch e do modelo do repositório, com um seletor de branch base e a oferta de fazer push do branch antes.
+- **Crie uma pull request** a partir dos commits do ramo e do modelo do repositório, com um seletor de ramo base e a oferta de fazer push do ramo antes.
 - **Abra o arquivo atual no GitHub** na linha do cursor.
 
 ## Encontre o que precisa
@@ -28,7 +28,7 @@ Revise pull requests, acompanhe a CI e salte para uma linha com falha sem abrir 
 
 ## Acompanhe a CI
 
-- **Verificações de CI na barra de status** para a pull request do branch atual, atualizadas enquanto as verificações rodam, com a lista de verificações e seus logs a um clique.
+- **Verificações de CI na barra de status** para a pull request do ramo atual, atualizadas enquanto as verificações rodam, com a lista de verificações e seus logs a um clique.
 - **Logs de falha abrem na linha.** O log de uma execução com falha abre no console Saída com frames da pilha clicáveis, mapeados para o seu checkout local.
 - **Uma transcrição** dos comandos `gh` que o Editora executou, com códigos de saída e durações, fica na aba GitHub do console.
 

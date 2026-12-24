@@ -3,7 +3,7 @@ title: "KI-Unterstützung"
 summary: "Einmalige KI-Aktionen (Erklären, Umschreiben, Commit-Nachricht, Inline-Vervollständigung) und ein eingebetteter Coding-Agent über ACP. Anthropic, Codex oder ein lokales Modell. Standardmäßig aus."
 description: "Optionale KI-Aktionen (Erklären, Umschreiben, Commit-Nachrichten, Inline-Vervollständigung) und ein ACP-Coding-Agent mit Anthropic, Codex oder lokalem Modell. Standardmäßig aus."
 alt: "Einstellungen → KI-Agent mit eingeschaltetem Agenten, Claude Code als aktivem Client und Editor-Kontext in den Prompts"
-source: "c4e2b22949ce"
+source: "0830f1befd47"
 ---
 
 KI hält sich in Editora zurück, bis Sie sie brauchen: schnelle Aktionen für den Code vor Ihnen oder ein Coding-Agent, dessen Änderungen auf Ihre Prüfung warten.
@@ -24,6 +24,7 @@ KI hält sich in Editora zurück, bis Sie sie brauchen: schnelle Aktionen für d
 - **Zeigen Sie ihm den Code.** **Zum Agent-Prompt hinzufügen** fügt dem Prompt eine Auswahl, eine Änderung aus einem Diff oder einen Review-Thread hinzu, und **Mit Agent beheben** schickt ihm einen Review-Befund.
 - **Er bekommt Editoras Werkzeuge.** Solange der [MCP-Server](/features/mcp/) läuft, kann der Agent darüber auch Diagnosen und Review-Kommentare lesen und Änderungen vorschlagen.
 - **Er bleibt im Projekt.** Seine Lese- und Schreibzugriffe bleiben im Projektordner seines Fensters, und vor seinem ersten Prompt dort bittet er Sie, dem Ordner zu vertrauen.
+- **Ein eigenes Fenster.** Um mehrere Agenten nebeneinander laufen zu lassen, öffnen Sie das [ADE](/features/ade/).
 
 ## Ihr Modell, Ihre Schlüssel
 

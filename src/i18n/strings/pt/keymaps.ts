@@ -11,7 +11,7 @@ export default {
     save: "Salvar",
     goToFile: "Ir para arquivo",
     findInFile: "Localizar no arquivo",
-    findInFiles: "Localizar nos arquivos",
+    findInFiles: "Localizar em arquivos",
     replace: "Substituir",
     toggleComment: "Alternar comentário",
     duplicateLine: "Duplicar linha",

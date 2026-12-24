@@ -3,7 +3,7 @@ title: "Serveur MCP"
 summary: "Permet à un agent IA comme Claude Code de lire ce qui est ouvert dans Editora, de proposer des modifications que vous acceptez ou rejetez, et de participer à la revue de code. En boucle locale uniquement, il demande avant d’agir, désactivé par défaut."
 description: "Un serveur MCP local dans Editora : des agents comme Claude Code lisent l’état de l’éditeur, proposent des modifications, lancent les commandes approuvées et commentent les revues."
 alt: "Paramètres → Serveur MCP avec le serveur MCP en boucle locale activé"
-source: "e26f8c4f37f0"
+source: "029d5cc9d37d"
 ---
 
 Le serveur MCP permet à un agent IA comme Claude Code de travailler avec l’éditeur que vous avez ouvert. L’agent voit vos fichiers, vos problèmes et l’état Git, et agit par les propres commandes d’Editora, où vous pouvez voir et annuler ce qu’il fait.
@@ -20,6 +20,7 @@ Le serveur MCP permet à un agent IA comme Claude Code de travailler avec l’é
 - **Proposer des modifications** : une modification s’ouvre en diff avec la raison donnée par l’agent, et vous l’acceptez, la modifiez ou la rejetez.
 - **Lancer les commandes que vous approuvez** : chaque commande qu’il lance vous est d’abord soumise, avec **Toujours autoriser** pour celle à laquelle vous faites confiance.
 - **Participer à la revue de code** : lister les fils de revue, laisser des remarques sur des lignes, répondre et résoudre ce qu’il a corrigé.
+- **Refactoriser et déboguer** : renommer un symbole, appliquer un correctif rapide ou formater avec le serveur de langage, et exécuter un test en échec dans le débogueur.
 
 ## Vous gardez la main
 

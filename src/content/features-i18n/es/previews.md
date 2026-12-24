@@ -11,7 +11,7 @@ Los archivos de datos y de configuración en bruto son difíciles de leer. Edito
 ## Datos y especificaciones
 
 - **Árboles de datos** para JSON, YAML y TOML, plegables y coloreados por tipo, y un árbol de elementos para XML.
-- **Los pom de Maven como resumen**: coordenadas, dependencias, plugins, propiedades y perfiles en columnas alineadas, en lugar del árbol XML genérico. **Maven: alternar resumen POM / vista XML** vuelve atrás.
+- **Los pom de Maven como resumen**: coordenadas, dependencias, plugins, propiedades y perfiles en columnas alineadas, en lugar del árbol XML genérico. **Maven: Alternar resumen POM / vista XML** vuelve atrás.
 - **Documentación de API** para un archivo OpenAPI 3 o Swagger 2: endpoints, etiquetas de método, parámetros, respuestas y esquemas, con un interruptor para volver al árbol.
 - **Líneas de tiempo Markwhen** para archivos `.mw` y `.markwhen`, con una vista de calendario mensual y exportación a JSON.
 

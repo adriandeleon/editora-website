@@ -11,7 +11,7 @@ Allez n’importe où dans un projet sans toucher à la souris. Chaque sélecteu
 - **Fichiers récents : Aller à…** (`C-x C-r` dans le jeu de raccourcis Emacs) rouvre un fichier que vous aviez ouvert.
 - **Structure : Aller à…** (`M-g i`) liste les symboles du fichier courant.
 - **Fichiers ouverts : Aller à…** (`C-x b`) passe d’un onglet ouvert à l’autre.
-- **Panneaux : Aller à…** (`M-g t`) ouvre n’importe quelle fenêtre d’outils par son nom.
+- **Fenêtres d’outils : Aller à…** (`M-g t`) ouvre n’importe quelle fenêtre d’outils par son nom.
 - **Signets : Aller à…** (`M-g b`) et **Aller à la note…** (`M-g n`) atteignent vos signets et vos notes dans tous les fichiers.
 - **Fichier : Rechercher un fichier…** (`C-x C-f`) est un sélecteur de chemin à la manière d’Emacs : Tab complète, Entrée entre dans un dossier ou ouvre un fichier, en le créant si besoin, et `C-d` ouvre un dossier comme projet.
 

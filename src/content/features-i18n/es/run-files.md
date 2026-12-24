@@ -18,7 +18,7 @@ Un ▶ verde en el margen ejecuta el archivo que estás viendo, sin nada que con
 
 La página de cada lenguaje en [Lenguajes](/docs/languages/) dice exactamente qué ejecuta su ▶.
 
-**Archivo: Ejecutar** es `C-c r` en el mapa de teclado de Emacs y `Ctrl+Shift+B` en el de VS Code (`Cmd+Shift+B` en macOS). **Ejecutar: repetir última** vuelve a ejecutar el último archivo con los mismos argumentos.
+**Archivo: Ejecutar** es `C-c r` en el mapa de teclado de Emacs y `Ctrl+Shift+B` en el de VS Code (`Cmd+Shift+B` en macOS). **Ejecutar: Repetir última** vuelve a ejecutar el último archivo con los mismos argumentos.
 
 ## La clase principal de un proyecto
 
@@ -26,7 +26,7 @@ En un proyecto Maven o Gradle, hay un ▶ junto a cada `public static void main`
 
 ## La consola Ejecutar
 
-- **Entrada**: la consola acepta `stdin`, así que funcionan los programas que leen entrada, y **Ejecutar: terminar la entrada del programa** la cierra.
+- **Entrada**: la consola acepta `stdin`, así que funcionan los programas que leen entrada, y **Ejecutar: Terminar la entrada del programa** la cierra.
 - **Trazas de pila clicables**: los marcos de Java, Python y Node.js, los errores de shell y las ubicaciones de pytest abren el archivo en esa línea.
 - **Los colores y las barras de progreso** se muestran tal como los imprime el programa.
 - **Los argumentos del programa** se conservan por archivo entre ejecuciones.
@@ -35,7 +35,7 @@ En un proyecto Maven o Gradle, hay un ▶ junto a cada `public static void main`
 
 ## Ejecuciones con traza, remotas y guardadas
 
-- **Ejecutar: ejecutar con traza** ejecuta un script de shell con `bash -x`, y cada línea trazada enlaza con su código fuente.
+- **Ejecutar: Ejecutar con traza** ejecuta un script de shell con `bash -x`, y cada línea trazada enlaza con su código fuente.
 - Un archivo de una [carpeta remota](/features/remote-sftp/) se ejecuta en su host, con la misma salida, entrada y Detener.
 - Para lo que ejecutes más de una vez, guarda una [configuración de ejecución](/features/run-configurations/).
 

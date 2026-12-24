@@ -3,7 +3,7 @@ title: "Assistance IA"
 summary: "Actions IA ponctuelles (expliquer, réécrire, message de commit, complétion en ligne) et un agent de code intégré via ACP. Anthropic, Codex ou un modèle local. Désactivé par défaut."
 description: "Actions IA facultatives (expliquer, réécrire, messages de commit, complétion en ligne) et un agent de code ACP, avec Anthropic, Codex ou un modèle local. Désactivé par défaut."
 alt: "Paramètres → Agent IA avec l’agent activé, Claude Code comme client actif et le contexte de l’éditeur inclus dans les prompts"
-source: "c4e2b22949ce"
+source: "0830f1befd47"
 ---
 
 Dans Editora, l’IA ne se manifeste que lorsque vous la sollicitez : des actions rapides sur le code que vous avez sous les yeux, ou un agent de code dont les modifications attendent votre relecture.
@@ -23,7 +23,8 @@ Dans Editora, l’IA ne se manifeste que lorsque vous la sollicitez : des action
 - **Relire et annuler un tour.** **Agent : Revoir les modifications** montre les fichiers qu’un tour a écrits, avant et maintenant, et **Annuler le tour** les remet en l’état. L’historique des fichiers conserve un point de restauration par tour.
 - **Montrez-lui le code.** **Ajouter au prompt de l’agent** ajoute une sélection, une modification d’un diff ou un fil de revue au prompt, et **Corriger avec l’agent** lui envoie un constat de revue.
 - **Il dispose des outils d’Editora.** Lorsque le [serveur MCP](/features/mcp/) est actif, l’agent peut aussi lire par son biais les diagnostics et les commentaires de revue, et proposer des modifications.
-- **Il reste dans le projet.** Ses lectures et écritures de fichiers restent dans le dossier de projet de sa fenêtre, et il vous demande de faire confiance à un dossier avant son premier prompt dans celui-ci.
+- **Il reste dans le projet.** Ses lectures et écritures de fichiers restent dans le dossier de projet de sa fenêtre, et il vous demande d’approuver un dossier avant son premier prompt dans celui-ci.
+- **Une fenêtre à lui.** Pour exécuter plusieurs agents côte à côte, ouvrez l’[ADE](/features/ade/).
 
 ## Votre modèle, vos clés
 

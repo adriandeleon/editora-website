@@ -3,7 +3,7 @@ title: "MCP-server"
 summary: "Laat een AI-agent zoals Claude Code lezen wat er in Editora open staat, bewerkingen voorstellen die je accepteert of afwijst, en meedoen aan code review. Alleen loopback, vraagt voordat hij iets doet, standaard uit."
 description: "Een loopback-MCP-server in Editora: agents zoals Claude Code lezen de editorstatus, stellen bewerkingen voor, voeren goedgekeurde opdrachten uit en laten reviewopmerkingen achter."
 alt: "Instellingen → MCP-server met de loopback-MCP-server ingeschakeld"
-source: "e26f8c4f37f0"
+source: "029d5cc9d37d"
 ---
 
 Met de MCP-server werkt een AI-agent zoals Claude Code samen met de editor die je open hebt. De agent ziet je bestanden, problemen en Git-status, en handelt via de eigen opdrachten van Editora, waar je kunt zien en ongedaan maken wat hij doet.
@@ -20,6 +20,7 @@ Met de MCP-server werkt een AI-agent zoals Claude Code samen met de editor die j
 - **Bewerkingen voorstellen**: een bewerking opent als diff met de reden van de agent, en jij accepteert, wijzigt of verwerpt die.
 - **Opdrachten uitvoeren die je goedkeurt**: voor elke opdracht die hij uitvoert, wordt eerst toestemming gevraagd, met **Altijd toestaan** voor een opdracht die je vertrouwt.
 - **Meedoen aan code review**: reviewthreads tonen, bevindingen op regels achterlaten, reageren en oplossen wat hij heeft verholpen.
+- **Refactoren en debuggen**: een symbool hernoemen, een snelle oplossing toepassen of opmaken via de taalserver, en een mislukte test in de debugger uitvoeren.
 
 ## Blijft in jouw handen
 

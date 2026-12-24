@@ -34,7 +34,7 @@ export default {
       },
       ide: {
         title: "Eine vollständige IDE, ohne Ballast",
-        body: "{count} Sprachserver und schrittweises Debugging (jeweils verfügbar, sobald das Werkzeug installiert ist), Git &amp; GitHub, Ausführen &amp; Testen, alles in einer App, die auch bei riesigen Dateien flüssig bleibt. Sie braucht kein Konto und kein Abo und sendet keine Telemetrie.",
+        body: "{count} Sprachserver und schrittweises Debuggen (jeweils verfügbar, sobald das Werkzeug installiert ist), Git &amp; GitHub, Ausführen &amp; Testen, alles in einer App, die auch bei riesigen Dateien flüssig bleibt. Sie braucht kein Konto und kein Abo und sendet keine Telemetrie.",
       },
       previews: {
         title: "Vorschau für alles",
@@ -65,35 +65,35 @@ export default {
     separator: ": ",
     more: "Mehr anzeigen &rarr;",
     items: {
-      agent: {
-        title: "Der Editora-Agent",
+      "ade-window": {
+        title: "Das ADE (Alpha)",
         detail:
-          "Ein eingebauter Coding-Agent: Er liest Code über den Sprachserver, führt Tests aus und debuggt sie, fragt, bevor er etwas ausführt, und schickt Ihre Geheimnisse nie an das Modell.",
+          "Ein zweites Fenster rund um Agentsitzungen: mehrere gleichzeitig, jede im eigenen Git-Worktree, mit Plan, Diff, Terminal und Tests neben dem Transkript.",
       },
-      "agent-panel": {
-        title: "Ein vollwertiges Panel für den KI-Agenten",
+      "ade-control": {
+        title: "Agentenarbeit, die Sie prüfen und zurücknehmen können",
         detail:
-          "Schritte als Karten, Änderungen des Agenten in der Randleiste mit Behalten und Rückgängig, Chats in eigenen Worktrees und ein Agenten-Layout, das dem Chat das Fenster überlässt.",
+          "Jeder Zug sagt, ob der Agent seine Änderungen geprüft hat, ein zweiter Agent kann sie begutachten, und Zurückspulen stellt auch Dateien wieder her, die ein Shell-Befehl geändert hat.",
       },
-      "spring-boot": {
-        title: "Spring Boot",
+      "agents-refactor-debug": {
+        title: "Agenten refaktorieren und debuggen",
         detail:
-          "Neue Projekte und Starter aus Initializr, Ausführungs- und Debug-Konfigurationen, ein Werkzeugfenster Spring Boot, Hilfe für Konfigurationsdateien und Beans auf der Projektkarte.",
+          "Über den MCP-Server benennen Agenten mit dem Sprachserver um, korrigieren und formatieren, und sie führen einen fehlschlagenden Test im Debugger aus.",
       },
-      "live-collab": {
-        title: "Live Collab (Beta)",
+      "activity": {
+        title: "Aktivität",
         detail:
-          "Bearbeiten Sie ein Projekt gemeinsam, jeder in seinem eigenen Editora, mit dem Sprachserver des Gastgebers für alle. Kein Konto und kein Server von uns.",
+          "Ein Tab zeigt, was Editora und jedes von ihm gestartete Programm an CPU und Speicher kosten, und stoppt sie oder startet sie neu.",
       },
-      coverage: {
-        title: "Code-Abdeckung",
+      "ru-zh-hi": {
+        title: "Russisch, Chinesisch und Hindi",
         detail:
-          "LCOV-, Cobertura-, JaCoCo- oder Go-Berichte Ihrer Werkzeuge in der Randleiste, in der Statusleiste und auf der Projektkarte, dazu Tests mit Abdeckung ausführen.",
+          "Die Oberfläche gibt es jetzt in elf Sprachen. Die neuen Übersetzungen sind maschinell erstellt und warten auf die Durchsicht durch Muttersprachler.",
       },
-      "gitlab-rebase-plugins": {
-        title: "GitLab, Rebase und Plug-ins",
+      "java-memory": {
+        title: "Schlankere Java-Projekte",
         detail:
-          "GitLab (Alpha) über glab, interaktives Rebase, GitHub-Benachrichtigungen und Plug-ins (jetzt Beta), die Sprachen mitbringen und Dateien kennzeichnen.",
+          "Java-Projekte teilen sich einen Bibliotheksindex, sodass jedes weitere Projekt und jeder weitere Worktree etwa 18 MB statt 153 MB belegt.",
       },
     },
   },

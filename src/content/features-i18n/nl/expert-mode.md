@@ -10,7 +10,7 @@ De expertmodus haalt de vensteronderdelen rond de editor weg en laat de editor z
 
 Hij is geschikt voor mensen die de editor met het toetsenbord bedienen en de ruimte terug willen zonder hun oriëntatie in het bestand te verliezen. Er wordt niets uitgeschakeld, dus taalservers, Git en elke opdracht blijven werken.
 
-- Zet hem aan of uit met `C-c C-e` in het Emacs-sneltoetsenschema, met **Beeld: Expertmodus aan/uit** vanuit het palet, via **Instellingen → Interface → Modi**, of start erin met de vlag `--expert`.
+- Zet hem aan of uit met `C-c C-e` in het Emacs-sneltoetsenschema, met **Beeld: Expertmodus in-/uitschakelen** vanuit het palet, via **Instellingen → Interface → Modi**, of start erin met de vlag `--expert`.
 - Een kleine zwevende knop **E** in de hoek zet hem weer uit.
 - Hij geldt voor één venster en verandert nooit je opgeslagen instellingen.
 - Expert- en [Zenmodus](/features/zen-mode/) sluiten elkaar uit: de ene aanzetten zet de andere uit.

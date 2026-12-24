@@ -8,10 +8,10 @@ source: "c10c2ceaec59"
 
 Coloque dois ou mais arquivos lado a lado, cada grupo com suas próprias abas, para que um cabeçalho fique ao lado da sua implementação ou um teste ao lado do que ele testa.
 
-- **Divida** com **Ver: dividir o grupo do editor à direita** ou **Ver: dividir o grupo do editor abaixo**, que movem o arquivo atual para um novo grupo.
+- **Divida** com **Exibir: dividir o grupo do editor à direita** ou **Exibir: dividir o grupo do editor abaixo**, que movem o arquivo atual para um novo grupo.
 - **Aninhe** as divisões: um par lado a lado pode conter um par empilhado. Dividir duas vezes na mesma direção dá três colunas iguais.
 - **Arraste uma aba** para outro grupo para movê-la para lá, ou para a borda de um grupo para dividi-lo; um destaque mostra onde ela vai parar.
-- **Alterne entre eles** com **Ver: mover o ficheiro para o grupo do editor seguinte** e **Ver: focar o grupo do editor seguinte**, e **Ver: juntar os grupos do editor** junta tudo de novo num só.
+- **Alterne entre eles** com **Exibir: mover o arquivo para o grupo do editor seguinte** e **Exibir: focar o grupo do editor seguinte**, e **Exibir: juntar os grupos do editor** junta tudo de novo num só.
 - **Sem painéis vazios**: fechar o último arquivo de um grupo fecha o grupo.
 - **Restaurado na inicialização**: o layout é salvo com a sessão do [projeto](/features/projects/).
 

@@ -14,6 +14,6 @@ Zamień dowolne narzędzie wiersza poleceń w polecenie Editory: uruchom narzęd
 - **Wybierz, dokąd trafi wyjście:** do konsoli tylko do odczytu, w miejsce zaznaczenia, w miejsce całego bufora jako jedna zmiana do cofnięcia albo przy kursorze.
 - **Uruchamiaj je jak każde polecenie.** Każde narzędzie jest osobnym poleceniem palety, które możesz przypisać do klawisza, a **Narzędzia zewnętrzne: Uruchom…** i **Narzędzia zewnętrzne: Uruchom ostatnie ponownie** wybierają lub powtarzają jedno z nich.
 
-Narzędzia działają w tle z limitem czasu, więc wolne narzędzie nigdy nie zamrozi edytora. W [trybie uproszczonego interfejsu](/features/simple-ui-mode/) narzędzia zewnętrzne są wyłączone.
+Narzędzia działają w tle z limitem czasu, więc wolne narzędzie nigdy nie zamrozi edytora. W [trybie prostego interfejsu](/features/simple-ui-mode/) narzędzia zewnętrzne są wyłączone.
 
 Zobacz [przewodnik po narzędziach zewnętrznych](/docs/external-tools/#macros).

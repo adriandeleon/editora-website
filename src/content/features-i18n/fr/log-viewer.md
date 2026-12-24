@@ -33,6 +33,6 @@ Editora lit les journaux serveur comme des entrées, pas comme des lignes : chaq
 - **Journal : Résumer** indique les niveaux, les entrées au fil du temps, les messages les plus fréquents et les plus longs silences.
 - **Journal : Fusionner des journaux…** ouvre plusieurs journaux comme un seul, dans l’ordre où leurs entrées ont été écrites.
 
-Les journaux s’ouvrent en mode Affichage, en lecture seule avec un bandeau **Activer l'édition**, et Suivre continue d’afficher les nouvelles lignes.
+Les journaux s’ouvrent en mode Affichage, en lecture seule avec un bandeau **Activer l’édition**, et Suivre continue d’afficher les nouvelles lignes.
 
 **Activé par défaut.** Désactivez-le dans **Paramètres → Éditeur → Journaux**. Voir le [guide de la visionneuse de journaux serveur](/docs/log-viewer/).

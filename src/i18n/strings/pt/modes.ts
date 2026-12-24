@@ -28,7 +28,7 @@ export default {
     how: "Layout padrão",
     tag: "Tudo",
     blurb:
-      "A interface inteira: git e GitHub, ferramentas de build e visualizações ao vivo de imediato, além de {count} servidores de linguagem e depuração passo a passo assim que as ferramentas deles estiverem instaladas.",
+      "A interface inteira: git e GitHub, ferramentas de compilação e visualizações ao vivo de imediato, além de {count} servidores de linguagem e depuração passo a passo assim que as ferramentas deles estiverem instaladas.",
     shows: ["Janelas de ferramentas", "Margem + minimapa", "Todos os recursos disponíveis"],
   },
   detail: "{name}: veja o modo em detalhes",

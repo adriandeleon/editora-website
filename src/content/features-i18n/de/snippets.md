@@ -18,7 +18,7 @@ Boilerplate kostet nur ein paar Tastendrücke: Tippen Sie einen kurzen Auslöser
 ## Erweitert nur, wo Sie es wollen
 
 - **Nicht in Kommentaren oder Strings** und nicht bei einem Membernamen nach einem `.`, sodass Tab dort wie gewohnt einrückt oder vervollständigt.
-- **Nicht mitten im Satz in Prosa.** In Markdown und Klartext erweitert sich ein wortartiger Auslöser nur, wenn er allein in seiner Zeile steht; das Vervollständigungs-Popup bietet ihn trotzdem an.
+- **Nicht mitten im Satz in Prosa.** In Markdown und reinem Text erweitert sich ein wortartiger Auslöser nur, wenn er allein in seiner Zeile steht; das Vervollständigungs-Popup bietet ihn trotzdem an.
 - **Vor anderen Vorschlägen.** Ein vollständig getippter Auslöser gewinnt gegen einen Wörterbuch- oder KI-Inline-Vorschlag und führt die Vervollständigungsliste des Sprachservers an.
 
 ## Was mitgeliefert wird

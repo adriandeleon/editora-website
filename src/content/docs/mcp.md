@@ -2,7 +2,7 @@
 title: MCP server
 description: Let an LLM agent observe editor state and run commands through an embedded Model Context Protocol server.
 category: Integrations
-order: 2
+order: 3
 beta: true
 ---
 
@@ -11,6 +11,12 @@ server inside the editor, so an LLM agent (Claude Code, for example) can see wha
 you're working on and act through Editora's own commands. It's **off by default**
 and guarded by a security-notice dialog; enable it in **Settings → MCP Server**.
 
+Sessions in the [ADE](/docs/ade) get Editora's tools without that setting. With
+it off, the server still runs for them, but only they can call it: each session's
+agent holds a key of its own, and its calls stay in its own folder. MCP clients
+you connect yourself are refused until you turn the setting on. **Settings → AI
+Agent → Give the agent Editora's tools** turns the sessions' tools off.
+
 ## What it exposes
 
 A **loopback-only** HTTP/JSON-RPC server with **bearer-token auth** exposes
@@ -18,10 +24,18 @@ these tools, in four groups:
 
 | Group | Tools |
 | --- | --- |
-| **Reads** | `list_open_files`, `list_tabs`, `read_buffer`, `get_selection`, `get_diagnostics`, `document_symbols`, `lsp_definition`, `lsp_references`, `lsp_hover`, `workspace_symbols`, `local_history`, `test_results`, `debug_state`, `spring_beans`, `spring_mappings`, `spring_live`, `git_status`, `todo_scan`, `find_in_files`, `list_commands` |
-| **Writes** | `edit_buffer` (undoable str-replace edits), `propose_edit` (the same edit, shown to you to accept or reject first), `save_buffer` |
-| **Actions** | `open_file`, `execute_command` |
+| **Reads** | `list_open_files`, `list_tabs`, `read_buffer`, `get_selection`, `get_diagnostics`, `document_symbols`, `lsp_definition`, `lsp_references`, `lsp_hover`, `workspace_symbols`, `lsp_implementations`, `lsp_type_definition`, `call_hierarchy`, `type_hierarchy`, `code_actions`, `local_history`, `test_results`, `debug_state`, `spring_beans`, `spring_mappings`, `spring_live`, `git_status`, `todo_scan`, `find_in_files`, `list_commands` |
+| **Writes** | `edit_buffer` (undoable str-replace edits), `propose_edit` (the same edit, shown to you to accept or reject first), `save_buffer`, [`rename_symbol`, `apply_code_action`, `format_buffer`](#changes-by-structure) |
+| **Actions** | `open_file`, `execute_command`, [`debug_test`, `debug_step`, `evaluate`, `debug_stop`, `breakpoints`](#debugging) |
 | **Review** | `list_review_comments`, `add_review_comment`, `reply_to_review_comment`, `resolve_review_comment` |
+
+A chat the ADE runs also gets `start_session`, `send_to_session` and
+`list_sessions`, to start and reach its [side sessions](/docs/ade#side-sessions),
+and `terminal_read`, which reads the [Terminal pane](/docs/ade#terminal) of
+its folder: the tab names and the last lines (at most 400) of the active tab
+or a named one, with secrets hidden. It only reads; no tool types into your
+terminal. They are tied to that chat by a token in its MCP relay's environment,
+so MCP clients you connect yourself never see them.
 
 So an agent can observe live state, make **undoable edits**, and drive the editor
 through the same command registry the palette uses. It runs on the JDK's built-in
@@ -69,6 +83,44 @@ editor's undo history. Nothing is written to disk until `save_buffer`.
   `old_text` is rejected, never widened to the whole buffer. A whole-buffer
   replacement is also refused when the buffer changed since the agent last read
   it with `read_buffer`; it reads the buffer again and retries.
+
+### Changes by structure
+
+Three tools change code the way the editor's own commands do, through the
+file's language server, instead of an agent editing each place by hand:
+
+- `rename_symbol` renames the symbol at a 1-based `line` and `column` to
+  `new_name`, in every file that uses it, as **Rename Symbol** does. A rename
+  that moves a file (a Java class, say) moves it too.
+- `code_actions` lists the quick fixes and refactorings the server offers at a
+  place or for a range, each with an id, its kind and whether it is the
+  server's preferred fix; `kinds` narrows them (`quickfix`, `refactor`,
+  `source.organizeImports`, …). `apply_code_action` applies one by its id. An
+  id lasts 5 minutes; after a change to the file the agent lists them again.
+  Actions that open a dialog of their own (jdtls's Generate toString() and its
+  kin, the XML binding wizard) are not listed.
+- `format_buffer` formats a file, or the lines from `start_line` to
+  `end_line`, with the server's formatter and the file's indentation, as
+  **Format Document** does. In a window it changes the buffer and saves
+  nothing.
+
+Each first works the change out and then makes it, and each takes
+`dry_run: true` to only describe it: the files, the edits in each, any file
+moved or deleted, and any command the server would also run. While **Ask
+before applying an agent's edits** is on, you see the change before it lands.
+In a window that is the **Preview Refactoring** list, a row per file with its
+edits: untick a file to leave it out, or press Esc to reject the whole change.
+A code action that also runs a command on the server has a row for that
+command; untick it and the change is rejected, since what the command does
+can't be shown. In an ADE chat it is a card in the transcript with each file's
+diff, **Accept** and **Reject**; in **Auto** mode a text change is applied
+without the card, but a change that moves files still asks. Undo Last
+Refactoring (or Undo, for formatting) takes a change back.
+
+In an ADE session's folder, with no IDE window, the change is written to the
+files, with a Local History copy of each. A change that moves files, and a code
+action that runs a command on the server, need an IDE window there and are
+refused with that reason.
 
 ### Proposed edits
 
@@ -153,6 +205,13 @@ These read tools answer as the editor would, for a file open in the window:
   path.
 - `workspace_symbols` finds the project's symbols by part of their name,
   through the active file's language server.
+- `lsp_implementations` lists what implements or overrides the symbol at a
+  place, and `lsp_type_definition` where its type is declared.
+- `call_hierarchy` lists who calls a method (`direction: incoming`, the
+  default) or what it calls (`outgoing`), and `type_hierarchy` a type's
+  supertypes or subtypes, as the Hierarchy window does. `depth` goes further
+  than one level (up to 5); a long answer stops at 50 entries, and an entry
+  says how many of its own were left out.
 - `spring_beans`, `spring_mappings` and `spring_live` answer from the
   [Spring Boot](/docs/spring-boot#for-agents-spring_beans-spring_mappings-spring_live)
   language server: the project's beans and how they are wired, its request
@@ -174,6 +233,30 @@ Two more read what a window shows, without running anything:
   paused), the call stack, the selected frame, and the variables as far as you
   have expanded them in the Debug window. To let an agent see inside a
   variable, expand it there.
+
+### Debugging
+
+An agent can also run a test under the debugger itself, with the same tools
+and answers as the [Editora Agent](/docs/ai):
+
+- `debug_test` runs the test at `line` of the file at `path` (or its whole
+  class, with `whole_class`) with the `breakpoints` it names (absolute
+  `path:line` pairs, separated by commas), and answers where it stopped: the
+  call stack and the paused frame's variables. It waits up to `timeout`
+  seconds (180 by default) for a stop or the end.
+- `debug_step` moves the paused program on (`continue`, `over`, `into`, `out`)
+  and answers where it stops next; `evaluate` evaluates an expression in the
+  paused frame; `debug_stop` ends the session.
+- `breakpoints` lists (`action: list`), sets or removes (`set`, `remove`,
+  with `at` as an absolute `path:line`) line breakpoints. They are your own
+  breakpoints: the editor shows them.
+
+In a folder an IDE window has open, the run is that window's: it shows in its
+Debug window. In a folder only an [ADE](/docs/ade#the-agent-debugs-a-test)
+session works in, the folder's own debugger runs it, for Java (Maven, Gradle),
+Python and Node tests. `debug_test`, `debug_step`, `evaluate` and `debug_stop`
+are marked as tools that run code, so your agent asks you before them, as it
+does before any such tool.
 
 ### Review comments
 
@@ -220,7 +303,14 @@ every window's files, whichever window started the server or has the focus, and
 file acts on the window the MCP server belongs to (the first one that turned it
 on): `find_in_files` and `todo_scan` search that window's project, together
 with the unsaved text of its open buffers, and `todo_scan` gives each marker's
-file, line and column. `get_selection` is the exception: it reads the window you
+file, line and column. An ADE session's agent can pass `added_by_session` to
+`todo_scan` for only the TODO, FIXME, XXX, HACK and NOTE comments and skipped
+tests its own changes added, as the session's **Left behind** step lists them.
+It can also call `coverage_of_changes` for the lines its change added that the
+folder's coverage report says no test ran, as the Run pane's
+[Untested changes](/docs/ade#untested-changes) lists them, with the report's age
+and each file changed since marked stale; with no report, it says which command
+would write one. `get_selection` is the exception: it reads the window you
 were in last, where you selected the text.
 
 An agent working in another checkout or worktree names it with **`root`**, the

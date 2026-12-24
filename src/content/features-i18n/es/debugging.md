@@ -2,11 +2,11 @@
 title: "Depuración (DAP)"
 summary: "Depuración completa para Java, Python, JavaScript, TypeScript, Groovy, Kotlin, Clojure, Scala, Go, Rust, C, C++, C#, Ruby, PHP, Bash, PowerShell, Elixir, Dart y Lua: puntos de interrupción, entrar/saltar/salir, inspecciones, cambio de valores, ejecutar hasta el cursor, valores en línea, Historial de depuración y una consola interactiva."
 description: "Depura 20 lenguajes mediante el Debug Adapter Protocol: puntos de interrupción de todo tipo, paso a paso, inspecciones, valores en línea, historial de depuración y vistas de memoria."
-alt: "Un programa Java detenido en un punto de interrupción, con valores en línea y la pila de llamadas y las variables del panel Depurar"
+alt: "Un programa Java detenido en un punto de interrupción, con valores en línea y la pila de llamadas y las variables de la ventana de herramientas Depurar"
 source: "776cb181886f"
 ---
 
-Detén un programa donde falla, lee sus valores y avanza paso a paso, en un único panel Depurar que funciona igual en todos los lenguajes.
+Detén un programa donde falla, lee sus valores y avanza paso a paso, en una única ventana de herramientas Depurar que funciona igual en todos los lenguajes.
 
 ## Inicia una sesión
 

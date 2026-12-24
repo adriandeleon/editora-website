@@ -1,7 +1,7 @@
 ---
 title: "Integrazione con Git"
-summary: "Git nativo: branch nella barra di stato, barre delle modifiche nel margine rispetto a HEAD, una finestra strumenti Commit, merge e rebase con un risolutore di conflitti, branch, remote, tag, stash e patch, un log paginato con il grafo dei commit e blame."
-description: "Git tramite il tuo git: branch nella barra di stato, barre delle modifiche nel margine, finestra Commit, risolutore dei conflitti di merge, log paginato con grafo e blame."
+summary: "Git nativo: ramo nella barra di stato, barre delle modifiche nel margine rispetto a HEAD, una finestra strumenti Commit, merge e rebase con un risolutore di conflitti, rami, remote, tag, stash e patch, un log paginato con il grafo dei commit e blame."
+description: "Git tramite il tuo git: ramo nella barra di stato, barre delle modifiche nel margine, finestra Commit, risolutore dei conflitti di merge, log paginato con grafo e blame."
 alt: "La finestra Commit accanto a un file Java: un file modificato, due non tracciati e un messaggio di commit digitato"
 source: "3e97b8416730"
 ---
@@ -10,7 +10,7 @@ Fai il tuo lavoro quotidiano con Git senza uscire dall’editor. Editora esegue 
 
 ## Guarda cosa è cambiato
 
-- **Il branch nella barra di stato**, con i conteggi dei commit avanti e indietro e un menu per cambiare o creare branch, fare pull, fetch e push.
+- **Il ramo nella barra di stato**, con i conteggi dei commit avanti e indietro e un menu per cambiare o creare rami, fare pull, fetch e push.
 - **Le barre delle modifiche nel margine** segnano le righe aggiunte, modificate ed eliminate. Fai clic su una per vedere le vecchie righe e ripristinare o mettere in stage quel blocco.
 - **L’albero Progetto è colorato in base allo stato**: file aggiunti, modificati, eliminati, rinominati e non tracciati, con le cartelle modificate colorate.
 
@@ -24,7 +24,7 @@ Fai il tuo lavoro quotidiano con Git senza uscire dall’editor. Editora esegue 
 - **Le operazioni in corso**, come un merge, un rebase, un cherry-pick o un revert, compaiono nella barra di stato e nella finestra Commit con Continua, Salta e Annulla.
 - **I conflitti** hanno un gruppo tutto loro e si aprono nel [risolutore a tre vie](/features/diff-merge/). Completare una risoluzione mette il file in stage.
 - **Fai pull come preferisci**, solo fast-forward, rebase o merge, e fai push con lease o verso un altro remote.
-- **Gestisci i branch** dal menu della barra di stato: rinomina, merge, rebase su, imposta upstream, confronta ed elimina.
+- **Gestisci i rami** dal menu della barra di stato: rinomina, merge, rebase su, imposta upstream, confronta ed elimina.
 - **Remote, worktree, tag, stash e patch** hanno ciascuno i propri comandi.
 
 ## Rivedi il codice

@@ -91,9 +91,9 @@ export default {
           "Der Erweiterungs-Marktplatz von VS Code ist weit größer. Die Java- und Kotlin-Werkzeuge von IntelliJ gehen tiefer als alles hier",
       },
       debugging: {
-        what: "Debugging",
+        what: "Debuggen",
         editora:
-          "Schrittweises Debugging für Java, Python, JavaScript und TypeScript, Go, Rust, C und C++, C#, Ruby, PHP und mehr über das Debug Adapter Protocol. Groovy, Kotlin und Clojure laufen auf Editoras eigenem JVM-Debugger, und die meisten anderen Adapter lassen sich unter Einstellungen → Debuggen installieren",
+          "Schrittweises Debuggen für Java, Python, JavaScript und TypeScript, Go, Rust, C und C++, C#, Ruby, PHP und mehr über das Debug Adapter Protocol. Groovy, Kotlin und Clojure laufen auf Editoras eigenem JVM-Debugger, und die meisten anderen Adapter lassen sich unter Einstellungen → Debuggen installieren",
         others:
           "VS Code debuggt die meisten Sprachen über Erweiterungen. IntelliJ IDEA debuggt Java und Kotlin von Haus aus, und seine kostenpflichtige Ultimate-Edition und Plug-ins reichen weiter. Emacs nutzt dap-mode oder dape",
       },

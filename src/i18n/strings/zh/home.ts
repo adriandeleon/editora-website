@@ -65,29 +65,35 @@ export default {
     separator: "：",
     more: "显示更多 &rarr;",
     items: {
-      agent: {
-        title: "Editora 智能体",
-        detail: "内置的编码智能体：通过语言服务器阅读代码，运行并调试测试，运行任何东西之前先征求你的同意，并且绝不会把你的机密发送给模型。",
+      "ade-window": {
+        title: "ADE（Alpha）",
+        detail:
+          "围绕智能体会话构建的第二种窗口：可同时运行多个会话，每个都在自己的 Git 工作树中，计划、差异、终端和测试就在对话记录旁边。",
       },
-      "agent-panel": {
-        title: "一流的 AI 智能体面板",
-        detail: "步骤以卡片形式呈现，智能体的更改显示在装订线中并可“保留”或“撤销”，每个对话在各自的工作树中进行，还有一种把整个窗口留给对话的智能体布局。",
+      "ade-control": {
+        title: "可以检查和撤销的智能体工作",
+        detail:
+          "每个轮次都会说明智能体是否检查过自己的更改，第二个智能体可以审查这些更改，回退也能恢复由 shell 命令更改的文件。",
       },
-      "spring-boot": {
-        title: "Spring Boot",
-        detail: "通过 Initializr 创建新项目和添加 Starter，运行和调试配置，Spring Boot 工具窗口，配置文件辅助，以及项目地图上的 Bean。",
+      "agents-refactor-debug": {
+        title: "智能体可以重构和调试",
+        detail:
+          "通过 MCP 服务器，智能体可以借助语言服务器重命名、修复和格式化代码，并在调试器下运行失败的测试。",
       },
-      "live-collab": {
-        title: "实时协作（Beta）",
-        detail: "一起编辑同一个项目，每人使用自己的 Editora，所有人共享主持人的语言服务器。无需账号，也不经过我们的服务器。",
+      "activity": {
+        title: "活动",
+        detail:
+          "一个标签页显示 Editora 及其启动的每个程序占用多少 CPU 和内存，并可停止或重新启动它们。",
       },
-      coverage: {
-        title: "代码覆盖率",
-        detail: "将你的工具生成的 LCOV、Cobertura、JaCoCo 或 Go 报告显示在装订线、状态栏和项目地图中，并提供“运行测试并统计覆盖率”。",
+      "ru-zh-hi": {
+        title: "俄语、中文和印地语",
+        detail:
+          "界面现在支持十一种语言。新的翻译由机器生成，有待母语者审阅。",
       },
-      "gitlab-rebase-plugins": {
-        title: "GitLab、变基和插件",
-        detail: "通过 glab 支持 GitLab（Alpha）、交互式变基、GitHub 通知，以及可以添加语言和装饰文件的插件（现已进入 Beta）。",
+      "java-memory": {
+        title: "更轻量的 Java 项目",
+        detail:
+          "Java 项目共用一个库索引，因此每增加一个项目或工作树只占用约 18 MB，而不是 153 MB。",
       },
     },
   },

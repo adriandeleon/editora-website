@@ -18,20 +18,20 @@ Editora lee los registros de servidor como entradas, no como líneas: cada nivel
 
 - **Seguir** muestra las líneas nuevas a medida que crece el archivo, como `tail -f`, y continúa cuando el registro se rota. Actívalo o desactívalo con `C-c C-l t` en el mapa de teclado de Emacs, `Ctrl+Alt+Shift+L` en los demás (`Cmd+Option+Shift+L` en macOS).
 - **Los registros muy grandes** se abren por el final, así que las líneas más recientes están ahí al instante.
-- **Registro: abrir flujo de registro…** sigue `docker logs -f`, `kubectl logs -f`, `journalctl -f`, un archivo por SSH o cualquier comando, con los mismos filtros.
+- **Registro: Abrir flujo de registro…** sigue `docker logs -f`, `kubectl logs -f`, `journalctl -f`, un archivo por SSH o cualquier comando, con los mismos filtros.
 
 ## Acótalo
 
 - **Los filtros de nivel y patrón** dejan solo lo que quieres mientras escribes. `C-c C-l f` en el mapa de teclado de Emacs les da el foco, `Ctrl+Alt+Shift+F` en los demás (`Cmd+Option+Shift+F` en macOS).
 - **Ocultar** descarta las entradas que nunca quieres ver, como las comprobaciones de estado.
 - **Entradas completas**: una línea que coincide trae su traza de pila, las líneas conservan sus números reales y la barra cuenta lo que se muestra.
-- **Horas**: **Registro: ir a la hora…** salta a un momento, y **Registro: filtrar por hora…** conserva las entradas entre dos horas.
+- **Horas**: **Registro: Ir a la hora…** salta a un momento, y **Registro: Filtrar por hora…** conserva las entradas entre dos horas.
 - **Filtros recordados**: un registro se abre con los filtros que le dejaste.
 
 ## Entiéndelo
 
-- **Registro: resumir** informa de los niveles, las entradas a lo largo del tiempo, los mensajes más frecuentes y los silencios más largos.
-- **Registro: combinar registros…** abre varios registros como uno solo, en el orden en que se escribieron sus entradas.
+- **Registro: Resumir** informa de los niveles, las entradas a lo largo del tiempo, los mensajes más frecuentes y los silencios más largos.
+- **Registro: Combinar registros…** abre varios registros como uno solo, en el orden en que se escribieron sus entradas.
 
 Los registros se abren en modo Visualización, de solo lectura con un aviso **Activar edición**, y Seguir sigue recibiendo líneas.
 

@@ -15,6 +15,6 @@ Pasuje osobom, które obsługują edytor z klawiatury i chcą odzyskać miejsce,
 - Działa w jednym oknie i nigdy nie zmienia zapisanych ustawień.
 - Tryb eksperta i [tryb Zen](/features/zen-mode/) wykluczają się nawzajem: włączenie jednego wyłącza drugi.
 
-Pozostałe trzy sposoby pracy z edytorem to [tryb Zen](/features/zen-mode/), [tryb uproszczonego interfejsu](/features/simple-ui-mode/) i [pełne IDE](/features/full-ide/).
+Pozostałe trzy sposoby pracy z edytorem to [tryb Zen](/features/zen-mode/), [tryb prostego interfejsu](/features/simple-ui-mode/) i [pełne IDE](/features/full-ide/).
 
 Zobacz [przewodnik po trybach skupienia](/docs/workspace-layout/#focus-modes).

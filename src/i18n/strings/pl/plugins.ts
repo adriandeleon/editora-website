@@ -10,7 +10,7 @@ export default {
   installing: "Instalacja",
   steps: {
     enable:
-      "Włącz wtyczki w <strong>Ustawienia → Wtyczki</strong> (domyślnie wyłączone, a w trybie uproszczonego interfejsu niedostępne).",
+      "Włącz wtyczki w <strong>Ustawienia → Wtyczki</strong> (domyślnie wyłączone, a w trybie prostego interfejsu niedostępne).",
     browse:
       "Kliknij <strong>Przeglądaj wtyczki…</strong> (albo uruchom z palety {browse}), aby zainstalować wtyczkę z rejestru, lub <strong>Zainstaluj z pliku…</strong>, aby użyć lokalnego pliku <code>.zip</code>.",
     review:

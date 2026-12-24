@@ -8,7 +8,7 @@ source: "a9bea32cb289"
 
 Esegui le build di un progetto senza memorizzarne i comandi. Ogni strumento di build che Editora trova ha una **finestra strumenti delle attività**: un albero dei suoi goal, script o target, dove un doppio clic o Invio ne esegue uno e l’output scorre nella console di quello strumento. La barra della finestra compare appena viene trovato il file che identifica lo strumento, e l’elenco si carica all’istante, anche offline.
 
-La mini barra degli strumenti ha **Esegui**, **Ricarica**, **Interrompi** ed **Esegui personalizzato…**, e le azioni di ogni strumento sono nella palette come popup con ricerca, per esempio **Maven: mostra azioni**.
+La mini barra degli strumenti ha **Esegui**, **Ricarica**, **Interrompi** ed **Esegui personalizzato…**, e le azioni di ogni strumento sono nella palette come popup con ricerca, per esempio **Maven: Mostra azioni**.
 
 ## Cosa elenca ogni strumento
 

@@ -8,6 +8,8 @@ beta: true
 
 Editora has optional AI, **off by default** and yours to configure. It
 comes in two parts: quick one-shot actions, and a full embedded agent.
+To run several agent chats side by side, each in a worktree of its own, there
+is also the [ADE](/docs/ade), a window built around agent sessions (alpha).
 
 ## Turning it on
 
@@ -27,22 +29,26 @@ comes in two parts: quick one-shot actions, and a full embedded agent.
 
 While the master switch is on, the menu bar has an **AI** menu, between Tools
 and Window; turn AI off and the menu goes away. It gathers what is otherwise
-spread over the palette and the right-click menus:
+spread over the palette and the right-click menus. The rows you use every day
+are at the top level; the rest is one level down:
 
-- the **AI Agent**: open it, start or resume a session, add the selection to
-  the prompt, ask it to fix the problem at the caret, copy its last answer,
-  stop it;
+- the **AI Agent**: open it, start a session, go to the chat, add the
+  selection to the prompt, ask it to fix the problem at the caret, stop it;
+  **Chats** holds resuming a session, the chats list, the next and previous
+  chat, chats in a worktree, copying the last answer, showing every step and
+  the agent layout;
 - the **AI Actions** on the code at the caret (Explain, Review, Fix, Explain
   Error, Suggest Name), with **Edit with AI** for the ones that change it
-  (Rewrite, Simplify, Convert, Add Types, Add Docs, Generate Tests);
-- the ones that write something elsewhere: a commit message, a pull request
-  description, a regex, a shell command;
-- **Agent: Review Changes**, **Review Changes Since Last Review**, **Review
-  Uncommitted Changes**, **Review Branch Changes** and **Revert Turn**, for what
-  an agent changed;
-- the switches for each part, and three submenus of settings: the agent's, the
-  AI Actions' provider, and the **MCP server** and Claude Code connection
-  outside agents use.
+  (Rewrite, Simplify, Convert, Add Types, Add Docs, Generate Tests) and
+  **Generate with AI** for the ones that write something elsewhere: a commit
+  message, a pull request description, a regex, a shell command;
+- **Review with Agent** (Review Changes, Since Last Review, Uncommitted,
+  Branch, and Send Review Comments to Agent), **Agent Changes in File**, and
+  **Revert Turn**, for what an agent changed;
+- AI's master switch, and three submenus of settings, each with its part's
+  switch on top: the agent's, the AI Actions' provider (with inline
+  completion), and the **MCP server** and Claude Code connection outside
+  agents use.
 
 A row whose part is off is grayed, and its tooltip names the switch that
 turns it on.
@@ -140,10 +146,10 @@ model (default `claude-haiku-4-5`), separate from the action model (default
 
 The **AI Agent** is a chat with an embedded coding agent over the
 [Agent Client Protocol](https://agentclientprotocol.com) (ACP). The default is
-Claude Code's `claude-code-acp` adapter, but any ACP agent works
+Claude Code's `claude-agent-acp` adapter, but any ACP agent works
 (Settings → AI Agent). The agent is a **user-installed external tool, never
 bundled**. Each client has a card with its command and a line saying whether
-it is there, for example *claude-code-acp: found (/usr/local/bin/claude-code-acp)*
+it is there, for example *claude-agent-acp: found (/usr/local/bin/claude-agent-acp)*
 or *gemini: not found*; the card of the client in use is marked **In use**.
 
 Pick a client in the **Active agent client** list. Eight are external tools
@@ -152,7 +158,7 @@ the ninth, the [Editora Agent](#editora-agent), is built in.
 
 | Client | Default command |
 | --- | --- |
-| Claude Code | `claude-code-acp` |
+| Claude Code | `claude-agent-acp` (the ACP adapter: `npm install -g @agentclientprotocol/claude-agent-acp`) |
 | Claude Code CLI (your Claude plan) | `claude`, the official program itself: see [Claude Code CLI](#claude-code-cli) |
 | Gemini CLI | `gemini --acp` |
 | GitHub Copilot CLI | `copilot --acp` |
@@ -162,13 +168,18 @@ the ninth, the [Editora Agent](#editora-agent), is built in.
 | LM Studio / Bionic (OpenCode) | `opencode acp`, pointed at the model and local API endpoint set for LM Studio / Bionic on the AI Actions page |
 | Editora Agent | none: it runs inside Editora |
 
+Claude Code's adapter was renamed, and Editora runs only the new command,
+`claude-agent-acp`. The old one, `claude-code-acp`, gets no updates and no
+longer runs in its place: if a chat says it could not start Claude Code's
+adapter, install the package above.
+
 - While the [MCP server](/docs/mcp) is on, each new session also gets
   **Editora's own tools**: your open files, edits you can undo or approve,
   diagnostics, search, definitions and references, review comments, test
   results and debug state. The agent starts Editora's `editora mcp` for them,
   and asks you before each action as for its other tools. **Settings → AI
   Agent → Give the agent Editora's tools** turns this off; it applies to the
-  next session.
+  next session. [ADE](/docs/ade) chats get them too, with no IDE window open.
 - Its file reads see your open buffers' **unsaved** text.
 - Its edits to open files apply as **undoable buffer edits** that you review and
   save.
@@ -181,14 +192,30 @@ the ninth, the [Editora Agent](#editora-agent), is built in.
   or buffer changed since the agent last read it, including text you typed in
   the meantime; the agent is told to read the file again.
 - An action that needs permission is asked in the transcript, as an amber
-  card: what the agent wants to do and, for a change to a file, the lines it
-  would change. Answer with its buttons, or from anywhere with **Agent: Allow**
-  (`agent.permission.allow`), **Agent: Allow Always**
-  (`agent.permission.allowAlways`) or **Agent: Reject**
-  (`agent.permission.reject`). The card never takes the keyboard focus, so
-  what you are typing in the editor stays there, and for a moment after it
-  appears clicks and commands do not answer it. A request still open when the
-  turn ends closes unanswered. The status bar says when one waits.
+  card: what the agent wants to do and, for a change to a file, its first lines
+  (**Show the whole change** shows the rest). Pick how long the answer lasts:
+  **Allow once**, **Allow for this session** (until the agent session ends;
+  other chats still ask) or **Always allow in this project**. A line on the
+  card says what a remembered answer covers: for a command, the program and its
+  subcommand (*commands starting with “git status”*, never `git push`); for a
+  change, changes to files in this project. A command that runs a shell or an
+  interpreter, or that chains, pipes, redirects or substitutes, is remembered
+  for that exact text and only for the session. A change outside the project or
+  into Editora's own settings is asked about every time. Reject, or **Esc**,
+  denies this once; a deny is never remembered unless you pick the agent's own
+  "never" answer.
+- Tab reaches the card's answers; **↑** and **↓** move between them, **Enter**
+  answers and **Esc** denies. From anywhere, **Agent: Allow**
+  (`agent.permission.allow`), **Agent: Allow for This Session**
+  (`agent.permission.allowAlways`) and **Agent: Reject**
+  (`agent.permission.reject`) answer it; "Always" is only ever picked on the
+  card. The card never takes the keyboard focus, so what you are typing in the
+  editor stays there, and for a moment after it appears clicks, keys and
+  commands do not answer it. A request still open when the turn ends closes
+  unanswered. The status bar says when one waits.
+- **Settings → AI Agent → Always-allowed requests** lists every "Always allow
+  in this project" answer with its project; **Remove** (or the row's right-click menu) takes one
+  back, and the agent asks again.
 - In a project folder you have not trusted, the first prompt asks you to
   trust the folder first, as language servers and builds do: an agent may load
   the folder's own settings when it starts (Claude Code runs the hooks in its
@@ -242,7 +269,8 @@ the ninth, the [Editora Agent](#editora-agent), is built in.
   the agent reads; the selection, problems and Git changes are sent as text.
 - **📎 Attach files** adds files from anywhere on disk to the prompt; you can
   also drop files on the panel, or paste them (or a screenshot) into the
-  prompt. Each shows as a chip. A text file goes with the prompt as its text
+  prompt. A picture shows as a thumbnail over the prompt (click it to see it
+  whole, × takes it off); any other file as a chip. A text file goes with the prompt as its text
   (up to 256 KB); an image (PNG, JPEG, GIF, WebP, up to 5 MB) goes as a picture
   to an agent that reads images, such as Claude Code. A file that is too
   large, not text, or an image for an agent that does not read images (the
@@ -295,9 +323,15 @@ the ninth, the [Editora Agent](#editora-agent), is built in.
   instead, which opens its Settings page.
 - A turn that fails ends with the error and **Retry**, which sends the same
   prompt and attachments again.
-- Point at a reply (or Tab to it) to show its **Copy** button, or right-click a reply or a
-  prompt and choose **Copy**. A reply is copied as Markdown. **Agent: Copy Last
-  Answer** (`agent.copyLastAnswer`) copies the latest reply from the keyboard.
+- Point at a prompt or a reply (or Tab to it) to show the row under it: when it
+  was sent (point at the time for the full date), **Copy**, and **Edit in the
+  prompt box** on a prompt (puts its text in the prompt, after what you have
+  written, to change and send again) or **Open in a new tab** on a reply (its
+  Markdown in a new unsaved tab). A message sent today shows the time only; an
+  older one shows the date too, and a chat its agent played again shows no
+  times. You can also right-click a reply or a prompt and choose **Copy**. A
+  reply is copied as Markdown. **Agent: Copy Last Answer**
+  (`agent.copyLastAnswer`) copies the latest reply from the keyboard.
 - The transcript is bounded: one entry holds up to 200,000 characters (a longer
   tool result keeps its start and says how much was cut), and the whole
   transcript up to 1,000,000 characters or 2,000 entries, the oldest going
@@ -327,7 +361,13 @@ in a terminal.
 - Images you attach to a message (PNG, JPEG, GIF or WebP) are sent to Claude
   Code as images; another kind of image is named by its path.
 - Claude Code runs its own tools (reading and editing files, running commands,
-  searching) and Editora's tools as an MCP server, as above. The **Mode** list
+  searching) and Editora's tools as an MCP server, as above. While it has
+  Editora's tools, a few lines added to its system prompt ask it to prefer
+  them where they do better than its own: diagnostics after an edit,
+  definitions and references rather than searching the text, the last test
+  run, local history. It may still use its own. **Settings → AI Agent → Ask
+  the agent to prefer Editora's tools** turns this off; other agents are not
+  asked. The **Mode** list
   is Claude Code's: **Ask** asks before each change and command, **Edit**
   changes files without asking but asks before commands, **Plan** only looks;
   approving a plan switches to Ask. **Auto** is Claude Code Desktop's Auto
@@ -336,9 +376,10 @@ in a terminal.
   Code stays in or falls back to another mode and the Mode list shows the one
   it runs in. The **Model** list is the one Claude Code offers your plan.
 - Each permission Claude Code asks for is the usual permission card, with the
-  diff of an edit. **Allow for this chat** keeps the rule for this chat only; it
-  is never written into your Claude Code settings. The button names the rules
-  it keeps (for example **Allow for this chat: Bash(git log:\*)**); only rules
+  diff of an edit and its scope menu; nothing is written into your Claude Code
+  settings. Where the card has no scope menu, **Allow for this chat** keeps
+  Claude Code's own rule for this chat only, and the button names the rules it
+  keeps (for example **Allow for this chat: Bash(git log:\*)**); only rules
   that allow a tool are kept, never an added folder or a change of mode.
 - Claude Code writes files itself rather than through Editora's buffers. Before
   it changes a file, in any mode, Editora keeps a copy in
@@ -408,13 +449,15 @@ provider's key to another:
   or its own. **run_shell** runs a command line (a build, a script, `git`) in
   the project folder and gets its exit code and output; long output keeps its
   start and end. Both ask first, in every mode, and Plan mode does not offer
-  them. **Allow for this chat** on a command covers the same program and
-  subcommand only (allowing `git status` does not allow `git push`). A command
-  whose second word is not a plain subcommand (a flag, as in
-  `git --no-pager log`, or a path), one that runs a shell, an interpreter or
-  another command (`bash`, `sh`, `python`, `node`, `ruby`, `perl`, `env`,
-  `xargs`, `sudo` and the like), and one that chains, pipes or redirects are
-  allowed for that exact text only.
+  them. **Allow for this session** or **Always allow in this project** on a
+  command covers the same program and subcommand only (allowing `git status`
+  does not allow `git push`). A command whose second word is not a plain
+  subcommand (a flag, as in `git --no-pager log`, or a path), one that runs a
+  shell, an interpreter, another command or another machine (`bash`, `sh`,
+  `python`, `node`, `env`, `xargs`, `sudo`, `ssh` and the like), one whose
+  subcommand runs what follows it (`npm exec`, `uv run`, `docker run`) or sets
+  up what later runs (`git config`), and one that chains, pipes or redirects
+  are allowed for that exact text, for the session only.
   Before either runs, the files the agent edited are saved, so the run sees its
   changes. **Stop** ends a running command (and what it started) or test run.
   In an SSH, WSL or container project, run_shell runs on that host,
@@ -429,6 +472,10 @@ provider's key to another:
   the breakpoints it set stay in the gutter. Starting a debug run and
   evaluating (which can run code) ask first; **Allow for this chat** on an
   evaluation covers that same expression only. Plan mode only reads the state.
+  **breakpoints** lists, sets and removes your breakpoints, so it can leave one
+  for you or clear its own. In an [ADE](/docs/ade#the-agent-debugs-a-test)
+  session with no IDE window on its folder, the folder's own debugger runs the
+  test instead.
 - **It knows a Spring Boot project:** **spring_mappings** finds the handler of
   a URL, **spring_beans** shows how the beans are wired (and an injection no
   bean answers), and **spring_live** reads the running app's mappings, beans or
@@ -523,7 +570,9 @@ Session**).
 The column shows by itself when the panel is wide, as in the
 [agent layout](#agent-layout); the clock button in the panel's header (or
 **Agent: Toggle Chats List**) shows or hides it, and that choice then sticks.
-The newest 40 chats are kept.
+The newest 40 chats are kept. The [ADE](/docs/ade) window's sessions
+sidebar is the same list: a chat added, renamed or deleted in either shows in
+both.
 
 **Agent: Next Chat** and **Agent: Previous Chat** (`Ctrl+Shift+]` and
 `Ctrl+Shift+[`, `Cmd` on a Mac; `Ctrl+Alt+Shift+]` and `[` in the Sublime keymap
@@ -543,7 +592,7 @@ sends the task there as the first prompt. Start as many as you like; each runs
 on its own while you go on working, and none touches the others' files or
 yours. A project you trust has its worktrees trusted with it.
 
-**Agent: Move Chat to Worktree…** does the same for a chat already under way,
+**Agent: Hand Off to Worktree…** does the same for a chat already under way,
 when it turns out to be bigger than you thought. It makes the worktree from the
 branch you are on, named for the chat's title, moves your uncommitted changes
 there (new files too; they leave this folder), and the same chat goes on in the
@@ -555,7 +604,7 @@ whether its agent is **working** or **waiting for you** (a question it asked).
 Clicking one brings its window forward (or opens it, reopening the chat). A
 worktree chat's menu adds:
 
-- **Merge into <branch>**: commits everything the chat changed in its worktree
+- **Merge into \<branch\>**: commits everything the chat changed in its worktree
   (with the chat's title as the message, your commit hooks running) and merges
   its branch into the branch you are on, as **Git: Merge Branch** does, after
   asking you. Not while its agent is still working, and not while files in its
@@ -572,7 +621,7 @@ you can leave chats running and come back when one needs you. Turn it off with
 
 ### Agent layout
 
-**View: Agent Layout** (in the AI menu, `Ctrl+Shift+H`, `Cmd+Shift+H` on a Mac)
+**View: Agent Layout** (under AI → Chats, `Ctrl+Shift+H`, `Cmd+Shift+H` on a Mac)
 gives the AI Agent chat the whole window, for when you delegate a task rather
 than code it yourself. Nothing restarts: the same window, buffers, language
 servers and chat. The toolbar and the tool-window stripes hide; the menu bar,
@@ -597,8 +646,9 @@ bar's chat line closes what is beside the chat and gives it the window again.
 Run **View: Agent Layout** again to leave the layout. Each window remembers it
 with its project; Zen and Expert mode end it, and it ends them.
 
-`Ctrl+Shift+U` starts a new chat and `Ctrl+Shift+.` shows or hides the Chats
-list (`Cmd` on a Mac). From a terminal, `editora --agent .` opens a project
+`Ctrl+Shift+N` or `Ctrl+Shift+U` (`Ctrl+Alt+J` in the IntelliJ IDEA keymap)
+starts a new chat and `Ctrl+Shift+.` shows or hides the Chats
+list (`⇧⌘U` and `⇧⌘.` on a Mac). From a terminal, `editora --agent .` opens a project
 this way, and `--prompt "…"` and `--resume` send a first prompt or reopen the
 project's last chat (see [Command line](/docs/cli#flags)).
 
@@ -872,6 +922,9 @@ is never sent: AI actions refuse it, and the agent's editor context leaves its
 selection out.
 
 ## Related
+
+For a window built around agent sessions rather than files, with a worktree,
+a diff and a terminal per chat, see the [ADE](/docs/ade).
 
 For letting an external agent drive Editora (rather than Editora calling a
 model), see the [MCP server](/docs/mcp).

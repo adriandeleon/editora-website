@@ -115,4 +115,4 @@ override markers, folding in code cards, the debugger's frame chain, and
 - **Faster startup:** about 60 ms sooner, and on macOS the window builds
   sooner and a maximized window opens half a second sooner.
 
-The full list is in [What's New](/whats-new/#0310---2026-12-08).
+The full list is in [What's New](/whats-new/0.31/#0310---2026-12-08).

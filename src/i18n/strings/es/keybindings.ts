@@ -6,7 +6,7 @@ export default {
   description:
     "Los cinco mapas de teclado de Editora (Emacs, CUA, Sublime Text, VS Code, IntelliJ IDEA): los atajos predeterminados de cada comando en Windows, Linux y macOS, agrupados por área.",
   heading: "Atajos de teclado",
-  lead: 'Editora incluye cinco mapas de teclado; elige uno abajo. <strong>Emacs</strong> es el predeterminado; puedes cambiar a cualquiera de ellos (o reasignar cualquier comando) en <strong>Ajustes → Atajos de teclado</strong>. Cada atajo corresponde a un <strong>comando</strong>, así que las mismas acciones también están en la paleta de comandos (consulta la <a href="/commands">lista completa de comandos</a>).',
+  lead: 'Editora incluye cinco mapas de teclado; elige uno abajo. <strong>Emacs</strong> es el predeterminado; puedes cambiar a cualquiera de ellos (o reasignar cualquier comando) en <strong>Ajustes → Mapas de teclado</strong>. Cada atajo corresponde a un <strong>comando</strong>, así que las mismas acciones también están en la paleta de comandos (consulta la <a href="/commands">lista completa de comandos</a>).',
   legend: {
     emacs:
       "Los atajos se escriben como los escribe Editora. El mapa de teclado <strong>Emacs</strong> usa la notación de Emacs en todas las plataformas: <kbd>C-</kbd> Control, <kbd>M-</kbd> Alt / Opción (Meta), <kbd>S-</kbd> Mayús, <kbd>Cmd-</kbd> Comando; las teclas separadas por espacios son una secuencia, p. ej. <kbd>C-x</kbd> y luego <kbd>C-s</kbd>.",

@@ -21,13 +21,13 @@ Scrivi Markdown e vedilo come lo mostrerebbe GitHub, aggiornato mentre digiti, c
 
 - **Tabelle**: inseriscine una, aggiungi, sposta e ordina righe e colonne, passa da una cella all’altra con Tab, riallinea e converti da e verso CSV.
 - **Incolla**: trascina o incolla immagini in una cartella di risorse a tua scelta, incolla HTML o celle di un foglio di calcolo come Markdown e incolla un link su una selezione per racchiuderla.
-- **Link e wiki link**: segui i link `#heading` e ai file, completa i `[[wiki links]]`, consulta il pannello **Collegamenti in entrata** e mantieni i link corretti quando un file viene rinominato o spostato.
+- **Link e wiki link**: segui i link `#heading` e ai file, completa i `[[wiki links]]`, consulta la finestra **Collegamenti in entrata** e mantieni i link corretti quando un file viene rinominato o spostato.
 - **Struttura**: uno schema dei titoli, un indice, la numerazione dei titoli e **Markdown: Formatta documento**.
 - **Aiuti alla scrittura**: conteggio delle parole e tempo di lettura nella barra di stato, e modalità macchina da scrivere.
 
 ## Lint ed esportazione
 
-- **Lint** con 43 regole di markdownlint più il controllo dei link interrotti, mostrati come sottolineature ondulate e nel pannello **Markdown Lint**, con correzione automatica che può essere eseguita anche al salvataggio. Viene letta la configurazione `.markdownlint` del tuo progetto.
+- **Lint** con 43 regole di markdownlint più il controllo dei link interrotti, mostrati come sottolineature ondulate e nella finestra **Lint Markdown**, con correzione automatica che può essere eseguita anche al salvataggio. Viene letta la configurazione `.markdownlint` del tuo progetto.
 - **Esporta** l’anteprima in PDF, HTML autonomo, Word o ODF, oppure stampala; vedi [Esportazione e stampa](/features/export-pdf-print/).
 - **I diagrammi** in un blocco `mermaid` vengono resi sul posto; vedi [Diagrammi Mermaid](/features/mermaid/).
 

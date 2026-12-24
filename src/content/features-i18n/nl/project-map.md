@@ -55,7 +55,7 @@ De Projectkaart legt een [project](/features/projects/) uit als mappen op een ca
 
 ![Een route die wordt afgespeeld: de balk toont Halte 2 van 4, Pricing.discountFor, de kaart markeert de regels van die methode en de notitie van de halte staat ernaast](/screenshots/map/trail.png "Een route bij de tweede halte: de kaart toont de regels van de halte, met de notitie ernaast.")
 
-- **Worksets** brengen precies de weergave terug die je hebt bewaard.
+- **Werksets** brengen precies de weergave terug die je hebt bewaard.
 - **Routes** zijn rondleidingen: kaarten als haltes, met bij elke halte een notitie, afgespeeld met `Ctrl+Right` (`Cmd+Right` op macOS). Ze staan in `.editora/map-trails/`, zodat het team ze kan committen.
 - **Afdrukken, PDF en Exporteren** voeren de hele Kaart uit.
 - **Toetsenbord**: elke rij en knop is een opdracht die je aan een toets kunt koppelen.

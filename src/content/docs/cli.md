@@ -2,7 +2,7 @@
 title: Command line
 description: Command-line flags for opening files, projects, config folders, and the focus modes, and running .http files from the command line.
 category: Help
-order: 4
+order: 5
 ---
 
 Editora takes a few command-line arguments. With the native installers the
@@ -55,6 +55,8 @@ print: `editora-cli --version`, `editora-cli --help` and
 | `--agent` | Open the AI Agent in the [agent layout](/docs/ai#agent-layout): the chat has the window, and files it shows open beside it. With a folder, as in `editora --agent .`, it is that project's window |
 | `--prompt <text>`, `--prompt=<text>` | Send `<text>` to the AI Agent once the window is open, as in `editora --agent . --prompt "Fix the failing tests"` (implies `--agent`) |
 | `--resume` | Reopen the project's last AI Agent chat (implies `--agent`); with `--prompt`, the prompt goes to that chat |
+| `--ade` | Open the ADE, the agent sessions window (alpha), instead of the IDE; with `--project <dir>`, on that folder. Files named with it still open in the IDE. Settings → Workspace → **Start with** picks the window a plain launch opens |
+| `--minimized` | Start the ADE behind its [tray icon](/docs/ade#the-tray-icon), or minimized when the icon is off or none comes (implies `--ade`). It is what [starting at login](/docs/ade#starting-at-login) runs |
 | `--disable-plugins` | Start with no plugin loaded (session-only) |
 | `--single-window[=project]` | Open just one window, not the whole saved set (session-only) |
 | `--no-session` | Open only the files given here; don't restore the saved session |
@@ -142,7 +144,10 @@ install's launcher in place of `editora`. The command opens no window; Editora
 has to be running with its MCP server on for the tools to work. Pass
 `--config-dir <path>` or `--dev` to reach an Editora started with them; without
 them, `EDITORA_DEV=1` does what `--dev` does and `EDITORA_CONFIG_DIR` names the
-config folder, as for Editora. On Windows, use `editora-cli mcp`.
+config folder, as for Editora. `--root <folder>` (an absolute path) makes the
+tool calls that name no file, such as a search or the Git status, be about that
+folder rather than the focused window's; Editora's own agents pass it. On
+Windows, use `editora-cli mcp`.
 
 ## Opening files
 
@@ -174,6 +179,8 @@ running editor does depends on what the launch asked for:
 | `--project <dir>` | That project's window opens, or comes forward if it is already open; files named with it open as tabs in that window |
 | `--new-file` | The new buffer opens in a new window |
 | `--diff-ui LEFT RIGHT` | The comparison opens in its own window |
+| `--ade` | The ADE window opens, or comes forward if it is already open (also from behind its tray icon) |
+| `--minimized` | The ADE window opens behind its tray icon; one already open stays where it is |
 | Nothing to open (`editora`, or the application icon) | The editor's current window is brought to the front |
 
 Files open in a **new window**, brought to the front, with any focus mode
@@ -186,10 +193,10 @@ brought forward instead of opening it twice, because two independent buffers
 over one file lose edits: saving one leaves the other stale.
 
 Files inside the folder of a project that is **open in a window** go to that
-window, as they do with `code FILE` or `idea FILE`: running `editora
-src/App.java` from a terminal in your project opens it beside the project's
-other files, with its build, run configurations and trust, instead of in a
-window with no project.
+window, as they do with `code FILE` or `idea FILE`: running
+`editora src/App.java` from a terminal in your project opens it beside the
+project's other files, with its build, run configurations and trust, instead
+of in a window with no project.
 
 These windows are left out of your saved layout, so a file opened from the file
 manager doesn't come back as an empty window on the next launch.

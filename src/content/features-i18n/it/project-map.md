@@ -1,12 +1,12 @@
 ---
 title: "Mappa del progetto"
-summary: "Guarda un progetto come una <strong>mappa</strong>: cartelle come colonne su una tela, il codice che segui come schede collegate, revisione dei branch, dipendenze e punti caldi, e percorsi che guidano un team attraverso il codice."
+summary: "Guarda un progetto come una <strong>mappa</strong>: cartelle come colonne su una tela, il codice che segui come schede collegate, revisione dei rami, dipendenze e punti caldi, e percorsi che guidano un team attraverso il codice."
 description: "Guarda un progetto come una mappa in una finestra a sé: colonne di cartelle su una tela, schede di codice, chiamanti e gerarchie come schede collegate, punti caldi e percorsi."
 alt: "La Mappa del progetto: colonne di cartelle unite da curve, un file Java selezionato e la sua colonna Struttura"
 source: "7bad7f3c1713"
 ---
 
-La Mappa del progetto dispone un [progetto](/features/projects/) come cartelle su una tela, con il codice aperto in schede accanto a esse, così puoi esplorare una codebase, seguire una catena di chiamate o rivedere un branch senza perdere il segno. Si apre in una **finestra a sé**: `C-c o m` nella mappatura Emacs, `Alt+Shift+1` nelle altre (`Cmd+Shift+1` su macOS), oppure il pulsante **Mappa** nel pannello Progetto.
+La Mappa del progetto dispone un [progetto](/features/projects/) come cartelle su una tela, con il codice aperto in schede accanto a esse, così puoi esplorare una codebase, seguire una catena di chiamate o rivedere un ramo senza perdere il segno. Si apre in una **finestra a sé**: `C-c o m` nella mappatura Emacs, `Alt+Shift+1` nelle altre (`Cmd+Shift+1` su macOS), oppure il pulsante **Mappa** nella finestra Progetto.
 
 ## Sfoglia le cartelle
 
@@ -38,7 +38,7 @@ La Mappa del progetto dispone un [progetto](/features/projects/) come cartelle s
 
 ![Mostra modifiche recenti sul repository di Editora: righe colorate e sottolineate in base a quanto spesso sono cambiate, con un suggerimento che indica 5 commit in 90 giorni, ultimo: Adrian De Leon, 2 settimane fa, e Responsabili: @adriandeleon da .github/CODEOWNERS](/screenshots/map/recent-changes.png "Mappa di calore delle modifiche recenti, con il numero di commit, l’ultimo autore e i responsabili nel suggerimento.")
 
-- **Rivedi modifiche** mostra ogni file modificato e il suo diff in un’unica scheda, oppure tutto ciò che cambia il tuo branch, come fa una pull request.
+- **Rivedi modifiche** mostra ogni file modificato e il suo diff in un’unica scheda, oppure tutto ciò che cambia il tuo ramo, come fa una pull request.
 - **Dipendenze** mostra cosa usa un file o una cartella e cosa lo usa, letto dalle righe di import senza build.
 - **Metriche del codice** valuta i punti caldi: codice che è sia complesso sia modificato spesso.
 - **Modifiche recenti** colora ogni riga in base a quanto spesso è cambiata in 90 giorni, e ne indica i responsabili da `CODEOWNERS`.

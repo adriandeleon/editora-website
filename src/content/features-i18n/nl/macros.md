@@ -18,7 +18,7 @@ Als dezelfde bewerking veertig keer moet gebeuren, doe je die één keer en laat
 ## Bewaar de goede
 
 - **Macro: Laatste een naam geven en opslaan** bewaart een macro over sessies heen.
-- **Elke opgeslagen macro is een eigen opdracht**, dus hij verschijnt in het palet en krijgt een sneltoets in **Instellingen → Sneltoetsen**.
+- **Elke opgeslagen macro is een eigen opdracht**, dus hij verschijnt in het palet en krijgt een sneltoets in **Instellingen → Sneltoetsenschema's**.
 - **Macro: Opgeslagen uitvoeren** en **Macro: Opgeslagen verwijderen** kiezen uit je opgeslagen macro's.
 
 In de sneltoetsenschema's CUA en Sublime Text is `F3` Zoeken, dus CUA start en stopt de opname met `Ctrl+Shift+R` (`Cmd+Shift+R` op macOS) en Sublime Text speelt af met `Ctrl+Shift+Q`. In elk sneltoetsenschema staan de macro-opdrachten in het palet.

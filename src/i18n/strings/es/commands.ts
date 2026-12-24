@@ -34,7 +34,7 @@ export default {
     Run: "Ejecutar",
     "Build tools": "Herramientas de compilación",
     Debugging: "Depuración",
-    "Git & diff": "Git y diferencias",
+    "Git & diff": "Git y diff",
     "Local history": "Historial local",
     "HTTP client": "Cliente HTTP",
     Terminal: "Terminal",

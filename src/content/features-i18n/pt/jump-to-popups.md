@@ -17,6 +17,6 @@ Chegue a qualquer lugar de um projeto sem tocar no mouse. Cada seletor abre com 
 
 **Classificação inteligente**: cada seletor pontua o que você digitou pela contiguidade, pelos limites de palavras e de camelCase e pela caixa exata, e põe em negrito os caracteres correspondentes, então `mcon` encontra `MainController` primeiro.
 
-Os outros mapas de teclas associam vários destes no estilo dos seus próprios editores; veja os [atalhos de teclado](/keybindings/). Quando não souber qual seletor contém algo, use [Procurar em todo o lado](/features/search-everywhere/).
+Os outros mapas de teclas associam vários destes no estilo dos seus próprios editores; veja os [atalhos de teclado](/keybindings/). Quando não souber qual seletor contém algo, use [Pesquisar em todos os lugares](/features/search-everywhere/).
 
 Veja o [guia de navegação](/docs/navigation/#jump-pickers).

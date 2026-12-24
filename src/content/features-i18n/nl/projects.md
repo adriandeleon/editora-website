@@ -11,7 +11,7 @@ Een project is een map die in een eigen venster opent en onthoudt hoe je hem ach
 ## Eén venster per project
 
 - **Open een map** met `C-x C-p` in het Emacs-sneltoetsenschema, of **Project: Map openen…** in het palet; wissel met `C-x p` of **Project: Wisselen…**.
-- **Een eigen sessie**: geopende bestanden met hun cursors en vastgezette tabbladen, het actieve tabblad, invouwingen, de indeling van de [editorgroepen](/features/editor-groups/) en de toolvensters komen allemaal terug.
+- **Een eigen sessie**: geopende bestanden met hun cursors en vastgezette tabbladen, het actieve tabblad, samengevouwen blokken, de indeling van de [editorgroepen](/features/editor-groups/) en de toolvensters komen allemaal terug.
 - **Een eigen bereik**: alles in een venster werkt op het eigen project, en bladwijzers, notities en [uitvoerconfiguraties](/features/run-configurations/) horen erbij.
 - **Externe mappen** zijn ook projecten: een [map op een server](/features/remote-sftp/) krijgt een eigen venster, tabbladen en vertrouwen.
 - **Sluiten** van een project brengt je terug naar de globale sessie.

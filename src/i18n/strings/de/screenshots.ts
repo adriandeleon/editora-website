@@ -41,7 +41,7 @@ export default {
     httpResponse: {
       title: "HTTP-Client",
       caption: "Führen Sie eine Anfrage aus einer .http-Datei aus, und die Antwort öffnet sich daneben, mit einem Test-Handler, der das Ergebnis prüft.",
-      alt: "Eine .http-Datei mit einer GET-Anfrage und ihrem Antwort-Handler, daneben der Antwortbereich: eine Schaltfläche Ausführen, ein Status-Badge 200 OK, die Antwortauswahl, die Tabs Body, Header, Anfrage und Hinweise und der formatierte JSON-Body",
+      alt: "Eine .http-Datei mit einer GET-Anfrage und ihrem Antwort-Handler, daneben der Antwortbereich: eine Schaltfläche Ausführen, ein Status-Badge 200 OK, die Antwortauswahl, die Tabs Body, Header, Anfrage und Notizen und der formatierte JSON-Body",
     },
     markdownPreview: {
       title: "Markdown",
@@ -205,8 +205,8 @@ export default {
     },
     settingsKeymaps: {
       title: "Tastenbelegungen",
-      caption: "Einstellungen → Tastenkürzel: Wählen Sie eine Tastenbelegung und belegen Sie dann jeden Befehl in der Liste darunter neu.",
-      alt: "Die Einstellungen auf der Seite Tastenkürzel: das Menü der Tastenbelegung auf Emacs gestellt, darunter eine filterbare Liste aller Befehle mit Tastenkürzel oder Nicht zugewiesen",
+      caption: "Einstellungen → Tastenbelegungen: Wählen Sie eine Tastenbelegung und belegen Sie dann jeden Befehl in der Liste darunter neu.",
+      alt: "Die Einstellungen auf der Seite Tastenbelegungen: das Menü der Tastenbelegung auf Emacs gestellt, darunter eine filterbare Liste aller Befehle mit Tastenkürzel oder Nicht zugewiesen",
     },
     settingsAi: {
       title: "KI-Einstellungen",
@@ -325,7 +325,7 @@ export default {
     },
     debugAttachToProcess: {
       title: "An Prozess anhängen",
-      caption: "An Prozess anhängen: Programme, die auf einen Debugger warten, stehen zuerst, dann die ohne Debugging gestarteten.",
+      caption: "An Prozess anhängen: Programme, die auf einen Debugger warten, stehen zuerst, dann die ohne Debuggen gestarteten.",
       alt: "Die Liste An Prozess anhängen über Main.java: com.example.inventory.InventoryServer (PID 11), Java · lauscht auf localhost:5005; server.js (PID 13), Node.js · lauscht auf localhost:9229; worker.py (PID 15), Python · lauscht auf localhost:5678; dann com.example.inventory.ReportJob (PID 12) und watch.js (PID 14), nicht zum Debuggen gestartet, jeweils mit dem Hinweis, womit man sie starten muss",
     },
     debugLambdaBreakpoint: {

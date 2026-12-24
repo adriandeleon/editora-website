@@ -29,4 +29,4 @@ Arquivos de dados e de configuração crus são difíceis de ler. O Editora dá 
 - **Arquivos SVG** continuam editáveis e ganham uma visualização renderizada ao vivo.
 - **Arquivos binários** abrem como um dump hexadecimal.
 
-**Ativado por padrão.** Desative uma a uma as visualizações de dados, pom, SVG e configuração em **Configurações → Editor → Pré-visualizações de ficheiros**. Veja o [guia de visualizações](/docs/previews/).
+**Ativado por padrão.** Desative uma a uma as visualizações de dados, pom, SVG e configuração em **Configurações → Editor → Pré-visualizações de arquivos**. Veja o [guia de visualizações](/docs/previews/).

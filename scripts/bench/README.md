@@ -13,6 +13,9 @@ re-run means editing those two files by hand.
     # project folder, 3 timed runs
     MODE=project scripts/bench/measure-editors.sh -n 3 -m editora-src -- /path/to/clone
 
+Add `ONLY=Editora` (or `ONLY="VS Code"`, `ONLY="IntelliJ IDEA"`) to time one
+editor alone, for instance to re-run just the one whose figure moved.
+
 `-m` is the substring the ready window's title must contain. It needs `swiftc`
 (Xcode command-line tools) to build the watcher on first use, and a real
 display, since it waits on actual windows.
@@ -65,3 +68,36 @@ event and the pages say so.
   a clean clone.
 - **Discard the warm-up.** It is not a formality. In the October 2026 project
   run VS Code's warm-up was 3.08 s against the 0.66 s it then settled to.
+- **IntelliJ 2026.3's non-modal welcome screen.** With it on, the window stays
+  titled `IntelliJ IDEA Home – What's New` and never names the file. Turn off
+  the advanced setting `welcome.screen.non.modal.enabled` for the run, and turn
+  it back on afterwards.
+
+## Running it over SSH
+
+Neither half works from a plain SSH session. The editors need the logged-in
+user's graphics session: a JVM app started over SSH fails with "Unable to
+detect graphics environment". The watcher needs Screen Recording permission to
+read window titles: without it every title comes back empty, so nothing ever
+matches, and Terminal.app does not have that permission by default.
+
+What worked for the December 2026 re-run was to split the two:
+
+- Start the harness inside the graphics session, from Terminal.app: write the
+  command into a `.command` file and `open -a Terminal` it.
+- Set `WAITWIN` to a small script of your own that takes the watcher's
+  arguments (`NEEDLE TIMEOUT_MS [OWNER]`), hands them to a watcher running
+  somewhere that can read titles (for example over a FIFO to a process started
+  from the SSH session), and exits with its answer.
+
+`WAITWIN` set to anything is used as given and never rebuilt from
+`waitwin.swift`. Left unset, the harness builds and uses its own watcher, as
+before.
+
+## The file run and saved windows
+
+Editora's file run passes `--single-window`. Without it Editora also restores
+every project window saved in `projects.json`, so a machine with a project left
+open would time two windows being built instead of one. VS Code's `-n` and
+IntelliJ's single-file window restore nothing either, so this keeps the three
+runs alike.

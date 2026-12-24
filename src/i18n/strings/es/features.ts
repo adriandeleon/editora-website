@@ -24,7 +24,7 @@ export default {
     Editing: "Edición",
     "Code intelligence": "Inteligencia de código",
     "Run & debug": "Ejecución y depuración",
-    "Git & diff": "Git y diferencias",
+    "Git & diff": "Git y diff",
     "Docs & diagrams": "Documentos y diagramas",
     "Workspace & files": "Espacio de trabajo y archivos",
     "Customization & extensibility": "Personalización y extensibilidad",

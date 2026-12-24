@@ -10,7 +10,7 @@ Porta con te i tasti che le tue mani conoscono. Editora include cinque mappature
 
 ## Scegli una mappatura
 
-- **Cambiala al volo**: scegline una in **Impostazioni → Scorciatoie** o con **Mappatura tasti: Seleziona…**, senza riavviare.
+- **Cambiala al volo**: scegline una in **Impostazioni → Mappature tasti** o con **Mappatura tasti: Seleziona…**, senza riavviare.
 - **Niente resta indietro**: ogni mappatura associa gli stessi comandi, quindi cambiarla cambia i tasti, non ciò che puoi fare.
 - **Tasti del debugger ovunque**: ogni mappatura associa il debugger. CUA e Sublime Text usano i tasti funzione di VS Code, dove `F11` entra in una funzione quando un programma è in pausa e altrimenti attiva lo schermo intero.
 - **Combinazioni familiari per il codice**: la mappatura VS Code mantiene quelle di VS Code, come `Shift+Alt+O` per organizzare gli import e `Ctrl+Shift+Space` per i suggerimenti sui parametri.
@@ -32,6 +32,6 @@ Dopo una nuova installazione, la pagina di benvenuto ti chiede quali tasti conos
 - **Il tuo vimrc**: `~/.editora/vimrc` accetta `set`, la famiglia `map` e un leader, e una mappatura può eseguire qualsiasi comando di Editora.
 - **Integrati**: vim-surround, sneak ed easymotion, più cursori, `j` e `k` nelle finestre strumenti e le modalità di Vim nelle aree di testo come il messaggio di commit.
 
-Attivala in **Impostazioni → Scorciatoie → Vim** o con **Mappatura tasti: Attiva/disattiva la modalità Vim (Alfa)**. È nuova e ha ancora qualche spigolo; la [guida alla modalità Vim](/docs/vim/) elenca cosa copre.
+Attivala in **Impostazioni → Mappature tasti → Vim** o con **Mappatura tasti: Attiva/disattiva la modalità Vim (Alfa)**. È nuova e ha ancora qualche spigolo; la [guida alla modalità Vim](/docs/vim/) elenca cosa copre.
 
 Consulta la [guida alle mappature dei tasti](/docs/keymaps/#the-five-keymaps).

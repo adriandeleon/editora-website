@@ -21,14 +21,14 @@ export default {
     tag: "Schlicht",
     blurb:
       "Ein schlichter Texteditor. Vertraute Symbolleiste und Tabs, keine Randleiste, und die schweren Funktionen ganz abgeschaltet.",
-    shows: ["Symbolleiste + Tabs", "Kein LSP, Git oder Debugging"],
+    shows: ["Symbolleiste + Tabs", "Kein LSP, Git oder Debuggen"],
   },
   full: {
     name: "Vollständige IDE",
     how: "Standardlayout",
     tag: "Alles",
     blurb:
-      "Die ganze Oberfläche: Git und GitHub, Build-Werkzeuge und Live-Vorschauen von Anfang an, dazu {count} Sprachserver und schrittweises Debugging, sobald ihre Werkzeuge installiert sind.",
+      "Die ganze Oberfläche: Git und GitHub, Build-Werkzeuge und Live-Vorschauen von Anfang an, dazu {count} Sprachserver und schrittweises Debuggen, sobald ihre Werkzeuge installiert sind.",
     shows: ["Werkzeugfenster", "Randleiste + Minimap", "Alle Funktionen verfügbar"],
   },
   detail: "{name}: den Modus im Detail ansehen",

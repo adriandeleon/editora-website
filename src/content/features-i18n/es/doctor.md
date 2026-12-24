@@ -24,7 +24,7 @@ Doctor comprueba Git y GitHub CLI, ripgrep, GnuPG, las herramientas de vista pre
 
 - **Instalar…** descarga la herramienta, **Activar** enciende una función que está desactivada, **Cómo instalar** explica los pasos cuando Editora no puede hacerlo, y **Ajustes…** abre la página que la configura.
 - **Actualizar…** aparece cuando un servidor que Editora instala en una versión probada es más antiguo que esa versión.
-- **Buscar versiones nuevas** consulta las últimas versiones de las demás herramientas, solo cuando haces clic, y las lista en **Actualizaciones disponibles**.
-- **Copiar informe** pone el informe completo, con la versión de Editora, el sistema operativo y Java, en el portapapeles para un informe de error.
+- **Buscar versiones más recientes** consulta las últimas versiones de las demás herramientas, solo cuando haces clic, y las lista en **Actualizaciones disponibles**.
+- **Copiar el informe** pone el informe completo, con la versión de Editora, el sistema operativo y Java, en el portapapeles para un informe de error.
 
 Consulta la [guía de Doctor](/docs/doctor/#reading-the-report).

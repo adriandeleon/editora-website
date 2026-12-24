@@ -16,10 +16,10 @@ Zie in één oogopslag je limiet voor regellengte en bij welk blok een regel hoo
 
 ## Inspringlijnen
 
-- **Een lijn op elk niveau** van inspringing, zodat geneste blokken makkelijk te volgen zijn. De lijnen lopen door over lege regels binnen een blok, volgen de kleuren van het thema en slaan ingevouwen regels over.
+- **Een lijn op elk niveau** van inspringing, zodat geneste blokken makkelijk te volgen zijn. De lijnen lopen door over lege regels binnen een blok, volgen de kleuren van het thema en slaan samengevouwen regels over.
 - **Altijd op hun kolom**, gemeten aan de opgemaakte tekst, zodat ze uitgelijnd blijven bij tabs van elke breedte, in een proportioneel lettertype en wanneer de regelnummers breder worden.
 - **Goedkoop bij elke grootte.** Wat ze kosten hangt af van de regels op het scherm, niet van de lengte van het bestand.
 
-Beide verdwijnen in de [zenmodus](/features/zen-mode/) en de [eenvoudige UI-modus](/features/simple-ui-mode/), en blijven in de [expertmodus](/features/expert-mode/). Toon of verberg ze met **Beeld: Linialen aan/uit** en **Beeld: Inspringlijnen aan/uit**.
+Beide verdwijnen in de [zenmodus](/features/zen-mode/) en de [eenvoudige UI-modus](/features/simple-ui-mode/), en blijven in de [expertmodus](/features/expert-mode/). Toon of verberg ze met **Beeld: Linialen in-/uitschakelen** en **Beeld: Inspringlijnen in-/uitschakelen**.
 
 **Standaard aan.** Zet ze uit in **Instellingen → Editor → Weergave**. Zie de [handleiding Linialen en inspringlijnen](/docs/configuration/#rulers-and-indent-guides).

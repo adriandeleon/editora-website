@@ -18,7 +18,7 @@ Quando la stessa modifica va fatta quaranta volte, falla una volta e lascia che 
 ## Tieni quelle buone
 
 - **Macro: Assegna nome e salva ultima** conserva una macro tra una sessione e l’altra.
-- **Ogni macro salvata è un comando** a sé, quindi compare nella palette e accetta una scorciatoia in **Impostazioni → Scorciatoie**.
+- **Ogni macro salvata è un comando** a sé, quindi compare nella palette e accetta una scorciatoia in **Impostazioni → Mappature tasti**.
 - **Macro: Esegui salvata** e **Macro: Elimina salvata** scelgono tra le tue macro salvate.
 
 Nelle mappature CUA e Sublime Text `F3` è Trova, quindi CUA avvia e ferma la registrazione con `Ctrl+Shift+R` (`Cmd+Shift+R` su macOS) e Sublime Text riproduce con `Ctrl+Shift+Q`. In ogni mappatura i comandi delle macro sono nella palette.

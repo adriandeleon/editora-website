@@ -1,6 +1,6 @@
 ---
-title: "Debugging (DAP)"
-summary: "Vollständiges Debugging für Java, Python, JavaScript, TypeScript, Groovy, Kotlin, Clojure, Scala, Go, Rust, C, C++, C#, Ruby, PHP, Bash, PowerShell, Elixir, Dart und Lua: Haltepunkte, Hineinspringen/Überspringen/Heraustreten, Überwachungen, Werte setzen, bis zum Cursor ausführen, Inline-Werte, Debug-Verlauf und eine interaktive Konsole."
+title: "Debuggen (DAP)"
+summary: "Vollständiges Debuggen für Java, Python, JavaScript, TypeScript, Groovy, Kotlin, Clojure, Scala, Go, Rust, C, C++, C#, Ruby, PHP, Bash, PowerShell, Elixir, Dart und Lua: Haltepunkte, Hineinspringen/Überspringen/Heraustreten, Überwachungen, Werte setzen, bis zum Cursor ausführen, Inline-Werte, Debug-Verlauf und eine interaktive Konsole."
 description: "Debuggen Sie 20 Sprachen über das Debug Adapter Protocol: Haltepunkte jeder Art, schrittweise Ausführung, Überwachungen, Inline-Werte, Debug-Verlauf und Speicheransichten."
 alt: "Ein Java-Programm, an einem Haltepunkt angehalten, mit Inline-Werten sowie Aufrufstapel und Variablen im Fenster Debuggen"
 source: "776cb181886f"
@@ -50,7 +50,7 @@ Halten Sie ein Programm dort an, wo es schiefgeht, lesen Sie seine Werte und geh
 - **Inline-Werte** stehen während der Pause hinter jeder Zeile, und beim Darüberfahren klappt ein Wert als Baum auf.
 - **Der Baum Variablen** hebt hervor, was der letzte Schritt geändert hat, und bearbeitet einen Wert direkt an Ort und Stelle.
 - **Ausdruck auswerten** führt Code im angehaltenen Frame aus, in einem eigenen Fenster oder mit Alt+Klick.
-- **Die Debug-Konsole** klappt die Felder eines Objekts an Ort und Stelle auf und faltet `console.group`.
+- **Die Debug-Konsole** klappt die Felder eines Objekts an Ort und Stelle auf und klappt `console.group` ein.
 - **Überwachungen und angeheftete Werte** aktualisieren sich bei jedem Halt; ein angehefteter Wert steht am Ende seiner Zeile.
 - **Auto** listet die Werte, die die angehaltene Zeile verwendet, und ein Heraustreten zeigt den Rückgabewert, sofern der Debugger ihn meldet.
 - **Wert anzeigen als** zeigt eine Zahl hexadezimal, binär, oktal oder als Zeichen.
@@ -69,4 +69,4 @@ Halten Sie ein Programm dort an, wo es schiefgeht, lesen Sie seine Werte und geh
 
 Der Debugger jeder Sprache wird separat installiert: Seine Karte unter **Einstellungen → Debuggen** zeigt, ob er gefunden wurde, und bietet **Installieren…** an. **Debuggen: Debug-Adapter bearbeiten** fügt jeden anderen Debugger hinzu, der das Debug Adapter Protocol spricht. Jede Seite unter [Sprachen](/docs/languages/) nennt, was ihr Debugger unterstützt.
 
-**Standardmäßig an.** Schalten Sie es unter **Einstellungen → Debuggen** aus. Siehe den [Debugging-Leitfaden](/docs/debugging/#start-debugging).
+**Standardmäßig an.** Schalten Sie es unter **Einstellungen → Debuggen** aus. Siehe den [Debug-Leitfaden](/docs/debugging/#start-debugging).

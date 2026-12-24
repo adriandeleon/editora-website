@@ -20,6 +20,6 @@ Voyez d’un coup d’œil votre limite de longueur de ligne et le bloc auquel a
 - **Toujours sur leur colonne**, mesurés d’après le texte mis en page, ils restent alignés avec des tabulations de toute largeur, dans une police proportionnelle et quand les numéros de ligne s’élargissent.
 - **Légers à toute taille.** Leur coût dépend des lignes à l’écran, pas de la longueur du fichier.
 
-Les deux se masquent en [mode Zen](/features/zen-mode/) et en [mode interface simple](/features/simple-ui-mode/), et restent en [mode Expert](/features/expert-mode/). Affichez-les ou masquez-les avec **Affichage : Basculer les règles** et **Affichage : Basculer les guides d'indentation**.
+Les deux se masquent en [mode Zen](/features/zen-mode/) et en [mode interface simple](/features/simple-ui-mode/), et restent en [mode Expert](/features/expert-mode/). Affichez-les ou masquez-les avec **Affichage : Basculer les règles** et **Affichage : Basculer les guides d’indentation**.
 
 **Activés par défaut.** Désactivez-les dans **Paramètres → Éditeur → Affichage**. Voir le [guide des règles et guides d’indentation](/docs/configuration/#rulers-and-indent-guides).

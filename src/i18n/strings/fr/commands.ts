@@ -51,7 +51,7 @@ export default {
     "AI & agents": "IA et agents",
     "Spell check": "Orthographe",
     Appearance: "Apparence",
-    "Tool windows": "Panneaux",
+    "Tool windows": "Fenêtres d’outils",
     Window: "Fenêtre",
     Plugins: "Extensions",
     "Settings & sync": "Paramètres et synchronisation",

@@ -3,7 +3,7 @@ title: "Assistência de IA"
 summary: "Ações de IA pontuais (explicar, reescrever, mensagem de commit, conclusão em linha) e um agente de programação incorporado via ACP. Anthropic, Codex ou um modelo local. Desativado por padrão."
 description: "Ações de IA opcionais (explicar, reescrever, mensagens de commit, conclusão em linha) e um agente ACP, com Anthropic, Codex ou um modelo local. Desativado por padrão."
 alt: "Configurações → Agente de IA com o agente ativado, Claude Code como cliente ativo e o contexto do editor incluído nos prompts"
-source: "c4e2b22949ce"
+source: "0830f1befd47"
 ---
 
 A IA no Editora não atrapalha até você pedir por ela: ações rápidas sobre o código à sua frente ou um agente de programação cujas edições esperam sua revisão.
@@ -24,6 +24,7 @@ A IA no Editora não atrapalha até você pedir por ela: ações rápidas sobre 
 - **Aponte-o para o código.** **Adicionar ao prompt do agente** adiciona uma seleção, uma alteração de um diff ou uma conversa de revisão ao prompt, e **Corrigir com o agente** envia a ele um apontamento da revisão.
 - **Ele recebe as ferramentas do Editora.** Enquanto o [servidor MCP](/features/mcp/) estiver ativo, o agente também pode ler diagnósticos e comentários de revisão e propor edições por meio dele.
 - **Ele fica dentro do projeto.** As leituras e gravações de arquivos dele ficam dentro da pasta do projeto da sua janela, e ele pede que você confie em uma pasta antes do primeiro prompt nela.
+- **Uma janela só para eles.** Para executar vários agentes lado a lado, abra o [ADE](/features/ade/).
 
 ## Seu modelo, suas chaves
 

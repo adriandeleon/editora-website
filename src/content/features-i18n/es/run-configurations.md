@@ -36,12 +36,12 @@ Una configuración puede indicar un comando que se ejecute primero, como una com
 
 ## Comparte con el equipo
 
-**Ejecutar: exportar configuraciones al proyecto** las escribe en `.editora/run-configurations.json`, para confirmarlas junto a los [ajustes del proyecto](/features/projects/). **Ejecutar: importar configuraciones del proyecto** las vuelve a combinar **por nombre**, así que importar dos veces nunca duplica y la edición de un compañero actualiza la que ya tienes.
+**Ejecutar: Exportar configuraciones al proyecto** las escribe en `.editora/run-configurations.json`, para confirmarlas junto a los [ajustes del proyecto](/features/projects/). **Ejecutar: Importar configuraciones del proyecto** las vuelve a combinar **por nombre**, así que importar dos veces nunca duplica y la edición de un compañero actualiza la que ya tienes.
 
 ## Comodidades
 
 - **Cada configuración es un comando** de la paleta, así que puede tener su propio atajo de teclado.
-- **Ejecutar: añadir una configuración de ejecución** rellena el formulario a partir del archivo abierto: su script, su clase principal y un nombre.
+- **Ejecutar: Añadir una configuración de ejecución** rellena el formulario a partir del archivo abierto: su script, su clase principal y un nombre.
 - **El formulario muestra solo los campos** que usa el tipo elegido, y **Examinar…** elige el script, la clase o el script de npm.
 - **Una configuración incompleta abre su formulario** en el campo que aún te falta rellenar.
 - **El selector de la barra de herramientas** aparece solo en un proyecto que tenga algo que lanzar.

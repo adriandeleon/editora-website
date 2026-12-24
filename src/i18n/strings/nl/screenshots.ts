@@ -96,7 +96,7 @@ export default {
     commandPalette: {
       title: "Opdrachtpalet",
       caption: "Het palet na het typen van fold: elke overeenkomende opdracht, haar sneltoets en wat de gemarkeerde doet.",
-      alt: "Het opdrachtpalet boven een Java-bestand met fold getypt: Beeld: Samenvouwen, Alles samenvouwen, Samenvouwen aan/uit en Niveau 1 tot 5 samenvouwen, elk met de toetscombinatie, daaronder de beschrijving van de gemarkeerde rij en een hintregel die de toetsen noemt",
+      alt: "Het opdrachtpalet boven een Java-bestand met fold getypt: Beeld: Samenvouwen, Alles samenvouwen, Samenvouwen in-/uitschakelen en Niveau 1 tot 5 samenvouwen, elk met de toetscombinatie, daaronder de beschrijving van de gemarkeerde rij en een hintregel die de toetsen noemt",
     },
     bookmarks: {
       title: "Bladwijzers",
@@ -204,9 +204,9 @@ export default {
       alt: "De kiezer README.md versleutelen in de modus Openbare sleutels: Ada Lovelace en Sam Rivera aangevinkt en als chips getoond, Release Team niet aangevinkt, een sleutel die alleen kan ondertekenen grijs onderaan, een menu Formaat en een knop Versleutelen voor 2 mensen",
     },
     settingsKeymaps: {
-      title: "Sneltoetsen",
-      caption: "Instellingen → Sneltoetsen: kies een sneltoetsenschema en koppel dan elke opdracht in de lijst eronder opnieuw.",
-      alt: "Instellingen op de pagina Sneltoetsen: het menu Sneltoetsenschema ingesteld op Emacs, en daaronder een filterbare lijst van elke opdracht met de toetscombinatie of Geen sneltoets",
+      title: "Sneltoetsenschema's",
+      caption: "Instellingen → Sneltoetsenschema's: kies een sneltoetsenschema en koppel dan elke opdracht in de lijst eronder opnieuw.",
+      alt: "Instellingen op de pagina Sneltoetsenschema's: het menu Sneltoetsenschema ingesteld op Emacs, en daaronder een filterbare lijst van elke opdracht met de toetscombinatie of Geen sneltoets",
     },
     settingsAi: {
       title: "AI-instellingen",

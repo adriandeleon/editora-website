@@ -9,7 +9,7 @@
 # before the file. The title is the only readiness signal that means the same
 # thing across a JavaFX app, an Electron app, and a JetBrains IDE.
 #
-# Usage: measure-editors.sh -n RUNS -m NEEDLE -- PATH
+# Usage: [MODE=project] [ONLY=EDITOR] measure-editors.sh -n RUNS -m NEEDLE -- PATH
 set -uo pipefail
 
 SELF_DIR=$(cd "$(dirname "$0")" && pwd)
@@ -18,8 +18,16 @@ SELF_DIR=$(cd "$(dirname "$0")" && pwd)
 # which is coarser than every figure this benchmark reports and silently rounded
 # the July 2026 run up to the next poll. Built on demand into the system temp
 # dir so no binary is committed.
-WAITWIN="${TMPDIR:-/tmp}/editora-waitwin"
-if [ ! -x "$WAITWIN" ] || [ "$SELF_DIR/waitwin.swift" -nt "$WAITWIN" ]; then
+#
+# WAITWIN can name a watcher of your own instead, which is then used as given and
+# never rebuilt: see "Running it over SSH" in README.md for why you might need one.
+if [ -n "${WAITWIN:-}" ]; then
+  [ -x "$WAITWIN" ] || { echo "WAITWIN=$WAITWIN is not executable" >&2; exit 2; }
+else
+  WAITWIN="${TMPDIR:-/tmp}/editora-waitwin"
+fi
+if [ "$WAITWIN" = "${TMPDIR:-/tmp}/editora-waitwin" ] &&
+   { [ ! -x "$WAITWIN" ] || [ "$SELF_DIR/waitwin.swift" -nt "$WAITWIN" ]; }; then
   swiftc -O -o "$WAITWIN" "$SELF_DIR/waitwin.swift" || {
     echo "could not build the window watcher (needs swiftc from the Xcode tools)" >&2
     exit 2
@@ -51,7 +59,12 @@ IDEA_BIN="$HOME/Applications/IntelliJ IDEA.app/Contents/MacOS/idea"
 # "Editora", with no project in it, so the project run has to pass --project.
 # --single-window keeps it to the one window under test instead of also
 # restoring the no-project one.
-EDITORA_PROJECT_ARGS=""
+#
+# The file run needs a bare --single-window for the same reason: without it Editora
+# also restores every project window saved in projects.json, so a machine with a
+# project left open times two windows being built instead of one. VS Code's -n and
+# IntelliJ's single-file window restore nothing either.
+EDITORA_PROJECT_ARGS="--single-window"
 if [ "${MODE:-file}" = "project" ]; then
   EDITORA_PROJECT_ARGS="--project=$target --single-window=$needle"
 fi
@@ -81,6 +94,8 @@ echo
 
 for spec in "${EDITORS[@]}"; do
   IFS='|' read -r key bin owner appname extra <<<"$spec"
+  # ONLY=Editora (or "VS Code", "IntelliJ IDEA") times that one editor.
+  if [ -n "${ONLY:-}" ] && [ "$key" != "$ONLY" ]; then continue; fi
   if [ ! -x "$bin" ]; then echo "$key: no executable at $bin" >&2; continue; fi
   read -r -a extra_args <<<"$extra"
 

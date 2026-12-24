@@ -10,7 +10,7 @@ A IDE completa é o layout com que o Editora inicia. Nada fica oculto: a barra d
 
 Alguns recursos funcionam assim que você abre uma pasta, e outros esperam pela sua ferramenta ou até você confiar na pasta:
 
-- **Disponíveis desde o início:** [ferramentas de build](/features/build-tools/), [visualizações](/features/previews/), [projetos](/features/projects/) e o [Histórico local](/features/local-file-history/).
+- **Disponíveis desde o início:** [ferramentas de compilação](/features/build-tools/), [visualizações](/features/previews/), [projetos](/features/projects/) e o [Histórico local](/features/local-file-history/).
 - **Depois que a ferramenta deles está instalada:** [Git](/features/git/) e [GitHub](/features/github/), que usam `git` e `gh`, [servidores de linguagem](/features/lsp/) e [depuração](/features/debugging/). Um arquivo cujo servidor está faltando oferece instalá-lo, e servidores que executariam o build de um projeto esperam até você confiar na pasta.
 
 Cada parte da interface pode ser mostrada ou ocultada separadamente pelo menu **Ver** ou em **Configurações → Interface**. Para mudar a janela inteira, use uma das outras três formas de usar o editor: o [modo Zen](/features/zen-mode/) e o [modo Expert](/features/expert-mode/) ocultam partes da interface e deixam todos os recursos funcionando, e o [modo de interface simples](/features/simple-ui-mode/) oculta mais e também desliga os recursos mais pesados.

@@ -16,7 +16,7 @@ De kleine bewerkingen die je de hele dag doet, als opdrachten die bij **elke cur
 - **Regels laten inspringen** / **Inspringing van regels verminderen** (`Ctrl+]` / `Ctrl+[`) verschuiven de regel met de inspringeenheid van het bestand, waar de cursor ook staat.
 - **Regel dupliceren** en **Regel omhoog / omlaag verplaatsen** werken op de regel of het geselecteerde blok.
 
-Een ingeklapte vouw wordt geopend voordat een regelopdracht hem wijzigt, en een genummerde Markdown-lijst die hij wijzigt, wordt opnieuw op volgorde genummerd. De toetscombinaties hierboven zijn die van het VS Code-sneltoetsenschema (`Cmd` op macOS). Sublime Text gebruikt dezelfde, CUA deelt die voor Regel invoegen en Regel verwijderen, en IntelliJ koppelt eigen combinaties voor die twee. In het standaard-Emacs-sneltoetsenschema voer je deze regelopdrachten uit vanuit het palet; elke toetscombinatie staat op de pagina [sneltoetsen](/keybindings/).
+Een samengevouwen blok wordt geopend voordat een regelopdracht hem wijzigt, en een genummerde Markdown-lijst die hij wijzigt, wordt opnieuw op volgorde genummerd. De toetscombinaties hierboven zijn die van het VS Code-sneltoetsenschema (`Cmd` op macOS). Sublime Text gebruikt dezelfde, CUA deelt die voor Regel invoegen en Regel verwijderen, en IntelliJ koppelt eigen combinaties voor die twee. In het standaard-Emacs-sneltoetsenschema voer je deze regelopdrachten uit vanuit het palet; elke toetscombinatie staat op de pagina [sneltoetsen](/keybindings/).
 
 ## Tekenreeksen bewerken
 

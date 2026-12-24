@@ -141,7 +141,7 @@ export default {
     settings: {
       title: "Paramètres",
       caption: "La fenêtre Paramètres : les pages dans la barre latérale, chacune avec son icône, et un aperçu en direct.",
-      alt: "La fenêtre Paramètres sur sa page Apparence : des boutons de portée Utilisateur et Projet, un champ de recherche, une barre latérale de pages avec icônes, et les réglages de langue, de police, de thème et de thème de l’éditeur au-dessus d’un aperçu en direct",
+      alt: "La fenêtre Paramètres sur sa page Apparence : des boutons de portée Utilisateur et Projet, un champ de recherche, une barre latérale de pages avec icônes, et les paramètres de langue, de police, de thème et de thème de l’éditeur au-dessus d’un aperçu en direct",
     },
     settingsSync: {
       title: "Synchronisation des paramètres",
@@ -365,7 +365,7 @@ export default {
     },
     debugHistoryList: {
       title: "Liste de l’historique de débogage",
-      caption: "Déboguer : Afficher l’historique… liste les arrêts de la session, du plus récent au plus ancien.",
+      caption: "Débogage : Afficher l’historique… liste les arrêts de la session, du plus récent au plus ancien.",
       alt: "La liste de l’historique de débogage : Arrêt 7, point d’arrêt, main.checkout — shelf.go:46, puis les arrêts 6 à 1, chacun un point d’arrêt dans main.checkout à shelf.go:42, avec l’heure de chaque arrêt",
     },
     debugDisassembly: {
@@ -395,13 +395,13 @@ export default {
     },
     debugCompounds: {
       title: "Ensembles de débogage",
-      caption: "Un ensemble de deux configurations d’exécution enregistrées, créé dans Déboguer : Modifier les ensembles….",
+      caption: "Un ensemble de deux configurations d’exécution enregistrées, créé dans Débogage : Modifier les ensembles….",
       alt: "La fenêtre Ensembles : un ensemble nommé Server and worker à gauche ; à droite, son Nom, la liste Configurations d’exécution à déboguer ensemble avec API server et Restock worker cochés et Web client et Price check non cochés, En arrêter une les arrête toutes coché, et les boutons Ajouter, Supprimer, Déboguer et Fermer",
     },
     debugTriggeredBreakpoint: {
       title: "Points d’arrêt déclenchés",
-      caption: "Un point d’arrêt qui attend qu’un autre soit atteint, choisi avec Déboguer : Ajouter un point d’arrêt déclenché….",
-      alt: "shelf.js avec des points d’arrêt aux lignes 12 et 13 et un point d’arrêt en sablier à la ligne 21, sous la liste Déboguer : Ajouter un point d’arrêt déclenché… pour la ligne 21, avec shelf.js:12 coché et shelf.js:13 en dessous",
+      caption: "Un point d’arrêt qui attend qu’un autre soit atteint, choisi avec Débogage : Ajouter un point d’arrêt déclenché….",
+      alt: "shelf.js avec des points d’arrêt aux lignes 12 et 13 et un point d’arrêt en sablier à la ligne 21, sous la liste Débogage : Ajouter un point d’arrêt déclenché… pour la ligne 21, avec shelf.js:12 coché et shelf.js:13 en dessous",
     },
     debugBreakpointGroups: {
       title: "Groupes de points d’arrêt",
@@ -421,12 +421,12 @@ export default {
     debugLoadedSources: {
       title: "Sources chargées",
       caption: "Les scripts qu’un programme Node.js a chargés : le fichier du projet d’abord, puis les modules propres à Node.js, en lecture seule.",
-      alt: "La liste Déboguer : Sources chargées… au-dessus d’une session JavaScript en pause : shelf.js marqué dossier du projet, puis des modules <node_internals> marqués en lecture seule, venant du débogueur",
+      alt: "La liste Débogage : Sources chargées… au-dessus d’une session JavaScript en pause : shelf.js marqué dossier du projet, puis des modules <node_internals> marqués en lecture seule, venant du débogueur",
     },
     debugModules: {
       title: "Modules",
       caption: "Les assemblys qu’un programme C# a chargés : les siens d’abord, avec leurs symboles chargés, puis ceux du runtime .NET.",
-      alt: "La liste Déboguer : Modules… au-dessus d’une session C# en pause : Shelf.dll avec ses symboles chargés, puis System.Collections.dll, System.Console.dll, System.Linq.dll et d’autres assemblys .NET sans symboles trouvés, chacun avec son chemin",
+      alt: "La liste Débogage : Modules… au-dessus d’une session C# en pause : Shelf.dll avec ses symboles chargés, puis System.Collections.dll, System.Console.dll, System.Linq.dll et d’autres assemblys .NET sans symboles trouvés, chacun avec son chemin",
     },
     debugEvalSource: {
       title: "Du code sans fichier",
@@ -446,7 +446,7 @@ export default {
     trustFolder: {
       title: "Dossiers approuvés",
       caption: "Avant le premier build dans un dossier, Editora liste ce qui serait exécuté et vous demande.",
-      alt: "La boîte de dialogue Lancer un build dans le dossier java ? : un build dans ce dossier exécute du code que le dossier fournit lui-même, les plugins du pom.xml qu’il exécuterait listés par coordonnées, un avertissement indiquant qu’un build peut lire, modifier ou supprimer vos fichiers, le chemin du dossier, et les boutons Annuler et Faire confiance au dossier et exécuter",
+      alt: "La boîte de dialogue Lancer un build dans le dossier java ? : un build dans ce dossier exécute du code que le dossier fournit lui-même, les plugins du pom.xml qu’il exécuterait listés par coordonnées, un avertissement indiquant qu’un build peut lire, modifier ou supprimer vos fichiers, le chemin du dossier, et les boutons Annuler et Approuver le dossier et exécuter",
     },
     githubPrReview: {
       title: "Revue de pull request",
@@ -454,9 +454,9 @@ export default {
       alt: "Un onglet des fichiers modifiés d’une pull request : la description rendue en Markdown dans une carte, les liens Ouvrir sur GitHub, Envoyer une revue… et Actualiser, et les fichiers modifiés listés avec leurs lettres d’état et leurs nombres de lignes ajoutées et supprimées",
     },
     settingsToolWindows: {
-      title: "Paramètres des panneaux",
-      caption: "Paramètres → Panneaux : affichez ou masquez le bouton de chaque fenêtre, choisissez son côté et ordonnez les barres.",
-      alt: "Les Paramètres à la page Panneaux : une ligne Disposition avec Restaurer la disposition par défaut, puis les fenêtres listées sous Gauche et Droite, chaque ligne avec un interrupteur, un menu de côté et des flèches haut et bas",
+      title: "Paramètres des fenêtres d’outils",
+      caption: "Paramètres → Fenêtres d’outils : affichez ou masquez le bouton de chaque fenêtre, choisissez son côté et ordonnez les bandes.",
+      alt: "Les Paramètres à la page Fenêtres d’outils : une ligne Disposition avec Restaurer la disposition par défaut, puis les fenêtres listées sous Gauche et Droite, chaque ligne avec un interrupteur, un menu de côté et des flèches haut et bas",
     },
   },
   more: {
