@@ -26,6 +26,6 @@ Compartilhe seu trabalho no formato que o leitor quer: um PDF do seu código com
 - **Pré-visualize antes.** **Arquivo: Imprimir…**, na paleta ou com `Ctrl+P` no mapa de teclas CUA (`Cmd+P` no macOS), abre uma pré-visualização página por página no tamanho do papel, com zoom, Configurar página e paginação pelo teclado. O que você pré-visualiza é o que é impresso.
 - **Mais do que texto.** Abas de imagem, visualizações de dados e o [Mapa do projeto](/features/project-map/) inteiro também são impressos e exportados.
 
-Encontre os dois no menu **Ficheiro**, com os formatos de exportação em **Ficheiro ▸ Exportar**, e nos menus de contexto da aba e do editor. Tamanho da página, margens, tamanho da fonte do código e o rodapé são definidos em **Configurações → Editor → Exportação e impressão**.
+Encontre os dois no menu **Arquivo**, com os formatos de exportação em **Arquivo ▸ Exportar**, e nos menus de contexto da aba e do editor. Tamanho da página, margens, tamanho da fonte do código e o rodapé são definidos em **Configurações → Editor → Exportação e impressão**.
 
 Veja o [guia de impressão e PDF](/docs/print-pdf/).

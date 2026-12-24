@@ -17,6 +17,6 @@ Il respecte les clés courantes :
 
 Les scripts shell gardent des fins de ligne LF et aucune marque d’ordre des octets : `end_of_line = crlf` et `charset = utf-8-bom` ne leur sont pas appliqués, car bash ne peut pas exécuter un tel script.
 
-Sans `.editorconfig`, une préférence globale **Style d'indentation** (Détecter depuis le fichier / Espaces / Tabulations) s’applique quand même. **Affichage : Activer/désactiver la prise en charge d'EditorConfig** active ou désactive EditorConfig depuis la palette.
+Sans `.editorconfig`, une préférence globale **Style d’indentation** (Détecter depuis le fichier / Espaces / Tabulations) s’applique quand même. **Affichage : Activer/désactiver la prise en charge d’EditorConfig** active ou désactive EditorConfig depuis la palette.
 
 **Activé par défaut.** Désactivez-le dans **Paramètres → Éditeur**. Consultez le [guide EditorConfig](/docs/editorconfig/#supported-keys).

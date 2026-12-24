@@ -11,7 +11,7 @@ Apri una cartella su un server e lavoraci come se fosse sul tuo computer: Editor
 ## Connettiti
 
 - **Remoto: Connetti a SFTP…** apre la cartella remota come [progetto](/features/projects/) nella sua finestra. Quando la riapri ti chiede di connetterti, e le tue schede tornano.
-- **I siti salvati** si trovano nel pannello **Siti remoti** (`M-g r` nella mappatura Emacs), in **Impostazioni → Remoto** e nella pagina di Benvenuto.
+- **I siti salvati** si trovano nella finestra **Siti remoti** (`M-g r` nella mappatura Emacs), in **Impostazioni → Remoto** e nella pagina di Benvenuto.
 - **Accede come `ssh`**: prima le chiavi del tuo agente SSH, così funzionano chiavi di sicurezza e smartcard, poi le chiavi indicate da `~/.ssh/config`, poi le tue chiavi predefinite. Funzionano anche un file di chiave o una password.
 - **Legge `~/.ssh/config`**: i suoi host vengono proposti nel modulo, e ProxyJump e Include vengono seguiti.
 - **Chiede durante l’accesso** password, passphrase o codice 2FA, e non memorizza mai i segreti.

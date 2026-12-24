@@ -18,7 +18,7 @@ Rivedi le pull request, segui la CI e salta a una riga che fallisce senza aprire
 
 ## Apri e condividi
 
-- **Crea una pull request** dai commit del branch e dal modello del repository, con un selettore del branch di base e la proposta di fare prima il push del branch.
+- **Crea una pull request** dai commit del ramo e dal modello del repository, con un selettore del ramo di base e la proposta di fare prima il push del ramo.
 - **Apri il file corrente su GitHub** alla riga del cursore.
 
 ## Trova ciò che ti serve
@@ -28,7 +28,7 @@ Rivedi le pull request, segui la CI e salta a una riga che fallisce senza aprire
 
 ## Segui la CI
 
-- **I controlli di CI nella barra di stato** per la pull request del branch corrente, aggiornati mentre i controlli girano, con un elenco dei controlli e i loro log a un clic di distanza.
+- **I controlli di CI nella barra di stato** per la pull request del ramo corrente, aggiornati mentre i controlli girano, con un elenco dei controlli e i loro log a un clic di distanza.
 - **I log falliti si aprono alla riga.** Il log di un’esecuzione fallita si apre nella console Output con stack frame cliccabili mappati sul tuo checkout locale.
 - **Una trascrizione** dei comandi `gh` eseguiti da Editora, con codici di uscita e durate, si trova nella scheda GitHub della console.
 

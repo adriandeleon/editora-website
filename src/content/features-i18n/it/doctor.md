@@ -23,7 +23,7 @@ Doctor controlla Git e la GitHub CLI, ripgrep, GnuPG, gli strumenti di anteprima
 ## Sistemalo dalla riga
 
 - **Installa…** scarica lo strumento, **Attiva** accende una funzione disattivata, **Come installare** spiega i passaggi dove Editora non può farlo, e **Impostazioni…** apre la pagina che lo configura.
-- **Aggiorna…** compare quando un server che Editora installa a una release testata è più vecchio di quella release.
+- **Installa aggiornamento…** compare quando un server che Editora installa a una release testata è più vecchio di quella release.
 - **Cerca versioni più recenti** cerca le ultime release degli altri strumenti, solo quando ci fai clic, e le elenca sotto **Aggiornamenti disponibili**.
 - **Copia rapporto** copia negli appunti l’intero rapporto, con la versione di Editora, il sistema operativo e Java, per una segnalazione di bug.
 

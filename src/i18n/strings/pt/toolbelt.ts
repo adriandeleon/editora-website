@@ -5,7 +5,7 @@ export default {
   tools: {
     git: "Controle de versão, blame, diffs",
     gh: "Pull requests, issues, execuções de CI",
-    ripgrep: "Localizar nos arquivos mais rápido",
+    ripgrep: "Localizar em arquivos mais rápido",
     languageServers: "{count} servidores de linguagem",
     languageServersNote: "Preenchimento, diagnósticos",
     debugAdapters: "Adaptadores de depuração",
@@ -36,6 +36,6 @@ export default {
     install:
       "As ferramentas ausentes que o Editora sabe baixar ganham um botão <strong>Instalar…</strong> ali mesmo, e a tela inteira verifica tudo de novo ao vivo, sem reiniciar.",
     run: 'Execute-o pela paleta: {command} &middot; <a href="/features/doctor">Mais sobre o Doctor</a>',
-    alt: "A tela Doctor do Editora na seção Ferramentas de build: Maven, npm, Cargo, Go, Clojure CLI, Leiningen e jkit encontrados, e mais cinco não instalados",
+    alt: "A tela Doctor do Editora na seção Ferramentas de compilação: Maven, npm, Cargo, Go, Clojure CLI, Leiningen e jkit encontrados, e mais cinco não instalados",
   },
 } satisfies Translation<"toolbelt">;

@@ -21,7 +21,7 @@ Abra uma pasta num servidor e trabalhe nela como se estivesse na sua máquina: o
 Edição, realce, busca, marcadores, notas e visualização funcionam em arquivos remotos, e Salvar grava direto de volta. Num host em que você permite rodar comandos, o que o Editora pergunta uma vez por host, as ferramentas rodam lá pela mesma conexão:
 
 - **Git e `gh`**, com o repositório do próprio host.
-- **Localizar nos arquivos** com o ripgrep do host, num só comando em vez de ler cada arquivo.
+- **Localizar em arquivos** com o ripgrep do host, num só comando em vez de ler cada arquivo.
 - **Execução, builds e testes**, com saída e Parar como num build local.
 - **Servidores de linguagem e depuradores** para Python, JavaScript e Java.
 - **Um [terminal](/features/terminal/)** no host, na pasta do projeto.

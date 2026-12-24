@@ -24,7 +24,7 @@ Arrêtez un programme là où il déraille, lisez ses valeurs et avancez pas à 
 
 ## Poser des points d’arrêt
 
-**Débogage : Activer/désactiver le point d'arrêt** correspond à `C-c C-b` dans le jeu de raccourcis Emacs et à `F9` dans les jeux CUA, Sublime Text et VS Code.
+**Débogage : Activer/désactiver le point d’arrêt** correspond à `C-c C-b` dans le jeu de raccourcis Emacs et à `F9` dans les jeux CUA, Sublime Text et VS Code.
 
 - **Des conditions et des nombres de passages** décident du moment où un point d’arrêt s’arrête, et un point d’arrêt **temporaire** se supprime une fois atteint.
 - **Les logpoints** affichent un message sans s’arrêter ; Maj+clic dans la marge en ajoute un.
@@ -37,9 +37,9 @@ Arrêtez un programme là où il déraille, lisez ses valeurs et avancez pas à 
 
 ## Avancer dans le code
 
-- **Pas dans, Pas par-dessus et Pas hors**, avec la durée de chaque pas affichée après la ligne.
-- **Exécuter jusqu'au curseur**, ou **Forcer l’exécution jusqu’au curseur** en passant tous les points d’arrêt.
-- **Ne pas entrer ici…** fait passer Pas dans par-dessus une classe, un paquet, un module ou un fichier.
+- **Entrer, Passer par-dessus et Sortir**, avec la durée de chaque pas affichée après la ligne.
+- **Exécuter jusqu’au curseur**, ou **Forcer l’exécution jusqu’au curseur** en passant tous les points d’arrêt.
+- **Ne pas entrer ici…** fait passer « Entrer » par-dessus une classe, un paquet, un module ou un fichier.
 - **Entrer de façon ciblée…** choisit l’appel dans lequel entrer, et **Redémarrer le cadre** relance une fonction.
 - **Le remplacement de code à chaud** charge une modification Java enregistrée dans le programme en cours d’exécution.
 - **Pas en arrière** fait revenir C et C++ en arrière sous GDB une fois **Débogage : Enregistrer l’exécution** activé.
@@ -67,6 +67,6 @@ Arrêtez un programme là où il déraille, lisez ses valeurs et avancez pas à 
 
 ## Langages et adaptateurs
 
-Le débogueur de chaque langage s’installe séparément : sa carte dans **Paramètres → Débogage** indique s’il est trouvé et propose **Installer…**. **Déboguer : Modifier les adaptateurs de débogage** ajoute tout autre débogueur qui parle le Debug Adapter Protocol. Chaque page sous [Langages](/docs/languages/) indique ce que prend en charge son débogueur.
+Le débogueur de chaque langage s’installe séparément : sa carte dans **Paramètres → Débogage** indique s’il est trouvé et propose **Installer…**. **Débogage : Modifier les adaptateurs de débogage** ajoute tout autre débogueur qui parle le Debug Adapter Protocol. Chaque page sous [Langages](/docs/languages/) indique ce que prend en charge son débogueur.
 
 **Activé par défaut.** Désactivez le débogage dans **Paramètres → Débogage**. Consultez le [guide du débogage](/docs/debugging/#start-debugging).

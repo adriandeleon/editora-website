@@ -1,8 +1,8 @@
 ---
-title: "Localizar nos arquivos"
+title: "Localizar em arquivos"
 summary: "Pesquisa e substituição em todo o projeto com resultados agrupados por arquivo, incluindo texto não salvo, rápida com ripgrep, além de pesquisa incremental no arquivo e AceJump."
 description: "Pesquisa e substituição em todo o projeto com resultados agrupados por arquivo, usando o ripgrep quando instalado e no host para pastas remotas, além do AceJump."
-alt: "Localizar nos arquivos pesquisando \"themeFor\" no projeto com ripgrep: 10 ocorrências em 6 arquivos, agrupadas por arquivo"
+alt: "Localizar em arquivos pesquisando \"themeFor\" no projeto com ripgrep: 10 ocorrências em 6 arquivos, agrupadas por arquivo"
 source: "51f78f5c3fce"
 ---
 
@@ -10,7 +10,7 @@ Pesquise e substitua num projeto inteiro, incluindo edições não salvas, e obt
 
 ## Pesquise no projeto
 
-- **Localizar nos arquivos** abre com `C-S-f` no mapa de teclas Emacs e `Ctrl+Shift+F` nos outros (`Cmd+Shift+F` no macOS), com as ocorrências agrupadas por arquivo.
+- **Localizar em arquivos** abre com `C-S-f` no mapa de teclas Emacs e `Ctrl+Shift+F` nos outros (`Cmd+Shift+F` no macOS), com as ocorrências agrupadas por arquivo.
 - Opções de **maiúsculas/minúsculas, regex e palavra inteira**, além de globs de inclusão e exclusão, restringem o que é encontrado.
 - **Texto não salvo conta**: os arquivos abertos são pesquisados como estão no editor, não como estão no disco.
 - **Ignora o ruído**: o que o `.gitignore` exclui, todas as pastas `node_modules`, arquivos binários e arquivos com mais de 2 MB.
@@ -26,4 +26,4 @@ Pesquise e substitua num projeto inteiro, incluindo edições não salvas, e obt
 - **Pesquisa incremental** com `C-s` e `C-r` no mapa de teclas Emacs, `Ctrl+F` nos outros (`Cmd+F` no macOS), destaca todas as ocorrências e as conta.
 - **Ir: AceJump**, `M-g j` no mapa de teclas Emacs, rotula cada ponto visível para que você leve o cursor até lá digitando o rótulo.
 
-Veja o [guia de localizar nos arquivos](/docs/navigation/#find-in-files).
+Veja o [guia de localizar em arquivos](/docs/navigation/#find-in-files).

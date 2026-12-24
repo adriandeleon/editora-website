@@ -11,7 +11,7 @@ Raggiungi qualsiasi punto di un progetto senza toccare il mouse. Ogni selettore 
 - **File recenti: Vai a…** (`C-x C-r` nella mappatura Emacs) riapre un file che avevi aperto.
 - **Struttura: Vai a…** (`M-g i`) elenca i simboli del file corrente.
 - **File aperti: Vai a…** (`C-x b`) passa da una scheda aperta all’altra.
-- **Pannelli: Vai a…** (`M-g t`) apre qualsiasi finestra strumenti per nome.
+- **Finestra strumenti: Vai a…** (`M-g t`) apre qualsiasi finestra strumenti per nome.
 - **Segnalibri: Vai a…** (`M-g b`) e **Vai alla nota…** (`M-g n`) raggiungono i tuoi segnalibri e le tue note in tutti i file.
 - **File: Trova file…** (`C-x C-f`) è un selettore di percorsi in stile Emacs: Tab completa, Invio entra in una cartella o apre un file, creandolo se serve, e `C-d` apre una cartella come progetto.
 

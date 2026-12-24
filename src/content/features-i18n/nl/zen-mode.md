@@ -10,7 +10,7 @@ De zenmodus laat alleen de tekst van het bestand over. Hij verbergt de menubalk,
 
 Er wordt niets uitgeschakeld. Taalservers, Git en elke opdracht en sneltoets blijven werken, dus het palet (`M-x` in het Emacs-sneltoetsenschema) en je toetscombinaties bereiken nog steeds alles terwijl de interface verborgen is.
 
-- Schakel hem om met `C-c z` in het Emacs-sneltoetsenschema, met **Beeld: Zenmodus aan/uit** in het palet, via **Instellingen → Interface → Modi**, of start erin met de vlag `--zen`.
+- Schakel hem om met `C-c z` in het Emacs-sneltoetsenschema, met **Beeld: Zenmodus in-/uitschakelen** in het palet, via **Instellingen → Interface → Modi**, of start erin met de vlag `--zen`.
 - Een kleine zwevende knop **Z** in de hoek zet hem weer uit.
 - Hij geldt voor één venster en wijzigt nooit je opgeslagen instellingen, dus de interface komt terug zoals je hem achterliet.
 - De zenmodus en de [expertmodus](/features/expert-mode/) sluiten elkaar uit: de ene aanzetten zet de andere uit.

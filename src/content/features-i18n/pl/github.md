@@ -10,8 +10,8 @@ Przeglądaj pull requesty, śledź CI i przeskakuj do błędnego wiersza bez otw
 
 ## Przeglądaj pull requesty
 
-- **Czytaj pull request w edytorze.** **GitHub: Przejrzyj diff pull requesta…** otwiera kartę zmienionych plików z opisem wyrenderowanym jako Markdown i licznikami `+` i `−` dla każdego pliku. Kliknij plik, aby zobaczyć jego diff.
-- **Przechodź przez zmiany** klawiszami `n` i `p` w dowolnym diffie tylko do odczytu i oznaczaj po drodze każdy plik jako obejrzany, tymi samymi znacznikami co GitHub. **Zmiany od Twojego ostatniego przeglądu** pokazują tylko to, co nowe.
+- **Czytaj pull request w edytorze.** **GitHub: Przejrzyj diff pull requestu…** otwiera kartę zmienionych plików z opisem wyrenderowanym jako Markdown i licznikami `+` i `−` dla każdego pliku. Kliknij plik, aby zobaczyć jego diff.
+- **Przechodź przez zmiany** klawiszami `n` i `p` w dowolnym diffie tylko do odczytu i oznaczaj po drodze każdy plik jako obejrzany, tymi samymi znacznikami co GitHub. **Zmiany od twojego ostatniego przeglądu** pokazują tylko to, co nowe.
 - **Komentarze do wierszy.** Diff pliku pokazuje wątki przeglądu przy ich wierszach: czytaj je, odpowiadaj, rozwiązuj lub otwieraj ponownie oraz przygotowuj własne komentarze albo proponowane zmiany.
 - **Prześlij recenzję**, aby zatwierdzić, poprosić o zmiany lub skomentować, poleceniem **GitHub: Prześlij przegląd…**. Twoje szkice trafiają razem z nią jako komentarze do wierszy.
 - **Przełącz się na pull request**, aby pracować nad nim lokalnie.

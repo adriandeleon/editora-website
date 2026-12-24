@@ -20,6 +20,6 @@ Od razu widzisz limit długości wiersza i to, do którego bloku należy wiersz,
 - **Zawsze w swoich kolumnach**, mierzone na podstawie rozłożonego tekstu, więc pozostają wyrównane przy tabulatorach dowolnej szerokości, w czcionce proporcjonalnej i gdy numery wierszy się poszerzają.
 - **Tanie przy każdym rozmiarze.** Ich koszt zależy od wierszy na ekranie, a nie od długości pliku.
 
-Oba elementy chowają się w [trybie Zen](/features/zen-mode/) i [trybie uproszczonego interfejsu](/features/simple-ui-mode/), a zostają w [trybie eksperta](/features/expert-mode/). Pokazuj je i ukrywaj poleceniami **Widok: Przełącz linijki** i **Widok: Przełącz prowadnice wcięć**.
+Oba elementy chowają się w [trybie Zen](/features/zen-mode/) i [trybie prostego interfejsu](/features/simple-ui-mode/), a zostają w [trybie eksperta](/features/expert-mode/). Pokazuj je i ukrywaj poleceniami **Widok: Przełącz linijki** i **Widok: Przełącz prowadnice wcięć**.
 
 **Domyślnie włączone.** Wyłączysz je w **Ustawienia → Edytor → Wyświetlanie**. Zobacz [przewodnik po linijkach i prowadnicach wcięć](/docs/configuration/#rulers-and-indent-guides).

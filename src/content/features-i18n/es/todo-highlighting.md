@@ -13,7 +13,7 @@ Cada TODO, FIXME y patrón propio destaca donde está escrito y se reúne en una
 - **Resaltados en la línea**, cada patrón en su propio color.
 - **Las marcas** en la barra de desplazamiento y en el borde del minimapa muestran dónde están; haz clic en una para saltar allí.
 - **La ventana TODO** se abre con `M-g o` en el mapa de teclado de Emacs, o con **Ventana de herramientas: TODO** en la paleta, y lista cada coincidencia del proyecto, agrupada por archivo.
-- **Coincidencia siguiente y anterior** en el archivo con `M-g ]` y `M-g [` en el mapa de teclado de Emacs, o con **TODO: coincidencia siguiente** en la paleta.
+- **Coincidencia siguiente y anterior** en el archivo con `M-g ]` y `M-g [` en el mapa de teclado de Emacs, o con **TODO: Coincidencia siguiente** en la paleta.
 
 ## Organízalos
 

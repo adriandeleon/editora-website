@@ -65,35 +65,35 @@ export default {
     separator: ": ",
     more: "Meer tonen &rarr;",
     items: {
-      agent: {
-        title: "De Editora Agent",
+      "ade-window": {
+        title: "De ADE (alfa)",
         detail:
-          "Een ingebouwde codeeragent: hij leest code via de taalserver, voert tests uit en debugt ze, vraagt toestemming voordat hij iets uitvoert en stuurt je geheimen nooit naar het model.",
+          "Een tweede venster rond agentsessies: meerdere tegelijk, elk in een eigen Git-worktree, met plan, diff, terminal en tests naast het transcript.",
       },
-      "agent-panel": {
-        title: "Een volwaardig AI-agentpaneel",
+      "ade-control": {
+        title: "Agentwerk dat je kunt nagaan en terugdraaien",
         detail:
-          "Stappen als kaarten, wijzigingen van de agent in de marge met Houden en Ongedaan maken, chats in hun eigen worktrees en een agentindeling die het venster aan de chat geeft.",
+          "Elke beurt zegt of de agent zijn wijzigingen heeft gecontroleerd, een tweede agent kan ze nakijken, en Terugspoelen herstelt ook bestanden die een shellopdracht heeft gewijzigd.",
       },
-      "spring-boot": {
-        title: "Spring Boot",
+      "agents-refactor-debug": {
+        title: "Agents refactoren en debuggen",
         detail:
-          "Nieuwe projecten en starters vanuit Initializr, uitvoer- en debugconfiguraties, een toolvenster Spring Boot, hulp bij configuratiebestanden en beans op de Projectkaart.",
+          "Via de MCP-server hernoemen, corrigeren en formatteren agents met de taalserver, en voeren ze een mislukte test in de debugger uit.",
       },
-      "live-collab": {
-        title: "Live Collab (bèta)",
+      "activity": {
+        title: "Activiteit",
         detail:
-          "Bewerk samen één project, ieder in je eigen Editora, met de taalserver van de host voor iedereen. Geen account en geen server van ons.",
+          "Eén tabblad toont wat Editora en elk programma dat het startte aan CPU en geheugen kosten, en stopt of herstart ze.",
       },
-      coverage: {
-        title: "Codedekking",
+      "ru-zh-hi": {
+        title: "Russisch, Chinees en Hindi",
         detail:
-          "De LCOV-, Cobertura-, JaCoCo- of Go-rapporten van je tools in de marge, de statusbalk en de Projectkaart, en Tests uitvoeren met dekking.",
+          "De interface is er nu in elf talen. De nieuwe vertalingen zijn machinaal gemaakt en wachten op controle door moedertaalsprekers.",
       },
-      "gitlab-rebase-plugins": {
-        title: "GitLab, rebase en plug-ins",
+      "java-memory": {
+        title: "Lichtere Java-projecten",
         detail:
-          "GitLab (alfa) via glab, interactieve rebase, GitHub-meldingen en plug-ins (nu bèta) die talen toevoegen en bestanden decoreren.",
+          "Java-projecten delen één bibliotheekindex, dus elk extra project of elke extra worktree kost ongeveer 18 MB in plaats van 153 MB.",
       },
     },
   },

@@ -41,10 +41,10 @@ Kill ring przechowuje 120 ostatnich wycięć, kolejne wycięcia łączą się w 
 ## Reszta pamięci mięśniowej
 
 - **Zamiana miejscami**: `C-t`, `M-t` i `C-x C-t`.
-- **Wypełnianie**: `M-q` wypełnia akapit do kolumny wypełnienia, z opcjonalnym autowypełnianiem.
+- **Ponowne zawijanie**: `M-q` ponownie zawija akapit do kolumny wypełnienia, z opcjonalnym autowypełnianiem.
 - **Wielkość liter**: `M-u`, `M-l` i `M-c`.
 - **Białe znaki i wiersze**: `M-\`, `M-space`, `C-x C-o`, `C-o` i `M-S-6` (`M-^` w Emacsie).
-- **Komentarze i skróty**: `M-;` komentuje, `C-x a g` definiuje skrót, a `C-x a e` go rozwija.
+- **Komentarze i skróty tekstowe**: `M-;` komentuje, `C-x a g` definiuje skrót tekstowy, a `C-x a e` go rozwija.
 - **Wycofanie się**: `C-g` anuluje wszystko.
 
 ## Co Editora robi inaczej

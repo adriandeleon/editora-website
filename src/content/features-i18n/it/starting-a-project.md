@@ -10,7 +10,7 @@ Editora crea progetti oltre ad aprirli, così una nuova idea passa dal nulla a u
 
 ## Nuovo progetto Maven
 
-**Maven: nuovo progetto Maven…**, nel menu File e nel sottomenu **Nuovo ▸** di una cartella, crea un progetto da un archetipo e lo apre nella sua finestra.
+**Maven: Nuovo progetto Maven…**, nel menu File e nel sottomenu **Nuovo ▸** di una cartella, crea un progetto da un archetipo e lo apre nella sua finestra.
 
 - **Scegli un archetipo** tra gli otto inclusi nell’editor che compilano su un JDK recente, oppure **Carica il catalogo completo…** per qualsiasi cosa su Maven Central.
 - **Pronto da eseguire**: viene predisposta una configurazione di esecuzione per la classe main e quella classe viene aperta, così [Esegui](/features/run-files/) funziona alla prima pressione.
@@ -19,15 +19,15 @@ Editora crea progetti oltre ad aprirli, così una nuova idea passa dal nulla a u
 
 ## Nuovo progetto da modello
 
-**Progetto: nuovo progetto da modello…** scrive un [modello](/features/file-templates/) multi-file in una nuova cartella e la apre come progetto, sul file principale del modello.
+**Progetto: Nuovo progetto da modello…** scrive un [modello](/features/file-templates/) multi-file in una nuova cartella e la apre come progetto, sul file principale del modello.
 
 - **Python Project** fornisce una struttura `src`, un test, un file di build e un README che spiega un ambiente virtuale e `pip install -e .`.
 - **Node.js TypeScript Project** fornisce un `package.json`, `tsconfig.json`, un test e un README.
 - **I tuoi** modelli multi-file compaiono nello stesso selettore.
 
-## Git: inizializza repository
+## Git: Inizializza repository
 
-**Git: inizializza repository…** mette una cartella sotto controllo di versione, con la radice del progetto come predefinita, e la barra di stato [Git](/features/git/), la finestra Commit e le barre delle modifiche compaiono subito. Un repository dentro un altro viene rifiutato, perché è quasi sempre un errore.
+**Git: Inizializza repository…** mette una cartella sotto controllo di versione, con la radice del progetto come predefinita, e la barra di stato [Git](/features/git/), la finestra Commit e le barre delle modifiche compaiono subito. Un repository dentro un altro viene rifiutato, perché è quasi sempre un errore.
 
 ## Nuovi file in qualsiasi cartella
 

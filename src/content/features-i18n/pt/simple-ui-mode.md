@@ -10,9 +10,9 @@ O modo de interface simples mantém só o que você precisa para abrir, escrever
 
 - **Menos na tela.** Ele oculta os grupos extras da barra de ferramentas, o seletor de projeto, a faixa de janelas de ferramentas, a trilha de navegação, a margem inteira, o minimapa e a maioria dos segmentos da barra de status.
 - **Menos recursos rodando.** Servidores de linguagem, depuração, Git, IA, múltiplos cursores, ferramentas externas e plugins ficam desligados enquanto o modo está ativo.
-- **Uma barra de menus curta.** A [barra de menus](/features/menu-bar/) mantém Ficheiro, Editar, Procurar, Ver e Ajuda. Os menus dos recursos desligados somem, em vez de ficarem acinzentados.
+- **Uma barra de menus curta.** A [barra de menus](/features/menu-bar/) mantém Arquivo, Editar, Procurar, Exibir e Ajuda. Os menus dos recursos desligados somem, em vez de ficarem acinzentados.
 - **Menus de clique direito enxutos.** Os menus da aba, do editor, da árvore do projeto e da visualização mantêm salvar, editar, imprimir, fechar e gerenciar arquivos.
-- **Um caminho fácil de volta.** O menu Ver reduzido mantém o botão de alternar, e desligar o modo restaura tudo exatamente como estava.
+- **Um caminho fácil de volta.** O menu Exibir reduzido mantém o botão de alternar, e desligar o modo restaura tudo exatamente como estava.
 
 Alterne com **Exibir: Alternar modo de interface simples** na paleta, com o botão da barra de ferramentas ao lado de Configurações ou em **Configurações → Interface → Modos**. A opção `--simple` inicia uma sessão nesse modo.
 

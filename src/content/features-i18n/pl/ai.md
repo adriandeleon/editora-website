@@ -3,7 +3,7 @@ title: "Wsparcie AI"
 summary: "Jednorazowe akcje AI (wyjaśnianie, przepisywanie, komunikat commitu, uzupełnianie w wierszu) i wbudowany agent programistyczny przez ACP. Anthropic, Codex albo lokalny model. Domyślnie wyłączone."
 description: "Opcjonalne akcje AI (wyjaśnianie, przepisywanie, komunikaty commitów, uzupełnianie w wierszu) i agent programistyczny ACP na Anthropic, Codex lub lokalnym modelu. Domyślnie wyłączone."
 alt: "Ustawienia → Agent AI z włączonym agentem, Claude Code jako aktywnym klientem i kontekstem edytora dołączanym do promptów"
-source: "c4e2b22949ce"
+source: "0830f1befd47"
 ---
 
 AI w Editorze nie wchodzi w drogę, dopóki o nie nie poprosisz: szybkie akcje na kodzie, który masz przed sobą, albo agent programistyczny, którego zmiany czekają na Twój przegląd.
@@ -24,6 +24,7 @@ AI w Editorze nie wchodzi w drogę, dopóki o nie nie poprosisz: szybkie akcje n
 - **Wskaż mu kod.** **Dodaj do promptu agenta** dodaje do promptu zaznaczenie, zmianę z diffu albo wątek przeglądu, a **Napraw agentem** wysyła mu uwagę z przeglądu.
 - **Dostaje narzędzia Editory.** Gdy [serwer MCP](/features/mcp/) jest włączony, agent może przez niego także odczytywać diagnostykę i komentarze przeglądu oraz proponować zmiany.
 - **Nie wychodzi poza projekt.** Odczytuje i zapisuje pliki tylko w folderze projektu swojego okna, a przed pierwszym promptem w danym folderze prosi, aby mu zaufać.
+- **Własne okno.** Aby uruchomić kilku agentów obok siebie, otwórz [ADE](/features/ade/).
 
 ## Twój model, Twoje klucze
 

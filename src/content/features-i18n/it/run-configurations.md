@@ -36,12 +36,12 @@ Una configurazione può indicare un comando da eseguire prima, come una build o 
 
 ## Condividi con il team
 
-**Esegui: esporta le configurazioni nel progetto** le scrive in `.editora/run-configurations.json`, da mettere nel repository accanto alle [impostazioni del progetto](/features/projects/). **Esegui: importa le configurazioni dal progetto** le riunisce **per nome**, così importare due volte non crea mai duplicati e la modifica di un collega aggiorna quella che hai.
+**Esegui: Esporta le configurazioni nel progetto** le scrive in `.editora/run-configurations.json`, da mettere nel repository accanto alle [impostazioni del progetto](/features/projects/). **Esegui: Importa le configurazioni dal progetto** le riunisce **per nome**, così importare due volte non crea mai duplicati e la modifica di un collega aggiorna quella che hai.
 
 ## Comodità
 
 - **Ogni configurazione è un comando** nella palette, quindi può avere la sua scorciatoia da tastiera.
-- **Esegui: aggiungi una configurazione di esecuzione** compila il modulo dal file aperto: il suo script, la sua classe main e un nome.
+- **Esegui: Aggiungi una configurazione di esecuzione** compila il modulo dal file aperto: il suo script, la sua classe main e un nome.
 - **Il modulo mostra solo i campi** usati dal tipo scelto, e **Sfoglia…** sceglie lo script, la classe o lo script npm.
 - **Una configurazione incompleta apre il suo modulo** sul campo che devi ancora compilare.
 - **Il selettore nella barra degli strumenti** compare solo in un progetto con qualcosa da avviare.

@@ -32,4 +32,4 @@ Een Java-project wordt gebouwd, uitgevoerd, gedebugd en geanalyseerd met de vers
 
 **Tools ▸ Java-toolchain** stelt de JDK, Maven, Gradle, sbt en GraalVM van het project in. Met jkit geïnstalleerd kan het ze ook installeren, synchroniseren, upgraden en verwijderen.
 
-**Standaard aan.** Zet een tool uit in **Instellingen → Build-tools**. Zie de [handleiding Build-tools](/docs/build-tools/).
+**Standaard aan.** Zet een tool uit in **Instellingen → Buildtools**. Zie de [handleiding Build-tools](/docs/build-tools/).

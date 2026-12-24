@@ -1,20 +1,20 @@
 ---
 title: "Herramientas de compilación"
-summary: "Maven, Gradle, npm, Cargo, Go, sbt, Mill, Scala CLI, Clojure CLI, Leiningen y Babashka tienen cada uno un panel de tareas y una consola en directo."
-description: "Paneles de tareas y consolas con salida en directo para Maven, Gradle, npm, Cargo, Go, sbt, Mill, Scala CLI, Clojure CLI, Leiningen y Babashka."
-alt: "Un pom.xml junto al panel Maven, que lista sus fases del ciclo de vida y sus perfiles"
+summary: "Maven, Gradle, npm, Cargo, Go, sbt, Mill, Scala CLI, Clojure CLI, Leiningen y Babashka tienen cada uno una ventana de herramientas de tareas y una consola en directo."
+description: "Ventanas de herramientas de tareas y consolas con salida en directo para Maven, Gradle, npm, Cargo, Go, sbt, Mill, Scala CLI, Clojure CLI, Leiningen y Babashka."
+alt: "Un pom.xml junto a la ventana de herramientas Maven, que lista sus fases del ciclo de vida y sus perfiles"
 source: "a9bea32cb289"
 ---
 
-Ejecuta las compilaciones de un proyecto sin memorizar sus comandos. Cada herramienta de compilación que Editora encuentra tiene un **panel de tareas**: un árbol con sus goals, scripts o targets, donde un doble clic o Intro ejecuta uno y la salida se muestra en directo en la consola de esa herramienta. La franja del panel aparece en cuanto se encuentra el archivo indicador de la herramienta, y la lista se carga al instante, sin conexión.
+Ejecuta las compilaciones de un proyecto sin memorizar sus comandos. Cada herramienta de compilación que Editora encuentra tiene una **ventana de herramientas de tareas**: un árbol con sus goals, scripts o targets, donde un doble clic o Intro ejecuta uno y la salida se muestra en directo en la consola de esa herramienta. La franja de la ventana de herramientas aparece en cuanto se encuentra el archivo indicador de la herramienta, y la lista se carga al instante, sin conexión.
 
-La minibarra de herramientas tiene **Ejecutar**, **Recargar**, **Detener** y **Ejecutar personalizado…**, y las acciones de cada herramienta están en la paleta como una ventana emergente con búsqueda, como **Maven: mostrar acciones**.
+La minibarra de herramientas tiene **Ejecutar**, **Recargar**, **Detener** y **Ejecutar personalizado…**, y las acciones de cada herramienta están en la paleta como una ventana emergente con búsqueda, como **Maven: Mostrar acciones**.
 
 ## Qué lista cada herramienta
 
 - **Maven** (`pom.xml`): las fases del ciclo de vida, los perfiles del pom como casillas y los goals de cada plugin. Da preferencia a `./mvnw`.
 - **Gradle** (`build.gradle`, `build.gradle.kts`): las tareas habituales, más **Cargar todas las tareas…**. Da preferencia a `./gradlew`.
-- **npm** (`package.json`, el panel **Scripts del paquete**): todos los scripts, más `install` y `ci`, ejecutados con el npm, pnpm, yarn o bun del propio proyecto.
+- **npm** (`package.json`, la ventana de herramientas **Scripts del paquete**): todos los scripts, más `install` y `ci`, ejecutados con el npm, pnpm, yarn o bun del propio proyecto.
 - **Cargo** (`Cargo.toml`): los subcomandos estándar, cada `[[bin]]` y `[[example]]`, y un conmutador `--release`.
 - **Go** (`go.mod`): los subcomandos estándar sobre todo el módulo.
 - **sbt** (`build.sbt`): las tareas habituales, más **Cargar todas las tareas…** con las de cada subproyecto.

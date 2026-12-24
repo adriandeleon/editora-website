@@ -41,7 +41,7 @@ Der Kill-Ring fasst die letzten 120 Kills, aufeinanderfolgende Kills werden zu e
 ## Der Rest des Muskelgedächtnisses
 
 - **Vertauschen**: `C-t`, `M-t` und `C-x C-t`.
-- **Auffüllen**: `M-q` füllt einen Absatz bis zur Füllspalte auf, optional mit automatischem Auffüllen.
+- **Umbrechen**: `M-q` bricht einen Absatz an der Füllspalte um, optional mit Auto-Umbruch.
 - **Groß-/Kleinschreibung**: `M-u`, `M-l` und `M-c`.
 - **Leerraum und Zeilen**: `M-\`, `M-space`, `C-x C-o`, `C-o` und `M-S-6` (Emacs' `M-^`).
 - **Kommentare und Abkürzungen**: `M-;` kommentiert, `C-x a g` definiert eine Abkürzung und `C-x a e` erweitert sie.

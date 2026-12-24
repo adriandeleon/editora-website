@@ -52,7 +52,7 @@ El kill ring guarda los últimos 120 cortes, los cortes consecutivos se unen en 
 - **Sin Elisp.** Editora responde a "¿puede hacer X?" [ejecutando las herramientas que tienes instaladas](/features/doctor/): tu `git`, tu `ripgrep`, tus servidores de lenguaje. Lo amplías con [complementos](/features/plugins/) y el sistema de comandos, así que no sustituye a una configuración de Emacs afinada.
 - **Fácil de descubrir de serie.** Cada acción tiene un título y una descripción, Ajustes es una ventana de verdad con casillas, y no deberías necesitar el manual para encontrar una función.
 - **Un valor predeterminado, no un requisito.** Se incluyen otros cuatro [mapas de teclado](/features/keymaps/) completos, y cualquier comando se puede reasignar.
-- **Ventanas modernas.** Pestañas, paneles, un árbol de proyecto, arrastrar y soltar y un ratón que funciona sustituyen al modelo de búferes y ventanas de Emacs.
+- **Ventanas modernas.** Pestañas, ventanas de herramientas, un árbol de proyecto, arrastrar y soltar y un ratón que funciona sustituyen al modelo de búferes y ventanas de Emacs.
 
 ## Límites de la adaptación
 

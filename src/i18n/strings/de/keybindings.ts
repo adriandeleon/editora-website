@@ -6,7 +6,7 @@ export default {
   description:
     "Die fünf Tastenbelegungen von Editora (Emacs, CUA, Sublime Text, VS Code, IntelliJ IDEA): die Standard-Tastenkürzel jedes Befehls unter Windows, Linux und macOS, nach Bereich gruppiert.",
   heading: "Tastenkürzel",
-  lead: 'Editora bringt fünf Tastenbelegungen mit; wählen Sie unten eine aus. <strong>Emacs</strong> ist der Standard; unter <strong>Einstellungen → Tastenkürzel</strong> können Sie zu jeder anderen wechseln (oder jeden Befehl neu belegen). Jede Belegung verweist auf einen <strong>Befehl</strong>, daher sind dieselben Aktionen auch über die Befehlspalette erreichbar (siehe die vollständige <a href="/commands">Befehlsliste</a>).',
+  lead: 'Editora bringt fünf Tastenbelegungen mit; wählen Sie unten eine aus. <strong>Emacs</strong> ist der Standard; unter <strong>Einstellungen → Tastenbelegungen</strong> können Sie zu jeder anderen wechseln (oder jeden Befehl neu belegen). Jede Belegung verweist auf einen <strong>Befehl</strong>, daher sind dieselben Aktionen auch über die Befehlspalette erreichbar (siehe die vollständige <a href="/commands">Befehlsliste</a>).',
   legend: {
     emacs:
       "Tastenkürzel sind so geschrieben, wie Editora sie schreibt. Die Tastenbelegung <strong>Emacs</strong> verwendet auf jeder Plattform die Emacs-Notation: <kbd>C-</kbd> Strg, <kbd>M-</kbd> Alt / Option (Meta), <kbd>S-</kbd> Umschalt, <kbd>Cmd-</kbd> Befehlstaste; durch Leerzeichen getrennte Tasten sind eine Folge, z.&nbsp;B. <kbd>C-x</kbd>, dann <kbd>C-s</kbd>.",

@@ -10,8 +10,8 @@ Vedi a colpo d’occhio il limite di lunghezza delle righe e a quale blocco appa
 
 ## Righelli
 
-- **Qualsiasi colonna.** Un righello alla colonna 80 per impostazione predefinita, oppure quanti ne vuoi, come `80, 120`, impostati in **Impostazioni → Editor → Visualizzazione** o con **Editor: imposta righelli…**.
-- **Per linguaggio.** Dai a un tipo di file le sue colonne, come `java: 100; python: 79, 88`, con **Editor: imposta righelli per questo linguaggio…**. Un linguaggio senza colonne non mostra righelli.
+- **Qualsiasi colonna.** Un righello alla colonna 80 per impostazione predefinita, oppure quanti ne vuoi, come `80, 120`, impostati in **Impostazioni → Editor → Visualizzazione** o con **Editor: Imposta righelli…**.
+- **Per linguaggio.** Dai a un tipo di file le sue colonne, come `java: 100; python: 79, 88`, con **Editor: Imposta righelli per questo linguaggio…**. Un linguaggio senza colonne non mostra righelli.
 - **Dal progetto.** Un `max_line_length` di [`.editorconfig`](/features/editorconfig/) sostituisce il primo righello, e `off` li nasconde tutti.
 
 ## Guide di rientro

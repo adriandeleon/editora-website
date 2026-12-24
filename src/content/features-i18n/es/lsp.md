@@ -33,7 +33,7 @@ Un servidor de lenguaje es el motor de análisis propio de un lenguaje, el que m
 ## Ver problemas
 
 - **Los diagnósticos en línea** subrayan los errores, atenúan el código sin usar y tachan las llamadas obsoletas, con marcas en la barra de desplazamiento y en el minimapa.
-- **La ventana de herramientas Problemas** muestra el código de regla de cada problema, como `[SC2086]`, y abre la documentación de esa regla. **LSP: compilar proyecto (actualizar todos los problemas)** revisa todo el proyecto.
+- **La ventana de herramientas Problemas** muestra el código de regla de cada problema, como `[SC2086]`, y abre la documentación de esa regla. **LSP: Compilar proyecto (actualizar todos los problemas)** revisa todo el proyecto.
 - **Las code lenses** muestran el número de referencias e implementaciones tras una declaración; haz clic en una para abrir lo que cuenta.
 - **Las herramientas del proyecto se suman**: en un proyecto JavaScript o TypeScript de confianza, su propio ESLint, Prettier o Biome revisa y formatea sus archivos, y los scripts de shell tienen ShellCheck y shfmt.
 
@@ -42,7 +42,7 @@ Un servidor de lenguaje es el motor de análisis propio de un lenguaje, el que m
 Editora admite servidores para Java, Astro, TypeScript y JavaScript, Python, Go, Rust, C y C++, C#, Ruby, PHP, Kotlin, Groovy, Clojure, Scala, HTML, CSS, XML, YAML, JSON, Bash, Lua, SQL, Terraform, TOML, Dockerfile, Typst, PowerShell, Elixir y Dart.
 
 - **Detectados, nunca incluidos**: Editora usa el servidor de tu PATH, y la tarjeta de cada servidor en **Ajustes → LSP** indica si se encuentra su programa.
-- **Instalación con un clic**: un botón **Instalar…** por servidor, un aviso cuando falta el servidor de un archivo, o **Instalar: servidor de lenguaje…** lo descarga, y arranca sin reiniciar.
+- **Instalación con un clic**: un botón **Instalar…** por servidor, un aviso cuando falta el servidor de un archivo, o **Instalar: Servidor de lenguaje…** lo descarga, y arranca sin reiniciar.
 - **Python** usa Pyright con el intérprete propio del proyecto, que se muestra en la barra de estado y se cambia con **Python: Seleccionar intérprete**.
 - **Las carpetas remotas** ejecutan el servidor en el host, encontrado en el PATH del host o configurado por host.
 - **Por proyecto**: un [proyecto](/features/projects/) puede confirmar en el repositorio qué servidor usa y si se ejecuta.

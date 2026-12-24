@@ -13,7 +13,7 @@ export default {
     findInFile: "Zoeken in bestand",
     findInFiles: "Zoeken in bestanden",
     replace: "Vervangen",
-    toggleComment: "Commentaar aan/uit",
+    toggleComment: "Commentaar in-/uitschakelen",
     duplicateLine: "Regel dupliceren",
     moveLineUp: "Regel omhoog verplaatsen",
     undo: "Ongedaan maken",

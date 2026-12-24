@@ -11,7 +11,7 @@ Modifiez dix endroits à la fois au lieu de faire dix fois la même modification
 ## Ajouter des curseurs
 
 - **Alt-glisser** trace une sélection en colonne ou en bloc avec un curseur sur chaque ligne, dans tous les jeux de raccourcis.
-- **Édition : Ajouter un curseur à l'occurrence suivante** ajoute un curseur à la prochaine correspondance de la sélection.
+- **Édition : Ajouter un curseur à l’occurrence suivante** ajoute un curseur à la prochaine correspondance de la sélection.
 - **Édition : Ajouter un curseur au-dessus** et **Édition : Ajouter un curseur en dessous** empilent des curseurs sur les lignes voisines.
 - **Édition : Sélectionner toutes les occurrences** place un curseur sur chaque occurrence de la sélection, ou du mot sous le curseur.
 - **Alt+Entrée dans la barre de recherche** place un curseur sur chaque correspondance, si bien que les options de casse, d’expression régulière et de mot entier de la recherche décident lesquelles en reçoivent un.
@@ -20,7 +20,7 @@ Modifiez dix endroits à la fois au lieu de faire dix fois la même modification
 
 ## Ajuster l’ensemble
 
-- **Édition : Ignorer l'occurrence** déplace la sélection la plus récente vers la correspondance suivante au lieu d’en ajouter une.
+- **Édition : Ignorer l’occurrence** déplace la sélection la plus récente vers la correspondance suivante au lieu d’en ajouter une.
 - **Édition : Retirer le dernier curseur ajouté** retire le curseur le plus récent, un à la fois.
 
 ## Modifier à chaque curseur

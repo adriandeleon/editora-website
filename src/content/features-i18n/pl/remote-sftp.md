@@ -11,7 +11,7 @@ Otwórz folder na serwerze i pracuj w nim tak, jakby był na twoim komputerze: E
 ## Połącz się
 
 - **Zdalne: Połącz z SFTP…** otwiera zdalny folder jako [projekt](/features/projects/) we własnym oknie. Ponowne otwarcie pyta o połączenie, a twoje karty wracają.
-- **Zapisane witryny** są w oknie narzędzi **Witryny zdalne** (`M-g r` w mapie klawiszy Emacs), w **Ustawienia → Zdalne** i na stronie powitalnej.
+- **Zapisane witryny** są w oknie narzędzi **Witryny zdalne** (`M-g r` w mapie klawiszy Emacs), w **Ustawienia → Zdalne** i na ekranie powitalnym.
 - **Loguje się jak `ssh`**: najpierw kluczami z twojego agenta SSH, więc działają klucze sprzętowe i karty inteligentne, potem kluczami wskazanymi w `~/.ssh/config`, a na końcu twoimi domyślnymi kluczami. Działa też plik klucza lub hasło.
 - **Czyta `~/.ssh/config`**: jego hosty są proponowane w formularzu, a ProxyJump i Include są uwzględniane.
 - **Pyta podczas logowania** o hasło, frazę hasła lub kod 2FA i nigdy nie przechowuje sekretów.

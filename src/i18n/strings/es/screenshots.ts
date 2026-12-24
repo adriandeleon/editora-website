@@ -55,7 +55,7 @@ export default {
     },
     terminal: {
       title: "Terminal",
-      caption: "La terminal integrada, abierta en la carpeta del proyecto, debajo del archivo que estás editando.",
+      caption: "El terminal integrado, abierto en la carpeta del proyecto, debajo del archivo que estás editando.",
       alt: "La ventana de herramientas Terminal bajo el editor, ejecutando git status --short y git log --oneline en la carpeta del proyecto",
     },
     maven: {
@@ -204,9 +204,9 @@ export default {
       alt: "El selector Cifrar README.md en modo Claves públicas: Ada Lovelace y Sam Rivera marcados y mostrados como etiquetas, Release Team sin marcar, una clave solo de firma en gris al final, un menú Formato y un botón Cifrar para 2 personas",
     },
     settingsKeymaps: {
-      title: "Atajos de teclado",
-      caption: "Ajustes → Atajos de teclado: elige un mapa de teclado y luego reasigna cualquier comando de la lista de abajo.",
-      alt: "Ajustes en la página Atajos de teclado: el menú de mapa de teclado en Emacs y, debajo, una lista filtrable de todos los comandos con su atajo o Sin asignar",
+      title: "Mapas de teclado",
+      caption: "Ajustes → Mapas de teclado: elige un mapa de teclado y luego reasigna cualquier comando de la lista de abajo.",
+      alt: "Ajustes en la página Mapas de teclado: el menú de mapa de teclado en Emacs y, debajo, una lista filtrable de todos los comandos con su atajo o Sin asignar",
     },
     settingsAi: {
       title: "Ajustes de IA",
@@ -289,8 +289,8 @@ export default {
       alt: "Dos grupos de editores uno al lado del otro: Shelf.java a la izquierda y ShelfTest.java a la derecha, cada uno con su propia fila de pestañas, cursor y barra de desplazamiento",
     },
     terminalFind: {
-      title: "Buscar en la terminal",
-      caption: "Buscar en la terminal resalta cada coincidencia en el historial de desplazamiento y las cuenta.",
+      title: "Buscar en el terminal",
+      caption: "Buscar en el terminal resalta cada coincidencia en el historial de desplazamiento y las cuenta.",
       alt: "La ventana de herramientas Terminal después de git log --oneline, con la barra de búsqueda abierta encima: map escrito, cada coincidencia resaltada en los asuntos de los commits, 4 de 4, un interruptor Aa, flechas arriba y abajo y un botón de cierre",
     },
     testResults: {
@@ -454,9 +454,9 @@ export default {
       alt: "Una pestaña de archivos modificados de una pull request: la descripción renderizada como Markdown en una tarjeta, los enlaces Abrir en GitHub, Enviar revisión… y Actualizar, y los archivos cambiados con sus letras de estado y sus recuentos de líneas añadidas y eliminadas",
     },
     settingsToolWindows: {
-      title: "Ajustes de Paneles",
-      caption: "Ajustes → Paneles: muestra u oculta el botón de cada ventana, elige su lado y ordena las franjas.",
-      alt: "Ajustes en la página Paneles: una fila Disposición con Restaurar diseño predeterminado, y luego las ventanas listadas bajo Izquierda y Derecha, cada fila con un interruptor, un menú de lado y flechas arriba y abajo",
+      title: "Ajustes de Ventanas de herramientas",
+      caption: "Ajustes → Ventanas de herramientas: muestra u oculta el botón de cada ventana, elige su lado y ordena las franjas.",
+      alt: "Ajustes en la página Ventanas de herramientas: una fila Disposición con Restaurar diseño predeterminado, y luego las ventanas listadas bajo Izquierda y Derecha, cada fila con un interruptor, un menú de lado y flechas arriba y abajo",
     },
   },
   more: {
@@ -492,7 +492,7 @@ export default {
     docsMacros: "Lee la documentación de macros",
     docsMarkdown: "Lee la documentación de Markdown",
     docsHttpClient: "Lee la documentación del cliente HTTP",
-    docsTerminal: "Lee la documentación de la terminal",
+    docsTerminal: "Lee la documentación del terminal",
     docsBuildTools: "Lee la documentación de herramientas de compilación",
     docsRunDebug: "Lee la documentación de ejecución y depuración",
     docsGithub: "Lee la documentación de GitHub",

@@ -18,7 +18,7 @@ Wenn dieselbe Bearbeitung vierzigmal nötig ist, erledigen Sie sie einmal und la
 ## Die guten behalten
 
 - **Makro: Letztes benennen und speichern** behält ein Makro über Sitzungen hinweg.
-- **Jedes gespeicherte Makro ist ein eigener Befehl**, erscheint also in der Palette und bekommt unter **Einstellungen → Tastenkürzel** ein Tastenkürzel.
+- **Jedes gespeicherte Makro ist ein eigener Befehl**, erscheint also in der Palette und bekommt unter **Einstellungen → Tastenbelegungen** ein Tastenkürzel.
 - **Makro: Gespeichertes ausführen** und **Makro: Gespeichertes löschen** wählen aus Ihren gespeicherten Makros.
 
 In den Tastenbelegungen CUA und Sublime Text ist `F3` die Suche, daher startet und beendet CUA die Aufzeichnung mit `Ctrl+Shift+R` (`Cmd+Shift+R` unter macOS), und Sublime Text spielt mit `Ctrl+Shift+Q` ab. In jeder Tastenbelegung stehen die Makrobefehle in der Palette.

@@ -6,7 +6,7 @@ alt: "Modalità Zen: un file Java senza menu, schede, barre degli strumenti o ba
 source: "a5de59ba5161"
 ---
 
-La modalità Zen lascia solo il testo del file. Nasconde la barra dei menu, la barra degli strumenti, la barra delle schede, il percorso di navigazione, le strisce dei pannelli e la barra di stato, insieme ai numeri di riga, alla minimappa, ai righelli e alle guide di rientro. I segni di piegatura restano nel margine.
+La modalità Zen lascia solo il testo del file. Nasconde la barra dei menu, la barra degli strumenti, la barra delle schede, il percorso di navigazione, le strisce delle finestre strumenti e la barra di stato, insieme ai numeri di riga, alla minimappa, ai righelli e alle guide di rientro. I segni di piegatura restano nel margine.
 
 Non viene disattivato nulla. I language server, Git e ogni comando e scorciatoia continuano a funzionare, così la palette (`M-x` nella mappatura Emacs) e le tue combinazioni di tasti raggiungono ancora tutto mentre l’interfaccia è nascosta.
 

@@ -26,6 +26,6 @@ Er worden vijf monospace-lettertypen met de app meegeleverd, dus er hoeft niets 
 
 ## Neem je eigen mee
 
-Zet een stylesheet in `themes/` in je configuratiemap voor een volledig app-thema, of in `editor-themes/` voor alleen syntaxiskleuren. Het verschijnt onder **Je thema's** in de kiezer. **Thema-s opnieuw laden** in **Instellingen → Weergave**, of **Thema: Gebruikersthema's opnieuw laden** in het palet, pikt het op zonder herstart.
+Zet een stylesheet in `themes/` in je configuratiemap voor een volledig app-thema, of in `editor-themes/` voor alleen syntaxiskleuren. Het verschijnt onder **Je thema's** in de kiezer. **Thema's opnieuw laden** in **Instellingen → Weergave**, of **Thema: Gebruikersthema's opnieuw laden** in het palet, pikt het op zonder herstart.
 
 Zie de [handleiding Thema's en lettertypen](/docs/themes-fonts/#themes).

@@ -1,7 +1,7 @@
 ---
-title: "Diferencias y fusión"
+title: "Diff y fusión"
 summary: "Compara archivos, carpetas, parches y cambios de Git lado a lado o en vista unificada, aplica los cambios bloque a bloque y resuelve conflictos de fusión a tres bandas."
-description: "Diferencias lado a lado y unificadas de archivos, carpetas, parches y cambios de Git, con palabras resaltadas, acciones por bloque y un resolutor de fusión a tres bandas."
+description: "Diffs lado a lado y unificados de archivos, carpetas, parches y cambios de Git, con palabras resaltadas, acciones por bloque y un resolutor de fusión a tres bandas."
 alt: "Un archivo Java lado a lado con su versión de HEAD, con la línea y las palabras cambiadas resaltadas"
 source: "c7dbb1be7dc9"
 ---
@@ -10,7 +10,7 @@ Ve exactamente qué ha cambiado, quédate con las partes que quieras y resuelve 
 
 ## Compara lo que sea
 
-- **Un archivo con Git**: **Diferencias: Comparar con HEAD** (`C-x v =` en el mapa de teclado de Emacs), o con un commit, una rama o una etiqueta. Los cambios sin guardar cuentan.
+- **Un archivo con Git**: **Diff: Comparar con HEAD** (`C-x v =` en el mapa de teclado de Emacs), o con un commit, una rama o una etiqueta. Los cambios sin guardar cuentan.
 - **Dos archivos o dos carpetas**, o un archivo con el portapapeles o con un texto vacío.
 - **Un conjunto de cambios completo**: todos los cambios preparados o del árbol de trabajo, o un archivo `.patch`, se abren como una sola revisión que recorres archivo por archivo.
 
@@ -33,4 +33,4 @@ Ve exactamente qué ha cambiado, quédate con las partes que quieras y resuelve 
 
 **Fusión: Resolver conflictos** abre un resolutor a tres bandas a partir de la base, lo nuestro y lo suyo de Git. Los cambios compatibles se combinan solos, cada conflicto restante ofrece Nuestro, Suyo, Ambos o Base, y una resolución completa guarda y prepara el archivo. Los cambios en líneas contiguas cuentan como un solo conflicto, como en Git, así que nada se fusiona a escondidas.
 
-Consulta la [guía de diferencias y fusión](/docs/diff-merge/).
+Consulta la [guía de diff y fusión](/docs/diff-merge/).

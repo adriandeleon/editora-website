@@ -17,6 +17,6 @@ Het respecteert de gangbare sleutels:
 
 Shellscripts houden LF-regeleinden en geen byte-order mark: `end_of_line = crlf` en `charset = utf-8-bom` worden er niet op toegepast, omdat bash zo'n script niet kan uitvoeren.
 
-Zonder `.editorconfig` geldt nog steeds een algemene voorkeur voor **Inspringstijl** (Detecteren / Spaties / Tabs). **Beeld: EditorConfig-ondersteuning omschakelen** zet EditorConfig vanuit het palet aan of uit.
+Zonder `.editorconfig` geldt nog steeds een algemene voorkeur voor **Inspringstijl** (Detecteren / Spaties / Tabs). **Beeld: EditorConfig-ondersteuning in-/uitschakelen** zet EditorConfig vanuit het palet aan of uit.
 
 **Standaard aan.** Zet het uit in **Instellingen → Editor**. Zie de [handleiding EditorConfig](/docs/editorconfig/#supported-keys).

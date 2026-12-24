@@ -16,7 +16,7 @@ Um servidor de linguagem é o motor de análise da própria linguagem, mantido p
 - **Hierarquia de chamadas e de tipos** abre como uma árvore na janela de ferramentas **Hierarquia**, e cada nível é buscado quando você o expande.
 - **Ir para símbolo no espaço de trabalho** (`M-g s`) procura todos os símbolos do projeto e salta para eles.
 - **Documentação no hover** (`C-c h`), **ajuda de assinatura** quando você digita `(` ou `,`, realce de ocorrências e inlay hints explicam o código à sua frente. Passe o mouse sobre um inlay hint para ver mais, ou dê um clique duplo num que o servidor oferece como código para escrevê-lo.
-- **Código-fonte de bibliotecas** abre com o código real quando um repositório Maven o tem, ou descompilado, com **Transferir fontes** na aba.
+- **Código-fonte de bibliotecas** abre com o código real quando um repositório Maven o tem, ou descompilado, com **Baixar fontes** na aba.
 
 ## Altere código
 

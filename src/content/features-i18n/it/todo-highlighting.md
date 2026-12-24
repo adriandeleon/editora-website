@@ -1,6 +1,6 @@
 ---
 title: "Evidenziazione dei TODO"
-summary: "Pattern regex configurabili (TODO, FIXME e i tuoi) vengono evidenziati nell’editor e raccolti in un pannello TODO, con segni sulla barra di scorrimento e sulla minimappa."
+summary: "Pattern regex configurabili (TODO, FIXME e i tuoi) vengono evidenziati nell’editor e raccolti in una finestra TODO, con segni sulla barra di scorrimento e sulla minimappa."
 description: "TODO, FIXME e i tuoi pattern regex vengono evidenziati nell’editor, elencati in una finestra TODO e segnati sulla barra di scorrimento e sulla minimappa."
 alt: "Commenti TODO evidenziati in un file Java, con la finestra TODO che conta 1.309 corrispondenze in 163 file"
 source: "d7475ae10e5e"
@@ -13,7 +13,7 @@ Ogni TODO, FIXME e pattern tuo risalta dove è scritto e viene raccolto in un un
 - **Evidenziati nel testo**, ogni pattern nel suo colore.
 - **Segni** sulla barra di scorrimento e sul bordo della minimappa mostrano dove si trovano; fai clic su uno per saltarci.
 - **La finestra TODO** si apre con `M-g o` nella mappatura Emacs, oppure con **Finestra strumenti: TODO** nella palette, ed elenca ogni corrispondenza nel progetto, raggruppata per file.
-- **Corrispondenza successiva e precedente** nel file con `M-g ]` e `M-g [` nella mappatura Emacs, oppure **TODO: corrispondenza successiva** nella palette.
+- **Corrispondenza successiva e precedente** nel file con `M-g ]` e `M-g [` nella mappatura Emacs, oppure **TODO: Corrispondenza successiva** nella palette.
 
 ## Organizzarli
 

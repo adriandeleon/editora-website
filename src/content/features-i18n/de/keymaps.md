@@ -10,7 +10,7 @@ Bringen Sie die Tasten mit, die Ihre Hände kennen. Editora liefert fünf vollst
 
 ## Eine Tastenbelegung wählen
 
-- **Live umschalten**: Wählen Sie eine unter **Einstellungen → Tastenkürzel** oder mit **Tastenbelegung: Auswählen…**, ohne Neustart.
+- **Live umschalten**: Wählen Sie eine unter **Einstellungen → Tastenbelegungen** oder mit **Tastenbelegung: Auswählen…**, ohne Neustart.
 - **Nichts bleibt zurück**: Jede Tastenbelegung belegt dieselben Befehle, ein Wechsel ändert also die Tasten, nicht das, was Sie tun können.
 - **Debugger-Tasten überall**: Jede Tastenbelegung belegt den Debugger. CUA und Sublime Text verwenden die Funktionstasten von VS Code, wobei `F11` bei angehaltenem Programm hineinspringt und sonst den Vollbildmodus umschaltet.
 - **Vertraute Code-Tastenkürzel**: Die VS-Code-Tastenbelegung behält die von VS Code, etwa `Shift+Alt+O` zum Organisieren der Importe und `Ctrl+Shift+Space` für Parameterhinweise.
@@ -32,6 +32,6 @@ Auf der Willkommensseite einer frischen Installation werden Sie gefragt, welche 
 - **Ihre vimrc**: `~/.editora/vimrc` versteht `set`, die `map`-Familie und einen Leader, und ein Mapping kann jeden Editora-Befehl ausführen.
 - **Eingebaut**: vim-surround, sneak und easymotion, mehrere Cursor, `j` und `k` in Werkzeugfenstern und die Modi von Vim in Textbereichen wie der Commit-Nachricht.
 
-Schalten Sie ihn unter **Einstellungen → Tastenkürzel → Vim** oder mit **Tastenbelegung: Vim-Modus ein/aus (Alpha)** ein. Er ist neu und hat noch Ecken und Kanten; der [Leitfaden zum Vim-Modus](/docs/vim/) listet, was er abdeckt.
+Schalten Sie ihn unter **Einstellungen → Tastenbelegungen → Vim** oder mit **Tastenbelegung: Vim-Modus ein/aus (Alpha)** ein. Er ist neu und hat noch Ecken und Kanten; der [Leitfaden zum Vim-Modus](/docs/vim/) listet, was er abdeckt.
 
 Siehe den [Leitfaden zu Tastenbelegungen](/docs/keymaps/#the-five-keymaps).

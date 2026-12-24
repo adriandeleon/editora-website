@@ -22,7 +22,7 @@ A página de cada linguagem em [Linguagens](/docs/languages/) diz exatamente o q
 
 ## A classe principal de um projeto
 
-Num projeto Maven ou Gradle, um ▶ fica ao lado de cada `public static void main`, e **Executar: Executar classe principal…** escolhe qualquer uma delas. O classpath vem do servidor de linguagem Java, ou da ferramenta de build quando o servidor não está configurado.
+Num projeto Maven ou Gradle, um ▶ fica ao lado de cada `public static void main`, e **Executar: Executar classe principal…** escolhe qualquer uma delas. O classpath vem do servidor de linguagem Java, ou da ferramenta de compilação quando o servidor não está configurado.
 
 ## O console Executar
 

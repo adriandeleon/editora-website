@@ -15,7 +15,7 @@ Busca y reemplaza en todo un proyecto, incluidos los cambios sin guardar, y obt�
 - **El texto sin guardar cuenta**: los archivos abiertos se buscan tal como están en el editor, no como están en disco.
 - **Se salta el ruido**: lo que excluye `.gitignore`, todas las carpetas `node_modules`, los archivos binarios y los de más de 2 MB.
 - **Rápida con ripgrep** cuando está instalado. En una [carpeta remota](/features/remote-sftp/), el propio ripgrep del host busca en un solo comando.
-- **Buscar en archivos (ventana emergente)** es una búsqueda rápida, pensada para el teclado, para cuando no quieres el panel.
+- **Buscar en archivos (ventana emergente)** es una búsqueda rápida, pensada para el teclado, para cuando no quieres la ventana de herramientas.
 
 ## Reemplaza en varios archivos
 

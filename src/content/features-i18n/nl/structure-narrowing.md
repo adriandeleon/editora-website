@@ -13,7 +13,7 @@ Een lang bestand leest makkelijker functie voor functie. Zet beperken aan in het
 - **De schakelaar**: **Beperken tot vouwgebied**, aan het einde van de sorteerrij van het venster Structuur, beperkt de editor tot het blok van het gekozen symbool.
 - **Volgend symbool**: zolang de schakelaar aan staat, beperkt een klik of Enter op een ander symbool de editor daartoe in plaats van er alleen naartoe te scrollen.
 - **Markdown** beperkt een kop tot zijn sectie.
-- **Vanaf het toetsenbord**: `f` zet de schakelaar om als het overzicht de focus heeft, en **Structuur: Beperken tot vouwgebied aan/uit** kan in elk sneltoetsenschema een toets krijgen.
+- **Vanaf het toetsenbord**: `f` zet de schakelaar om als het overzicht de focus heeft, en **Structuur: Beperken tot vouwgebied in-/uitschakelen** kan in elk sneltoetsenschema een toets krijgen.
 - **Vanuit de [Projectkaart](/features/project-map/)**: **Openen** op een declaratiekaart opent het bestand beperkt tot die declaratie.
 
 ## Wat beperken betekent

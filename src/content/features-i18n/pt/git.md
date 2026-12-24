@@ -1,7 +1,7 @@
 ---
 title: "Integração com Git"
-summary: "Git nativo: branch na barra de status, barras de alteração na margem em relação ao HEAD, uma janela de ferramentas Commit, merges e rebases com um resolvedor de conflitos, branches, remotos, tags, stashes e patches, um log paginado com grafo de commits e blame."
-description: "Git pelo seu próprio git: branch na barra de status, barras de alteração na margem, uma janela Commit, resolvedor de conflitos, log paginado com grafo e blame."
+summary: "Git nativo: ramo na barra de status, barras de alteração na margem em relação ao HEAD, uma janela de ferramentas Commit, merges e rebases com um resolvedor de conflitos, ramos, remotos, tags, stashes e patches, um log paginado com grafo de commits e blame."
+description: "Git pelo seu próprio git: ramo na barra de status, barras de alteração na margem, uma janela Commit, resolvedor de conflitos, log paginado com grafo e blame."
 alt: "A janela Commit ao lado de um arquivo Java: um arquivo alterado, dois não rastreados e uma mensagem de commit digitada"
 source: "3e97b8416730"
 ---
@@ -10,7 +10,7 @@ Faça o trabalho diário com o Git sem sair do editor. O Editora executa o `git`
 
 ## Veja o que mudou
 
-- **O branch na barra de status**, com as contagens de commits à frente e atrás e um menu para trocar ou criar branches, fazer pull, fetch e push.
+- **O ramo na barra de status**, com as contagens de commits à frente e atrás e um menu para trocar ou criar ramos, fazer pull, fetch e push.
 - **Barras de alteração na margem** marcam linhas adicionadas, alteradas e excluídas. Clique numa para ver as linhas antigas e reverter ou preparar esse bloco.
 - **A árvore Projeto é colorida pelo status**: arquivos adicionados, modificados, excluídos, renomeados e não rastreados, com as pastas alteradas destacadas.
 
@@ -24,7 +24,7 @@ Faça o trabalho diário com o Git sem sair do editor. O Editora executa o `git`
 - **Operações em andamento**, como um merge, rebase, cherry-pick ou revert, aparecem na barra de status e na janela Commit com Continuar, Ignorar e Abortar.
 - **Conflitos** ganham um grupo próprio e abrem no [resolvedor em três vias](/features/diff-merge/). Concluir uma resolução prepara o arquivo.
 - **Faça pull do seu jeito**, só fast-forward, rebase ou merge, e faça push com lease ou para outro remoto.
-- **Gerencie branches** pelo menu da barra de status: renomear, fazer merge, rebase sobre, definir upstream, comparar e excluir.
+- **Gerencie ramos** pelo menu da barra de status: renomear, fazer merge, rebase sobre, definir upstream, comparar e excluir.
 - **Remotos, worktrees, tags, stashes e patches** têm cada um seus próprios comandos.
 
 ## Revise código

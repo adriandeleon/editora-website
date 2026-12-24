@@ -29,7 +29,7 @@ export default {
     tag: "Tutto",
     blurb:
       "L’interfaccia completa: git e GitHub, strumenti di build e anteprime dal vivo subito pronti, più {count} language server e debug passo passo una volta installati i relativi strumenti.",
-    shows: ["Pannelli", "Margine + minimappa", "Tutte le funzionalità disponibili"],
+    shows: ["Finestre strumenti", "Margine + minimappa", "Tutte le funzionalità disponibili"],
   },
   detail: "{name}: guarda la modalità nel dettaglio",
   note: "Zen ed Expert <em>nascondono</em> soltanto l’interfaccia; sotto, tutto continua a funzionare. La UI semplice è quella che spegne le funzionalità pesanti. Ognuna è a un comando di distanza nella palette (Zen ed Expert hanno anche una combinazione nella mappatura Emacs, mostrata sopra), ed Editora può avviarsi direttamente in una di esse (<code>--zen</code>, <code>--expert</code>, <code>--simple</code>).",

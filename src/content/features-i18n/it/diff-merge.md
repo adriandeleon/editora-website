@@ -10,7 +10,7 @@ Vedi esattamente cosa è cambiato, prendi le parti che vuoi e risolvi i conflitt
 
 ## Confronta qualsiasi cosa
 
-- **Un file rispetto a Git**: **Diff: Confronta con HEAD** (`C-x v =` nella mappatura Emacs), oppure rispetto a un commit, un branch o un tag. Le modifiche non salvate contano.
+- **Un file rispetto a Git**: **Diff: Confronta con HEAD** (`C-x v =` nella mappatura Emacs), oppure rispetto a un commit, un ramo o un tag. Le modifiche non salvate contano.
 - **Due file o due cartelle**, oppure un file rispetto agli appunti o a un testo vuoto.
 - **Un intero insieme di modifiche**: ogni modifica in stage o nell’albero di lavoro, o un file `.patch`, si apre come un’unica revisione da percorrere file per file.
 

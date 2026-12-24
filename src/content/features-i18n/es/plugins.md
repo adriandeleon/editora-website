@@ -9,8 +9,8 @@ source: "98988844078a"
 Los complementos amplían Editora sin necesidad de hacer un fork. Un complemento añade comandos, atajos de teclado, ventanas de herramientas, elementos del menú del editor y segmentos de la barra de estado.
 
 - **Escribe uno en Java** sobre una API pequeña, o **declara uno** en un manifiesto `plugin.json` con carpetas de fragmentos y plantillas.
-- **Instala desde el registro** con **Complementos: explorar complementos**. El índice del registro está firmado y cada descarga se comprueba con su hash SHA-256. Explóralo en la web en el [catálogo de complementos](/plugins/).
-- **Instala desde un archivo** con **Complementos: instalar desde archivo…** para un `.zip` local.
+- **Instala desde el registro** con **Complementos: Explorar complementos**. El índice del registro está firmado y cada descarga se comprueba con su hash SHA-256. Explóralo en la web en el [catálogo de complementos](/plugins/).
+- **Instala desde un archivo** con **Complementos: Instalar desde archivo…** para un `.zip` local.
 
 ## Tú mantienes el control
 

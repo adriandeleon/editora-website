@@ -10,7 +10,7 @@ Tippfehler bekommen eine rote Wellenlinie überall dort, wo Menschen den Text le
 
 ## Was geprüft wird
 
-- **Prosa** in Klartext, Markdown, HTML und Typst wird vollständig geprüft, ausgenommen Code, Linkziele und Markup.
+- **Prosa** in reinem Text, Markdown, HTML und Typst wird vollständig geprüft, ausgenommen Code, Linkziele und Markup.
 - **Quellcode** wird nur in Kommentaren und String-Literalen geprüft.
 - **Daten- und Konfigurationsformate** wie JSON, YAML und TOML sind standardmäßig aus. Schalten Sie jeden Dateityp unter **Einstellungen → Rechtschreibung → Dateitypen** ein oder aus.
 

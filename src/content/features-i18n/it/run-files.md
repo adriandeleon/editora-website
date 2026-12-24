@@ -18,7 +18,7 @@ Un ▶ verde nel margine esegue il file che stai guardando, senza niente da conf
 
 La pagina di ogni linguaggio sotto [Linguaggi](/docs/languages/) dice esattamente cosa esegue il suo ▶.
 
-**File: Esegui** è `C-c r` nella mappatura Emacs e `Ctrl+Shift+B` nella mappatura VS Code (`Cmd+Shift+B` su macOS). **Esegui: ripeti ultima** esegue di nuovo l’ultimo file con gli stessi argomenti.
+**File: Esegui** è `C-c r` nella mappatura Emacs e `Ctrl+Shift+B` nella mappatura VS Code (`Cmd+Shift+B` su macOS). **Esegui: Ripeti ultima** esegue di nuovo l’ultimo file con gli stessi argomenti.
 
 ## La classe main di un progetto
 
@@ -26,7 +26,7 @@ In un progetto Maven o Gradle, un ▶ compare accanto a ogni `public static void
 
 ## La console di esecuzione
 
-- **Input**: la console accetta `stdin`, quindi i programmi che leggono input funzionano, e **Esegui: termina l’input del programma** lo chiude.
+- **Input**: la console accetta `stdin`, quindi i programmi che leggono input funzionano, e **Esegui: Termina l’input del programma** lo chiude.
 - **Stack trace cliccabili**: i frame di Java, Python e Node.js, gli errori della shell e le posizioni di pytest aprono il file a quella riga.
 - **Colori e barre di avanzamento** appaiono come il programma li stampa.
 - **Gli argomenti del programma** vengono conservati per ogni file tra un’esecuzione e l’altra.
@@ -35,7 +35,7 @@ In un progetto Maven o Gradle, un ▶ compare accanto a ogni `public static void
 
 ## Esecuzioni con traccia, remote e salvate
 
-- **Esegui: esegui con traccia** esegue uno script shell con `bash -x`, e ogni riga tracciata rimanda al suo sorgente.
+- **Esegui: Esegui con traccia** esegue uno script shell con `bash -x`, e ogni riga tracciata rimanda al suo sorgente.
 - Un file in una [cartella remota](/features/remote-sftp/) viene eseguito sul suo host, con gli stessi output, input e Arresta.
 - Per tutto ciò che esegui più di una volta, salva una [configurazione di esecuzione](/features/run-configurations/).
 

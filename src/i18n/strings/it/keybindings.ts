@@ -6,7 +6,7 @@ export default {
   description:
     "Le cinque mappature di Editora (Emacs, CUA, Sublime Text, VS Code, IntelliJ IDEA): le combinazioni predefinite di ogni comando su Windows, Linux e macOS, raggruppate per area.",
   heading: "Scorciatoie da tastiera",
-  lead: 'Editora include cinque mappature di tasti; scegline una qui sotto. <strong>Emacs</strong> è quella predefinita; puoi passare a qualsiasi altra (o riassegnare qualsiasi comando) in <strong>Impostazioni → Scorciatoie</strong>. Ogni associazione corrisponde a un <strong>comando</strong>, quindi le stesse azioni sono raggiungibili anche dalla palette dei comandi (vedi l’<a href="/commands">elenco completo dei comandi</a>).',
+  lead: 'Editora include cinque mappature di tasti; scegline una qui sotto. <strong>Emacs</strong> è quella predefinita; puoi passare a qualsiasi altra (o riassegnare qualsiasi comando) in <strong>Impostazioni → Mappature tasti</strong>. Ogni associazione corrisponde a un <strong>comando</strong>, quindi le stesse azioni sono raggiungibili anche dalla palette dei comandi (vedi l’<a href="/commands">elenco completo dei comandi</a>).',
   legend: {
     emacs:
       "Le combinazioni sono scritte come le scrive Editora. La mappatura <strong>Emacs</strong> usa la notazione di Emacs su ogni piattaforma: <kbd>C-</kbd> Control, <kbd>M-</kbd> Alt / Option (Meta), <kbd>S-</kbd> Maiusc, <kbd>Cmd-</kbd> Command; tasti separati da spazi formano una sequenza, per esempio <kbd>C-x</kbd> e poi <kbd>C-s</kbd>.",

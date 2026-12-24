@@ -26,7 +26,7 @@ Dans un projet Maven ou Gradle, un ▶ se trouve à côté de chaque `public sta
 
 ## La console Exécuter
 
-- **Entrée** : la console accepte `stdin`, si bien que les programmes qui lisent une entrée fonctionnent, et **Exécuter : terminer l’entrée du programme** la termine.
+- **Entrée** : la console accepte `stdin`, si bien que les programmes qui lisent une entrée fonctionnent, et **Exécuter : Terminer l’entrée du programme** la termine.
 - **Traces de pile cliquables** : les frames Java, Python et Node.js, les erreurs shell et les emplacements pytest ouvrent le fichier à la bonne ligne.
 - **Les couleurs et barres de progression** s’affichent comme le programme les imprime.
 - **Les arguments du programme** sont conservés par fichier d’une exécution à l’autre.
@@ -35,7 +35,7 @@ Dans un projet Maven ou Gradle, un ▶ se trouve à côté de chaque `public sta
 
 ## Trace, exécution à distance et exécutions enregistrées
 
-- **Exécuter : exécuter avec trace** lance un script shell avec `bash -x`, et chaque ligne tracée renvoie à sa source.
+- **Exécuter : Exécuter avec trace** lance un script shell avec `bash -x`, et chaque ligne tracée renvoie à sa source.
 - Un fichier dans un [dossier distant](/features/remote-sftp/) s’exécute sur son hôte, avec la même sortie, la même entrée et Arrêter.
 - Pour tout ce que vous lancez plus d’une fois, enregistrez une [configuration d’exécution](/features/run-configurations/).
 

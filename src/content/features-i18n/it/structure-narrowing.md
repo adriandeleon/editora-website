@@ -1,12 +1,12 @@
 ---
 title: "Restrizione dalla struttura"
-summary: "Percorri un file una funzione alla volta: un interruttore nel pannello Struttura restringe l’editor al simbolo su cui fai clic, e un clic sul successivo ti porta lì."
+summary: "Percorri un file una funzione alla volta: un interruttore nella finestra Struttura restringe l’editor al simbolo su cui fai clic, e un clic sul successivo ti porta lì."
 description: "Leggi un file una dichiarazione alla volta: la finestra Struttura restringe l’editor al simbolo scelto, come in Emacs, con un banner Allarga."
 alt: "Un metodo Java ristretto: un banner ambra indica che sono raggiungibili le righe da 39 a 62 di 74, con Allarga, e accanto la finestra Struttura"
 source: "30e05b352bf9"
 ---
 
-Un file lungo è più facile da leggere una funzione alla volta. Attiva la restrizione nel pannello **Struttura**, e ogni simbolo che scegli riempie da solo l’editor, con il resto del file fuori dai piedi finché non allarghi.
+Un file lungo è più facile da leggere una funzione alla volta. Attiva la restrizione nella finestra **Struttura**, e ogni simbolo che scegli riempie da solo l’editor, con il resto del file fuori dai piedi finché non allarghi.
 
 ## Percorrere un file
 

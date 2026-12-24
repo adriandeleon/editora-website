@@ -14,7 +14,7 @@ De eenvoudige UI-modus houdt alleen over wat je nodig hebt om bestanden te opene
 - **Beknopte contextmenu's.** De menu's van tabbladen, editor, Project-boom en voorbeeld houden opslaan, bewerken, afdrukken, sluiten en bestandsbeheer.
 - **Makkelijk terug.** Het beperkte menu Beeld houdt de schakelaar, en de modus uitzetten herstelt alles precies zoals het was.
 
-Schakel hem om met **Beeld: Eenvoudige UI-modus omschakelen** in het palet, de werkbalkknop naast Instellingen, of **Instellingen → Interface → Modi**. De vlag `--simple` start één sessie in deze modus.
+Schakel hem om met **Beeld: Eenvoudige UI-modus in-/uitschakelen** in het palet, de werkbalkknop naast Instellingen, of **Instellingen → Interface → Modi**. De vlag `--simple` start één sessie in deze modus.
 
 De andere drie manieren om de editor te gebruiken zijn de [zenmodus](/features/zen-mode/), de [expertmodus](/features/expert-mode/) en de [volledige IDE](/features/full-ide/).
 

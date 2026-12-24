@@ -22,6 +22,7 @@ The MCP server lets an AI agent such as Claude Code work with the editor you hav
 - **Propose edits**: an edit opens as a diff with the agent's reason, and you accept, change or reject it.
 - **Run commands you approve**: each command it runs is asked about first, with **Always Allow** for one you trust.
 - **Take part in code review**: list review threads, leave findings on lines, reply, and resolve what it fixed.
+- **Refactor and debug**: rename a symbol, apply a quick fix or format through the language server, and run a failing test under the debugger.
 
 ## Stays in your hands
 

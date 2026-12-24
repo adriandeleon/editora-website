@@ -23,7 +23,7 @@ Essayez une API sans quitter l’éditeur. Écrivez des requêtes dans un fichie
 - **Les lignes `# @assert`** vérifient le statut, un en-tête ou une valeur JSON sans écrire de code.
 - **Les gestionnaires de réponse JavaScript** exécutent des scripts `client.test(…)` à la JetBrains avec votre propre Node.js.
 - **Les scripts de pré-requête** signent une requête ou définissent ses variables avant son envoi.
-- **Dossiers de confiance** : les scripts ne s’exécutent, et les requêtes ne lisent votre environnement, que dans les dossiers auxquels vous faites confiance, ou après votre accord.
+- **Dossiers approuvés** : les scripts ne s’exécutent, et les requêtes ne lisent votre environnement, que dans les dossiers approuvés, ou après votre accord.
 
 ## Lire la réponse
 

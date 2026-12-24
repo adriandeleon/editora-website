@@ -23,7 +23,7 @@ Prova un’API senza uscire dall’editor. Scrivi le richieste in un file `.http
 - **Le righe `# @assert`** controllano lo stato, un header o un valore JSON senza scrivere codice.
 - **I gestori di risposta JavaScript** eseguono script `client.test(…)` in stile JetBrains con il tuo Node.js.
 - **Gli script pre-richiesta** firmano una richiesta o ne impostano le variabili prima dell’invio.
-- **Cartelle attendibili**: gli script girano, e le richieste leggono il tuo ambiente, solo nelle cartelle che consideri attendibili, o dopo il tuo consenso.
+- **Cartelle attendibili**: gli script girano, e le richieste leggono il tuo ambiente, solo nelle cartelle che rendi attendibili, o dopo il tuo consenso.
 
 ## Leggi la risposta
 

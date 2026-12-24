@@ -15,6 +15,6 @@ Nic nie jest wyłączane. Serwery języka, Git oraz każde polecenie i skrót dz
 - Dotyczy jednego okna i nigdy nie zmienia zapisanych ustawień, więc interfejs wraca taki, jakim go zostawiłeś.
 - Tryb Zen i [tryb eksperta](/features/expert-mode/) wykluczają się wzajemnie: włączenie jednego wyłącza drugi.
 
-Pozostałe trzy sposoby pracy z edytorem to [tryb eksperta](/features/expert-mode/), [tryb uproszczonego interfejsu](/features/simple-ui-mode/) i [pełne IDE](/features/full-ide/).
+Pozostałe trzy sposoby pracy z edytorem to [tryb eksperta](/features/expert-mode/), [tryb prostego interfejsu](/features/simple-ui-mode/) i [pełne IDE](/features/full-ide/).
 
 Zobacz [przewodnik po trybach skupienia](/docs/workspace-layout/#focus-modes).

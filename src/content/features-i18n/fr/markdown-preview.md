@@ -22,7 +22,7 @@ source: "19e9b7bff4a8"
 - **Tableaux** : insérez-en un, ajoutez, déplacez et triez lignes et colonnes, passez d’une cellule à l’autre avec Tab, réalignez, et convertissez depuis et vers CSV.
 - **Coller** : déposez ou collez des images dans le dossier de ressources de votre choix, collez du HTML ou des cellules de tableur en Markdown, et collez un lien sur une sélection pour l’y envelopper.
 - **Liens et liens wiki** : suivez les liens `#heading` et vers des fichiers, complétez les `[[wiki links]]`, consultez une fenêtre d’outils **Rétroliens**, et gardez des liens justes quand un fichier est renommé ou déplacé.
-- **Structure** : un plan des titres, une table des matières, la numérotation des titres et **Markdown : Mettre en forme le document**.
+- **Structure** : un plan des titres, une table des matières, la numérotation des titres et **Markdown : Formater le document**.
 - **Aides à l’écriture** : un nombre de mots et un temps de lecture dans la barre d’état, et le mode machine à écrire.
 
 ## Lint et export

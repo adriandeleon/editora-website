@@ -18,20 +18,20 @@ Editora legge i log del server come record, non come righe: ogni livello nel suo
 
 - **Segui** mostra le nuove righe man mano che il file cresce, come `tail -f`, e continua anche quando il log viene ruotato. Attivalo e disattivalo con `C-c C-l t` nella mappatura Emacs, `Ctrl+Alt+Shift+L` nelle altre (`Cmd+Option+Shift+L` su macOS).
 - **I log molto grandi** si aprono dalla fine, così le righe più recenti sono subito lì.
-- **Log: apri flusso di log…** segue `docker logs -f`, `kubectl logs -f`, `journalctl -f`, un file via SSH o qualsiasi comando, con gli stessi filtri.
+- **Log: Apri flusso di log…** segue `docker logs -f`, `kubectl logs -f`, `journalctl -f`, un file via SSH o qualsiasi comando, con gli stessi filtri.
 
 ## Restringi il campo
 
 - **I filtri per livello e pattern** tengono solo ciò che vuoi, mentre digiti. `C-c C-l f` nella mappatura Emacs porta il focus su di essi, `Ctrl+Alt+Shift+F` nelle altre (`Cmd+Option+Shift+F` su macOS).
 - **Nascondi** elimina i record che non vuoi mai vedere, come i controlli di stato.
 - **Record interi**: una riga trovata porta con sé il suo stack trace, le righe mantengono i loro numeri reali e la barra conta ciò che è visibile.
-- **Orari**: **Log: vai all’ora…** salta a un momento preciso e **Log: filtra per ora…** tiene i record compresi tra due orari.
+- **Orari**: **Log: Vai all’ora…** salta a un momento preciso e **Log: Filtra per ora…** tiene i record compresi tra due orari.
 - **Filtri ricordati**: un log si apre con i filtri che ci avevi lasciato.
 
 ## Dagli un senso
 
-- **Log: riepiloga** riporta i livelli, i record nel tempo, i messaggi più frequenti e i silenzi più lunghi.
-- **Log: unisci log…** apre più log come uno solo, nell’ordine in cui i loro record sono stati scritti.
+- **Log: Riepiloga** riporta i livelli, i record nel tempo, i messaggi più frequenti e i silenzi più lunghi.
+- **Log: Unisci log…** apre più log come uno solo, nell’ordine in cui i loro record sono stati scritti.
 
 I log si aprono in modalità Visualizzazione, in sola lettura con un banner **Attiva modifica**, e Segui continua a mostrare le nuove righe.
 

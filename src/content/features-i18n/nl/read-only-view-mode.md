@@ -6,9 +6,9 @@ alt: "Een Java-bestand in de weergavemodus, met een oranje banner en een knop Be
 source: "c30667f17414"
 ---
 
-Lees een bestand zonder het risico het per ongeluk te wijzigen. In de weergavemodus zijn typen en bewerkingsopdrachten geblokkeerd, terwijl markering, invouwen, zoeken en kopiëren blijven werken.
+Lees een bestand zonder het risico het per ongeluk te wijzigen. In de weergavemodus zijn typen en bewerkingsopdrachten geblokkeerd, terwijl markering, vouwen, zoeken en kopiëren blijven werken.
 
-- **Schakel het om** met `C-x C-q` in het Emacs-sneltoetsenschema, of **Beeld: Alleen-lezen (weergavemodus) aan/uit** in het palet.
+- **Schakel het om** met `C-x C-q` in het Emacs-sneltoetsenschema, of **Beeld: Alleen-lezen (weergavemodus) in-/uitschakelen** in het palet.
 - **Een banner** boven de editor meldt dat het bestand om te bekijken is, met een knop **Bewerken inschakelen** als het bestand beschrijfbaar is.
 - **Blader als in een pager**: Spatie bladert omlaag en Backspace bladert omhoog.
 - **Bestanden waarnaar je niet kunt schrijven** openen alleen-lezen, en Opslaan vraagt het eerst voordat het er een vervangt.

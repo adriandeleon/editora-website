@@ -3,7 +3,7 @@ import type { Translation } from "../../ui";
 
 export default {
   tools: {
-    git: "Control de versiones, blame, diferencias",
+    git: "Control de versiones, blame, diffs",
     gh: "Pull requests, issues, ejecuciones de CI",
     ripgrep: "Buscar en archivos, más rápido",
     languageServers: "{count} servidores de lenguaje",

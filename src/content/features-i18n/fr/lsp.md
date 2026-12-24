@@ -14,7 +14,7 @@ Un serveur de langage est le moteur d’analyse propre à un langage, celui que 
 - **Rechercher les références** (`M-S-/`) liste chaque utilisation dans la fenêtre d’outils **Références**, chaque ligne avec sa coloration syntaxique.
 - **Aller à l’implémentation, à la définition du type et à la déclaration** apparaissent partout où le serveur les prend en charge.
 - **Les hiérarchies d’appels et de types** s’ouvrent en arbre dans la fenêtre d’outils **Hiérarchie**, chaque niveau étant récupéré quand vous le dépliez.
-- **Aller au symbole dans l'espace de travail** (`M-g s`) cherche parmi tous les symboles du projet et y saute.
+- **Aller au symbole dans l’espace de travail** (`M-g s`) cherche parmi tous les symboles du projet et y saute.
 - **La documentation au survol** (`C-c h`), **l’aide sur les signatures** quand vous tapez `(` ou `,`, la mise en évidence des occurrences et les indications en ligne expliquent le code sous vos yeux. Survolez une indication pour en savoir plus, ou double-cliquez sur une que le serveur propose comme code pour l’insérer.
 - **Les sources des bibliothèques** s’ouvrent avec leur vraie source quand un dépôt Maven la possède, ou décompilées, avec **Télécharger les sources** dans l’onglet.
 
@@ -43,7 +43,7 @@ Editora prend en charge des serveurs pour Java, Astro, TypeScript et JavaScript,
 
 - **Trouvés, jamais embarqués** : Editora utilise le serveur présent dans votre PATH, et la fiche de chaque serveur dans **Paramètres → LSP** indique si son programme est trouvé.
 - **Installation en un clic** : un bouton **Installer…** par serveur, un bandeau quand le serveur d’un fichier manque, ou **Installer : Serveur de langage…** le récupère, et il démarre sans redémarrage.
-- **Python** utilise Pyright avec l’interpréteur du projet, affiché dans la barre d’état et modifié avec **Python : choisir l'interpréteur**.
+- **Python** utilise Pyright avec l’interpréteur du projet, affiché dans la barre d’état et modifié avec **Python : Choisir l’interpréteur**.
 - **Les dossiers distants** lancent le serveur sur l’hôte, trouvé dans le PATH de l’hôte ou défini par hôte.
 - **Par projet** : un [projet](/features/projects/) peut versionner le serveur qu’il utilise et s’il s’exécute.
 - **Sûr dans un dossier non approuvé** : un serveur qui lancerait le build du projet attend que vous choisissiez **Approuver le dossier**.

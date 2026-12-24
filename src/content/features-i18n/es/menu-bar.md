@@ -18,9 +18,9 @@ La paleta de comandos encuentra cualquier cosa que sepas nombrar, pero cuesta ex
 
 ## Que no estorbe
 
-- **Desde el teclado**: **Vista: enfocar la barra de menús** (`F10` en el mapa de teclado de Emacs, `Ctrl+Shift+F10` en CUA, VS Code y Sublime Text) abre el primer menú.
+- **Desde el teclado**: **Ver: Enfocar la barra de menús** (`F10` en el mapa de teclado de Emacs, `Ctrl+Shift+F10` en CUA, VS Code y Sublime Text) abre el primer menú.
 - **Una sola fila de elementos de ventana**: en Linux y Windows los menús comparten la barra de título de la ventana, lo que devuelve una fila entera al editor. Desactiva **Combinar la barra de menús con la barra de título** en **Ajustes → Interfaz** para usar la barra de título del sistema; se aplica tras reiniciar.
 - **En macOS** los menús están en la barra de menús del sistema.
-- **Ocúltala** con **Vista: mostrar u ocultar la barra de menús**. Se oculta sola en los modos Zen y Experto, y el [modo Simple](/features/simple-ui-mode/) conserva una barra de menús reducida, porque quien usa el editor por primera vez es quien más probablemente la explore.
+- **Ocúltala** con **Ver: Alternar la barra de menús**. Se oculta sola en los modos Zen y Experto, y el [modo Simple](/features/simple-ui-mode/) conserva una barra de menús reducida, porque quien usa el editor por primera vez es quien más probablemente la explore.
 
 **Activada por defecto.** Desactívala en **Ajustes → Interfaz → Elementos de la ventana**. Consulta la [guía del espacio de trabajo](/docs/workspace-layout/#window-chrome).

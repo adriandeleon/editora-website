@@ -27,9 +27,9 @@ Para começar um projeto a partir de um arquétipo ou de um modelo, veja [Começ
 Um projeto pode trazer `.editora/settings.json`, cujos valores substituem os seus para quem o abrir:
 
 - **Edição**: indentação, tamanho da tabulação, réguas, quebra de linha, espaços no fim da linha, a quebra de linha final e o idioma da verificação ortográfica.
-- **Ferramentas**: o comando que cada ferramenta de build executa, os programas de depuração de Java, Python e JavaScript, e o JDK e as ferramentas de build que o projeto usa.
+- **Ferramentas**: o comando que cada ferramenta de compilação executa, os programas de depuração de Java, Python e JavaScript, e o JDK e as ferramentas de compilação que o projeto usa.
 - **Servidores de linguagem**: qual deles roda para uma linguagem, e se roda.
 
-Assim, um repositório pode usar indentação de dois espaços e um servidor com JDK 17 enquanto outro usa tabs e JDK 25, sem nenhuma configuração global para trocar. Os valores passam a valer depois que a pasta é marcada como confiável, e o `.editorconfig` continua tendo prioridade. Numa janela de projeto, as Configurações alternam entre **Todos os projetos** e **Este projeto** no topo, e **Projeto: editar as definições do projeto…** cria o arquivo com um exemplo. Aparência, mapa de teclas e fontes continuam pessoais.
+Assim, um repositório pode usar indentação de dois espaços e um servidor com JDK 17 enquanto outro usa tabs e JDK 25, sem nenhuma configuração global para trocar. Os valores passam a valer depois que a pasta é marcada como confiável, e o `.editorconfig` continua tendo prioridade. Numa janela de projeto, as Configurações alternam entre **Todos os projetos** e **Este projeto** no topo, e **Projeto: editar as configurações do projeto…** cria o arquivo com um exemplo. Aparência, mapa de teclas e fontes continuam pessoais.
 
 **Ativado por padrão.** Desative em **Configurações → Espaço de trabalho** (**Ativar projetos**). Veja o [guia de projetos](/docs/workspace/#projects).

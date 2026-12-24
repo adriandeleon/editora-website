@@ -19,8 +19,8 @@ Editora guarda versiones anteriores de tus archivos en esta máquina, así que u
 - **La ventana Historial local** se abre con `M-g l` en el mapa de teclado de Emacs, `Alt+Shift+H` en los demás (`Ctrl+Cmd+H` en macOS), y lista las revisiones del archivo con cuándo y por qué se registró cada una.
 - **Compara** cualquier revisión con el archivo actual lado a lado, y el diff sigue tus ediciones.
 - **Restaura** la revisión completa, o recupera cambios sueltos con las flechas del diff. Ambas acciones se pueden deshacer, y no se escribe nada hasta que guardas.
-- **Etiquetas**: **Historial local: poner etiqueta…** da nombre a un momento, como "antes de la refactorización", y las versiones etiquetadas se conservan más tiempo.
-- **Historial local: cambios recientes…** lista las últimas revisiones del proyecto en todos los archivos.
+- **Etiquetas**: **Historial local: Poner etiqueta…** da nombre a un momento, como "antes de la refactorización", y las versiones etiquetadas se conservan más tiempo.
+- **Historial local: Cambios recientes…** lista las últimas revisiones del proyecto en todos los archivos.
 - **El historial de una carpeta**: haz clic derecho en una carpeta del árbol Proyecto para ver todos los archivos que contiene, con los eliminados tachados, y recuperar uno.
 
 El historial sigue a un archivo cuando lo renombras o lo mueves, y las revisiones antiguas se eliminan según los límites que establezcas.

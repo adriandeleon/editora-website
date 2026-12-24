@@ -2,7 +2,7 @@
 title: "Démarrer un projet"
 summary: "Démarrez un projet sans terminal : un projet Maven à partir d’un archétype, un projet complet à partir d’un modèle, un dépôt Git, et n’importe lequel d’une soixantaine de types de fichiers avec le bon package déjà écrit."
 description: "Démarrez un projet Maven à partir d’un archétype ou un projet à partir d’un modèle, faites un git init sur un dossier, et ajoutez une soixantaine de types de fichiers avec le bon package."
-alt: "Le sélecteur Nouveau projet à partir d'un modèle qui liste sept modèles fournis, de HTML Page + CSS et Python Project à GitHub Issue + PR Templates"
+alt: "Le sélecteur Nouveau projet à partir d’un modèle qui liste sept modèles fournis, de HTML Page + CSS et Python Project à GitHub Issue + PR Templates"
 source: "d5771f7ca639"
 ---
 
@@ -19,7 +19,7 @@ Editora crée des projets autant qu’il les ouvre : une nouvelle idée passe de
 
 ## Nouveau projet à partir d’un modèle
 
-**Projet : Nouveau projet à partir d'un modèle…** écrit un [modèle](/features/file-templates/) à plusieurs fichiers dans un nouveau dossier et l’ouvre comme projet, sur le fichier principal du modèle.
+**Projet : Nouveau projet à partir d’un modèle…** écrit un [modèle](/features/file-templates/) à plusieurs fichiers dans un nouveau dossier et l’ouvre comme projet, sur le fichier principal du modèle.
 
 - **Python Project** fournit une structure `src`, un test, un fichier de build et un README qui explique un environnement virtuel et `pip install -e .`.
 - **Node.js TypeScript Project** fournit un `package.json`, un `tsconfig.json`, un test et un README.

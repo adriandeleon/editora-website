@@ -18,7 +18,7 @@ Cuando la misma edición tiene que hacerse cuarenta veces, hazla una vez y deja 
 ## Conserva las buenas
 
 - **Macro: Nombrar y guardar última** conserva una macro entre sesiones.
-- **Cada macro guardada es un comando** propio, así que aparece en la paleta y admite un atajo en **Ajustes → Atajos de teclado**.
+- **Cada macro guardada es un comando** propio, así que aparece en la paleta y admite un atajo en **Ajustes → Mapas de teclado**.
 - **Macro: Ejecutar guardada** y **Macro: Eliminar guardada** eligen entre tus macros guardadas.
 
 En los mapas de teclado CUA y Sublime Text, `F3` es Buscar, así que CUA empieza y para la grabación con `Ctrl+Shift+R` (`Cmd+Shift+R` en macOS) y Sublime Text reproduce con `Ctrl+Shift+Q`. En todos los mapas de teclado, los comandos de macros están en la paleta.

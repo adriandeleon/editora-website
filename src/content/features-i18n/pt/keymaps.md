@@ -10,7 +10,7 @@ Traga as teclas que suas mãos conhecem. O Editora vem com cinco mapas de teclas
 
 ## Escolha um mapa de teclas
 
-- **Troque na hora**: escolha um em **Configurações → Atalhos de teclado** ou com **Mapa de teclas: Selecionar…**, sem reiniciar.
+- **Troque na hora**: escolha um em **Configurações → Mapas de teclas** ou com **Mapa de teclas: Selecionar…**, sem reiniciar.
 - **Nada fica para trás**: cada mapa de teclas associa os mesmos comandos, então trocar muda as teclas, não o que você pode fazer.
 - **Teclas do depurador em todos**: todos os mapas de teclas associam o depurador. CUA e Sublime Text usam as teclas de função do VS Code, em que `F11` entra numa função enquanto um programa está pausado e alterna a tela cheia nos outros casos.
 - **Atalhos de código familiares**: o mapa de teclas VS Code mantém os do próprio VS Code, como `Shift+Alt+O` para organizar imports e `Ctrl+Shift+Space` para dicas de parâmetros.
@@ -32,6 +32,6 @@ A página de boas-vindas de uma instalação nova pergunta quais teclas seus ded
 - **Seu vimrc**: `~/.editora/vimrc` aceita `set`, a família `map` e uma tecla leader, e um mapeamento pode executar qualquer comando do Editora.
 - **Embutidos**: vim-surround, sneak e easymotion, vários cursores, `j` e `k` nas janelas de ferramentas e os modos do Vim em áreas de texto como a mensagem de commit.
 
-Ative em **Configurações → Atalhos de teclado → Vim** ou com **Mapa de teclas: Ativar/desativar o modo Vim (Alfa)**. Ele é novo e ainda tem arestas; o [guia do modo Vim](/docs/vim/) lista o que ele cobre.
+Ative em **Configurações → Mapas de teclas → Vim** ou com **Mapa de teclas: Ativar/desativar o modo Vim (Alfa)**. Ele é novo e ainda tem arestas; o [guia do modo Vim](/docs/vim/) lista o que ele cobre.
 
 Veja o [guia de mapas de teclas](/docs/keymaps/#the-five-keymaps).

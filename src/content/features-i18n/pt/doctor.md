@@ -12,7 +12,7 @@ Abra-o com **Exibir: Doctor** no menu **Ferramentas** ou na paleta, na página d
 
 ## O que ele verifica
 
-O Doctor verifica o Git e o GitHub CLI, o ripgrep, o GnuPG, as ferramentas de visualização e de diagramas, cada servidor de linguagem que você ativou, os formatadores e linters, cada adaptador de depuração, os interpretadores que Executar usa, as ferramentas de build, o provedor e o agente de IA, o mecanismo de contêineres e o WSL, e qualquer plugin que não carregou. As linhas são agrupadas por área, e uma área em que tudo está OK se recolhe numa única linha.
+O Doctor verifica o Git e o GitHub CLI, o ripgrep, o GnuPG, as ferramentas de visualização e de diagramas, cada servidor de linguagem que você ativou, os formatadores e linters, cada adaptador de depuração, os interpretadores que Executar usa, as ferramentas de compilação, o provedor e o agente de IA, o mecanismo de contêineres e o WSL, e qualquer plugin que não carregou. As linhas são agrupadas por área, e uma área em que tudo está OK se recolhe numa única linha.
 
 ## Só conta o que você usa
 
@@ -24,7 +24,7 @@ O Doctor verifica o Git e o GitHub CLI, o ripgrep, o GnuPG, as ferramentas de vi
 
 - **Instalar…** baixa a ferramenta, **Ativar** liga um recurso que está desligado, **Como instalar** explica os passos quando o Editora não consegue fazer isso, e **Configurações…** abre a página que a configura.
 - **Atualizar…** aparece quando um servidor que o Editora instala numa versão testada está mais antigo que essa versão.
-- **Procurar versões novas** consulta as versões mais recentes das outras ferramentas, só quando você clica, e as lista em **Atualizações disponíveis**.
+- **Procurar versões mais recentes** consulta as versões mais recentes das outras ferramentas, só quando você clica, e as lista em **Atualizações disponíveis**.
 - **Copiar relatório** coloca o relatório inteiro, com a versão do Editora, o sistema operacional e o Java, na área de transferência para um relatório de bug.
 
 Veja o [guia do Doctor](/docs/doctor/#reading-the-report).

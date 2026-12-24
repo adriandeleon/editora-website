@@ -12,7 +12,7 @@ Chaque TODO, FIXME et motif de votre cru ressort là où il est écrit et est ra
 
 - **Colorés dans le texte**, chaque motif dans sa propre couleur.
 - **Des repères** sur la barre de défilement et le bord de la minicarte montrent où ils se trouvent ; cliquez sur l’un d’eux pour y sauter.
-- **La fenêtre TODO** s’ouvre avec `M-g o` dans le jeu de raccourcis Emacs, ou **Fenêtre d'outils : TODO** dans la palette, et liste chaque correspondance du projet, groupée par fichier.
+- **La fenêtre TODO** s’ouvre avec `M-g o` dans le jeu de raccourcis Emacs, ou **Fenêtre d’outils : TODO** dans la palette, et liste chaque correspondance du projet, groupée par fichier.
 - **Correspondance suivante et précédente** dans le fichier avec `M-g ]` et `M-g [` dans le jeu de raccourcis Emacs, ou **TODO : Correspondance suivante** dans la palette.
 
 ## Les organiser

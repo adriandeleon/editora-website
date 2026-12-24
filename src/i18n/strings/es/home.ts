@@ -65,29 +65,35 @@ export default {
     separator: ": ",
     more: "Ver más &rarr;",
     items: {
-      agent: {
-        title: "El Agente de Editora",
-        detail: "Un agente de programación integrado: lee el código a través del servidor de lenguaje, ejecuta y depura pruebas, pregunta antes de ejecutar nada y nunca envía tus secretos al modelo.",
+      "ade-window": {
+        title: "El ADE (alfa)",
+        detail:
+          "Una segunda ventana organizada en torno a las sesiones de agente: varias a la vez, cada una en su worktree de Git, con su plan, su diff, su terminal y sus pruebas junto a la transcripción.",
       },
-      "agent-panel": {
-        title: "Un panel de Agente de IA de primera clase",
-        detail: "Pasos como tarjetas, cambios del agente en el margen con Conservar y Deshacer, chats en sus propios árboles de trabajo y un diseño de agente que cede la ventana al chat.",
+      "ade-control": {
+        title: "Trabajo de agentes que puedes comprobar y deshacer",
+        detail:
+          "Cada turno indica si el agente comprobó sus cambios, un segundo agente puede revisarlos, y Rebobinar también restaura los archivos que cambió un comando de shell.",
       },
-      "spring-boot": {
-        title: "Spring Boot",
-        detail: "Proyectos y starters nuevos desde Initializr, configuraciones de ejecución y depuración, una ventana de herramientas de Spring Boot, ayuda con los archivos de configuración y los beans en el Mapa del proyecto.",
+      "agents-refactor-debug": {
+        title: "Los agentes refactorizan y depuran",
+        detail:
+          "Mediante el servidor MCP, los agentes renombran, corrigen y formatean con el servidor de lenguaje, y ejecutan una prueba fallida en el depurador.",
       },
-      "live-collab": {
-        title: "Live Collab (beta)",
-        detail: "Edita un proyecto con otras personas, cada una en su propio Editora, con el servidor de lenguaje del anfitrión para todos. Sin cuenta y sin servidores nuestros.",
+      "activity": {
+        title: "Actividad",
+        detail:
+          "Una pestaña muestra lo que cuestan en CPU y memoria Editora y cada programa que ha iniciado, y permite detenerlos o reiniciarlos.",
       },
-      coverage: {
-        title: "Cobertura de código",
-        detail: "Los informes LCOV, Cobertura, JaCoCo o Go de tus herramientas en el margen, la barra de estado y el Mapa del proyecto, y Ejecutar pruebas con cobertura.",
+      "ru-zh-hi": {
+        title: "Ruso, chino e hindi",
+        detail:
+          "La interfaz está ahora en once idiomas. Las traducciones nuevas son automáticas y esperan la revisión de hablantes nativos.",
       },
-      "gitlab-rebase-plugins": {
-        title: "GitLab, rebase y complementos",
-        detail: "GitLab (alfa) a través de glab, rebase interactivo, notificaciones de GitHub y complementos (ahora en beta) que añaden lenguajes y decoran archivos.",
+      "java-memory": {
+        title: "Proyectos Java más ligeros",
+        detail:
+          "Los proyectos Java comparten un solo índice de bibliotecas, así que cada proyecto o worktree adicional suma unos 18 MB en lugar de 153 MB.",
       },
     },
   },

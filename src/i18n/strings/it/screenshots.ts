@@ -19,7 +19,7 @@ export default {
     },
     aroundTheEditor: {
       title: "Attorno all’editor",
-      lead: "Altro dell’app: pannelli, Git, esecuzione del codice, file remoti e impostazioni.",
+      lead: "Altro dell’app: finestre strumenti, Git, esecuzione del codice, file remoti e impostazioni.",
     },
     fromTheDocs: {
       title: "Dalla documentazione",
@@ -30,8 +30,8 @@ export default {
   shots: {
     editor: {
       title: "Editor",
-      caption: "Un file Java con i marcatori di compressione, la minimappa, il pannello Progetto e una barra di stato che non dà fastidio.",
-      alt: "L’editor di Editora: un file Java con evidenziazione della sintassi, un margine con i numeri di riga e i marcatori di compressione, una minimappa, il pannello Progetto e una barra di stato",
+      caption: "Un file Java con i marcatori di compressione, la minimappa, la finestra Progetto e una barra di stato che non dà fastidio.",
+      alt: "L’editor di Editora: un file Java con evidenziazione della sintassi, un margine con i numeri di riga e i marcatori di compressione, una minimappa, la finestra Progetto e una barra di stato",
     },
     projectMap: {
       title: "Mappa del progetto",
@@ -51,17 +51,17 @@ export default {
     gitLog: {
       title: "Cronologia Git",
       caption: "La Cronologia Git con il grafo dei commit, e sotto i dettagli e i file del commit selezionato.",
-      alt: "La Cronologia Git massimizzata: un grafo dei commit accanto all’hash di ogni riga, etichette di branch e tag, oggetto, autore e data, e sotto i dettagli e i file modificati del commit di merge selezionato",
+      alt: "La Cronologia Git massimizzata: un grafo dei commit accanto all’hash di ogni riga, etichette di rami e tag, oggetto, autore e data, e sotto i dettagli e i file modificati del commit di merge selezionato",
     },
     terminal: {
       title: "Terminale",
       caption: "Il terminale integrato, avviato nella cartella del progetto, sotto il file che stai modificando.",
-      alt: "Il pannello Terminale sotto l’editor, che esegue git status --short e git log --oneline nella cartella del progetto",
+      alt: "La finestra Terminale sotto l’editor, che esegue git status --short e git log --oneline nella cartella del progetto",
     },
     maven: {
       title: "Maven",
-      caption: "Il pannello Maven accanto a un pom.xml: le fasi del ciclo di vita e i profili dichiarati nel pom.",
-      alt: "Il pannello Maven accanto a un pom.xml aperto: una barra degli strumenti, la radice della build contrassegnata come Attendibile, un campo di ricerca, le fasi del Ciclo di vita da clean a deploy e i profili del progetto",
+      caption: "La finestra Maven accanto a un pom.xml: le fasi del ciclo di vita e i profili dichiarati nel pom.",
+      alt: "La finestra Maven accanto a un pom.xml aperto: una barra degli strumenti, la radice della build contrassegnata come Attendibile, un campo di ricerca, le fasi del Ciclo di vita da clean a deploy e i profili del progetto",
     },
     references: {
       title: "I chiamanti come schede",
@@ -90,7 +90,7 @@ export default {
     },
     welcome: {
       title: "Benvenuto",
-      caption: "La pagina di benvenuto, con il pannello Progetto aperto accanto.",
+      caption: "La pagina di benvenuto, con la finestra Progetto aperta accanto.",
       alt: "La scheda Benvenuto con il logo di Editora, un elenco Inizio (Nuovo file, Apri file, Apri cartella come progetto, Clona repository Git, Palette dei comandi) con le scorciatoie, e gli elenchi Progetti recenti e File recenti",
     },
     commandPalette: {
@@ -100,13 +100,13 @@ export default {
     },
     bookmarks: {
       title: "Segnalibri",
-      caption: "Il pannello Segnalibri raggruppa i segnalibri per progetto e per file.",
-      alt: "Il pannello Segnalibri accanto a Shelf.java: segnalibri raggruppati sotto il progetto corrente e poi per file, ciascuno con il testo e il numero della riga; il margine dell’editor segna la riga con il segnalibro",
+      caption: "La finestra Segnalibri raggruppa i segnalibri per progetto e per file.",
+      alt: "La finestra Segnalibri accanto a Shelf.java: segnalibri raggruppati sotto il progetto corrente e poi per file, ciascuno con il testo e il numero della riga; il margine dell’editor segna la riga con il segnalibro",
     },
     fileInformation: {
       title: "Informazioni file",
       caption: "Informazioni file: date, dimensione, codifica, fine riga, conteggi e il carattere sotto il cursore.",
-      alt: "Il pannello Informazioni file accanto a un file Java, con le sezioni File, Impostazioni di testo, Conteggio e Carattere",
+      alt: "La finestra Informazioni file accanto a un file Java, con le sezioni File, Impostazioni di testo, Conteggio e Carattere",
     },
     doctor: {
       title: "Doctor",
@@ -115,8 +115,8 @@ export default {
     },
     gitCommit: {
       title: "Commit",
-      caption: "Il pannello Commit elenca le modifiche e i file non tracciati con il numero di righe; il margine dell’editor mostra le stesse modifiche.",
-      alt: "Il pannello Commit accanto all’editor: Shelf.java sotto Modifiche con +3 −2 righe, due voci non tracciate, le caselle Amend e Sign-off e un messaggio di commit in corso di scrittura; il margine dell’editor segna le righe modificate",
+      caption: "La finestra Commit elenca le modifiche e i file non tracciati con il numero di righe; il margine dell’editor mostra le stesse modifiche.",
+      alt: "La finestra Commit accanto all’editor: Shelf.java sotto Modifiche con +3 −2 righe, due voci non tracciate, le caselle Amend e Sign-off e un messaggio di commit in corso di scrittura; il margine dell’editor segna le righe modificate",
     },
     gitBlame: {
       title: "Blame",
@@ -126,7 +126,7 @@ export default {
     runFile: {
       title: "Eseguire un file",
       caption: "Uno script Python dopo un’esecuzione: il ▶ nel margine, l’etichetta del runtime e la riga di comando sopra l’output.",
-      alt: "hello.py con una freccia verde di esecuzione nel margine sulla sua guardia __main__, e sotto il pannello Esecuzione con l’etichetta del runtime Python 3.13, Processo terminato con codice di uscita 0, la riga di comando attenuata e l’output dello script",
+      alt: "hello.py con una freccia verde di esecuzione nel margine sulla sua guardia __main__, e sotto la finestra Esecuzione con l’etichetta del runtime Python 3.13, Processo terminato con codice di uscita 0, la riga di comando attenuata e l’output dello script",
     },
     runConfigurations: {
       title: "Configurazioni di esecuzione",
@@ -175,13 +175,13 @@ export default {
     },
     notes: {
       title: "Note personali",
-      caption: "Una nota personale su una riga: colorata nell’editor, elencata nel pannello Note personali.",
-      alt: "Il pannello Note personali accanto a Shelf.java con una nota alla riga 48, Check the discount rounding before the release; la riga annotata è colorata nell’editor e segnata nel margine",
+      caption: "Una nota personale su una riga: colorata nell’editor, elencata nella finestra Note personali.",
+      alt: "La finestra Note personali accanto a Shelf.java con una nota alla riga 48, Check the discount rounding before the release; la riga annotata è colorata nell’editor e segnata nel margine",
     },
     htmlStructure: {
       title: "Struttura HTML",
       caption: "La Struttura senza language server: elementi etichettati con il tag, poi #id, poi .class.",
-      alt: "widget.html con il pannello Struttura aperto e nessun language server: html, head, body, main.widget, h1, p#count.count e div.buttons, ciascuno con la sua riga",
+      alt: "widget.html con la finestra Struttura aperta e nessun language server: html, head, body, main.widget, h1, p#count.count e div.buttons, ciascuno con la sua riga",
     },
     spellCheck: {
       title: "Controllo ortografico",
@@ -204,9 +204,9 @@ export default {
       alt: "Il selettore Cifra README.md in modalità Chiavi pubbliche: Ada Lovelace e Sam Rivera spuntati e mostrati come etichette, Release Team non spuntato, una chiave di sola firma in grigio in fondo, un menu Formato e un pulsante Cifra per 2 persone",
     },
     settingsKeymaps: {
-      title: "Scorciatoie",
-      caption: "Impostazioni → Scorciatoie: scegli una mappatura, poi riassegna qualsiasi comando nell’elenco sottostante.",
-      alt: "Le Impostazioni alla pagina Scorciatoie: il menu della mappatura impostato su Emacs, e sotto un elenco filtrabile di tutti i comandi con la loro combinazione o Non assegnata",
+      title: "Mappature tasti",
+      caption: "Impostazioni → Mappature tasti: scegli una mappatura, poi riassegna qualsiasi comando nell’elenco sottostante.",
+      alt: "Le Impostazioni alla pagina Mappature tasti: il menu della mappatura impostato su Emacs, e sotto un elenco filtrabile di tutti i comandi con la loro combinazione o Non assegnata",
     },
     settingsAi: {
       title: "Impostazioni dell’IA",
@@ -231,7 +231,7 @@ export default {
     lspReferences: {
       title: "Trova riferimenti",
       caption: "Trova riferimenti in un progetto Java, raggruppati per file.",
-      alt: "Shelf.java con il cursore su discountFor e sotto il pannello Riferimenti: 2 riferimenti a discountFor in 2 file, uno in Shelf.java a 48:41 con la sua riga, e uno in ShelfTest.java",
+      alt: "Shelf.java con il cursore su discountFor e sotto la finestra Riferimenti: 2 riferimenti a discountFor in 2 file, uno in Shelf.java a 48:41 con la sua riga, e uno in ShelfTest.java",
     },
     lspHover: {
       title: "Documentazione al passaggio del mouse",
@@ -246,12 +246,12 @@ export default {
     findInFiles: {
       title: "Trova nei file",
       caption: "Trova nei file: corrispondenze raggruppate per file, con un’etichetta ripgrep quando è stato lui a fare la ricerca.",
-      alt: "Il pannello Trova nei file accanto a un file Java: la ricerca discountFor, i pulsanti per maiuscole/minuscole, espressioni regolari e parola intera, i campi di sostituzione, inclusione ed esclusione, poi 4 corrispondenze in 4 file raggruppate sotto Pricing.java, Shelf.java, ShelfTest.java e README.md",
+      alt: "La finestra Trova nei file accanto a un file Java: la ricerca discountFor, i pulsanti per maiuscole/minuscole, espressioni regolari e parola intera, i campi di sostituzione, inclusione ed esclusione, poi 4 corrispondenze in 4 file raggruppate sotto Pricing.java, Shelf.java, ShelfTest.java e README.md",
     },
     gitBranches: {
-      title: "Branch",
-      caption: "Il popup dei branch: prima le azioni, poi i branch locali e remoti, ogni sezione comprimibile.",
-      alt: "Il popup dei branch sopra un file Java: un campo di ricerca, una sezione Azioni con Nuovo ramo, Aggiorna progetto (Pull), Fetch, Push, Riponi modifiche (stash), Ripristina stash e Commit con le loro combinazioni, poi Locale con master spuntato e il suo upstream origin/master, e Remoto con origin/master",
+      title: "Rami",
+      caption: "Il popup dei rami: prima le azioni, poi i rami locali e remoti, ogni sezione comprimibile.",
+      alt: "Il popup dei rami sopra un file Java: un campo di ricerca, una sezione Azioni con Nuovo ramo, Aggiorna progetto (Pull), Fetch, Push, Riponi modifiche (stash), Ripristina stash e Commit con le loro combinazioni, poi Locale con master spuntato e il suo upstream origin/master, e Remoto con origin/master",
     },
     gitPeekChange: {
       title: "Anteprima di una modifica",
@@ -270,13 +270,13 @@ export default {
     },
     markdownLint: {
       title: "Lint Markdown",
-      caption: "I problemi di lint come sottolineature ondulate, un conteggio nella barra di stato e il pannello Markdown Lint con la regola dietro ciascuno.",
-      alt: "lint.md con sottolineature ondulate sotto i suoi problemi voluti e sotto il pannello Markdown Lint: lint.md 18 problemi, poi righe come Ln 1:1 MD041 First line in a file should be a top-level heading e Ln 6:1 MD001 Heading levels should increment by one level at a time; la barra di stato conta 18 problemi di lint",
+      caption: "I problemi di lint come sottolineature ondulate, un conteggio nella barra di stato e la finestra Lint Markdown con la regola dietro ciascuno.",
+      alt: "lint.md con sottolineature ondulate sotto i suoi problemi voluti e sotto la finestra Lint Markdown: lint.md 18 problemi, poi righe come Ln 1:1 MD041 First line in a file should be a top-level heading e Ln 6:1 MD001 Heading levels should increment by one level at a time; la barra di stato conta 18 problemi di lint",
     },
     markdownBacklinks: {
       title: "Collegamenti in entrata",
-      caption: "Il pannello Collegamenti in entrata elenca ogni nota che rimanda a quella aperta.",
-      alt: "ideas.md aperto con sotto il pannello Collegamenti in entrata: 6 link a questo file, raggruppati sotto archive/old-plan.md e index.md, ciascuno con il numero di riga e il testo del link",
+      caption: "La finestra Collegamenti in entrata elenca ogni nota che rimanda a quella aperta.",
+      alt: "ideas.md aperto con sotto la finestra Collegamenti in entrata: 6 link a questo file, raggruppati sotto archive/old-plan.md e index.md, ciascuno con il numero di riga e il testo del link",
     },
     httpEnvironments: {
       title: "Ambienti HTTP",
@@ -291,17 +291,17 @@ export default {
     terminalFind: {
       title: "Ricerca nel terminale",
       caption: "La ricerca nel terminale evidenzia ogni corrispondenza nella cronologia di scorrimento e le conta.",
-      alt: "Il pannello Terminale dopo git log --oneline, con sopra la barra di ricerca aperta: map digitato, ogni corrispondenza evidenziata negli oggetti dei commit, 4 di 4, un interruttore Aa, frecce su e giù e un pulsante di chiusura",
+      alt: "La finestra Terminale dopo git log --oneline, con sopra la barra di ricerca aperta: map digitato, ogni corrispondenza evidenziata negli oggetti dei commit, 4 di 4, un interruttore Aa, frecce su e giù e un pulsante di chiusura",
     },
     testResults: {
       title: "Risultati dei test",
       caption: "Risultati dei test dopo un’esecuzione dei test Maven: i conteggi nell’intestazione, ogni test nell’albero.",
-      alt: "Il pannello Risultati dei test dopo un’esecuzione Maven: 9 test superati su 9 con una barra completamente verde e 2.0 s, un campo filtro, l’albero dei metodi di ShelfTest ciascuno spuntato con il suo tempo, e il riepilogo dell’esecuzione a destra: 9 superati, 0 falliti, 0 saltati",
+      alt: "La finestra Risultati dei test dopo un’esecuzione Maven: 9 test superati su 9 con una barra completamente verde e 2.0 s, un campo filtro, l’albero dei metodi di ShelfTest ciascuno spuntato con il suo tempo, e il riepilogo dell’esecuzione a destra: 9 superati, 0 falliti, 0 saltati",
     },
     packageScripts: {
       title: "Script del pacchetto",
       caption: "Script del pacchetto elenca gli script del package.json del progetto, più install e ci; un doppio clic ne esegue uno.",
-      alt: "package.json aperto accanto al pannello Script del pacchetto: radice della build npm, un campo filtro, la sezione Script con start, build, test e lint, e una sezione Comuni con install e ci",
+      alt: "package.json aperto accanto alla finestra Script del pacchetto: radice della build npm, un campo filtro, la sezione Script con start, build, test e lint, e una sezione Comuni con install e ci",
     },
     lspCodeActions: {
       title: "Azioni sul codice",
@@ -310,8 +310,8 @@ export default {
     },
     lspProblems: {
       title: "Problemi",
-      caption: "Diagnostica: una sottolineatura ondulata nell’editor, un contatore in alto a destra e il pannello Problemi con l’elenco.",
-      alt: "Shelf.java con una sottolineatura ondulata rossa sotto un errore di tipo alla riga 44, un indicatore rosso nel margine, il contatore dei problemi in alto a destra nell’editor che indica 1, e sotto il pannello Problemi: 1 problema in 1 file, raggruppato sotto Java e Shelf.java",
+      caption: "Diagnostica: una sottolineatura ondulata nell’editor, un contatore in alto a destra e la finestra Problemi con l’elenco.",
+      alt: "Shelf.java con una sottolineatura ondulata rossa sotto un errore di tipo alla riga 44, un indicatore rosso nel margine, il contatore dei problemi in alto a destra nell’editor che indica 1, e sotto la finestra Problemi: 1 problema in 1 file, raggruppato sotto Java e Shelf.java",
     },
     lspRename: {
       title: "Rinomina",
@@ -446,7 +446,7 @@ export default {
     trustFolder: {
       title: "Cartelle attendibili",
       caption: "Prima della prima build in una cartella, Editora elenca cosa verrebbe eseguito e chiede conferma.",
-      alt: "La finestra che chiede se eseguire la build nella cartella java: una build in questa cartella esegue codice fornito dalla cartella stessa, i plugin del pom.xml che eseguirebbe elencati per coordinate, un avviso che una build può leggere, modificare o eliminare i tuoi file, il percorso della cartella, e i pulsanti Annulla e Considera attendibile ed esegui",
+      alt: "La finestra che chiede se eseguire la build nella cartella java: una build in questa cartella esegue codice fornito dalla cartella stessa, i plugin del pom.xml che eseguirebbe elencati per coordinate, un avviso che una build può leggere, modificare o eliminare i tuoi file, il percorso della cartella, e i pulsanti Annulla e Rendi attendibile ed esegui",
     },
     githubPrReview: {
       title: "Revisione delle pull request",
@@ -454,9 +454,9 @@ export default {
       alt: "Una scheda dei file modificati di una pull request: la descrizione resa come Markdown in una scheda, i link Apri su GitHub, Invia revisione… e Aggiorna, e i file modificati elencati con le lettere di stato e i conteggi di righe aggiunte e rimosse",
     },
     settingsToolWindows: {
-      title: "Impostazioni dei pannelli",
-      caption: "Impostazioni → Pannelli: mostra o nascondi il pulsante di ogni pannello, scegline il lato e ordina le barre laterali.",
-      alt: "Le Impostazioni alla pagina Pannelli: una riga Disposizione con Ripristina disposizione predefinita, poi i pannelli elencati sotto Sinistra e Destra, ogni riga con un interruttore, un menu del lato e le frecce su e giù",
+      title: "Impostazioni delle finestre strumenti",
+      caption: "Impostazioni → Finestre strumenti: mostra o nascondi il pulsante di ogni finestra strumenti, scegline il lato e ordina le barre laterali.",
+      alt: "Le Impostazioni alla pagina Finestre strumenti: una riga Disposizione con Ripristina disposizione predefinita, poi le finestre strumenti elencate sotto Sinistra e Destra, ogni riga con un interruttore, un menu del lato e le frecce su e giù",
     },
   },
   more: {

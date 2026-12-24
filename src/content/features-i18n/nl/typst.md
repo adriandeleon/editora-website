@@ -11,7 +11,7 @@ Schrijf Typst-documenten met de gezette pagina's naast je bron, en het bewerkgem
 - **Zie elke pagina.** `.typ`-bestanden krijgen de weergaven Editor, Gesplitst en Voorbeeld, weergegeven door de `typst`-CLI als een stapel pagina's.
 - **Bewerk zoals in Markdown.** Enter zet een lijst voort, en bij het selecteren van tekst verschijnt een opmaakbalk voor vet, nadruk, raw, link, opsommingsteken en kop, ook in het contextmenu.
 - **Voeg de gebruikelijke blokken in**: tabellen, afbeeldingen en een inhoudsopgave, plus meegeleverde fragmenten voor figuren en meer.
-- **Navigeer per sectie.** Koppen sturen het overzicht en het invouwen, en `#let`- en `#show`-bindingen verschijnen in het venster Structuur onder hun sectie.
+- **Navigeer per sectie.** Koppen sturen het overzicht en het vouwen, en `#let`- en `#show`-bindingen verschijnen in het venster Structuur onder hun sectie.
 - **Code-intelligentie** komt van de tinymist-taalserver, die Editora voor je kan installeren.
 - **Exporteer** naar PDF, PNG of SVG met **Typst: Exporteren (PDF/PNG/SVG)**, of druk de pagina's af.
 

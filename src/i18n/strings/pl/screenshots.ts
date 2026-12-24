@@ -89,9 +89,9 @@ export default {
       alt: "Karta podglądu tylko do odczytu dla Shelf.java na Mapie projektu, otwarta za kolumną pliku i połączona z jego wierszem łącznikiem, z kodem Java z podświetlaną składnią",
     },
     welcome: {
-      title: "Powitanie",
-      caption: "Strona powitalna z otwartym obok oknem narzędzi Projekt.",
-      alt: "Karta Powitanie z logo Editory, listą Start (Nowy plik, Otwórz plik, Otwórz folder jako projekt, Klonuj repozytorium Git, Paleta poleceń) ze skrótami oraz listami Ostatnie projekty i Ostatnie pliki",
+      title: "Ekran powitalny",
+      caption: "Ekran powitalny z otwartym obok oknem narzędzi Projekt.",
+      alt: "Karta Ekran powitalny z logo Editory, listą Start (Nowy plik, Otwórz plik, Otwórz folder jako projekt, Klonuj repozytorium Git, Paleta poleceń) ze skrótami oraz listami Ostatnie projekty i Ostatnie pliki",
     },
     commandPalette: {
       title: "Paleta poleceń",
@@ -146,7 +146,7 @@ export default {
     settingsSync: {
       title: "Synchronizacja ustawień",
       caption: "Ustawienia → Synchronizacja przed połączeniem: repozytorium Git przenosi twoje ustawienia między komputerami.",
-      alt: "Strona Synchronizacja w oknie Ustawienia: pole URL repozytorium, pole Gałąź z przyciskami Połącz i Utwórz w GitHubie, wiersz Stan, przełączniki fragmentów kodu, skrótów, szablonów i osobistego słownika oraz interwał automatycznej synchronizacji",
+      alt: "Strona Synchronizacja w oknie Ustawienia: pole URL repozytorium, pole Gałąź z przyciskami Połącz i Utwórz w GitHubie, wiersz Stan, przełączniki fragmentów kodu, skrótów tekstowych, szablonów i osobistego słownika oraz interwał automatycznej synchronizacji",
     },
     multipleCursors: {
       title: "Wiele kursorów",

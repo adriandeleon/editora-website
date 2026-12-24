@@ -10,7 +10,7 @@ O Editora cria projetos além de abri-los, então uma ideia nova vai do zero a u
 
 ## Novo projeto Maven
 
-**Maven: novo projeto Maven…**, no menu Ficheiro e no submenu **Novo ▸** de uma pasta, monta um projeto a partir de um arquétipo e o abre em sua própria janela.
+**Maven: novo projeto Maven…**, no menu Arquivo e no submenu **Novo ▸** de uma pasta, monta um projeto a partir de um arquétipo e o abre em sua própria janela.
 
 - **Escolha um arquétipo** entre oito que vêm com o editor e compilam num JDK atual, ou **Carregar o catálogo completo…** para qualquer um do Maven Central.
 - **Pronto para rodar**: uma configuração de execução para a classe principal já vem criada e essa classe é aberta, então [Executar](/features/run-files/) funciona logo no primeiro clique.

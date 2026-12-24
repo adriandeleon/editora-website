@@ -3,7 +3,7 @@ title: "AI-ondersteuning"
 summary: "Eenmalige AI-acties (uitleggen, herschrijven, commitbericht, inline aanvulling) en een ingebouwde codeeragent via ACP. Anthropic, Codex of een lokaal model. Standaard uit."
 description: "Optionele AI-acties (uitleggen, herschrijven, commitberichten, inline aanvulling) en een ACP-codeeragent, met Anthropic, Codex of een lokaal model. Standaard uit."
 alt: "Instellingen → AI-agent met de agent aan, Claude Code als actieve client en editorcontext opgenomen in prompts"
-source: "c4e2b22949ce"
+source: "0830f1befd47"
 ---
 
 AI in Editora blijft op de achtergrond tot je erom vraagt: snelle acties op de code die voor je staat, of een codeeragent waarvan de bewerkingen op jouw beoordeling wachten.
@@ -24,6 +24,7 @@ AI in Editora blijft op de achtergrond tot je erom vraagt: snelle acties op de c
 - **Wijs hem op de code.** **Aan agentprompt toevoegen** voegt een selectie, een wijziging uit een diff of een reviewthread aan de prompt toe, en **Oplossen met agent** stuurt hem een bevinding uit een review.
 - **Hij krijgt de tools van Editora.** Zolang de [MCP-server](/features/mcp/) aanstaat, kan de agent daarlangs ook diagnostiek en reviewopmerkingen lezen en bewerkingen voorstellen.
 - **Hij blijft in het project.** Zijn lees- en schrijfacties op bestanden blijven binnen de projectmap van zijn venster, en hij vraagt je een map te vertrouwen voor zijn eerste prompt daar.
+- **Een eigen venster.** Open de [ADE](/features/ade/) om meerdere agents naast elkaar te laten werken.
 
 ## Jouw model, jouw sleutels
 

@@ -2,7 +2,7 @@
 title: "Integración con GitHub"
 summary: "Revisa pull requests con comentarios en líneas y archivos vistos, envía revisiones, abre un archivo en GitHub en la línea del cursor y salta de un log de CI fallido a la línea. Usa tu propia CLI <code>gh</code>, así que Editora nunca maneja un token."
 description: "Revisa pull requests con comentarios en líneas y archivos vistos, envía revisiones, sigue los checks de CI y abre los logs fallidos en la línea, con tu propia CLI gh."
-alt: "El panel GitHub con las pull requests de un repositorio y las pestañas Issues y Ejecuciones"
+alt: "La ventana de herramientas GitHub con las pull requests de un repositorio y las pestañas Issues y Ejecuciones"
 source: "0b47aedfe7bb"
 ---
 
@@ -23,7 +23,7 @@ Revisa pull requests, sigue la CI y salta a una línea que falla sin abrir un na
 
 ## Encuentra lo que necesitas
 
-- **Un solo panel** para pull requests, issues y ejecuciones de Actions (`M-g p` en el mapa de teclado de Emacs). Un único cuadro de filtro coincide con cualquier cosa que muestre una fila, así que tanto `42` como `#42` encuentran la PR 42.
+- **Una sola ventana de herramientas** para pull requests, issues y ejecuciones de Actions (`M-g p` en el mapa de teclado de Emacs). Un único cuadro de filtro coincide con cualquier cosa que muestre una fila, así que tanto `42` como `#42` encuentran la PR 42.
 - **Acota las listas** por estado, como abiertas, cerradas o fusionadas, o a tus propios elementos, y carga más bajo demanda.
 
 ## Sigue la CI

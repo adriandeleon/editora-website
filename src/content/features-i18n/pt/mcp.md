@@ -3,7 +3,7 @@ title: "Servidor MCP"
 summary: "Permite que um agente de IA como o Claude Code leia o que está aberto no Editora, proponha edições que você aceita ou rejeita e participe da revisão de código. Só em loopback, pergunta antes de agir, desativado por padrão."
 description: "Um servidor MCP só em loopback dentro do Editora: agentes como o Claude Code leem o estado do editor, propõem edições, executam comandos que você aprova e comentam revisões."
 alt: "Configurações → Servidor MCP com o servidor MCP em loopback ativado"
-source: "e26f8c4f37f0"
+source: "029d5cc9d37d"
 ---
 
 O servidor MCP permite que um agente de IA como o Claude Code trabalhe com o editor que você tem aberto. O agente vê seus arquivos, problemas e o status do Git, e age pelos próprios comandos do Editora, onde você pode ver e desfazer o que ele faz.
@@ -20,6 +20,7 @@ O servidor MCP permite que um agente de IA como o Claude Code trabalhe com o edi
 - **Propor edições**: uma edição abre como um diff com o motivo do agente, e você a aceita, altera ou rejeita.
 - **Executar comandos que você aprova**: cada comando que ele executa é perguntado antes, com **Permitir sempre** para um em que você confia.
 - **Participar da revisão de código**: listar threads de revisão, deixar apontamentos em linhas, responder e resolver o que ele corrigiu.
+- **Refatorar e depurar**: renomear um símbolo, aplicar uma correção rápida ou formatar pelo servidor de linguagem, e executar um teste com falha no depurador.
 
 ## Continua nas suas mãos
 
