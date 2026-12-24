@@ -23,7 +23,7 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     radius. **New session** in the sidebar is an accent **+** and **Show IDE window** an icon, each naming its keys in
     its tooltip; the empty transcript is one calm column with one main button and its keys as a chip. The ADE's rules
     moved out of `app.css` into `ade.css`, built only on the theme's colours, so every bundled theme draws it
-    ([docs/ade-ui-design.md](docs/ade-ui-design.md#visual-system)).
+    ([docs/ade-ui-design.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-ui-design.md#visual-system)).
   - **Jump anywhere with Ctrl+K (redesign P10).** **View → Jump To…** (Ctrl+K, ⌘K on macOS, in the CUA keymap;
     every keymap's Search Everywhere key) lists the sessions, the projects and the commands in one list, ranked
     together as you type, and from three characters on the places in every session's transcript that hold the words,
@@ -31,7 +31,7 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     the session at the message found with the find bar on its words. Archived sessions come last and say so; `>`, `#`,
     `@` and `"` narrow the list to commands, sessions, projects or transcript text. The transcripts are read off the
     UI thread and a new query stops the last search: 300 sessions with 50 MB of logs are searched whole in under
-    0.2 s ([docs/ade-sessions.md](docs/ade-sessions.md#jump-to-ctrlk)). The new strings in the ten other languages
+    0.2 s ([docs/ade-sessions.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-sessions.md#jump-to-ctrlk)). The new strings in the ten other languages
     are machine-made and wait for a native speaker's review.
   - **One header (redesign P9).** The title bar no longer repeats the session: it keeps the menu, the ADE mark, the
     waiting count and Show IDE window. The session header is one row: the title, which a click, Enter or F2 edits in
@@ -39,7 +39,7 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     Name** among them, and says where the session works in its tooltip (the status bar no longer does); a state pill
     (Working with the turn's time, Needs you, Done, Failed, Idle); a small ring of the Claude plan's usage; **Review**
     with the number of files changed; and **⋯** with every other action of the header, each with its command and keys
-    ([docs/ade-ui-design.md](docs/ade-ui-design.md#the-session-header)).
+    ([docs/ade-ui-design.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-ui-design.md#the-session-header)).
   - **Sidebar rows that carry the state (redesign P6).** Each session's row starts with one glyph for its most
     important state (waiting on you, failed, working, checks failing, ready to merge, the pull request, unread, done,
     idle), then its title on up to two lines and a line that follows the state: the branch, `+N −M` and how long the
@@ -47,7 +47,7 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     The agent is named only when the listed sessions use more than one. Pin, Rename, Archive and "…" show over the
     row under the pointer or on the keyboard's row; the menu and keys are as before. Active/Archived is a segmented
     switch at the top, and each project's heading has a colour dot that stays the same for its folder
-    ([docs/ade-ui-design.md](docs/ade-ui-design.md#the-sidebars-rows)).
+    ([docs/ade-ui-design.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-ui-design.md#the-sidebars-rows)).
   - **Decisions dock on the composer (redesign P3).** A permission request, an agent's question and a plan waiting
     for approval no longer show as a card in the transcript: they dock on top of the composer until answered, one
     amber row with **Allow once** (Enter in the empty composer), **Allow…** (for this session, always in this
@@ -55,14 +55,14 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     goes to the agent as the reason. With several waiting the dock shows the oldest and says "1 of 3"; ↑ and ↓ step
     between them. The transcript keeps one line where it was asked ("✓ Allowed `mvn test` once · 14:02"). The chords
     and the sidebar's Needs you work as before, and the IDE's AI Agent panel keeps its cards
-    ([docs/ade-ui-design.md](docs/ade-ui-design.md#decision-dock)).
+    ([docs/ade-ui-design.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-ui-design.md#decision-dock)).
   - **Liveness without noise (redesign P11).** While a session works, the ring at the start of its sidebar row and the
     header's state pill pulse gently, all in one beat from one clock per window that stops when nothing works or the
     window is hidden or minimised. A session you are not looking at flashes its row once when its turn finishes (the
     accent; red if it failed) or when it begins waiting on you (amber); new transcript entries and the decision dock
     fade in over 140 ms, and nothing moves while you read further up. **Settings → AI Agent → ADE sessions → Reduce
     motion in the ADE** (off: follows the system's reduced-motion setting) turns all of it off, and the ticker's
-    spinner becomes a still ring ([docs/ade-ui-design.md](docs/ade-ui-design.md#motion)). The new strings in the ten
+    spinner becomes a still ring ([docs/ade-ui-design.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-ui-design.md#motion)). The new strings in the ten
     other languages are machine-made and wait for a native speaker's review.
   - **Turns, not logs (redesign P2).** Each turn of a session reads as four parts in a column about a page wide: the
     prompt as a bubble on the right; what the agent did as one line ("Worked 41 s · read 3 files · ran `mvn test` ·
@@ -72,7 +72,7 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     README.md · 0:07 · 3 steps"). A turn whose step failed keeps its steps open, with ✗ on its line. The footer
     replaces the "N files changed" line and the wrap-up card. **Settings → AI → ADE → Always expand the agent's work**
     (off) shows every turn's steps open. The IDE's AI Agent panel is unchanged
-    ([docs/ade-transcript.md](docs/ade-transcript.md#turns)).
+    ([docs/ade-transcript.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-transcript.md#turns)).
   - **A side pane that earns its space (redesign P7).** The side pane starts closed, so the transcript has the width,
     and nothing the agent does opens it: a file change, a command or a test run only changes a badge on the rail of
     pane buttons (Diff: files to review; Problems: a count, amber or red; Run: a dot while something runs; PR: a dot
@@ -80,14 +80,14 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     open or closed, and its width, and a new session starts closed. Below 1,100 px the pane lies over the transcript
     from the right; Esc or a click outside closes it. The empty Run pane offers **Run Tests** and **Run App**, the PR
     pane **Open PR…** once the branch has commits, and Diff says "No changes yet."
-    ([docs/ade-ui-design.md](docs/ade-ui-design.md#the-side-pane-and-its-rail)).
+    ([docs/ade-ui-design.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-ui-design.md#the-side-pane-and-its-rail)).
   - **The composer is one card (redesign P4).** The prompt box, what is attached and a row of chips sit in one rounded
     card: **+** (Attach files…, Attach image…, Mention a file), the agent, the model and mode chips and the effort chip
     ("Effort: High"), then a small context ring (amber from 80 %, red from 95 %; the share and tokens in its tooltip)
     and one round button that is **Send**, **Stop** while a turn runs with the field empty, and **Queue** once you type
     during a turn. Queued prompts are compact rows over the card. The placeholder is shorter ("Ask the agent, or type @
     for a file…"); the keys moved to the field's tooltip. The decision dock joins the card
-    ([docs/ade-ui-design.md](docs/ade-ui-design.md#composer)).
+    ([docs/ade-ui-design.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-ui-design.md#composer)).
   - **Review mode and a ship track (redesign P8).** **Review** in the session header (or a turn's Review, or **Open
     review** in the Diff pane) lays the whole review over the middle of the window, the side pane closed meanwhile:
     the changed files with a filter at the left, a wide diff with line numbers in the middle (Keep and Undo per hunk
@@ -97,7 +97,7 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     asking first and grayed with its reason while it cannot act. Esc goes back. A worktree session's header shows
     where its branch is after the state pill: Working · Review · Committed · PR open · Merged, collapsed to the
     current step when the header is narrow; Review opens review mode and PR open the PR pane
-    ([docs/ade-side-panes.md](docs/ade-side-panes.md#review-mode-p8)). The new strings in the ten other languages are
+    ([docs/ade-side-panes.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-side-panes.md#review-mode-p8)). The new strings in the ten other languages are
     machine-made and wait for a native speaker's review.
   - **Start a session by typing (redesign P5).** With no session open, the middle column asks "What should the agent
     do?": type the task and press Enter. Chips under the box pick the project, the base branch, a new worktree or the
@@ -106,13 +106,13 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     back). Under the box: the sessions that need you and the recent ones, and **Start from an issue…**, which puts an
     open issue in the box and names the branch after it. **More options…** (or **New Session with All Options…**)
     opens the dialog. The new strings in the ten other languages are machine-made
-    ([docs/ade-ui-design.md](docs/ade-ui-design.md#start-screen)).
+    ([docs/ade-ui-design.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-ui-design.md#start-screen)).
   - **Density and reading width (redesign P12).** Settings → AI → ADE has **Density** (Comfortable, or Compact for
     tighter rows, headers, composer and rail; also **View → Toggle Compact Density**) and **Reading width** (Narrow
     600 px, Normal 720 px, Wide 960 px, Full) for the answers' column, which grows with the UI zoom (Normal is 900 px at
     125 %). In the ADE, Ctrl+= / Ctrl+- / Ctrl+0 zoom the window. The composer's context ring and the header's usage
     ring are one control. The new strings in the ten other languages are machine-made
-    ([docs/ade-ui-design.md](docs/ade-ui-design.md#density-and-reading-width)).
+    ([docs/ade-ui-design.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-ui-design.md#density-and-reading-width)).
   - **Opening it.** `editora --ade [--project DIR]`, or **Window → Open ADE** (Ctrl+Alt+A, ⌘⌥A on macOS, `C-x 5 a` in
     Emacs) in the IDE; the same keys or **Show IDE Window** go back. Settings → Workspace → **Start with** picks what
     a launch opens: the IDE (the default), the ADE or both. The app quits when its last window of either kind closes,
@@ -199,7 +199,7 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     picks where asked, **Other** to type your own, and a preview of the option you are on when the agent sent one.
     ↑ ↓ move, Space picks, Enter answers, Esc declines; Alt+↑ / Alt+↓ reach the card. The session waits on you as for a
     permission (! in the sidebar, Needs you, notifications). An answered card folds to what you chose, and a closed
-    session shows it so ([docs/ade-transcript.md](docs/ade-transcript.md#questions)). The new strings in the ten other
+    session shows it so ([docs/ade-transcript.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-transcript.md#questions)). The new strings in the ten other
     languages are machine-made and wait for a native speaker's review.
   - **The composer.** `@` mentions of the folder's files, symbols and Git changes (a "Finding files in …" row while a
     folder is first read), attachments (**Attach files…**), `/` with Editora's own rows (`/new`, `/side`, `/model`,
@@ -211,21 +211,21 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     `Ctrl+Alt+Shift+M`; Auto and bypass modes in amber) and the reasoning effort (for Claude Code too: the levels its
     model supports, kept with the session and applied at once), and a meter shows the context window
     in use and the session's cost. **Stop** while the agent is still starting ends the turn once it is up, and says
-    so until then ([docs/ade-sessions.md](docs/ade-sessions.md#mode-and-model)).
+    so until then ([docs/ade-sessions.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-sessions.md#mode-and-model)).
   - **Steer a running turn (Claude Code).** As in Claude Code Desktop, a prompt can go into the turn that runs
     without stopping it: **Send during turn** on a queued prompt, or Enter itself with **Settings → AI → ADE → While
     a turn runs, Enter** set to **Sends it during the turn**. The agent takes it in at its next step; the transcript
     shows it at once, marked **Sent during the turn**, and the reply follows it. **Send now** still stops the turn and
     sends the prompt first. Other agents take prompts only between turns, and their rows say so
-    ([docs/ade-sessions.md](docs/ade-sessions.md#the-prompt-queue)).
+    ([docs/ade-sessions.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-sessions.md#the-prompt-queue)).
   - **Rewind the conversation too (Claude Code).** **Rewind to here** in a Claude Code session asks **Files and
     Conversation** (the default) or **Files Only**: the first also takes the agent back, so it forgets the rewound
     turns (the CLI resumes at the message before the prompt), a released session as it resumes
-    ([docs/ade-sessions.md](docs/ade-sessions.md#rewinding-the-conversation)).
+    ([docs/ade-sessions.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-sessions.md#rewinding-the-conversation)).
   - **Fork into a side session (Claude Code).** New Side Session of a Claude Code session offers **Start with this
     session's conversation**, off by default: the side session's agent starts with a copy of the conversation so far,
     in its own worktree. Its agent's `start_session` takes `context: "fork"` the same way; other agents are told they
-    cannot ([docs/ade-side-sessions.md](docs/ade-side-sessions.md#as-built-fork)). The new strings in the ten other
+    cannot ([docs/ade-side-sessions.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-side-sessions.md#as-built-fork)). The new strings in the ten other
     languages are machine-made and wait for a native speaker's review.
   - **Plan usage limits.** As in Claude Code Desktop, the foot of the sidebar shows how much of your Claude plan's
     current session and week is used and when each resets; click it for a row per window, the extra usage and when
@@ -258,14 +258,14 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     agent gets `browser_console` and `browser_network`: what the page logged and requested since its last look,
     errors and failed requests first, headers only when it asks, with `Authorization`, `Cookie` and `Set-Cookie`
     never kept. Nothing is recorded until the pane shows the tab or the agent first asks, and each tab keeps the last
-    500 console lines and 300 requests however busy the page ([docs/ade-browser.md](docs/ade-browser.md#as-built-b4)).
+    500 console lines and 300 requests however busy the page ([docs/ade-browser.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-browser.md#as-built-b4)).
   - **Which sites the agent opens, and links to the Preview pane.** The agent opens this computer's pages, its
     folder's files and the sites you opened unasked; any other host asks once per chat, on a card in the transcript
     (**Allow once**, **Allow for this chat**, **Deny**), and a denied host never loads in that chat. Running's **Open**,
     a transcript's `localhost` link and **Files: Open in Preview** (an HTML file, served from the folder and reloaded as
     the agent writes it) show in the Preview pane; Shift+Open and the row menu keep the system browser. Enter or a
     double-click on a console error opens its file at its line in the IDE, and **Pop Out** moves the page to a window
-    of its own ([docs/ade-browser.md](docs/ade-browser.md#as-built-b5)).
+    of its own ([docs/ade-browser.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-browser.md#as-built-b5)).
   - **One word for a session.** The ADE's menus, palette, messages and guide now say *session* for what the IDE's AI
     Agent panel calls a chat, in all eleven languages. Claude's usage footer is **Claude usage**, with a **5-hour
     limit** and a **weekly limit**, so it is not read as this session's. The pencil under a prompt says **Copy to the
@@ -273,7 +273,7 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     Off to Worktree…** as the ADE's is, the palette and the menus agree on the session commands' names (the task
     lists' copy is **Plan: Copy Task List**, as they live in the Plan pane), and counts, badges and joined phrases
     are now translated patterns
-    ([docs/ade-sessions.md](docs/ade-sessions.md#ade-sessions-sidebar-transcript-composer)).
+    ([docs/ade-sessions.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-sessions.md#ade-sessions-sidebar-transcript-composer)).
   - **Worktrees and the ways back.** A line over the transcript shows where the chat works: base → branch and
     **+N −M**. Its **Branch** menu merges into the base (a merge commit or a squash), cherry-picks or pushes, each asked
     first, and refused while the agent works, while the base has uncommitted changes, or when it would conflict.
@@ -301,7 +301,7 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     `ade.pr.fixChecks`, `ade.archiveSession`, `ade.newSideSession`): each runs the same command as its menu entry,
     which asks first, under Editora's own name for it, and is grayed with the reason when it cannot act now. ADE
     chats' agents are told so in Editora's MCP instructions. The new strings in the ten other languages are
-    machine-made and wait for a native speaker's review ([docs/ade-worktrees.md](docs/ade-worktrees.md#commit)).
+    machine-made and wait for a native speaker's review ([docs/ade-worktrees.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-worktrees.md#commit)).
   - **Agents and tools.** Every ADE chat's agent (Claude Code, Gemini, Codex and the other ACP agents) is offered
     Editora's MCP tools, which work with no IDE window open; **Settings → AI Agent → Ask the agent to prefer Editora's
     tools** (on) asks the Claude Code CLI to use them where they do better than its own grep and compiler runs. An
@@ -312,20 +312,20 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     shows **The agent is using this page** with **Stop** to take over. For now it may open only this computer's own
     pages (`localhost`, `127.0.0.1`, `[::1]`), files in the chat's folder and sites you opened in the pane; a redirect,
     link or new window to anywhere else is stopped. It never types into a password field, and what it reads from a page
-    is given to it as data, not instructions ([docs/ade-browser.md](docs/ade-browser.md#as-built-b3)).
+    is given to it as data, not instructions ([docs/ade-browser.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-browser.md#as-built-b3)).
     While any ADE session or IDE agent works, Editora keeps the machine from sleeping
     The ADE's Command Palette has **View: Toggle MCP Server**, the prefer-tools switch and the **Theme** commands, so
-    a launch with no IDE window reaches them ([docs/ade-sessions.md](docs/ade-sessions.md#editoras-tools)).
+    a launch with no IDE window reaches them ([docs/ade-sessions.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-sessions.md#editoras-tools)).
   - **Auto-fix, first part.** Editora reads a pull request's state, mergeability, checks and reviewers' comments in
     one `gh` call (GitLab: the merge request, its notes, and its jobs while the pipeline runs or has failed), and works
     out what would wake a chat: a failed check, a merge conflict, or a comment from someone who can write. Nothing
-    watches yet and nothing is shown; the switch comes next ([docs/ade-autofix.md](docs/ade-autofix.md#as-built-af1)).
+    watches yet and nothing is shown; the switch comes next ([docs/ade-autofix.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-autofix.md#as-built-af1)).
   - **Auto-fix, the watch.** An **Auto-fix** switch in the PR pane (and **Session: Turn Auto-fix On or Off**) watches
     a chat's open pull request while the ADE is open, shown or not, focused or not, and says in a line under the
     checks what it found: a failed check, a merge conflict, or a new comment from a writer. One read feeds the pane,
     the banner and the sidebar; all watches together stay under 300 requests an hour and wait out GitHub's rate
     limit. It turns off by itself on a merge, a close, an archive or a bypass mode, keeps the reason, and resumes when
-    the ADE opens again ([docs/ade-autofix.md](docs/ade-autofix.md#as-built-af2)).
+    the ADE opens again ([docs/ade-autofix.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-autofix.md#as-built-af2)).
   - **Auto-fix wakes the chat.** A failed check, a merge conflict or a new comment from a writer starts a turn in the
     chat with what happened: the end of the failing logs (secrets hidden), the conflicting files, the comments, all
     fenced as data under the rules. It waits for a running turn and for your queued prompts, holds while the worktree
@@ -333,7 +333,7 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     the agent cannot force-push, rebase, merge or close: the Claude Code CLI starts with deny rules and the Editora
     Agent refuses them. A turn that does any of that anyway, or arms auto-merge, stops Auto-fix and says so; so do the
     same check failing after three fixes and two failed turns in a row
-    ([docs/ade-autofix.md](docs/ade-autofix.md#as-built-af3)).
+    ([docs/ade-autofix.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-autofix.md#as-built-af3)).
   - **Auto-fix you can see.** An Auto-fix turn shows as a card, ⟳ Auto-fix and what woke it, with the prompt it
     sent folded and a Result line after it (pushed, no push, or why it stopped); the log keeps its origin. The
     sidebar row's pull request icon gets a wrench (ringed while fixing, struck through when paused or stopped, said to
@@ -342,7 +342,7 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     stops it everywhere. Desktop notifications say what it did without a second "done", and Settings ▸ AI Agent has an
     Auto-fix group: the caps, conflicts, whose comments, ignored checks, on for new pull requests, and the two
     notifications. Editora still never turns on auto-merge
-    ([docs/ade-autofix.md](docs/ade-autofix.md#as-built-af4)).
+    ([docs/ade-autofix.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-autofix.md#as-built-af4)).
   - **The chrome is the IDE's:** the menu bar (in the title bar on Windows and Linux, the system menu bar on macOS),
     the Command Palette, the echo area and its Message Log, interface zoom, Ctrl+/ for every key the window has, and a
     right-click menu on every session row.
@@ -370,29 +370,29 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     transcript **Normal**, with **Every Step** open, or as a **Summary** that folds each run of tool calls into one "N
     steps" line, remembered per session. **Session → Plan and Turn → Export Transcript…** saves a session's transcript as Markdown
     from its (redacted) log, and **Copy Transcript as Markdown** copies it; both work for a closed session
-    ([docs/ade-transcript.md](docs/ade-transcript.md#chapters),
-    [docs/ade-side-sessions.md](docs/ade-side-sessions.md#as-built-g7-window-tools-and-proposals)). The new strings in
+    ([docs/ade-transcript.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-transcript.md#chapters),
+    [docs/ade-side-sessions.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-side-sessions.md#as-built-g7-window-tools-and-proposals)). The new strings in
     the ten other languages are machine-made and wait for a native speaker's review.
   - **The agent and the Terminal pane.** **Attach Selection to Prompt** (the terminal's right-click menu, and
     **Terminal: Attach Selection to Prompt**) puts the selected terminal text, or the last command and its output,
     into the composer as a *Terminal: …* chip sent with the prompt. The session's agent can read the terminal of its
     folder with Editora's read-only `terminal_read` tool (the tab names and up to 400 last lines, secrets hidden); no
-    tool types into your terminal ([docs/ade-side-panes.md](docs/ade-side-panes.md#terminal)).
+    tool types into your terminal ([docs/ade-side-panes.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-side-panes.md#terminal)).
   - **Run configurations in the Run pane.** The project's run configurations are listed with **Start**, which runs a
     shell, Make, npm, Node.js or Python configuration in the session's folder with no IDE window; it shows under
     Running *started from the ADE* with its **Log** and **Stop**. A configuration that needs an IDE window (Java,
     Spring Boot, compiled languages, deployments) says why and offers **Open in IDE**
-    ([docs/ade-side-panes.md](docs/ade-side-panes.md#run-configurations)).
+    ([docs/ade-side-panes.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-side-panes.md#run-configurations)).
   - **Preview colour scheme.** The Preview pane's size list also sets the page's colour scheme, **Light**, **Dark** or
     **System** (CSS `prefers-color-scheme`), kept per tab ([docs/ade-browser.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-browser.md)).
   - **More folders per session.** A Claude Code CLI session can work in extra folders, added in **New session** or with
     **Session: Add Folder…** (each trusted first) and passed as `--add-dir` when the agent next starts; the header's
     project tooltip lists them. Other agents have no such option over ACP, and the commands say so
-    ([docs/ade-sessions.md](docs/ade-sessions.md#more-folders)).
+    ([docs/ade-sessions.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-sessions.md#more-folders)).
   - **Tools and MCP servers.** **Session: Tools and MCP Servers…** shows whether the agent has Editora's tools and the
     MCP servers it reports with their state; for Claude Code each has an **On** switch, which the CLI keeps for the
     folder. The Session menu's **Mode and Model** submenu is now **Agent**
-    ([docs/ade-sessions.md](docs/ade-sessions.md#tools-and-mcp-servers)). The new strings in the ten other languages
+    ([docs/ade-sessions.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-sessions.md#tools-and-mcp-servers)). The new strings in the ten other languages
     are machine-made and wait for a native speaker's review.
   - **Setup (ADE vs Claude Code Desktop, G14 and G18).** Two new ADE settings: **Branch prefix of a new session's
     worktree** (`agent/` by default; any Git branch prefix, or none; only new worktrees take it, as each session finds
@@ -401,7 +401,7 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
     folder** or **New worktree from main**, with the project's branches to cut it from; the worktree is made and named
     when the first prompt is sent (**Session: Where the Session Runs…** opens the chip from the keyboard). With no
     session at all, the ADE's empty state lists your recent IDE projects with their folder and branch, numbered 1–8,
-    and **Other folder…**, to start a session in ([docs/ade-worktrees.md](docs/ade-worktrees.md#the-branch-prefix)).
+    and **Other folder…**, to start a session in ([docs/ade-worktrees.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-worktrees.md#the-branch-prefix)).
     The new strings in the ten other languages are machine-made and wait for a native speaker's review.
 - **The ADE has a tray icon.** While the ADE window is open, Editora's icon in the system tray (the menu bar on a Mac)
   shows a blue dot while an agent works and an amber badge with the number of sessions waiting on you; its menu opens
@@ -683,7 +683,7 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
   speaker's review.
 - **The agent panel colours code.** In the IDE's AI Agent panel, the lines a Write, Edit or patch card shows are
   coloured by the file's language, and so is a reply's fenced code block, also while it streams, in the editor
-  theme's colours ([docs/ade-transcript.md](docs/ade-transcript.md#syntax-colours)).
+  theme's colours ([docs/ade-transcript.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-transcript.md#syntax-colours)).
 - **ADE sessions get Editora's tools by default.** Diagnostics, definitions and references, test results, the
   terminal, the browser and the window tools now reach every ADE session's agent without turning on the MCP server.
   With the server off in Settings it still runs for the ADE's sessions, but only they can call it: each session's
@@ -700,13 +700,13 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
   **Settings → Debugging → Apply code changes to a running Java program** says (On save, only with **Apply Code
   Changes**, or never), and the agent's next debug tool result says whether it did. A session left paused 30 minutes
   with nobody looking ends, with a line in its chat; while the agent's own session lives, its chat is not released as
-  idle ([user guide](user-docs/guide/ade.md#debug)). The new strings in the ten other languages are machine-made and
+  idle ([user guide](https://github.com/adriandeleon/Editora/blob/v0.32.0/user-docs/guide/ade.md#debug)). The new strings in the ten other languages are machine-made and
   wait for a native speaker's review.
 - **Breakpoints in the ADE's Files viewer.** With debugging on, a file a debugger runs has a breakpoint column beside
   its line numbers: click beside a line, or press your Toggle Breakpoint key, to set or remove one there. A grey dot
   is a breakpoint turned off, and an arrow marks the line a debug session of the folder is paused at. They are the
   IDE's breakpoints: one set in the viewer shows at once in an IDE window's gutter on the same file, and the reverse
-  ([user guide](user-docs/guide/ade.md#files)). The new strings in the ten other languages are machine-made and wait
+  ([user guide](https://github.com/adriandeleon/Editora/blob/v0.32.0/user-docs/guide/ade.md#files)). The new strings in the ten other languages are machine-made and wait
   for a native speaker's review.
 - **A Debug pane in the ADE.** The ADE window's eleventh side pane shows the debug sessions of the folder the shown
   session works in, the agent's and yours: the call stack, the selected frame's variables, the console with an
@@ -716,7 +716,7 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
   rows a pause mark; the rail's Debug button carries a green dot while a session runs and an amber one while it is
   paused. **Ask the Agent** drafts a prompt about the stop. With an IDE window on the folder, the pane shows that
   window's session and its buttons act on it; while the ADE debugs the folder, the IDE's Debug window says so and
-  starts none of its own ([user guide](user-docs/guide/ade.md#debug), `docs/ade-debugger.md`). The pane has no
+  starts none of its own ([user guide](https://github.com/adriandeleon/Editora/blob/v0.32.0/user-docs/guide/ade.md#debug), `docs/ade-debugger.md`). The pane has no
   `Ctrl+Alt` digit of its own. The new strings in the ten other languages are machine-made and wait for a native
   speaker's review.
 - **The agent debugs tests in the ADE, and any MCP client can too.** An ADE session's agent can now run a failing
@@ -758,7 +758,7 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
   may run at once, by the machine's memory, and one to three may index a project from scratch at once, by memory and
   cores. A server over the cap starts when another stops, and its status bar says so ("jdtls: Java is waiting for a
   free slot"); an idle one is stopped at once to make room. With several projects or agent worktrees open, the first
-  one's diagnostics arrive in seconds instead of minutes ([docs/ade-lsp-memory-2026-12.md](docs/ade-lsp-memory-2026-12.md#implemented)).
+  one's diagnostics arrive in seconds instead of minutes ([docs/ade-lsp-memory-2026-12.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-lsp-memory-2026-12.md#implemented)).
 - **An agent's questions keep a language server running.** A server with no file open used to stop three minutes
   after its last file closed, even while an agent kept asking it for problems, references or symbols. Any request
   now counts as use: the server stops once three minutes pass with no open file and no request, and one an agent
@@ -767,13 +767,13 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
   `jdtls-shared-index` beside `jdtls-workspaces`, instead of in every project's workspace: each further project or
   agent worktree adds about 18 MB instead of 153 MB. Servers on remote hosts, in containers and in WSL are unchanged.
   **LSP: Clear Java Index Caches** also clears the shared folder, but only when no Java server is running
-  ([docs/ade-lsp-memory-2026-12.md](docs/ade-lsp-memory-2026-12.md#shared-library-index-under-concurrency-measured-2026-12-09)).
+  ([docs/ade-lsp-memory-2026-12.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-lsp-memory-2026-12.md#shared-library-index-under-concurrency-measured-2026-12-09)).
 - **jdtls uses less memory while it indexes.** The Java language server now runs on the G1 collector, which gives free
   memory back, instead of ParallelGC, which filled its 2 GB limit on every cold index. On Editora's own repository a
   first index peaks at 1.3–1.6 GB instead of 1.9 GB, in the same time and for no more CPU, and three indexing at
   once need about 1.8 GB less. A machine with 32 GB of memory can now keep five heavy language servers running
   instead of four. Your own collector or heap ratio in the server command or `JDK_JAVA_OPTIONS` still wins
-  ([docs/ade-lsp-memory-2026-12.md](docs/ade-lsp-memory-2026-12.md#g1-for-jdtls-measured-2026-12-09)).
+  ([docs/ade-lsp-memory-2026-12.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-lsp-memory-2026-12.md#g1-for-jdtls-measured-2026-12-09)).
 - **A shorter AI menu.** The AI menu had grown to 43 rows, taller than a laptop screen. The rows used every day stay at
   the top, and the rest is in submenus by what it acts on: **Chats**, **Generate with AI** and **Review with Agent**
   beside **Edit with AI** and **Agent Changes in File**.
@@ -926,7 +926,7 @@ description: "Release notes for Editora 0.32.0 (December 23, 2026), straight fro
   it. **Settings → LSP → TypeScript → Maximum memory (MB)** sets the heap by hand (0 keeps Node's default). On a project
   of 2,000 TypeScript and JavaScript files or more, a server given a larger heap counts against the heavy-server cap
   by its size, so it waits for room rather than pushing the machine into swap; a smaller project, which never fills
-  that heap, starts at once ([docs/ade-lsp-memory-2026-12.md](docs/ade-lsp-memory-2026-12.md#implemented)).
+  that heap, starts at once ([docs/ade-lsp-memory-2026-12.md](https://github.com/adriandeleon/Editora/blob/v0.32.0/docs/ade-lsp-memory-2026-12.md#implemented)).
 - **A chat reopened from Chats shows its past with agents that can load a session.** Editora asked every agent to
   resume a saved chat, which reopens it without its history; an agent that offers to load a session (Codex's
   adapter, for one) is now asked to load it, and replays the chat's prompts and replies.

@@ -26,9 +26,9 @@ record ReleaseSeries(String version, String markdown) {}
 // is relative to the repository root, which on the website resolves under
 // /whats-new/… and 404s. Point it at the file on GitHub as of the series' newest
 // release tag, so the link keeps describing what that release shipped.
-// Only a real file path (folders, a name with an extension) is rewritten, so a
+// Only a real file path (folders, a name with an extension, and maybe an #anchor) is rewritten, so a
 // placeholder in an example such as `[selection](url)` or `![](…)` is left alone.
-static final Pattern REPO_LINK = Pattern.compile("\\]\\(((?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.[A-Za-z]+)\\)");
+static final Pattern REPO_LINK = Pattern.compile("\\]\\(((?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.[A-Za-z]+(?:#[^)\\s]+)?)\\)");
 static final Pattern FIRST_RELEASE = Pattern.compile("(?m)^## \\[([0-9][^\\]]*)\\]");
 
 String repoLinks(String md) {
