@@ -19,6 +19,8 @@ sessions**, for when the agent does the work and you watch, answer and review.
 It runs the same agents as the AI Agent panel, over the same sessions, and a key
 takes you from one window to the other. It stays idle until you turn AI on.
 
+![The ADE window: the sidebar lists a session that needs an answer first, then four more under two folders; the open session is working, with its tasks pinned above the transcript, and the Plan pane on the right shows two of four tasks done](/screenshots/news/ade-window.png "Five sessions in two folders: one waiting on you, one working, three done.")
+
 - **Several sessions at once**, across projects, in one list that shows which
   are working, waiting on you or done. In a Git repository each new session gets
   **a worktree of its own** by default, so agents stay out of each other's way
@@ -53,6 +55,8 @@ Open it with **Window: Open ADE** (`Ctrl+Alt+A`, or `⌥⌘A` on a Mac), or with
 - **Looks stuck** marks a session that repeats itself, and offers to nudge or
   stop it.
 
+![A finished session beside its Diff pane: the turn's last line reads Checked, and under the added line return Integer.parseInt(text.strip()) a finding marked Important, correctness, says that text.strip() fails when text is null](/screenshots/news/ade-ai-review.png "An AI Review finding under its line. The turn itself is marked Checked, because the tests ran after the last edit.")
+
 [More about the ADE](/docs/ade).
 
 ## Agents refactor and debug
@@ -74,6 +78,8 @@ its own memory, CPU and UI delay, and every language server, terminal, build and
 agent it started. Stop or restart one from its row, or copy the whole report for
 a bug report.
 
+![The Activity tab: cards for CPU, memory, heap and UI thread delay above Stop, Restart, Cancel Task and Copy Report buttons, and a list with Editora itself and a terminal's bash, each with its PID, CPU, memory and time](/screenshots/news/activity.png "Activity with a terminal open.")
+
 [More about Activity](/docs/activity).
 
 ## Eleven languages
@@ -82,6 +88,8 @@ The interface now also comes in **Russian, Simplified Chinese and Hindi**. The
 Spanish, Portuguese, French, Italian, German, Dutch and Polish interfaces now use
 one word for each thing. The translations are machine-made and await review by
 native speakers, so corrections are welcome.
+
+![Editora in Simplified Chinese: the menus, the Project panel, the tool window buttons and the status bar are translated around Shelf.java](/screenshots/news/chinese-ui.png "The interface in Simplified Chinese.")
 
 ## Lighter Java projects
 
