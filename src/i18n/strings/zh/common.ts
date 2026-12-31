@@ -47,6 +47,7 @@ export default {
     github: "GitHub",
     releases: "版本发布",
     license: "MIT 许可证",
+    privacy: "隐私",
     reportIssue: "报告问题",
     base: "Editora v{version}。基于 MIT 许可证免费开源。作者：{author}。",
   },

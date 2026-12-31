@@ -1,0 +1,62 @@
+---
+import Layout from "./Layout.astro";
+
+// A plain page of text (src/pages/privacy.md): a title, a lead and the Markdown below it.
+const { frontmatter } = Astro.props;
+---
+
+<Layout title={`${frontmatter.title} — Editora`} description={frontmatter.description}>
+  <main class="page">
+    <h1>{frontmatter.title}</h1>
+    <p class="updated">Last updated {frontmatter.updated}</p>
+    <div class="prose">
+      <slot />
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .page {
+    max-width: 58rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 4rem;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+
+  .updated {
+    color: var(--muted);
+    margin: 0 0 2rem;
+  }
+
+  .prose :global(h2) {
+    margin: 2.5rem 0 0.75rem;
+  }
+
+  .prose :global(li) {
+    margin: 0.4rem 0;
+  }
+
+  .prose :global(table) {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.7rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prose :global(code) {
+    font-family: var(--mono);
+    font-size: 0.9em;
+  }
+</style>

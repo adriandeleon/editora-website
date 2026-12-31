@@ -47,6 +47,7 @@ export default {
     github: "GitHub",
     releases: "Versiones",
     license: "Licencia MIT",
+    privacy: "Privacidad",
     reportIssue: "Informar de un problema",
     base: "Editora v{version}. Libre y de código abierto bajo la licencia MIT. Creado por {author}.",
   },
