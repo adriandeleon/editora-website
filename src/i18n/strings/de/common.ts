@@ -47,6 +47,7 @@ export default {
     github: "GitHub",
     releases: "Releases",
     license: "MIT-Lizenz",
+    privacy: "Datenschutz",
     reportIssue: "Problem melden",
     base: "Editora v{version}. Kostenlos &amp; Open Source unter der MIT-Lizenz. Entwickelt von {author}.",
   },
